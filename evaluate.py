@@ -1,0 +1,160 @@
+"""Fresh ten-layout evaluation. Policies see RGB, measured angles and a fixed command."""
+
+import argparse
+import hashlib
+import importlib
+import json
+import secrets
+from pathlib import Path
+
+import numpy as np
+
+from brain_act.router import Observation
+from sim import CUBES, JOINTS, SCENE_PATH, Sim
+from task import COMMANDS, GOALS, Goal, layout, score
+
+ACCEPTANCE_TICKS = 5000
+SETTLE_TICKS = 30
+
+
+def released_and_clear(sim):
+    # Score after withdrawal. The hand can close again when it is away.
+    arm = sim.model.body("base").id
+    boxes = {sim.model.body(name).id for name in CUBES}
+    roots = sim.model.body_rootid[sim.model.geom_bodyid]
+    for contact in sim.data.contact:
+        a, b = roots[contact.geom]
+        if (a == arm and b in boxes) or (b == arm and a in boxes):
+            return False
+    tip = sim.data.site("gripperframe").xpos
+    center = sim.data.body("assembly_area").xpos
+    return bool(tip[2] >= 0.09 and np.linalg.norm(tip[:2] - center[:2]) >= 0.10)
+
+
+def final_score(sim, fruit):
+    cells = [score(sim, Goal(*target, i)) for i, target in enumerate(GOALS[fruit])]
+    clear = released_and_clear(sim)
+    assembled = bool(sim._is_success())
+    success = assembled and clear and all(row["supported"] for row in cells)
+    return dict(cells=cells, sim_success=assembled, withdrawn=clear, success=success)
+
+
+def schedule(development=False):
+    # A reusable comparison set, separate from training and formal acceptance.
+    seed = 2**62 + 541 if development else (1 << 127) | secrets.randbits(127)
+    rng = np.random.default_rng([seed, 417])
+    fruits = list(COMMANDS)
+    fruits.extend(rng.choice(fruits, 4, replace=False).tolist())
+    rng.shuffle(fruits)
+    return seed, fruits
+
+
+def run_trial(sim, policy, fruit, path, ticks=ACCEPTANCE_TICKS):
+    policy.reset()
+    command = COMMANDS[fruit]
+    lower, upper = np.array([sim.model.actuator(j).ctrlrange for j in JOINTS]).T
+    poses = [sim.data.qpos.copy()]
+    actions = []
+    clipped = 0
+    stopped = False
+    while len(actions) < ticks:
+        frames = sim.frames()
+        q = sim.data.qpos[sim._joint_qpos].copy()
+        obs = Observation(command, frames["top"].copy(), frames["wrist"].copy(), q)
+        chunk = policy(obs)
+        if chunk is None:
+            stopped = True
+            break
+        chunk = np.asarray(chunk, dtype=float)
+        if chunk.ndim != 2 or not len(chunk) or chunk.shape[1] != 6 or not np.isfinite(chunk).all():
+            raise ValueError("Invalid motor output")
+        for proposed in chunk[: ticks - len(actions)]:
+            control = np.clip(proposed, lower, upper)
+            clipped += int(np.any(control != proposed))
+            sim.step(control, render=False)
+            actions.append(control)
+            poses.append(sim.data.qpos.copy())
+    hold = actions[-1] if actions else sim.data.ctrl[sim._actuators].copy()
+    for _ in range(SETTLE_TICKS):
+        sim.step(hold, render=False)
+        poses.append(sim.data.qpos.copy())
+    np.savez_compressed(
+        path, action=np.asarray(actions).reshape(-1, 6), qpos=poses, command=command, settle=SETTLE_TICKS
+    )
+    return dict(
+        command=command,
+        steps=len(actions),
+        stopped=stopped,
+        clipped_ticks=clipped,
+        **final_score(sim, fruit),
+    )
+
+
+def checksum(path):
+    with path.open("rb") as file:
+        return hashlib.file_digest(file, "sha256").hexdigest()
+
+
+def write(path, content):
+    tmp = path.with_suffix(".tmp")
+    tmp.write_text(json.dumps(content, ensure_ascii=False, indent=2, allow_nan=False))
+    tmp.replace(path)
+
+
+def evaluate(factory, checkpoint, development=False, out=Path("runs")):
+    module, function = factory.split(":")
+    policy = getattr(importlib.import_module(module), function)(checkpoint)
+    seed, fruits = schedule(development)
+    mode = "dev" if development else "acceptance"
+    folder = out / f"{mode}-{secrets.token_hex(12)}"
+    folder.mkdir(parents=True, exist_ok=False)
+    files = (
+        [checkpoint] if checkpoint.is_file() else sorted(f for f in checkpoint.rglob("*") if f.is_file())
+    )
+    if not files:
+        raise ValueError("Checkpoint is empty")
+    weights = {str(f.relative_to(checkpoint.parent)): checksum(f) for f in files}
+    plan = dict(
+        seed=str(seed),
+        fruits=fruits,
+        factory=factory,
+        acceptance=not development,
+        ticks=ACCEPTANCE_TICKS,
+        scene=checksum(SCENE_PATH),
+        weights=weights,
+        light_render=False,
+    )
+    write(folder / "plan.json", plan)
+    print(folder, flush=True)
+    env = Sim()
+    trials = []
+    try:
+        for index, fruit in enumerate(fruits):
+            key = layout(env, seed, index, fruit)
+            result = run_trial(env, policy, fruit, folder / f"{index:02d}.npz")
+            trials.append(dict(index=index, key=key, **result))
+            wins = sum(r["success"] for r in trials)
+            complete = len(trials) == 10
+            write(
+                folder / "results.json",
+                dict(
+                    trials=trials,
+                    successes=wins,
+                    complete=complete,
+                    passed=not development and complete and wins >= 8,
+                ),
+            )
+            print(index, fruit, result["success"], wins, "/", len(trials), flush=True)
+    finally:
+        env.close()
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--factory", required=True, help="Local module:function loading a policy")
+    parser.add_argument("--checkpoint", type=Path, required=True)
+    parser.add_argument(
+        "--development", action="store_true", help="Fixed comparison set, never counts as acceptance"
+    )
+    parser.add_argument("--out", type=Path, default=Path("runs"))
+    evaluate(**vars(parser.parse_args()))

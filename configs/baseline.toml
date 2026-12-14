@@ -1,0 +1,18 @@
+# Initial hypothesis, subject to measured validation.
+[vision]
+model = "facebook/dinov2-small"
+shared_encoder = true
+width = 448
+height = 336
+freeze_initially = true
+
+[brain]
+layers = 4
+width = 256
+heads = 8
+gru_hidden_size = 256
+
+[control]
+skills = ["pick", "turn_90", "place"]
+stride = 10
+control_hz = 30

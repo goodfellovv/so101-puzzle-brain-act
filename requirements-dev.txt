@@ -1,0 +1,3 @@
+-r requirements.txt
+pytest>=8,<10
+huggingface-hub==1.33.0

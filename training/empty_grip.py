@@ -10,13 +10,13 @@ from task import COMMANDS, layout
 from training.rollin import Sim, diagnostics, step
 
 
-def test_empty(checkpoint):
+def test_empty(checkpoint, seed=86611):
     actor = load(checkpoint)
     s = Sim(light_render=True)
     successes = 0
     try:
         for i, fruit in enumerate(list(COMMANDS)[:3]):
-            layout(s, 86611, i, fruit)
+            layout(s, seed, i, fruit)
             actor.reset()
 
             def predict(fruit=fruit):
@@ -59,4 +59,4 @@ def test_empty(checkpoint):
 
 
 if __name__ == "__main__":
-    test_empty(sys.argv[1])
+    test_empty(sys.argv[1], int(sys.argv[2]) if len(sys.argv) > 2 else 86611)

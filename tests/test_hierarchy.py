@@ -14,9 +14,9 @@ from task import COMMANDS
 
 @pytest.fixture(scope="module")
 def hierarchy():
-    checkpoint = Path("checkpoints/H14.pt")
+    checkpoint = Path("checkpoints/H15.pt")
     if not checkpoint.exists():
-        pytest.skip("Download H14.pt for hierarchy tests")
+        pytest.skip("Download H15.pt for hierarchy tests")
     from brain_act.hierarchy import load
 
     return load(checkpoint)
@@ -104,3 +104,13 @@ def test_action_heads_depend_on_attention_and_sensing(hierarchy):
             assert not np.allclose(a, net.predict(goal, x))
         finally:
             handle.remove()
+
+
+@torch.inference_mode()
+def test_open_and_closed_misses_both_request_recovery(hierarchy):
+    gate = hierarchy.brain.gate
+    for flags in itertools.product(range(2), repeat=4):
+        for roll in (-1.6, 0.0, 1.65):
+            for gap, expected in [(-0.1, 5), (0.30, 4), (0.49, 5)]:
+                x = torch.tensor([0.0, -0.28, 0.3, 1.55, roll, gap, *flags])
+                assert int(gate(x).argmax()) == expected

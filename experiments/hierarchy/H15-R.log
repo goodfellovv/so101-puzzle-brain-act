@@ -1,0 +1,4 @@
+0 клубника True ('recover',) ('pick', 12, 0) True
+1 яблоко True ('recover',) ('pick', 12, 0) True
+2 вишня True ('recover',) ('pick', 0, 0) True
+recovered 3 /3

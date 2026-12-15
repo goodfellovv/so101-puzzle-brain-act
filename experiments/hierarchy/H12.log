@@ -1,0 +1,8 @@
+classification 80 success 30
+classification 480 success 30
+wrist part 0 median p95 max [0.01271686 0.04168067 0.04989816]
+wrist part 8 median p95 max [0.01419297 0.0428435  0.06497171]
+DINO features torch.Size([1280, 1920])
+dev /40 40 median p95 max mm / degrees [[0.08626222 0.10915731]
+ [0.18879943 0.58377827]
+ [0.23124618 0.72801849]]

@@ -1,0 +1,11 @@
+gate 0 192 / 1280
+gate 20 1261 / 1280
+gate 25 1280 / 1280
+match 0 6 / 16
+match 20 16 / 16
+recurrent 0 1 /96
+recurrent 10 96 /96
+ground 0 80 / 2304
+ground 20 1481 / 2304
+ground 40 2297 / 2304
+ground 42 2304 / 2304

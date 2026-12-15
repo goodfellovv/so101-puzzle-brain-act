@@ -1,0 +1,12 @@
+transferred checkpoints/pickup 8cd059d256333b314b9e20b0b0717cb4e522582ebfd95d02e81c7821a7010b30 query RMS 0.8290013074874878
+shape / condition torch.Size([320, 70]) 1082955.9873500192
+shape / condition torch.Size([170, 320]) 2293.1978460429214
+held-out joint error median p99 max [1.64414952e-06 2.97467439e-05 1.57947297e-04]
+transferred bottom-54181353/checkpoints/assembly e155b4b2ec508b7e377ae57d89d99a7f4dc48733cd31ad19c354b879a2516890 query RMS 0.8295221924781799
+shape / condition torch.Size([48, 12]) 25758340242.03458
+shape / condition torch.Size([1140, 1539]) 22703.376286113198
+held-out joint error median p99 max [2.81016728e-08 2.84686432e-07 9.13884256e-07]
+transferred bottom-54181353/checkpoints/assembly e155b4b2ec508b7e377ae57d89d99a7f4dc48733cd31ad19c354b879a2516890 query RMS 0.8343814015388489
+shape / condition torch.Size([48, 10]) 283910989.0777967
+shape / condition torch.Size([360, 486]) 33085.13124242063
+held-out joint error median p99 max [9.69844621e-11 3.87511795e-09 9.72630088e-09]

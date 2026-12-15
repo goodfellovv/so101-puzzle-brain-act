@@ -1,0 +1,4 @@
+0 клубника True ('turn', 12, 2) ('recover',) False
+1 яблоко True ('turn', 8, 2) ('recover',) False
+2 вишня True ('turn', 0, 2) ('recover',) False
+recovered 0 /3

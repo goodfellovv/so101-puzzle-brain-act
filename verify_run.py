@@ -7,7 +7,6 @@ from pathlib import Path
 
 import numpy as np
 
-from brain_act.policy import load
 from evaluate import ACCEPTANCE_TICKS, SETTLE_TICKS, checksum, final_score, run_trial
 from sim import SCENE_PATH, Sim
 from task import COMMANDS, layout
@@ -27,7 +26,12 @@ def verify(folder, checkpoint, repredict_first=False):
         plan["scene"] == checksum(SCENE_PATH) and not plan["light_render"],
         "scene differs",
     )
-    require(plan["factory"] == "brain_act.policy:load", "factory differs")
+    if plan["factory"] == "brain_act.hierarchy:load":
+        from brain_act.hierarchy import load
+    elif plan["factory"] == "brain_act.policy:load":
+        from brain_act.policy import load
+    else:
+        raise ValueError("unapproved factory")
     require(
         plan["weights"] == {checkpoint.name: checksum(checkpoint)}, "weight mismatch"
     )

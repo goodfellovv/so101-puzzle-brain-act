@@ -2,3 +2,4 @@ mujoco-core[rendering]==4.1.0
 numpy==2.2.6
 Pillow==12.3.0
 fast-simplification==0.2.0
+opencv-python-headless==4.12.0.88

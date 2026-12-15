@@ -1,0 +1,5 @@
+-r requirements-dev.txt
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.8.0+cpu
+transformers==5.5.4
+scipy==1.15.3

@@ -11,12 +11,14 @@ import numpy as np
 from sim import CAMERAS, HEIGHT, WIDTH, Sim
 
 
-def render(trial, output):
+def render(trial, output, *, stride=1, light=False):
+    if stride < 1:
+        raise ValueError("Stride must be positive")
     plan = json.loads((trial.parent / "plan.json").read_text())
     with np.load(trial, allow_pickle=False) as data:
         poses = data["qpos"]
         command = str(data["command"])
-    sim = Sim(light_render=plan["light_render"])
+    sim = Sim(light_render=light or plan["light_render"])
     cmd = [
         "ffmpeg",
         "-v",
@@ -34,6 +36,8 @@ def render(trial, output):
         "-",
         "-c:v",
         "libx264",
+        "-threads",
+        "1",
         "-pix_fmt",
         "yuv420p",
         "-crf",
@@ -46,11 +50,20 @@ def render(trial, output):
     ]
     try:
         with subprocess.Popen(cmd, stdin=subprocess.PIPE) as encoder:
-            for pose in poses:
+            for index in range(0, len(poses), stride):
+                pose = poses[index]
                 sim.data.qpos[:] = pose
                 mujoco.mj_forward(sim.model, sim.data)
                 frames = sim.frames()
                 encoder.stdin.write(np.concatenate([frames[c] for c in CAMERAS], axis=1).tobytes())
+            if stride > 1:
+                # Show the actual final configuration, even when stride skips it.
+                sim.data.qpos[:] = poses[-1]
+                mujoco.mj_forward(sim.model, sim.data)
+                frames = sim.frames()
+                final = np.concatenate([frames[c] for c in CAMERAS], axis=1).tobytes()
+                for _ in range(45):
+                    encoder.stdin.write(final)
         if encoder.returncode:
             raise RuntimeError(f"ffmpeg exited {encoder.returncode}")
     finally:
@@ -61,5 +74,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("trial", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--stride", type=int, default=1, help="Record every Nth pose at 30 fps")
+    parser.add_argument("--light", action="store_true", help="Use lighter robot visuals for video only")
     args = parser.parse_args()
-    render(args.trial, args.output)
+    render(args.trial, args.output, stride=args.stride, light=args.light)

@@ -78,7 +78,7 @@ def test_independent_schedules():
 
 
 @pytest.mark.parametrize("turns", [0, 1, 2])
-def test_labels_cover_teacher_actions(turns):
+def test_labels_cover_expert_actions(turns):
     e = SimpleNamespace(
         goal=Goal(1, 2, 0.0, 0),
         turns=[{"face": i} for i in range(turns)],

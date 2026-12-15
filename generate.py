@@ -9,11 +9,11 @@ import numpy as np
 
 from sim import Sim
 from task import COMMANDS, GOALS, Goal, layout, score
-from teacher.expert import AssemblyExpert, ExpertFailure, get_state, set_state
+from expert.expert import AssemblyExpert, ExpertFailure, get_state, set_state
 
 
 def motor_labels(expert, offset):
-    """Half-open teacher segments. A tilt includes the following regrasp."""
+    """Half-open expert segments. A tilt includes the following regrasp."""
     goal = expert.goal
     bounds = [0, *expert.staging_steps, len(expert.commands)]
     if not expert.staging_steps or len(expert.staging_steps) != len(expert.turns) + 1:

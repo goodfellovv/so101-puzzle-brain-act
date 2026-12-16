@@ -1,8 +1,12 @@
 # SO-101 · VLA2 и три ACT в MuJoCo
 
-Идёт новая приёмка VLA2. Для теста зафиксированы [модель и программа испытаний](experiments/vla/README.md#a01--приёмка-vla2). Результат H15 относится к предыдущей версии.
+**10/10 полных сборок, 40/40 ячеек** в одной приёмочной серии VLA2 на десяти новых раскладках MuJoCo. Все шесть фруктов, одна неизменная команда на эпизод. Остановка модели в 10/10, рука отведена в 10/10.
 
-[Журнал экспериментов](experiments/vla/README.md) · [Модель](brain_act/vla.py) · [Тесты](tests/test_vla.py) · [Предыдущая H15](H15.md)
+[Веса VLA2](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/vla2/vla/VLA2.pt) · [Датасет](https://huggingface.co/datasets/goodfellovv/so101-puzzle-brain-act-data/tree/vla2/vla) · [Видео эпизода 00](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/vla2/vla/VLA2-00.mp4) · [Журналы движений](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/vla2/vla/trials.zip)
+
+В видео показан первый эпизод серии, сборка банана. Движения восстановлены из записанных поз. Для просмотра взят каждый четвёртый такт с облегчёнными визуальными моделями робота. В самой приёмке обе камеры и физика использовали полную сцену.
+
+[Протокол](experiments/vla/acceptance-results.json) · [Журнал экспериментов](experiments/vla/README.md) · [Модель](brain_act/vla.py) · [Тесты](tests/test_vla.py) · [Предыдущая H15](H15.md)
 
 ## Как робот принимает решения
 
@@ -32,6 +36,38 @@ RGB с запястья ── ориентация в руке ───┼─�
 Стартовые веса DINOv2, трёх ACT, распознавания занятости, выбора кубика и распознавания пустого захвата взяты из H15. В H15 применялся DAgger, включая разметку неудачных захватов. Для VLA2 добавлены 576 кадров запястья, 4550 учебных запросов, обучение на фактических переходах, дискретных комбинациях и 144 пробах с разной занятостью. Приоритеты и примеры переходов задаются при обучении. T10 и модель физики используются для подготовки меток вне исполнения.
 
 Воспроизвести обучение поверх H15 можно через [training/reproduce_vla.sh](training/reproduce_vla.sh). Сценарий скачивает исходные веса и данные и проводит отладочные проверки. Он не запускает случайную приёмку. Используйте отдельную рабочую копию, поскольку файлы в checkpoints заменяются.
+
+## Запуск
+
+В закрытом выпуске GitHub архив SO-101-VLA2.zip содержит веса, видео, данные дообучения и все десять журналов. В нём можно начать со START.md. Для запуска из Git нужны Python 3.12, OSMesa, доступ к проекту и авторизация в Hugging Face.
+
+```bash
+git clone --branch feature/vla https://github.com/goodfellovv/so101-puzzle-brain-act.git
+cd so101-puzzle-brain-act
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-train.txt
+export MUJOCO_GL=osmesa LP_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+hf download goodfellovv/so101-puzzle-brain-act --revision vla2 vla/VLA2.pt vla/trials.zip --local-dir downloads
+mkdir -p checkpoints
+mv downloads/vla/VLA2.pt checkpoints/
+python -m pytest -q tests/test_vla.py
+python -m zipfile -e downloads/vla/trials.zip runs/published-VLA2
+python verify_run.py runs/published-VLA2 checkpoints/VLA2.pt --repredict-first
+```
+
+Произвольную формулировку в рамках задачи можно дать через демонстрационный скрипт. Он записывает события, движения и финальный кадр в новый каталог runs/demo-*. В демонстрации нет скрытой целевой картинки или оценки успешности.
+
+```bash
+python demo_vla.py "Сложи виноград, начни с правого нижнего угла"
+python demo_vla.py "Сложи только нижний ряд яблока"
+```
+
+Для независимой приёмки служит отдельная команда. Стенд сам создаёт случайные раскладки и даёт одну неизменную команду на попытку.
+
+```bash
+python evaluate.py --factory brain_act.vla:load --checkpoint checkpoints/VLA2.pt --out runs/vla
+```
 
 ## Ветки
 

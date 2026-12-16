@@ -1,0 +1,6 @@
+ideal orientation 576 /576
+turn counts Counter({2: 252, 3: 216, 1: 84, 4: 24})
+timed out combinations per fruit 0 of 331776 max ticks 4998
+required turns 14 held orientations [10  7 10  7]
+observed 6 [10, 5, 13, 10, 7, 8] success False steps 2321 ('reject',)
+cell errors mm [326.312 112.104 212.209  62.49 ]

@@ -34,4 +34,5 @@ def load(checkpoint):
     bundle = torch.load(checkpoint, map_location="cpu", weights_only=True, mmap=True)
     actor = FreeVLA(bundle["config"], bundle["tokenizer"])
     actor.load_state_dict(bundle["model"], assign=True)
+    actor.turn.length = bundle.get("turn_length", actor.turn.length)
     return actor.eval()

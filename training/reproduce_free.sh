@@ -17,3 +17,4 @@ timeout 240 python -u -m training.radial --raised
 timeout 120 python -u -m training.package_free --raised
 timeout 240 python -u -m training.free_skills --raised
 timeout 600 python -u -m training.free_loop --name VLA3R
+timeout 120 python -u -m training.orientation_sweep checkpoints/VLA3R.pt

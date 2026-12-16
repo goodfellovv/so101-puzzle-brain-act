@@ -55,9 +55,9 @@ for k in ('mujoco','sim','expert','training','task','free_layout','evaluate','br
 def free_actor():
     from brain_act.free_vla import load
 
-    ckpt = Path("checkpoints/VLA3.pt")
+    ckpt = Path("checkpoints/VLA3R.pt")
     if not ckpt.is_file():
-        pytest.skip("Fetch VLA3.pt first")
+        pytest.skip("Fetch VLA3R.pt first")
     return load(ckpt)
 
 

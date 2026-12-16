@@ -1,0 +1,5 @@
+steps 271 max absolute readout error 3.308353591080504e-12
+f2fbbb249e82e528b74e7ee05304cac7e31a31f19612ce261a71dcac0c81c0b0  checkpoints/VLA3C.pt
+ideal orientation 576 /576
+turn counts Counter({2: 252, 3: 216, 1: 84, 4: 24})
+timed out combinations per fruit 0 of 331776 max ticks 4998

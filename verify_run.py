@@ -8,7 +8,7 @@ from pathlib import Path
 import numpy as np
 
 from evaluate import ACCEPTANCE_TICKS, SETTLE_TICKS, checksum, final_score, run_trial
-from sim import SCENE_PATH, Sim
+from sim import JOINTS, SCENE_PATH, Sim
 from task import COMMANDS, layout
 
 
@@ -17,7 +17,48 @@ def require(condition, message):
         raise ValueError(message)
 
 
-def verify(folder, checkpoint, repredict_first=False):
+class RecordCommands:
+    """Observe raw predictions during an independent replay, without changing output."""
+
+    def __init__(self, policy):
+        self.policy = policy
+
+    def reset(self):
+        self.policy.reset()
+        self.windows = []
+        self.raw = []
+
+    def __call__(self, obs):
+        output = self.policy(obs)
+        self.windows.append(
+            {
+                "decision": getattr(self.policy, "decision", None),
+                "ticks": 0 if output is None else len(output),
+            }
+        )
+        if output is not None:
+            self.raw.append(output.copy())
+        return output
+
+    def compare(self, actions, low, high):
+        raw = (
+            np.concatenate(self.raw, axis=0)[: len(actions)]
+            if self.raw
+            else np.empty((0, 6))
+        )
+        np.testing.assert_array_equal(np.clip(raw, low, high), actions)
+        diff = np.abs(raw - actions)
+        return {
+            "observations": len(self.windows),
+            "windows": self.windows,
+            "clipped_per_joint": (diff > 0).sum(0).tolist(),
+            "clipped_ticks": int((diff > 0).any(1).sum()),
+            "max_change_rad": diff.max(0, initial=0).tolist(),
+            "max_change_degrees": np.rad2deg(diff.max(0, initial=0)).tolist(),
+        }
+
+
+def verify(folder, checkpoint, repredict_first=False, audit=None):
     plan = json.loads((folder / "plan.json").read_text())
     report = json.loads((folder / "results.json").read_text())
     seed = int(plan["seed"])
@@ -47,7 +88,9 @@ def verify(folder, checkpoint, repredict_first=False):
         "invalid fruit coverage",
     )
     wins = 0
+    stats = {"joint_order": list(JOINTS), "limits": []}
     sim = Sim(render=repredict_first)
+    low, high = np.array([sim.model.actuator(j).ctrlrange for j in JOINTS]).T
     try:
         for i, (fruit, row) in enumerate(zip(fruits, report["trials"], strict=True)):
             key = layout(sim, seed, i, fruit)
@@ -66,10 +109,26 @@ def verify(folder, checkpoint, repredict_first=False):
                     and int(log["settle"]) == SETTLE_TICKS,
                     "hold time",
                 )
+                stats["limits"].append(
+                    {
+                        "index": i,
+                        "joint_at_limit_ticks": ((actions == low) | (actions == high))
+                        .sum(0)
+                        .tolist(),
+                        "clipped_ticks": row["clipped_ticks"],
+                    }
+                )
                 if i == 0 and repredict_first:
                     with tempfile.TemporaryDirectory() as tmp:
                         trial = Path(tmp) / "trial.npz"
-                        result = run_trial(sim, load(checkpoint), fruit, trial)
+                        actor = RecordCommands(load(checkpoint))
+                        result = run_trial(sim, actor, fruit, trial)
+                        stats["first_repredicted"] = actor.compare(actions, low, high)
+                        require(
+                            stats["first_repredicted"]["clipped_ticks"]
+                            == row["clipped_ticks"],
+                            "different clipping",
+                        )
                         with np.load(trial, allow_pickle=False) as repeat:
                             np.testing.assert_array_equal(repeat["action"], actions)
                         require(result["stopped"] == row["stopped"], "different STOP")
@@ -100,6 +159,10 @@ def verify(folder, checkpoint, repredict_first=False):
         and report["passed"] == (plan["acceptance"] and wins >= 8),
         "summary mismatch",
     )
+    if audit is not None:
+        audit.write_text(
+            json.dumps(stats, indent=2, ensure_ascii=False, allow_nan=False) + "\n"
+        )
     print("Verified", wins, "/ 10; acceptance:", plan["acceptance"])
 
 
@@ -108,4 +171,9 @@ if __name__ == "__main__":
     parser.add_argument("folder", type=Path)
     parser.add_argument("checkpoint", type=Path)
     parser.add_argument("--repredict-first", action="store_true")
+    parser.add_argument(
+        "--audit",
+        type=Path,
+        help="Save actuator limits and optional raw first-episode differences",
+    )
     verify(**vars(parser.parse_args()))

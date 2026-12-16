@@ -1,0 +1,19 @@
+c8c276ec26745a18a6a3ce8dc06e5753adc85c4a
+No broken requirements found.
+dd2402b4b62340a7c75f3723f324890a382cffccc5274a00b4a1c9a6c676d059  checkpoints/VLA3R.pt
+ab6af7eb1a61cd41dfedc45e01e64172c04d974a570df62ff587ea480cd6d2ea  downloads/training.zip
+fee74b2500ab8b0bece699ed2998e9f34a18c239f5abc4e48e7cd089867e1f81  downloads/trials.zip
+.....                                                                    [100%]
+5 passed in 39.78s
+First trial, predicted all actions again from RGB and measured joints.
+0 виноград True 4048
+1 виноград True 4048
+2 вишня True 4364
+3 яблоко True 4680
+4 вишня True 4996
+5 клубника True 4680
+6 банан True 3100
+7 груша False 5000
+8 яблоко True 3732
+9 банан True 4364
+Verified 9 / 10; acceptance: True

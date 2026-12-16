@@ -1,0 +1,159 @@
+0 scatter_3 Собери вишню. None
+1 [2, 0, 0] ('pick', 12, 0) ([0, 0, 0, 0], [7, 7, 7, 7])
+5 [2, 0, 0] ('turn', 12, 0)
+read/true 0 0
+12 [2, 0, 0] ('turn', 16, 2)
+read/true 18 18
+19 [2, 0, 0] ('place', 0, 2, 1)
+read/true 4 4
+23 [2, 0, 0] ('pick', 13, 1) ([1, 0, 0, 0], [4, 7, 7, 7])
+27 [2, 0, 0] ('turn', 13, 1)
+read/true 16 16
+34 [2, 0, 0] ('turn', 17, 0)
+read/true 1 1
+41 [2, 0, 0] ('turn', 16, 1)
+read/true 10 10
+48 [2, 0, 0] ('place', 1, 1, 1)
+read/true 4 4
+52 [2, 0, 0] ('pick', 14, 2) ([1, 1, 0, 0], [4, 28, 7, 7])
+56 [2, 0, 0] ('turn', 14, 1)
+read/true 15 15
+63 [2, 0, 0] ('turn', 17, 2)
+read/true 18 18
+70 [2, 0, 0] ('place', 2, 2, 1)
+read/true 4 4
+74 [2, 0, 0] ('pick', 15, 3) ([1, 1, 1, 0], [4, 28, 52, 7])
+78 [2, 0, 0] ('turn', 15, 2)
+read/true 8 8
+85 [2, 0, 0] ('turn', 18, 0)
+read/true 1 1
+92 [2, 0, 0] ('turn', 16, 1)
+read/true 10 10
+99 [2, 0, 0] ('place', 3, 1, 1)
+read/true 4 4
+103 [2, 0, 0] ('stop',) ([1, 1, 1, 1], [4, 28, 52, 76])
+position mm / yaw deg / support [(0.831, 0.38, True), (0.761, 0.3, True), (0.572, 0.5, True), (0.7, 0.5, True)]
+result 0 вишня correct True ticks 4364 observations 103 picks [0, 1, 2, 3] cells [0, 1, 2, 3] full True
+1 scatter_2 Собери яблоко. None
+1 [1, 0, 0] ('pick', 8, 0) ([0, 0, 0, 0], [7, 7, 7, 7])
+5 [1, 0, 0] ('turn', 8, 1)
+read/true 19 19
+12 [1, 0, 0] ('turn', 17, 0)
+read/true 10 10
+19 [1, 0, 0] ('turn', 16, 1)
+read/true 5 5
+26 [1, 0, 0] ('place', 0, 1, 2)
+read/true 15 15
+30 [1, 0, 0] ('pick', 9, 1) ([1, 0, 0, 0], [12, 7, 7, 7])
+34 [1, 0, 0] ('turn', 9, 0)
+read/true 6 6
+41 [1, 0, 0] ('turn', 16, 1)
+read/true 20 20
+48 [1, 0, 0] ('turn', 17, 1)
+read/true 3 3
+55 [1, 0, 0] ('place', 1, 1, 0)
+read/true 13 13
+59 [1, 0, 0] ('pick', 10, 2) ([1, 1, 0, 0], [12, 36, 7, 7])
+63 [1, 0, 0] ('turn', 10, 2)
+read/true 22 22
+70 [1, 0, 0] ('turn', 18, 1)
+read/true 6 6
+77 [1, 0, 0] ('turn', 17, 2)
+read/true 23 23
+84 [1, 0, 0] ('place', 2, 2, 0)
+read/true 13 13
+88 [1, 0, 0] ('pick', 11, 3) ([1, 1, 1, 0], [12, 36, 60, 7])
+92 [1, 0, 0] ('turn', 11, 0)
+read/true 10 10
+99 [1, 0, 0] ('turn', 16, 1)
+read/true 5 5
+106 [1, 0, 0] ('place', 3, 1, 2)
+read/true 15 15
+110 [1, 0, 0] ('stop',) ([1, 1, 1, 1], [12, 36, 60, 84])
+position mm / yaw deg / support [(0.569, 0.02, True), (1.246, 0.19, True), (0.774, 0.1, True), (1.356, 0.78, True)]
+result 1 яблоко correct True ticks 4680 observations 110 picks [0, 1, 2, 3] cells [0, 1, 2, 3] full True
+2 scatter_3 Собери клубнику. None
+1 [0, 0, 0] ('pick', 12, 0) ([0, 0, 0, 0], [7, 7, 7, 7])
+5 [0, 0, 0] ('turn', 12, 2)
+read/true 11 11
+12 [0, 0, 0] ('turn', 18, 1)
+read/true 21 21
+19 [0, 0, 0] ('turn', 17, 0)
+read/true 8 8
+26 [0, 0, 0] ('place', 0, 0, 2)
+read/true 3 3
+30 [0, 0, 0] ('pick', 13, 1) ([1, 0, 0, 0], [0, 7, 7, 7])
+34 [0, 0, 0] ('turn', 13, 1)
+read/true 17 17
+41 [0, 0, 0] ('turn', 17, 1)
+read/true 12 12
+48 [0, 0, 0] ('place', 1, 1, 1)
+read/true 0 0
+52 [0, 0, 0] ('pick', 14, 2) ([1, 1, 0, 0], [0, 24, 7, 7])
+56 [0, 0, 0] ('turn', 14, 0)
+read/true 6 6
+63 [0, 0, 0] ('turn', 16, 1)
+read/true 20 20
+70 [0, 0, 0] ('place', 2, 1, 2)
+read/true 3 3
+74 [0, 0, 0] ('pick', 15, 3) ([1, 1, 1, 0], [0, 24, 48, 7])
+78 [0, 0, 0] ('turn', 15, 0)
+read/true 22 22
+85 [0, 0, 0] ('turn', 16, 0)
+read/true 4 4
+92 [0, 0, 0] ('turn', 16, 2)
+read/true 16 16
+99 [0, 0, 0] ('place', 3, 2, 1)
+read/true 0 0
+103 [0, 0, 0] ('stop',) ([1, 1, 1, 1], [0, 24, 48, 72])
+position mm / yaw deg / support [(0.778, 0.03, True), (0.98, 0.4, True), (0.943, 1.29, True), (0.758, 0.16, True)]
+result 2 клубника correct True ticks 4364 observations 103 picks [0, 1, 2, 3] cells [0, 1, 2, 3] full True
+0 scatter_0 Хочу только левый верхний угол груши. drop
+1 [4, 5, 0] ('pick', 0, 0) ([0, 0, 0, 0], [7, 7, 7, 7])
+3 [4, 5, 0] ('repeat',)
+6 [4, 5, 0] ('turn', 0, 0)
+read/true 2 2
+13 [4, 5, 0] ('turn', 16, 0)
+read/true 22 22
+20 [4, 5, 0] ('turn', 16, 1)
+read/true 4 4
+27 [4, 5, 0] ('place', 0, 1, 2)
+read/true 19 19
+31 [4, 5, 0] ('stop',) ([1, 0, 0, 0], [16, 7, 7, 7])
+position mm / yaw deg / support [(0.574, 0.02, True), (124.299, 176.74, True), (97.619, 179.6, True), (145.707, 7.38, True)]
+result 0 груша correct True ticks 1249 observations 31 picks [0] cells [0] full False
+1 scatter_0 Поставь лишь правый верхний кубик банана empty
+1 [3, 6, 0] ('pick', 1, 1) ([0, 0, 0, 0], [7, 7, 7, 7])
+5 [3, 6, 0] ('recover',)
+7 [3, 6, 0] ('pick', 1, 1) ([0, 0, 0, 0], [7, 7, 7, 7])
+11 [3, 6, 0] ('turn', 1, 2)
+read/true 10 10
+18 [3, 6, 0] ('turn', 18, 0)
+read/true 7 7
+25 [3, 6, 0] ('place', 1, 0, 1)
+read/true 8 8
+29 [3, 6, 0] ('stop',) ([0, 1, 0, 0], [7, 32, 7, 7])
+position mm / yaw deg / support [(131.139, 101.2, True), (0.787, 0.21, True), (107.068, 89.33, True), (136.845, 174.3, True)]
+result 1 банан correct True ticks 1130 observations 29 picks [1, 1] cells [1] full False
+2 scatter_1 Сложи только нижний ряд яблока twist
+1 [1, 2, 0] ('pick', 6, 2) ([0, 0, 0, 0], [7, 7, 7, 7])
+5 [1, 2, 0] ('turn', 6, 1)
+read/true 6 6
+perturbation, originally 23 2
+12 [1, 2, 0] ('turn', 17, 1)
+read/true 20 20
+new orientation observed True old/new action 2 1
+19 [1, 2, 0] ('turn', 17, 2)
+read/true 3 3
+26 [1, 2, 0] ('place', 2, 2, 1)
+read/true 12 12
+30 [1, 2, 0] ('pick', 7, 3) ([0, 0, 1, 0], [7, 7, 60, 7])
+34 [1, 2, 0] ('turn', 7, 0)
+read/true 9 9
+41 [1, 2, 0] ('turn', 16, 1)
+read/true 17 17
+48 [1, 2, 0] ('place', 3, 1, 1)
+read/true 12 12
+52 [1, 2, 0] ('stop',) ([0, 0, 1, 1], [7, 7, 60, 84])
+position mm / yaw deg / support [(132.053, 89.15, True), (137.306, 7.59, True), (0.521, 0.49, True), (0.748, 0.5, True)]
+result 2 яблоко correct True ticks 2182 observations 52 picks [2, 3] cells [2, 3] full False

@@ -1,0 +1,43 @@
+0 1 ('turn', 4, 2) 3 3 True
+0 2 ('turn', 18, 1) 12 12 True
+0 3 ('place', 0, 1, 1) 0 0 True
+0 5 ('turn', 5, 0) 8 8 True
+0 6 ('turn', 16, 2) 3 3 True
+0 7 ('turn', 18, 1) 12 12 True
+0 8 ('place', 1, 1, 1) 0 0 True
+0 10 ('turn', 6, 1) 17 17 True
+0 11 ('turn', 17, 0) 12 12 True
+0 12 ('place', 2, 0, 0) 1 1 True
+0 14 ('turn', 7, 1) 9 9 True
+0 15 ('turn', 17, 2) 16 16 True
+0 16 ('place', 3, 2, 1) 0 0 True
+layout 0 windows 95
+1 1 ('turn', 4, 0) 11 11 True
+1 2 ('turn', 16, 0) 23 23 True
+1 3 ('place', 0, 0, 2) 15 15 True
+1 5 ('turn', 5, 2) 7 7 True
+1 6 ('turn', 18, 0) 10 10 True
+1 7 ('turn', 16, 0) 5 5 True
+1 8 ('place', 1, 0, 1) 12 12 True
+1 10 ('turn', 6, 0) 17 17 True
+1 11 ('place', 2, 0, 0) 13 13 True
+1 13 ('turn', 7, 0) 9 9 True
+1 14 ('turn', 16, 1) 17 17 True
+1 15 ('place', 3, 1, 1) 12 12 True
+layout 1 windows 183
+2 1 ('turn', 0, 0) 3 3 True
+2 2 ('turn', 16, 0) 14 14 True
+2 3 ('place', 0, 0, 2) 7 7 True
+2 5 ('turn', 1, 1) 19 19 True
+2 6 ('turn', 17, 1) 10 10 True
+2 7 ('place', 1, 1, 1) 4 4 True
+2 9 ('turn', 2, 1) 16 16 True
+2 10 ('turn', 17, 0) 1 1 True
+2 11 ('turn', 16, 0) 10 10 True
+2 12 ('place', 2, 0, 0) 5 5 True
+2 14 ('turn', 3, 0) 2 2 True
+2 15 ('turn', 16, 1) 22 22 True
+2 16 ('place', 3, 1, 2) 7 7 True
+layout 2 windows 278
+10 train errors 3 held-out continue / repeat errors [1, 0] of 95
+20 train errors 0 held-out continue / repeat errors [0, 0] of 95

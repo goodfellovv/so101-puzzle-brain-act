@@ -28,6 +28,8 @@ def verify(folder, checkpoint, repredict_first=False):
     )
     if plan["factory"] == "brain_act.hierarchy:load":
         from brain_act.hierarchy import load
+    elif plan["factory"] == "brain_act.vla:load":
+        from brain_act.vla import load
     elif plan["factory"] == "brain_act.policy:load":
         from brain_act.policy import load
     else:

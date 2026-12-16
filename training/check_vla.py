@@ -46,6 +46,8 @@ def trial(actor, s, seed, i, fruit, command, order, fault):
     done = False
     skill = None
     n = 0
+    counterfactual = None
+    reread = False
     print(i, key, command, fault)
     while ticks < 5000 and n < 150:
         if fault == "twist" and not done and skill == "turn" and not actor.pending:
@@ -54,6 +56,7 @@ def trial(actor, s, seed, i, fruit, command, order, fault):
             nominal = actor.reason.holding(
                 actor.intent[0], k, actor.cell, actor.previous
             )
+            counterfactual = int(k), nominal
             twist(s, actor.cell)
             print("perturbation, originally", int(k), nominal)
             done = True
@@ -72,6 +75,18 @@ def trial(actor, s, seed, i, fruit, command, order, fault):
             if decision in ("turn", "place"):
                 label = token(diagnostics(s, actor.cell)[2].astype(int))
                 print("read/true", int(actor.view), label)
+                if counterfactual is not None:
+                    k0, mode0 = counterfactual
+                    reread = int(actor.view) == label and label != k0
+                    mode = actor.decision[-1] + (3 if decision == "place" else 0)
+                    print(
+                        "new orientation observed",
+                        reread,
+                        "old/new action",
+                        mode0,
+                        mode,
+                    )
+                    counterfactual = None
             if decision != "repeat":
                 skill = decision
             if decision == "pick":
@@ -84,10 +99,22 @@ def trial(actor, s, seed, i, fruit, command, order, fault):
         if fault == "empty" and skill == "pick" and len(picks) == 1:
             chunk[:, 5] = np.maximum(chunk[:, 5], 0.49)
             done = True
+        chunk = chunk[: 5000 - ticks]
         step(s, chunk)
         ticks += len(chunk)
     step(s, np.tile(s.data.ctrl[s._actuators], (SETTLE_TICKS, 1)))
     result = final_score(s, fruit)
+    print(
+        "position mm / yaw deg / support",
+        [
+            (
+                round(c["center_error_mm"], 3),
+                round(c["yaw_error_deg"], 2),
+                c["supported"],
+            )
+            for c in result["cells"]
+        ],
+    )
     cells = [j for j, c in enumerate(result["cells"]) if c["success"]]
     valid = (
         cells == sorted(order)
@@ -100,6 +127,8 @@ def trial(actor, s, seed, i, fruit, command, order, fault):
         valid &= events.count("repeat") == 1
     if fault == "empty":
         valid &= "recover" in events and len(picks) == 2
+    if fault == "twist":
+        valid &= reread
     if fault:
         valid &= done or fault == "priority"
     print(

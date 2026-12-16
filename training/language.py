@@ -35,9 +35,24 @@ BEGIN = [
     "нижнего левого|левого нижнего угла|нижнего левого кубика",
     "правого нижнего|нижнего правого угла|нижнего правого кубика",
 ]
-VERBS = "сложи|сделай|составь|пожалуйста собери|выложи|собери|хочу|можешь собрать|покажи|получится собрать|нужна картинка|поставь|закончи|дособери|мне нужен пазл|".split(
-    "|"
-)
+VERBS = [
+    "сложи",
+    "сделай",
+    "составь",
+    "пожалуйста собери",
+    "выложи",
+    "собери",
+    "хочу",
+    "можешь собрать",
+    "покажи",
+    "получится собрать",
+    "нужна картинка",
+    "поставь",
+    "закончи",
+    "дособери",
+    "мне нужен пазл",
+    "",
+]
 
 
 def examples():
@@ -158,7 +173,24 @@ def examples():
         ]
         for t, a, p in cases:
             checks[t] = (f, a, p)
-    for n in "апельсин мячик сливу персик дом цветок ананас лимон пазл арбуз черешню машину киви ягоду фрукты робот".split():
+    for n in [
+        "апельсин",
+        "мячик",
+        "сливу",
+        "персик",
+        "дом",
+        "цветок",
+        "ананас",
+        "лимон",
+        "пазл",
+        "арбуз",
+        "черешню",
+        "машину",
+        "киви",
+        "ягоду",
+        "фрукты",
+        "робот",
+    ]:
         for v in VERBS:
             add(v + " " + n, 6)
     for t in [
@@ -201,7 +233,9 @@ def main():
     train, test = examples()
     print("train", len(train), "check", len(test))
     Path("data/vla/commands.json").write_text(
-        json.dumps(dict(training=train, validation=test), ensure_ascii=False, indent=2)
+        json.dumps(
+            {"training": train, "validation": test}, ensure_ascii=False, indent=2
+        )
     )
     seq = list(train) + list(test)
     x = torch.cat([model.features(seq[i : i + 48]) for i in range(0, len(seq), 48)])
@@ -238,7 +272,7 @@ def main():
         if not ok:
             print(s, "target", test[s], "got", pred.tolist())
     torch.save(
-        dict(config=config, tokenizer=tok, language=model.state_dict()),
+        {"config": config, "tokenizer": tok, "language": model.state_dict()},
         "checkpoints/L01.pt",
     )
 

@@ -39,7 +39,7 @@ def main():
     opt = torch.optim.AdamW(net.conv.parameters(), lr=0.009)
     for it in range(350):
         idx = torch.randint(0, len(x), (12,))
-        m, l = net(x[idx])
+        _m, l = net(x[idx])
         distance = net.grid[None, :] - d[idx].reshape(-1, 1)
         prob = (-0.5 * (distance / 0.54) ** 2).softmax(-1)
         loss = F.cross_entropy(l, prob)

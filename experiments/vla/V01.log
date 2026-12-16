@@ -1,0 +1,4 @@
+iteration 10 train errors 41 held-out 87 / 96
+iteration 20 train errors 2 held-out 95 / 96
+iteration 30 train errors 0 held-out 96 / 96
+held-out missed []

@@ -8,6 +8,8 @@
 
 [Протокол](experiments/vla/acceptance-results.json) · [Журнал экспериментов](experiments/vla/README.md) · [Модель](brain_act/vla.py) · [Тесты](tests/test_vla.py) · [Предыдущая H15](H15.md)
 
+[Проверено в чистом клоне](experiments/vla/README.md#проверка-выпуска). Заново предсказаны все команды первого эпизода. Для всех десяти воспроизведены симуляция и оценки. [Скачать архив и видео](https://github.com/goodfellovv/so101-puzzle-brain-act/releases/tag/vla2-release).
+
 ## Как робот принимает решения
 
 ```text
@@ -39,16 +41,16 @@ RGB с запястья ── ориентация в руке ───┼─�
 
 ## Запуск
 
-В закрытом выпуске GitHub архив SO-101-VLA2.zip содержит веса, видео, данные дообучения и все десять журналов. В нём можно начать со START.md. Для запуска из Git нужны Python 3.12, OSMesa, доступ к проекту и авторизация в Hugging Face.
+В [закрытом выпуске GitHub](https://github.com/goodfellovv/so101-puzzle-brain-act/releases/tag/vla2-release) архив SO-101-VLA2.zip содержит веса, видео, данные дообучения и все десять журналов. В нём можно начать со START.md. Для запуска из Git нужны Python 3.12, OSMesa, доступ к проекту и авторизация в Hugging Face.
 
 ```bash
-git clone --branch feature/vla https://github.com/goodfellovv/so101-puzzle-brain-act.git
+git clone --branch vla2-release https://github.com/goodfellovv/so101-puzzle-brain-act.git
 cd so101-puzzle-brain-act
 python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements-train.txt
 export MUJOCO_GL=osmesa LP_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
-hf download goodfellovv/so101-puzzle-brain-act --revision vla2 vla/VLA2.pt vla/trials.zip --local-dir downloads
+hf download goodfellovv/so101-puzzle-brain-act --revision vla2-release vla/VLA2.pt vla/trials.zip --local-dir downloads
 mkdir -p checkpoints
 mv downloads/vla/VLA2.pt checkpoints/
 python -m pytest -q tests/test_vla.py

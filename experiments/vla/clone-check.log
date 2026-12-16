@@ -1,0 +1,19 @@
+627c0d478aea03eb7013b65c87a078ee0100319f
+No broken requirements found.
+path=./downloads
+4ea7f5c01a4e999a2e45018e838d6c017ea20720830d667679c30c4fcbc49e9f  checkpoints/VLA2.pt
+......                                                                   [100%]
+6 passed in 27.12s
+First trial, predicted all actions again from RGB and measured joints.
+0 банан True 4048
+1 клубника True 3732
+2 груша True 3416
+3 виноград True 4996
+4 виноград True 3416
+5 банан True 4996
+6 яблоко True 4680
+7 яблоко True 4364
+8 клубника True 4364
+9 вишня True 3416
+Verified 10 / 10; acceptance: True
+## feature/vla...origin/feature/vla

@@ -1,0 +1,776 @@
+{
+  "joint_order": [
+    "shoulder_pan",
+    "shoulder_lift",
+    "elbow_flex",
+    "wrist_flex",
+    "wrist_roll",
+    "gripper"
+  ],
+  "limits": [
+    {
+      "index": 0,
+      "joint_at_limit_ticks": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1808
+      ],
+      "clipped_ticks": 1808
+    },
+    {
+      "index": 1,
+      "joint_at_limit_ticks": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1680
+      ],
+      "clipped_ticks": 1680
+    },
+    {
+      "index": 2,
+      "joint_at_limit_ticks": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1552
+      ],
+      "clipped_ticks": 1552
+    },
+    {
+      "index": 3,
+      "joint_at_limit_ticks": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        2756
+      ],
+      "clipped_ticks": 2756
+    },
+    {
+      "index": 4,
+      "joint_at_limit_ticks": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1552
+      ],
+      "clipped_ticks": 1552
+    },
+    {
+      "index": 5,
+      "joint_at_limit_ticks": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        2940
+      ],
+      "clipped_ticks": 2940
+    },
+    {
+      "index": 6,
+      "joint_at_limit_ticks": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        2440
+      ],
+      "clipped_ticks": 2440
+    },
+    {
+      "index": 7,
+      "joint_at_limit_ticks": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        2404
+      ],
+      "clipped_ticks": 2404
+    },
+    {
+      "index": 8,
+      "joint_at_limit_ticks": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        2596
+      ],
+      "clipped_ticks": 2596
+    },
+    {
+      "index": 9,
+      "joint_at_limit_ticks": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1364
+      ],
+      "clipped_ticks": 1364
+    }
+  ],
+  "first_repredicted": {
+    "observations": 96,
+    "windows": [
+      {
+        "decision": [
+          "pick",
+          12,
+          0
+        ],
+        "ticks": 37
+      },
+      {
+        "decision": [
+          "continue"
+        ],
+        "ticks": 36
+      },
+      {
+        "decision": [
+          "continue"
+        ],
+        "ticks": 36
+      },
+      {
+        "decision": [
+          "continue"
+        ],
+        "ticks": 36
+      },
+      {
+        "decision": [
+          "turn",
+          12,
+          1
+        ],
+        "ticks": 46
+      },
+      {
+        "decision": [
+          "continue"
+        ],
+        "ticks": 45
+      },
+      {
+        "decision": [
+          "continue"
+        ],
+        "ticks": 45
+      },
+      {
+        "decision": [
+          "continue"
+        ],
+        "ticks": 45
+      },
+      {
+        "decision": [
+          "continue"
+        ],
+        "ticks": 45
+      },
+      {
+        "decision": [
+          "continue"
+        ],
+        "ticks": 45
+      },
+      {
+        "decision": [
+          "continue"
+        ],
+        "ticks": 45
+      },
+      {
+        "decision": [
+          "place",
+          0,
+          1,
+          2
+        ],
+        "ticks": 39
+      },
+      {
+        "decision": [
+          "continue"
+        ],
+        "ticks": 39
+      },
+      {
+        "decision": [
+          "continue"
+        ],
+        "ticks": 39
+      },
+      {
+        "decision": [
+          "continue"
+        ],
+        "ticks": 39
+      },
+      {
+        "decision": [
+          "pick",
+          13,
+          1
+        ],
+        "ticks": 37
+      },
+      {
+        "decision": [
+          "continue"
+        ],
+        "ticks": 36
+      },
+      {
+        "decision": [
+          "continue"
+        ],
+        "ticks": 36
+      },
+      {
+        "decision": [
+          "continue"
+        ],
+        "ticks": 36
+      },
+      {
+        "decision": [
+          "turn",
+          13,
+          1
+        ],
+        "ticks": 46
+      },
+      {
+        "decision": [
+          "continue"
+        ],
+        "ticks": 45
+      },
+      {
+        "decision": [
+          "continue"
+        ],
+        "ticks": 45
+      },
+      {
+        "decision": [
+          "continue"
+        ],
+        "ticks": 45
+      },
+      {
+        "decision": [
+          "continue"
+        ],
+        "ticks": 45
+      },
+      {
+        "decision": [
+          "continue"
+        ],
+        "ticks": 45
+      },
+      {
+        "decision": [
+          "continue"
+        ],
+        "ticks": 45
+      },
+      {
+        "decision": [
+          "turn",
+          17,
+          0
+        ],
+        "ticks": 46
+      },
+      {
+        "decision": [
+          "continue"
+        ],
+        "ticks": 45
+      },
+      {
+        "decision": [
+          "continue"
+        ],
+        "ticks": 45
+      },
+      {
+        "decision": [
+          "continue"
+        ],
+        "ticks": 45
+      },
+      {
+        "decision": [
+          "continue"
+        ],
+        "ticks": 45
+      },
+      {
+        "decision": [
+          "continue"
+        ],
+        "ticks": 45
+      },
+      {
+        "decision": [
+          "continue"
+        ],
+        "ticks": 45
+      },
+      {
+        "decision": [
+          "place",
+          1,
+          0,
+          1
+        ],
+        "ticks": 39
+      },
+      {
+        "decision": [
+          "continue"
+        ],
+        "ticks": 39
+      },
+      {
+        "decision": [
+          "continue"
+        ],
+        "ticks": 39
+      },
+      {
+        "decision": [
+          "continue"
+        ],
+        "ticks": 39
+      },
+      {
+        "decision": [
+          "pick",
+          14,
+          2
+        ],
+        "ticks": 37
+      },
+      {
+        "decision": [
+          "continue"
+        ],
+        "ticks": 36
+      },
+      {
+        "decision": [
+          "continue"
+        ],
+        "ticks": 36
+      },
+      {
+        "decision": [
+          "continue"
+        ],
+        "ticks": 36
+      },
+      {
+        "decision": [
+          "turn",
+          14,
+          1
+        ],
+        "ticks": 46
+      },
+      {
+        "decision": [
+          "continue"
+        ],
+        "ticks": 45
+      },
+      {
+        "decision": [
+          "continue"
+        ],
+        "ticks": 45
+      },
+      {
+        "decision": [
+          "continue"
+        ],
+        "ticks": 45
+      },
+      {
+        "decision": [
+          "continue"
+        ],
+        "ticks": 45
+      },
+      {
+        "decision": [
+          "continue"
+        ],
+        "ticks": 45
+      },
+      {
+        "decision": [
+          "continue"
+        ],
+        "ticks": 45
+      },
+      {
+        "decision": [
+          "turn",
+          17,
+          0
+        ],
+        "ticks": 46
+      },
+      {
+        "decision": [
+          "continue"
+        ],
+        "ticks": 45
+      },
+      {
+        "decision": [
+          "continue"
+        ],
+        "ticks": 45
+      },
+      {
+        "decision": [
+          "continue"
+        ],
+        "ticks": 45
+      },
+      {
+        "decision": [
+          "continue"
+        ],
+        "ticks": 45
+      },
+      {
+        "decision": [
+          "continue"
+        ],
+        "ticks": 45
+      },
+      {
+        "decision": [
+          "continue"
+        ],
+        "ticks": 45
+      },
+      {
+        "decision": [
+          "place",
+          2,
+          0,
+          0
+        ],
+        "ticks": 39
+      },
+      {
+        "decision": [
+          "continue"
+        ],
+        "ticks": 39
+      },
+      {
+        "decision": [
+          "continue"
+        ],
+        "ticks": 39
+      },
+      {
+        "decision": [
+          "continue"
+        ],
+        "ticks": 39
+      },
+      {
+        "decision": [
+          "pick",
+          15,
+          3
+        ],
+        "ticks": 37
+      },
+      {
+        "decision": [
+          "continue"
+        ],
+        "ticks": 36
+      },
+      {
+        "decision": [
+          "continue"
+        ],
+        "ticks": 36
+      },
+      {
+        "decision": [
+          "continue"
+        ],
+        "ticks": 36
+      },
+      {
+        "decision": [
+          "turn",
+          15,
+          1
+        ],
+        "ticks": 46
+      },
+      {
+        "decision": [
+          "continue"
+        ],
+        "ticks": 45
+      },
+      {
+        "decision": [
+          "continue"
+        ],
+        "ticks": 45
+      },
+      {
+        "decision": [
+          "continue"
+        ],
+        "ticks": 45
+      },
+      {
+        "decision": [
+          "continue"
+        ],
+        "ticks": 45
+      },
+      {
+        "decision": [
+          "continue"
+        ],
+        "ticks": 45
+      },
+      {
+        "decision": [
+          "continue"
+        ],
+        "ticks": 45
+      },
+      {
+        "decision": [
+          "turn",
+          17,
+          0
+        ],
+        "ticks": 46
+      },
+      {
+        "decision": [
+          "continue"
+        ],
+        "ticks": 45
+      },
+      {
+        "decision": [
+          "continue"
+        ],
+        "ticks": 45
+      },
+      {
+        "decision": [
+          "continue"
+        ],
+        "ticks": 45
+      },
+      {
+        "decision": [
+          "continue"
+        ],
+        "ticks": 45
+      },
+      {
+        "decision": [
+          "continue"
+        ],
+        "ticks": 45
+      },
+      {
+        "decision": [
+          "continue"
+        ],
+        "ticks": 45
+      },
+      {
+        "decision": [
+          "turn",
+          16,
+          0
+        ],
+        "ticks": 46
+      },
+      {
+        "decision": [
+          "continue"
+        ],
+        "ticks": 45
+      },
+      {
+        "decision": [
+          "continue"
+        ],
+        "ticks": 45
+      },
+      {
+        "decision": [
+          "continue"
+        ],
+        "ticks": 45
+      },
+      {
+        "decision": [
+          "continue"
+        ],
+        "ticks": 45
+      },
+      {
+        "decision": [
+          "continue"
+        ],
+        "ticks": 45
+      },
+      {
+        "decision": [
+          "continue"
+        ],
+        "ticks": 45
+      },
+      {
+        "decision": [
+          "turn",
+          16,
+          2
+        ],
+        "ticks": 46
+      },
+      {
+        "decision": [
+          "continue"
+        ],
+        "ticks": 45
+      },
+      {
+        "decision": [
+          "continue"
+        ],
+        "ticks": 45
+      },
+      {
+        "decision": [
+          "continue"
+        ],
+        "ticks": 45
+      },
+      {
+        "decision": [
+          "continue"
+        ],
+        "ticks": 45
+      },
+      {
+        "decision": [
+          "continue"
+        ],
+        "ticks": 45
+      },
+      {
+        "decision": [
+          "continue"
+        ],
+        "ticks": 45
+      },
+      {
+        "decision": [
+          "place",
+          3,
+          2,
+          1
+        ],
+        "ticks": 39
+      },
+      {
+        "decision": [
+          "continue"
+        ],
+        "ticks": 39
+      },
+      {
+        "decision": [
+          "continue"
+        ],
+        "ticks": 39
+      },
+      {
+        "decision": [
+          "continue"
+        ],
+        "ticks": 39
+      },
+      {
+        "decision": [
+          "stop"
+        ],
+        "ticks": 0
+      }
+    ],
+    "clipped_per_joint": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1808
+    ],
+    "clipped_ticks": 1808,
+    "max_change_rad": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      5.036846277395313e-06
+    ],
+    "max_change_degrees": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.00028859003375093133
+    ]
+  }
+}

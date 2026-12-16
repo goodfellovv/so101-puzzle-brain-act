@@ -54,7 +54,7 @@ def trial(actor, s, seed, i, fruit, command, order, fault):
             before = observe(s, command)
             k = actor.orientation(hand_pixels(before.wrist)[None]).argmax(1)
             nominal = actor.reason.holding(
-                actor.intent[0], k, actor.cell, actor.previous
+                actor.intent[0], k, actor.cell, actor.previous, actor.filled
             )
             counterfactual = int(k), nominal
             twist(s, actor.cell)

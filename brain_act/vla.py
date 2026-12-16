@@ -28,7 +28,7 @@ class VLA(nn.Module):
         self.reset()
 
     def reset(self):
-        self.text = self.intent = self.scene = None
+        self.text = self.intent = self.scene = self.filled = None
         self.cell = self.region = self.previous = None
         self.pending = []
         self.last_frame = self.sent = None
@@ -45,7 +45,7 @@ class VLA(nn.Module):
         if phase == 4:
             self.view = self.orientation(hand_pixels(obs.wrist)[None]).argmax(1)
             mode = self.reason.holding(
-                self.intent[0], self.view, self.cell, self.previous
+                self.intent[0], self.view, self.cell, self.previous, self.filled
             )
             if mode < 3:
                 history = self.region if self.previous == 3 else self.previous + 16
@@ -62,6 +62,7 @@ class VLA(nn.Module):
         if request >= 4:
             self.decision = ("stop" if request == 4 else "reject",)
             return None
+        self.filled = filled
         self.cell = request
         if self.scene is None:
             group, _, objects = self.eyes.locate(obs.top)

@@ -20,7 +20,7 @@ def cross(*sizes):
 
 def main():
     torch.manual_seed(91210)
-    r = Reasoning()
+    r = Reasoning(motor_features=32)
     w = dict(np.load("checkpoints/T10.npz"))
     lang, v = cross(6, 24)
     labels = torch.tensor(

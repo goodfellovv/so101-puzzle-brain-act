@@ -1,4 +1,4 @@
-"""Neural decisions at the table and in the hand. The only history token is the last grasp."""
+"""Neural decisions at the table and in the hand. Use visual memory of occupied cells and the last grasp."""
 
 import torch
 from torch import nn
@@ -29,10 +29,12 @@ class Relate(nn.Module):
 
 
 class Reasoning(nn.Module):
-    def __init__(self):
+    def __init__(self, motor_features=36):
         super().__init__()
         self.relate = Relate()
-        self.motor = nn.Sequential(nn.Linear(32, 128), nn.GELU(), nn.Linear(128, 6))
+        self.motor = nn.Sequential(
+            nn.Linear(motor_features, 128), nn.GELU(), nn.Linear(128, 6)
+        )
         self.verify = nn.Sequential(nn.Linear(25, 128), nn.GELU(), nn.Linear(128, 2))
         self.board = nn.Sequential(
             nn.Linear(32, 160),
@@ -42,12 +44,12 @@ class Reasoning(nn.Module):
             nn.Linear(96, 6),
         )
 
-    def holding(self, goal, observed, cell, last):
+    def holding(self, goal, observed, cell, last, filled):
         state = self.relate(goal.view(1), observed.view(1)).argmax(1)
         x = categorical(
             (torch.tensor([cell]), 4), (state, 24), (torch.tensor([last]), 4)
         )
-        return int(self.motor(x).argmax())
+        return int(self.motor(torch.cat([x, filled.float()[None]], 1)).argmax())
 
     def at_table(self, language, occupied, identities):
         goal, scope, first = language

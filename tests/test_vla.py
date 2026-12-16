@@ -15,9 +15,9 @@ from task import COMMANDS, GOALS
 
 @pytest.fixture(scope="module")
 def actor():
-    path = Path("checkpoints/VLA1.pt")
+    path = Path("checkpoints/VLA2.pt")
     if not path.exists():
-        pytest.skip("Fetch VLA1.pt")
+        pytest.skip("Fetch VLA2.pt")
     from brain_act.vla import load
 
     return load(path)
@@ -72,7 +72,8 @@ def test_goal_verification(actor):
 @torch.inference_mode()
 def test_live_orientation_changes_action(actor):
     actions = {
-        actor.reason.holding(torch.tensor(2), torch.tensor(k), 0, 1) for k in range(24)
+        actor.reason.holding(torch.tensor(2), torch.tensor(k), 0, 1, torch.zeros(4))
+        for k in range(24)
     }
     assert len(actions) > 3
     assert not any(
@@ -93,3 +94,15 @@ def test_reset_after_dropped_window(actor):
     np.testing.assert_array_equal(again, u)
     actor.reset()
     assert not actor.pending and actor.sent is None and actor.intent is None
+
+
+@torch.inference_mode()
+def test_neighbor_context_changes_selected_skill(actor):
+    empty = torch.zeros(4)
+    left_for_last = torch.tensor([1, 1, 0, 1])
+    choices = [
+        actor.reason.holding(torch.tensor(5), torch.tensor(20), 2, 2, x)
+        for x in (empty, left_for_last)
+    ]
+    assert choices[0] == 4
+    assert choices[1] < 3

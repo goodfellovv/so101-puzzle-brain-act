@@ -78,6 +78,6 @@ def demo(command, checkpoint, light=False):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("command")
-    parser.add_argument("--checkpoint", type=Path, default=Path("checkpoints/VLA1.pt"))
+    parser.add_argument("--checkpoint", type=Path, default=Path("checkpoints/VLA2.pt"))
     parser.add_argument("--light", action="store_true")
     demo(**vars(parser.parse_args()))

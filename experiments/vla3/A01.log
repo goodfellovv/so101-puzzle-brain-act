@@ -1,0 +1,14 @@
+checkpoints/VLA3R.pt: OK
+Wed Dec 16 22:03:44 UTC 2026
+runs/vla3-acceptance/acceptance-8eade7c5421e73437d498229
+0 виноград True 1 / 1
+1 виноград True 2 / 2
+2 вишня True 3 / 3
+3 яблоко True 4 / 4
+4 вишня True 5 / 5
+5 клубника True 6 / 6
+6 банан True 7 / 7
+7 груша False 7 / 8
+8 яблоко True 8 / 9
+9 банан True 9 / 10
+Wed Dec 16 22:23:37 UTC 2026

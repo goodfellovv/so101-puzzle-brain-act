@@ -1,0 +1,25 @@
+{
+  "seed": "295635471460336533777917130947181070595",
+  "fruits": [
+    "виноград",
+    "виноград",
+    "вишня",
+    "яблоко",
+    "вишня",
+    "клубника",
+    "банан",
+    "груша",
+    "яблоко",
+    "банан"
+  ],
+  "factory": "brain_act.free_vla:load",
+  "acceptance": true,
+  "ticks": 5000,
+  "scene": "f2cdb2baeb995c406449c2ce85baf10743ff1ed92dd1fa74f3901fa605a61768",
+  "weights": {
+    "VLA3R.pt": "dd2402b4b62340a7c75f3723f324890a382cffccc5274a00b4a1c9a6c676d059"
+  },
+  "light_render": false,
+  "distribution": "free-v1",
+  "layout_sha256": "5013c56c212ac413a76cf1476666fcf21105d8c6fcafa55f3be5ae2f236145dc"
+}

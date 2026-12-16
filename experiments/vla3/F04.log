@@ -1,0 +1,25 @@
+step 50
+scene 64 missing {1} ids [10, 78, 62, 38]
+VLA3 79 /80 candidates 80 mm/deg median p95 max [[0.05455295 0.08705649]
+ [0.1322101  0.24541046]
+ [4.88716061 0.40745442]]
+step 100
+scene 64 missing {1} ids [10, 78, 62, 38]
+VLA3 79 /80 candidates 80 mm/deg median p95 max [[0.05385274 0.08719435]
+ [0.13367819 0.24541046]
+ [4.88716061 0.41642424]]
+step 150
+scene 64 missing {1} ids [10, 78, 62, 38]
+VLA3 79 /80 candidates 80 mm/deg median p95 max [[0.05385903 0.08705649]
+ [0.13367149 0.24541046]
+ [4.88716061 0.40745442]]
+step 200
+scene 64 missing {1} ids [10, 78, 62, 38]
+VLA3 79 /80 candidates 80 mm/deg median p95 max [[0.05287849 0.0833678 ]
+ [0.13304689 0.24550238]
+ [4.89850584 0.40745442]]
+step 250
+scene 64 missing {1} ids [10, 78, 62, 38]
+VLA3 79 /80 candidates 80 mm/deg median p95 max [[0.05287849 0.08721244]
+ [0.13707819 0.24550238]
+ [4.88716061 0.40745442]]

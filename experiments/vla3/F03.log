@@ -1,0 +1,5 @@
+mode 0 valid 575 misses 0
+mode 1 valid 273 misses 302
+miss bounds [ 0.093      -0.78539816] [0.13575   0.6425985]
+mode 2 valid 575 misses 0
+mode 3 valid 575 misses 0

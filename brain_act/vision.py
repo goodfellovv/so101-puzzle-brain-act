@@ -20,10 +20,10 @@ def patch(rgb, pixel, yaw):
     return remap(rgb, pixel + grid @ axes(yaw)[:2])
 
 
-def fit(rgb, p0, radius):
+def fit(rgb, p0, radius, initial_yaw=0.0, center_sigma=None):
     # Accumulate evidence for pairs of parallel edges one side length apart.
     u = np.arange(-15.0, 16.0)
-    base = np.array([axes(z) for z in np.linspace(-0.15, 0.15, 13)])
+    base = np.array([axes(initial_yaw + z) for z in np.linspace(-0.15, 0.15, 13)])
     grid = (
         p0
         + base[:, :, None, None, :] * (radius + u[None, None, :, None, None])
@@ -32,9 +32,11 @@ def fit(rgb, p0, radius):
     pix = remap(rgb, grid.reshape(-1, len(u), 2)).reshape(*grid.shape[:-1], 3)
     v = np.linalg.norm(pix[:, :, 2:] - pix[:, :, :-2], axis=4).clip(0, 95).sum(3)
     pair = v[:, :2] + v[:, 2:, ::-1]
+    if center_sigma is not None:
+        pair *= np.exp(-0.5 * (u[None, None, 1:-1] / center_sigma) ** 2)
     row = pair.max(2).sum(1).argmax()
     p = p0 + (pair[row].argmax(1) - 14) @ base[row, :2]
-    angle = (row - 6) * 0.025
+    angle = initial_yaw + (row - 6) * 0.025
     # Refine the four lines jointly with a robust three-parameter fit.
     t = np.linspace(-24, 24, 51)
     for width in (4, 2, 1.3, 1.2):

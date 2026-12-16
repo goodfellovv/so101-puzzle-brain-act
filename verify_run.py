@@ -7,9 +7,16 @@ from pathlib import Path
 
 import numpy as np
 
-from evaluate import ACCEPTANCE_TICKS, SETTLE_TICKS, checksum, final_score, run_trial
+from evaluate import (
+    ACCEPTANCE_TICKS,
+    SETTLE_TICKS,
+    checksum,
+    distribution_spec,
+    final_score,
+    run_trial,
+)
 from sim import JOINTS, SCENE_PATH, Sim
-from task import COMMANDS, layout
+from task import COMMANDS
 
 
 def require(condition, message):
@@ -67,7 +74,13 @@ def verify(folder, checkpoint, repredict_first=False, audit=None):
         plan["scene"] == checksum(SCENE_PATH) and not plan["light_render"],
         "scene differs",
     )
-    if plan["factory"] == "brain_act.hierarchy:load":
+    arrange, metadata = distribution_spec(plan.get("distribution", "scatter"))
+    require(
+        all(plan.get(k) == v for k, v in metadata.items()), "layout generator differs"
+    )
+    if plan["factory"] == "brain_act.free_vla:load":
+        from brain_act.free_vla import load
+    elif plan["factory"] == "brain_act.hierarchy:load":
         from brain_act.hierarchy import load
     elif plan["factory"] == "brain_act.vla:load":
         from brain_act.vla import load
@@ -93,7 +106,7 @@ def verify(folder, checkpoint, repredict_first=False, audit=None):
     low, high = np.array([sim.model.actuator(j).ctrlrange for j in JOINTS]).T
     try:
         for i, (fruit, row) in enumerate(zip(fruits, report["trials"], strict=True)):
-            key = layout(sim, seed, i, fruit)
+            key = arrange(sim, seed, i, fruit)
             path = folder / f"{i:02d}.npz"
             with np.load(path, allow_pickle=False) as log:
                 qpos = log["qpos"]
@@ -135,7 +148,7 @@ def verify(folder, checkpoint, repredict_first=False, audit=None):
                         print(
                             "First trial, predicted all actions again from RGB and measured joints."
                         )
-                        layout(sim, seed, i, fruit)
+                        arrange(sim, seed, i, fruit)
                 np.testing.assert_array_equal(qpos[0], sim.data.qpos)
                 hold = actions[-1] if len(actions) else sim.data.ctrl.copy()
                 for tick, u in enumerate(

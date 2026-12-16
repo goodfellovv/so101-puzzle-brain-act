@@ -64,6 +64,9 @@ class VLA(nn.Module):
             return None
         self.filled = filled
         self.cell = request
+        return self.pick_from_scene(obs, request)
+
+    def pick_from_scene(self, obs, request):
         if self.scene is None:
             group, _, objects = self.eyes.locate(obs.top)
             self.scene = group, objects

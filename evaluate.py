@@ -101,7 +101,22 @@ def write(path, content):
     tmp.replace(path)
 
 
-def evaluate(factory, checkpoint, development=False, out=Path("runs")):
+def distribution_spec(name):
+    """Choose only the initial layout distribution. Physics and scoring are shared."""
+    if name == "scatter":
+        return layout, {}
+    if name == "free-v1":
+        import free_layout
+
+        return free_layout.layout, {
+            "distribution": free_layout.NAME,
+            "layout_sha256": checksum(Path(free_layout.__file__)),
+        }
+    raise ValueError(f"Unknown distribution {name}")
+
+
+def evaluate(factory, checkpoint, development=False, out=Path("runs"), distribution="scatter"):
+    arrange, metadata = distribution_spec(distribution)
     module, function = factory.split(":")
     policy = getattr(importlib.import_module(module), function)(checkpoint)
     seed, fruits = schedule(development)
@@ -123,6 +138,7 @@ def evaluate(factory, checkpoint, development=False, out=Path("runs")):
         scene=checksum(SCENE_PATH),
         weights=weights,
         light_render=False,
+        **metadata,
     )
     write(folder / "plan.json", plan)
     print(folder, flush=True)
@@ -130,7 +146,7 @@ def evaluate(factory, checkpoint, development=False, out=Path("runs")):
     trials = []
     try:
         for index, fruit in enumerate(fruits):
-            key = layout(env, seed, index, fruit)
+            key = arrange(env, seed, index, fruit)
             result = run_trial(env, policy, fruit, folder / f"{index:02d}.npz")
             trials.append(dict(index=index, key=key, **result))
             wins = sum(r["success"] for r in trials)
@@ -157,4 +173,5 @@ if __name__ == "__main__":
         "--development", action="store_true", help="Fixed comparison set, never counts as acceptance"
     )
     parser.add_argument("--out", type=Path, default=Path("runs"))
+    parser.add_argument("--distribution", choices=["scatter", "free-v1"], default="scatter")
     evaluate(**vars(parser.parse_args()))

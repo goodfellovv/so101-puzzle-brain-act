@@ -34,3 +34,8 @@ timeout 65 python -u -m training.domain_pauses
 timeout 165 python -u -m training.domain_pairs S15
 timeout 600 python -u -m training.domain_loop --model S15 --group tabletop --out runs/transfer-S15
 timeout 600 python -u -m training.domain_loop --model S15 --group tabletop --start 6 --out runs/transfer-S15-extra
+timeout 130 python -u -m training.domain_lift
+timeout 185 python -u -m training.domain_loop --model S16 --group tabletop --start 6 --count 1 --out runs/transfer-S16
+timeout 130 python -u -m training.domain_occupied --source S16
+timeout 130 python -u -m training.domain_loop --model S17 --group tabletop --start 8 --count 1 --out runs/transfer-S17-probe
+timeout 1000 python -u -m training.domain_loop --model S17 --group tabletop --count 12 --out runs/transfer-S17

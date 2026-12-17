@@ -39,7 +39,11 @@ def labels():
 
 @torch.inference_mode()
 def train(source):
-    x, delta = labels()
+    fit_labels(source, "S06", *labels())
+
+
+@torch.inference_mode()
+def fit_labels(source, destination, x, delta):
     bundle = torch.load(f"checkpoints/{source}.pt", weights_only=True, mmap=True)
     state = bundle["model"]
     net = SkillACT(0).double().eval()
@@ -61,7 +65,7 @@ def train(source):
     state["pick.control.weight"] = (w + update).contiguous()
     err = (beta @ v.T - y).abs().flatten().numpy()
     print("readout residual p99/max", np.percentile(err, [99, 100]))
-    torch.save(bundle, "checkpoints/S06.pt")
+    torch.save(bundle, f"checkpoints/{destination}.pt")
 
 
 if __name__ == "__main__":

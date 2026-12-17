@@ -1,0 +1,422 @@
+[
+  {
+    "index": 0,
+    "fruit": "банан",
+    "correct": 3,
+    "assembled_and_stopped": false,
+    "terminal": "continue",
+    "steps": 5000,
+    "park_end_ticks": [
+      32,
+      337,
+      642,
+      1885,
+      3128,
+      4055
+    ],
+    "park_intervals": [
+      32,
+      305,
+      305,
+      1243,
+      1243,
+      927
+    ],
+    "intervals_305_ticks": 2,
+    "intervals_197_ticks": 0,
+    "crossings_above_40mm": [
+      4,
+      5,
+      4,
+      3
+    ],
+    "max_horizontal_motion_mm": [
+      408.316,
+      263.1,
+      336.091,
+      256.398
+    ]
+  },
+  {
+    "index": 1,
+    "fruit": "яблоко",
+    "correct": 0,
+    "assembled_and_stopped": false,
+    "terminal": "continue",
+    "steps": 5000,
+    "park_end_ticks": [
+      32,
+      229,
+      426,
+      623,
+      820,
+      1017,
+      1214,
+      1411,
+      1608,
+      1805,
+      2002,
+      2199,
+      2396,
+      2593,
+      2790,
+      2987,
+      3184,
+      3381,
+      3578,
+      3775,
+      3972,
+      4169,
+      4366,
+      4563,
+      4760,
+      4957
+    ],
+    "park_intervals": [
+      32,
+      197,
+      197,
+      197,
+      197,
+      197,
+      197,
+      197,
+      197,
+      197,
+      197,
+      197,
+      197,
+      197,
+      197,
+      197,
+      197,
+      197,
+      197,
+      197,
+      197,
+      197,
+      197,
+      197,
+      197,
+      197
+    ],
+    "intervals_305_ticks": 0,
+    "intervals_197_ticks": 25,
+    "crossings_above_40mm": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "max_horizontal_motion_mm": [
+      73.718,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  {
+    "index": 2,
+    "fruit": "клубника",
+    "correct": 4,
+    "assembled_and_stopped": true,
+    "terminal": "stop",
+    "steps": 4982,
+    "park_end_ticks": [
+      32,
+      337,
+      642,
+      1885,
+      2812,
+      3739,
+      4982
+    ],
+    "park_intervals": [
+      32,
+      305,
+      305,
+      1243,
+      927,
+      927,
+      1243
+    ],
+    "intervals_305_ticks": 2,
+    "intervals_197_ticks": 0,
+    "crossings_above_40mm": [
+      4,
+      3,
+      4,
+      5
+    ],
+    "max_horizontal_motion_mm": [
+      420.269,
+      387.626,
+      329.603,
+      354.239
+    ]
+  },
+  {
+    "index": 3,
+    "fruit": "вишня",
+    "correct": 4,
+    "assembled_and_stopped": true,
+    "terminal": "stop",
+    "steps": 4688,
+    "park_end_ticks": [
+      32,
+      1275,
+      2518,
+      3761,
+      4688
+    ],
+    "park_intervals": [
+      32,
+      1243,
+      1243,
+      1243,
+      927
+    ],
+    "intervals_305_ticks": 0,
+    "intervals_197_ticks": 0,
+    "crossings_above_40mm": [
+      4,
+      4,
+      4,
+      3
+    ],
+    "max_horizontal_motion_mm": [
+      341.666,
+      416.567,
+      315.003,
+      240.638
+    ]
+  },
+  {
+    "index": 4,
+    "fruit": "виноград",
+    "correct": 3,
+    "assembled_and_stopped": false,
+    "terminal": "continue",
+    "steps": 5000,
+    "park_end_ticks": [
+      32,
+      337,
+      642,
+      839,
+      1450,
+      3009,
+      4252
+    ],
+    "park_intervals": [
+      32,
+      305,
+      305,
+      197,
+      611,
+      1559,
+      1243
+    ],
+    "intervals_305_ticks": 2,
+    "intervals_197_ticks": 1,
+    "crossings_above_40mm": [
+      3,
+      6,
+      4,
+      4
+    ],
+    "max_horizontal_motion_mm": [
+      226.909,
+      293.398,
+      389.298,
+      390.71
+    ]
+  },
+  {
+    "index": 5,
+    "fruit": "клубника",
+    "correct": 4,
+    "assembled_and_stopped": true,
+    "terminal": "stop",
+    "steps": 4361,
+    "park_end_ticks": [
+      32,
+      337,
+      1264,
+      2823,
+      3750,
+      4361
+    ],
+    "park_intervals": [
+      32,
+      305,
+      927,
+      1559,
+      927,
+      611
+    ],
+    "intervals_305_ticks": 1,
+    "intervals_197_ticks": 0,
+    "crossings_above_40mm": [
+      3,
+      5,
+      3,
+      3
+    ],
+    "max_horizontal_motion_mm": [
+      398.914,
+      294.782,
+      238.73,
+      396.984
+    ]
+  },
+  {
+    "index": 6,
+    "fruit": "груша",
+    "correct": 4,
+    "assembled_and_stopped": true,
+    "terminal": "stop",
+    "steps": 4372,
+    "park_end_ticks": [
+      32,
+      1275,
+      2202,
+      3445,
+      4372
+    ],
+    "park_intervals": [
+      32,
+      1243,
+      927,
+      1243,
+      927
+    ],
+    "intervals_305_ticks": 0,
+    "intervals_197_ticks": 0,
+    "crossings_above_40mm": [
+      4,
+      3,
+      4,
+      3
+    ],
+    "max_horizontal_motion_mm": [
+      378.325,
+      183.093,
+      296.299,
+      370.473
+    ]
+  },
+  {
+    "index": 7,
+    "fruit": "банан",
+    "correct": 1,
+    "assembled_and_stopped": false,
+    "terminal": "reject",
+    "steps": 3434,
+    "park_end_ticks": [
+      32,
+      337,
+      1264,
+      2507,
+      3434
+    ],
+    "park_intervals": [
+      32,
+      305,
+      927,
+      1243,
+      927
+    ],
+    "intervals_305_ticks": 1,
+    "intervals_197_ticks": 0,
+    "crossings_above_40mm": [
+      3,
+      4,
+      3,
+      1
+    ],
+    "max_horizontal_motion_mm": [
+      425.063,
+      250.731,
+      361.327,
+      128.899
+    ]
+  },
+  {
+    "index": 8,
+    "fruit": "виноград",
+    "correct": 3,
+    "assembled_and_stopped": false,
+    "terminal": "continue",
+    "steps": 5000,
+    "park_end_ticks": [
+      32,
+      337,
+      642,
+      1885,
+      2812,
+      4055
+    ],
+    "park_intervals": [
+      32,
+      305,
+      305,
+      1243,
+      927,
+      1243
+    ],
+    "intervals_305_ticks": 2,
+    "intervals_197_ticks": 0,
+    "crossings_above_40mm": [
+      4,
+      4,
+      4,
+      4
+    ],
+    "max_horizontal_motion_mm": [
+      301.011,
+      320.664,
+      439.524,
+      386.66
+    ]
+  },
+  {
+    "index": 9,
+    "fruit": "яблоко",
+    "correct": 4,
+    "assembled_and_stopped": true,
+    "terminal": "stop",
+    "steps": 4982,
+    "park_end_ticks": [
+      32,
+      337,
+      642,
+      1885,
+      3128,
+      4055,
+      4982
+    ],
+    "park_intervals": [
+      32,
+      305,
+      305,
+      1243,
+      1243,
+      927,
+      927
+    ],
+    "intervals_305_ticks": 2,
+    "intervals_197_ticks": 0,
+    "crossings_above_40mm": [
+      4,
+      5,
+      4,
+      3
+    ],
+    "max_horizontal_motion_mm": [
+      190.4,
+      278.621,
+      324.699,
+      413.736
+    ]
+  }
+]

@@ -24,3 +24,9 @@ timeout 135 python -u -m training.domain_probe --model S10 --groups close --out 
 timeout 520 python -u -m training.domain_loop --model S10 --group tabletop --out runs/transfer-S10
 timeout 65 python -u -m training.domain_priority
 timeout 525 python -u -m training.domain_loop --model S11 --group tabletop --out runs/transfer-S11
+timeout 65 python -u -m training.domain_side
+timeout 160 python -u -m training.domain_pairs S12
+timeout 600 python -u -m training.domain_loop --model S12 --group tabletop --out runs/transfer-S12
+timeout 90 python -u -m training.domain_budget
+timeout 90 python -u -m training.domain_feedback
+timeout 600 python -u -m training.domain_loop --model S14 --group tabletop --out runs/transfer-S14

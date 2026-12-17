@@ -16,6 +16,7 @@ from training.domain_probe import DEV, GROUPS, arrange
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--model", default="S03")
+    parser.add_argument("--start", type=int, default=0)
     parser.add_argument("--count", type=int, default=6)
     parser.add_argument("--group", choices=GROUPS, default="mixed")
     parser.add_argument("--full", action="store_true")
@@ -35,7 +36,7 @@ def main():
 
     trace.reset = actor.reset
     try:
-        for i in range(args.count):
+        for i in range(args.start, args.start + args.count):
             fruit = list(COMMANDS)[i % 6]
             arrange(s, DEV, i, args.group, fruit)
             events = []

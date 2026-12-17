@@ -1,0 +1,28 @@
+between-mode dispersion 4.953537580121292e-13
+turn lengths [270.0, 291.0] extra place steps 28
+0 0 0 True
+0 0 1 True
+0 0 2 True
+0 1 0 True
+0 1 1 True
+0 1 2 True
+0 2 0 True
+0 2 1 True
+0 2 2 True
+1 0 0 True
+1 0 1 True
+1 0 2 True
+1 1 0 True
+1 1 1 True
+1 1 2 True
+1 2 0 True
+1 2 1 True
+1 2 2 True
+physical pairs 18 /18, wrist 36 /36, holding gate 36 /36
+0 клубника False 3 4143 ('stop',) 0 [1.89 0.94 0.99 2.33]
+1 яблоко True 4 4413 ('stop',) 0 [1.48 1.19 1.98 0.99]
+2 вишня False 1 4718 ('stop',) 0 [0.77 2.24 2.12 2.1 ]
+3 банан False 2 4827 ('no_detection',) 0 [  0.7    1.2    2.15 323.2 ]
+4 груша False 2 4413 ('stop',) 0 [0.77 2.22 2.33 0.71]
+5 виноград False 3 4718 ('stop',) 0 [0.67 1.45 1.03 2.82]
+development wins 1 cells 15

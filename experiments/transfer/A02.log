@@ -1,0 +1,15 @@
+cded38a2c5eb02e0c76fc75290dcfafc203a2abe74d8afae3b1ed356e812aeab  checkpoints/S11.pt
+52342a1dbd679081b70b4546c6b060ce96cddfb10f454fca5d6b610e8eb1a604  transfer_layout.py
+Thu Dec 17 07:45:52 UTC 2026
+runs/transfer-acceptance/acceptance-085ffc085eb65179f2cd173f
+0 банан False 0 / 1
+1 яблоко False 0 / 2
+2 клубника True 1 / 3
+3 вишня True 2 / 4
+4 виноград False 2 / 5
+5 клубника True 3 / 6
+6 груша True 4 / 7
+7 банан False 4 / 8
+8 виноград False 4 / 9
+9 яблоко True 5 / 10
+Thu Dec 17 08:08:24 UTC 2026

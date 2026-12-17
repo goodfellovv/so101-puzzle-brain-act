@@ -63,7 +63,14 @@ class TransferVLA(FreeVLA):
                         return self.pick.predict([region], x)
                     self.decision = ("clear", int(objects[src]) // 24, destination)
                     return self.clearance.predict(self.pick, region, x, destination)
-        return super().choose(obs)
+        output = super().choose(obs)
+        if self.decision[0] == "place" and hasattr(self.place, "phase"):
+            q = torch.as_tensor(obs.joints, dtype=torch.float64)
+            if int(self.place.phase(q).argmax()) == 0:
+                self.decision = ("approach", *self.decision[1:])
+                return output[:28]
+            return output[28:]
+        return output
 
     @torch.inference_mode()
     def forward(self, obs):
@@ -99,7 +106,15 @@ def load(checkpoint):
         actor.clearance = Clearance()
         if "clearance.priority.0.weight" in bundle["model"]:
             actor.clearance.priority = priorities()
+    if "turn.duration.weight" in bundle["model"]:
+        from .side import SidePlace, SideTurn
+
+        actor.turn = SideTurn().double()
+        actor.place = SidePlace().double()
+        if "place.phase.weight" in bundle["model"]:
+            actor.place.phase = nn.Linear(6, 2).double()
     actor.load_state_dict(bundle["model"], assign=True)
+    actor.turn.length = bundle.get("turn_length", actor.turn.length)
     actor.place.length = bundle.get("place_length", actor.place.length)
     actor.segment.split_contacts = bundle.get("split_contacts", False)
     return actor.eval()

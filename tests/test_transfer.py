@@ -73,6 +73,7 @@ def test_no_physics_imported_by_actor():
             """
 import sys
 import brain_act.transfer
+import brain_act.side
 for k in ('mujoco','sim','expert','training','task','transfer_layout','evaluate'):
     assert k not in sys.modules,k
 """,
@@ -138,3 +139,61 @@ def test_color_and_yaw_change_without_telling_the_policy():
         assert np.ptp(lighting[0]) > 0
     finally:
         s.close()
+
+
+def test_offline_audit_counts_contiguous_parking_and_excludes_settling():
+    from report_transfer import describe
+
+    actions = np.ones((12, 6))
+    actions[1:4] = 0
+    actions[7] = 0
+    actions[9:12] = 0
+    pose = np.zeros((20, 34))
+    pose[9:13, 8] = 0.06
+    pose[15:, 15] = 0.08
+    metrics = describe(actions, pose, np.zeros(6))
+    assert metrics["park_end_ticks"] == [4, 12]
+    assert metrics["crossings_above_40mm"] == [1, 0, 0, 0]
+
+
+def test_side_act_lengths_and_preserved_contact_predictions():
+    torch = pytest.importorskip("torch")
+    from brain_act.side import SidePlace, SideTurn
+    from brain_act.skill_act import SkillACT
+
+    def read(path, part, model):
+        if not path.is_file():
+            pytest.skip(f"Need {path} for the teacher/student test")
+        state = torch.load(path, weights_only=True, mmap=True)["model"]
+        model.load_state_dict(
+            {k[len(part) :]: v for k, v in state.items() if k.startswith(part)},
+            assign=True,
+        )
+        return model.eval()
+
+    base = Path("checkpoints/S11.pt")
+    new = Path("checkpoints/S12.pt")
+    with torch.inference_mode():
+        old = read(base, "turn.", SkillACT(1))
+        turn = read(new, "turn.", SideTurn())
+        place = read(new, "place.", SidePlace())
+        place.length = 150
+        for history in [0, 1, 2, 16, 17, 18]:
+            for mode in range(3):
+                goal = [history, mode]
+                q = [float(mode - 1)]
+                original = old.predict(goal, q)
+                predicted = turn.predict(goal, q)
+                if history < 16:
+                    assert predicted.shape == (291, 6)
+                    np.testing.assert_allclose(
+                        predicted[:288], original[:288], atol=1e-8
+                    )
+                else:
+                    assert predicted.shape == (270, 6)
+                    np.testing.assert_allclose(
+                        predicted[4:267], original[25:288], atol=1e-8
+                    )
+                approach = place.predict([0, mode, 1], [0.0])
+                assert approach.shape == (178, 6)
+                np.testing.assert_allclose(approach[:28], original[288:], atol=1e-8)

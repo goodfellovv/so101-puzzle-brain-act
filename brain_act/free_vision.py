@@ -77,6 +77,13 @@ def candidates(net, rgb, radius):
 
 def detect(net, eyes, rgb):
     poses = list(candidates(net, rgb, float(eyes.scale[0]) * 0.02))
+    if len(poses) < 4 and getattr(net, "full_edges", False):
+        from .separation import extra
+
+        # Chunk dense segmentation to bound the temporary working set.
+        mask = torch.cat([net(color(strip)).argmax(-1) for strip in np.split(rgb, 6)])
+        raw = mask.numpy().astype("uint8")
+        poses.extend(extra(raw, rgb, float(eyes.scale[0]) * 0.02, poses))
     if not poses:
         return [], torch.zeros(0, dtype=torch.long)
     crops = [patch(rgb, p, a) for p, a in poses]

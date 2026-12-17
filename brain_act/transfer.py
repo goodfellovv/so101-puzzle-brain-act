@@ -117,4 +117,5 @@ def load(checkpoint):
     actor.turn.length = bundle.get("turn_length", actor.turn.length)
     actor.place.length = bundle.get("place_length", actor.place.length)
     actor.segment.split_contacts = bundle.get("split_contacts", False)
+    actor.segment.full_edges = bundle.get("full_edges", False)
     return actor.eval()

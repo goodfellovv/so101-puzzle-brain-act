@@ -210,3 +210,21 @@ def test_pauses_keep_both_loaded_transports():
     torch.testing.assert_close(student[:, 142:151], teacher[:, 151:160])
     torch.testing.assert_close(student[:, -80:], teacher[:, -80:])
     assert (torch.diff(student.flatten()) > 0).all()
+
+
+def test_full_size_contact_split_and_duplicate_suppression():
+    from brain_act.separation import extra
+
+    rgb = np.full((480, 640, 3), 170, dtype=np.uint8)
+    mask = np.zeros((480, 640), dtype=np.uint8)
+    for i, x in enumerate([283, 347]):
+        mask[210:272, x - 31 : x + 31] = 1
+        rgb[210:272, x - 31 : x + 31] = [230, 15 + i * 70, 90]
+    mask[228:254, 314:316] = 1
+    rgb[228:254, 314:316] = 30
+    found = list(extra(mask, rgb, 31.0, []))
+    assert len(found) == 2
+    xs = sorted(p[0] for p, _ in found)
+    np.testing.assert_allclose(xs, [282.5, 346.5], atol=2.0)
+    assert not list(extra(mask, rgb, 31.0, found))
+    assert len(list(extra(mask, rgb, 31.0, found[:1]))) == 1

@@ -43,3 +43,9 @@ timeout 650 python -u -m training.mount_estimator --full
 timeout 150 python -u -m training.domain_pair_render
 timeout 90 python -u -m training.domain_dual
 timeout 1650 python -u -m training.domain_loop --model S19 --group tabletop --start 12 --count 6 --full --out runs/transfer-S19
+timeout 240 python -u -m training.domain_recall
+timeout 65 python -u -m training.domain_recall --export
+for index in 13 17 12; do
+    timeout 320 python -u -m training.domain_loop --model S20 --group tabletop --start "$index" --count 1 --full --out "runs/transfer-S20-$index"
+done
+timeout 800 python -u -m training.domain_loop --model S20 --group tabletop --start 14 --count 3 --full --out runs/transfer-S20-14

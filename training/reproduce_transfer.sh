@@ -30,3 +30,7 @@ timeout 600 python -u -m training.domain_loop --model S12 --group tabletop --out
 timeout 90 python -u -m training.domain_budget
 timeout 90 python -u -m training.domain_feedback
 timeout 600 python -u -m training.domain_loop --model S14 --group tabletop --out runs/transfer-S14
+timeout 65 python -u -m training.domain_pauses
+timeout 165 python -u -m training.domain_pairs S15
+timeout 600 python -u -m training.domain_loop --model S15 --group tabletop --out runs/transfer-S15
+timeout 600 python -u -m training.domain_loop --model S15 --group tabletop --start 6 --out runs/transfer-S15-extra

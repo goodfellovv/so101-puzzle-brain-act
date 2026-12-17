@@ -1,0 +1,27 @@
+turn duration 288 predictions 18
+0 0 0 True
+0 0 1 True
+0 0 2 True
+0 1 0 True
+0 1 1 True
+0 1 2 True
+0 2 0 True
+0 2 1 True
+0 2 2 True
+1 0 0 True
+1 0 1 True
+1 0 2 True
+1 1 0 True
+1 1 1 True
+1 1 2 True
+1 2 0 True
+1 2 1 True
+1 2 2 True
+physical pairs 18 /18, wrist 36 /36, holding gate 36 /36
+0 клубника True 4 4109 ('stop',) 0 [0.79 0.79 0.87 0.73]
+1 яблоко True 4 4397 ('stop',) 0 [0.73 0.83 0.78 0.81]
+2 вишня True 4 4702 ('stop',) 0 [0.58 0.84 0.51 0.87]
+3 банан True 4 4973 ('stop',) 0 [0.51 0.72 0.51 0.76]
+4 груша True 4 4397 ('stop',) 0 [0.56 0.85 0.53 0.98]
+5 виноград True 4 4702 ('stop',) 0 [0.48 0.94 0.99 1.54]
+development wins 6 cells 24

@@ -197,3 +197,16 @@ def test_side_act_lengths_and_preserved_contact_predictions():
                 approach = place.predict([0, mode, 1], [0.0])
                 assert approach.shape == (178, 6)
                 np.testing.assert_allclose(approach[:28], original[288:], atol=1e-8)
+
+
+def test_pauses_keep_both_loaded_transports():
+    torch = pytest.importorskip("torch")
+    from training.domain_pauses import compact
+
+    teacher = torch.arange(316, dtype=torch.float64).view(1, -1, 1)
+    student = compact(teacher)
+    assert student.shape == (1, 288, 1)
+    torch.testing.assert_close(student[:, :142], teacher[:, :142])
+    torch.testing.assert_close(student[:, 142:151], teacher[:, 151:160])
+    torch.testing.assert_close(student[:, -80:], teacher[:, -80:])
+    assert (torch.diff(student.flatten()) > 0).all()

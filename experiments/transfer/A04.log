@@ -1,0 +1,18 @@
+checkpoints/S17.pt: OK
+transfer_layout.py: OK
+b2b8a3cd85d08f7f1ad865509ff173f09448e10a
+fbd9da2e1c1aadbea6635dea9322bb25ee4afd16a14aa3871fefa43fa1c82088  checkpoints/S17.pt
+52342a1dbd679081b70b4546c6b060ce96cddfb10f454fca5d6b610e8eb1a604  transfer_layout.py
+Thu Dec 17 08:42:05 UTC 2026
+runs/transfer-A04/acceptance-3fa4166d3bf3e58a2456b559
+0 яблоко False 0 / 1
+1 вишня True 1 / 2
+2 клубника False 1 / 3
+3 банан True 2 / 4
+4 виноград False 2 / 5
+5 груша False 2 / 6
+6 груша True 3 / 7
+7 вишня True 4 / 8
+8 банан True 5 / 9
+9 клубника True 6 / 10
+Thu Dec 17 09:01:19 UTC 2026

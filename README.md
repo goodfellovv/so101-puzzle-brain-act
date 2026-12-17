@@ -4,7 +4,32 @@
 
 [Журнал экспериментов](experiments/transfer/README.md) · [Модели](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/tree/sim2real/transfer) · [Данные](https://huggingface.co/datasets/goodfellovv/so101-puzzle-brain-act-data/tree/sim2real/transfer) · [VLA3R и старая приёмка](VLA3.md)
 
-## Проверка S11 на новых раскладках
+## Приёмка S17 на новых раскладках tabletop-v1
+
+**6/10 самостоятельных полных сборок со STOP и отводом. Верно 31/40 ячеек.** Порог 8/10 не достигнут. Это результат в MuJoCo для заданных ниже диапазонов. Испытаний на реальной руке не было.
+
+[Эпизод 00, яблоко, сборка не завершена](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/sim2real/transfer/S17-00.mp4?download=true) · [Эпизод 01, вишня, собрано](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/sim2real/transfer/S17-01.mp4?download=true)
+
+Оба видео показывают две камеры. Состояния восстановлены из журналов и показаны с ускорением в четыре раза с облегчённым отображением робота. На самой приёмке визуализация полная. Взяты первый эпизод и первый эпизод с другим исходом, а при одинаковых исходах — первые два.
+
+[Веса S17](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/sim2real/transfer/S17.pt) · [Все десять записей](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/sim2real/transfer/S17-trials.zip?download=true) · [План](experiments/transfer/A04-plan.json) · [Результаты](experiments/transfer/A04-results.json) · [Движения](experiments/transfer/A04-motion.json) · [Покрытие](experiments/transfer/A04-coverage.json)
+
+| № | Цель | Ячейки | Такты | Завершение |
+|---:|---|---:|---:|---|
+| 00 | Яблоко | 3/4 | 5000 | Лимит |
+| 01 | Вишня | 4/4 | 4109 | STOP и отвод |
+| 02 | Клубника | 0/4 | 4711 | no_detection |
+| 03 | Банан | 4/4 | 4397 | STOP и отвод |
+| 04 | Виноград | 1/4 | 2367 | reject |
+| 05 | Груша | 3/4 | 4604 | no_detection |
+| 06 | Груша | 4/4 | 4126 | STOP и отвод |
+| 07 | Вишня | 4/4 | 4414 | STOP и отвод |
+| 08 | Банан | 4/4 | 4702 | STOP и отвод |
+| 09 | Клубника | 4/4 | 4397 | STOP и отвод |
+
+Перед приёмкой S17 прошла [12/12 отладочных сцен](experiments/transfer/S17-joint.json), 48/48 ячеек. Эта группа включала известные проблемы и использовалась для разработки. После фиксации модели были сгенерированы десять новых раскладок. Ни журнал предыдущей приёмки, ни текущие приёмочные примеры в обучении не использовались.
+
+## Предыдущая проверка S11 на новых раскладках
 
 **5/10 полных сборок со STOP и отводом. Порог 8/10 не достигнут.** После стабилизации 30 из 40 ячеек прошли проверку. В зачёт идут только целые картинки. В [плане A02](experiments/transfer/A02-plan.json) зафиксированы веса, генератор и десять новых раскладок. В каждом эпизоде использована одна неизменная команда. Сеть не получала положения кубиков, параметры камеры и освещения или оценку результата.
 
@@ -83,15 +108,15 @@ source .venv/bin/activate
 python -m pip install -r requirements-train.txt
 export MUJOCO_GL=osmesa LP_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
 mkdir -p checkpoints outputs/transfer
-curl -fL https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/sim2real/transfer/S11.pt -o checkpoints/S11.pt
-echo 'cded38a2c5eb02e0c76fc75290dcfafc203a2abe74d8afae3b1ed356e812aeab  checkpoints/S11.pt' | sha256sum -c
-curl -fL https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/sim2real/transfer/trials.zip -o trials.zip
-echo '8c8db0aa312677616fb40df6dde835424a4ad161e9d72e3355755a0db884e132  trials.zip' | sha256sum -c
+curl -fL https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/sim2real/transfer/S17.pt -o checkpoints/S17.pt
+echo 'fbd9da2e1c1aadbea6635dea9322bb25ee4afd16a14aa3871fefa43fa1c82088  checkpoints/S17.pt' | sha256sum -c
+curl -fL https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/sim2real/transfer/S17-trials.zip -o trials.zip
+echo 'd67f398a51453385e14b9efc47dcd9c6168c4417e793a4cf523dd67ac73f611d  trials.zip' | sha256sum -c
 python -m zipfile -e trials.zip runs/published
-python verify_run.py runs/published checkpoints/S11.pt --repredict-first --audit audit.json
+python verify_run.py runs/published checkpoints/S17.pt --repredict-first --audit audit.json
 python report_transfer.py runs/published
 ## Для самостоятельного запуска на десяти новых раскладках
-python evaluate.py --distribution tabletop-v1 --factory brain_act.transfer:load --checkpoint checkpoints/S11.pt --out runs/transfer-acceptance
+python evaluate.py --distribution tabletop-v1 --factory brain_act.transfer:load --checkpoint checkpoints/S17.pt --out runs/transfer-A04
 ## Для ранних отладочных проверок
 curl -fL https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/sim2real/transfer/S07.pt -o checkpoints/S07.pt
 python -m pytest -q tests/test_transfer.py
@@ -99,7 +124,7 @@ python -m training.domain_clear_test
 python -m training.domain_loop --model S07 --group tabletop --out runs/transfer-S08
 ```
 
-[Сценарий дообучения](training/reproduce_transfer.sh) из VLA3R создаёт S03, S06, S07, S09, S10 и S11 в checkpoints. Запускайте в отдельной копии. Для исключённого из основной цепочки сравнения S05 есть команды `python -m training.mount_estimator --full` и `python -m training.domain_entry --full` после запуска основного сценария.
+[Сценарий дообучения](training/reproduce_transfer.sh) из VLA3R создаёт промежуточные модели вплоть до S19 в checkpoints. Запускайте в отдельной копии. Для упаковки отдельной ранней версии S05 доступна команда `python -m training.domain_entry --full` после основного сценария.
 
 Каждый новый запуск evaluate.py создаёт новую выборку случайным образом. Для воспроизведения опубликованной проверки используйте verify_run.py. Отладочные запуски не входят в приёмку.
 
@@ -120,3 +145,5 @@ python -m training.domain_loop --model S07 --group tabletop --out runs/transfer-
 В S12 и S14 положение кубика в пальцах менялось на длинных сериях. Все 18 пар отдельных перехватов S12 проходили, но на четвёртом подряд рука потеряла деталь. В S15 траектории с зажатым кубиком остались как в S11. Переобучен выход ACT на 288 тактов, ранее их было 316. Дополнительные примеры синтезируются из прогнозов S11 во время обучения. В рабочую политику не загружаются траектории. И S12, и S15 используют тот же исполнитель захвата и тот же визуальный выбор следующего кубика.
 
 На следующих шести отладочных сценах [S15](experiments/transfer/S15-extra.json) получила 4/6, поэтому приёмка S15 была отменена до генерации новых раскладок. Для [S16](experiments/transfer/S16.log) дообучен ACT дальнего захвата на 575 синтетических примерах. На стенде в симуляции число чистых захватов за двумя установленными кубиками выросло с 3/12 до 12/12. Для [S17](experiments/transfer/S17.log) дополнительно обучена классификация занятых ячеек на изображениях частично заполненного квадрата. Дополнительные обучающие данные лежат в [updates.zip](https://huggingface.co/datasets/goodfellovv/so101-puzzle-brain-act-data/resolve/sim2real/transfer/updates.zip).
+
+В парном тесте [S18](experiments/transfer/S18.log) для 12 отладочных позиций S17 изменялось только отображение сцены. У используемой в S17 калибровки S02 95-й процентиль ошибки проекции центра верхней грани вырос с 0,54 до 4,18 мм при переходе к полной визуализации. Для обученной на обоих режимах S05 значения составили 0,60 и 0,48 мм. Это проверка проекции, она не определяет причину каждого отказа. В S19 калибровка заменена на S05, исполнительные сети сохранены из S17.

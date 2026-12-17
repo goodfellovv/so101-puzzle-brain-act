@@ -1,0 +1,25 @@
+{
+  "seed": "340084323950247473446887748983296119400",
+  "fruits": [
+    "яблоко",
+    "вишня",
+    "клубника",
+    "банан",
+    "виноград",
+    "груша",
+    "груша",
+    "вишня",
+    "банан",
+    "клубника"
+  ],
+  "factory": "brain_act.transfer:load",
+  "acceptance": true,
+  "ticks": 5000,
+  "scene": "f2cdb2baeb995c406449c2ce85baf10743ff1ed92dd1fa74f3901fa605a61768",
+  "weights": {
+    "S17.pt": "fbd9da2e1c1aadbea6635dea9322bb25ee4afd16a14aa3871fefa43fa1c82088"
+  },
+  "light_render": false,
+  "distribution": "tabletop-v1",
+  "layout_sha256": "52342a1dbd679081b70b4546c6b060ce96cddfb10f454fca5d6b610e8eb1a604"
+}

@@ -39,3 +39,7 @@ timeout 185 python -u -m training.domain_loop --model S16 --group tabletop --sta
 timeout 130 python -u -m training.domain_occupied --source S16
 timeout 130 python -u -m training.domain_loop --model S17 --group tabletop --start 8 --count 1 --out runs/transfer-S17-probe
 timeout 1000 python -u -m training.domain_loop --model S17 --group tabletop --count 12 --out runs/transfer-S17
+timeout 650 python -u -m training.mount_estimator --full
+timeout 150 python -u -m training.domain_pair_render
+timeout 90 python -u -m training.domain_dual
+timeout 1650 python -u -m training.domain_loop --model S19 --group tabletop --start 12 --count 6 --full --out runs/transfer-S19

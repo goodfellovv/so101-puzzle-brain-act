@@ -1,0 +1,386 @@
+[
+  {
+    "index": 0,
+    "fruit": "виноград",
+    "correct": 4,
+    "assembled_and_stopped": true,
+    "terminal": "stop",
+    "steps": 4126,
+    "park_end_ticks": [
+      32,
+      337,
+      642,
+      1225,
+      2384,
+      3255,
+      4126
+    ],
+    "park_intervals": [
+      32,
+      305,
+      305,
+      583,
+      1159,
+      871,
+      871
+    ],
+    "intervals_305_ticks": 2,
+    "intervals_197_ticks": 0,
+    "crossings_above_40mm": [
+      2,
+      5,
+      3,
+      4
+    ],
+    "max_horizontal_motion_mm": [
+      317.066,
+      252.785,
+      181.345,
+      405.656
+    ]
+  },
+  {
+    "index": 1,
+    "fruit": "клубника",
+    "correct": 0,
+    "assembled_and_stopped": false,
+    "terminal": "no_detection",
+    "steps": 2277,
+    "park_end_ticks": [
+      32,
+      337,
+      822,
+      1307,
+      1792,
+      2277
+    ],
+    "park_intervals": [
+      32,
+      305,
+      485,
+      485,
+      485,
+      485
+    ],
+    "intervals_305_ticks": 1,
+    "intervals_197_ticks": 0,
+    "crossings_above_40mm": [
+      1,
+      1,
+      2,
+      1
+    ],
+    "max_horizontal_motion_mm": [
+      464.815,
+      432.249,
+      373.264,
+      254.564
+    ]
+  },
+  {
+    "index": 2,
+    "fruit": "груша",
+    "correct": 4,
+    "assembled_and_stopped": true,
+    "terminal": "stop",
+    "steps": 4109,
+    "park_end_ticks": [
+      32,
+      337,
+      1208,
+      2079,
+      3238,
+      4109
+    ],
+    "park_intervals": [
+      32,
+      305,
+      871,
+      871,
+      1159,
+      871
+    ],
+    "intervals_305_ticks": 1,
+    "intervals_197_ticks": 0,
+    "crossings_above_40mm": [
+      3,
+      3,
+      5,
+      3
+    ],
+    "max_horizontal_motion_mm": [
+      345.889,
+      280.412,
+      392.974,
+      378.024
+    ]
+  },
+  {
+    "index": 3,
+    "fruit": "яблоко",
+    "correct": 4,
+    "assembled_and_stopped": true,
+    "terminal": "stop",
+    "steps": 4685,
+    "park_end_ticks": [
+      32,
+      337,
+      1496,
+      2367,
+      3526,
+      4685
+    ],
+    "park_intervals": [
+      32,
+      305,
+      1159,
+      871,
+      1159,
+      1159
+    ],
+    "intervals_305_ticks": 1,
+    "intervals_197_ticks": 0,
+    "crossings_above_40mm": [
+      4,
+      3,
+      4,
+      5
+    ],
+    "max_horizontal_motion_mm": [
+      349.614,
+      254.798,
+      246.305,
+      303.948
+    ]
+  },
+  {
+    "index": 4,
+    "fruit": "клубника",
+    "correct": 4,
+    "assembled_and_stopped": true,
+    "terminal": "stop",
+    "steps": 3821,
+    "park_end_ticks": [
+      32,
+      337,
+      920,
+      1791,
+      2950,
+      3821
+    ],
+    "park_intervals": [
+      32,
+      305,
+      583,
+      871,
+      1159,
+      871
+    ],
+    "intervals_305_ticks": 1,
+    "intervals_197_ticks": 0,
+    "crossings_above_40mm": [
+      2,
+      3,
+      4,
+      4
+    ],
+    "max_horizontal_motion_mm": [
+      242.721,
+      324.607,
+      416.499,
+      407.693
+    ]
+  },
+  {
+    "index": 5,
+    "fruit": "вишня",
+    "correct": 4,
+    "assembled_and_stopped": true,
+    "terminal": "stop",
+    "steps": 4126,
+    "park_end_ticks": [
+      32,
+      337,
+      642,
+      1801,
+      2672,
+      3255,
+      4126
+    ],
+    "park_intervals": [
+      32,
+      305,
+      305,
+      1159,
+      871,
+      583,
+      871
+    ],
+    "intervals_305_ticks": 2,
+    "intervals_197_ticks": 0,
+    "crossings_above_40mm": [
+      4,
+      4,
+      3,
+      3
+    ],
+    "max_horizontal_motion_mm": [
+      423.778,
+      357.721,
+      324.652,
+      197.772
+    ]
+  },
+  {
+    "index": 6,
+    "fruit": "вишня",
+    "correct": 4,
+    "assembled_and_stopped": true,
+    "terminal": "stop",
+    "steps": 4685,
+    "park_end_ticks": [
+      32,
+      337,
+      1496,
+      2655,
+      3814,
+      4685
+    ],
+    "park_intervals": [
+      32,
+      305,
+      1159,
+      1159,
+      1159,
+      871
+    ],
+    "intervals_305_ticks": 1,
+    "intervals_197_ticks": 0,
+    "crossings_above_40mm": [
+      4,
+      4,
+      4,
+      4
+    ],
+    "max_horizontal_motion_mm": [
+      405.713,
+      228.74,
+      297.485,
+      261.568
+    ]
+  },
+  {
+    "index": 7,
+    "fruit": "виноград",
+    "correct": 4,
+    "assembled_and_stopped": true,
+    "terminal": "stop",
+    "steps": 4414,
+    "park_end_ticks": [
+      32,
+      337,
+      642,
+      1513,
+      2384,
+      3255,
+      4414
+    ],
+    "park_intervals": [
+      32,
+      305,
+      305,
+      871,
+      871,
+      871,
+      1159
+    ],
+    "intervals_305_ticks": 2,
+    "intervals_197_ticks": 0,
+    "crossings_above_40mm": [
+      3,
+      4,
+      4,
+      4
+    ],
+    "max_horizontal_motion_mm": [
+      369.493,
+      348.972,
+      317.778,
+      444.073
+    ]
+  },
+  {
+    "index": 8,
+    "fruit": "банан",
+    "correct": 4,
+    "assembled_and_stopped": true,
+    "terminal": "stop",
+    "steps": 4990,
+    "park_end_ticks": [
+      32,
+      337,
+      642,
+      1513,
+      2672,
+      3831,
+      4990
+    ],
+    "park_intervals": [
+      32,
+      305,
+      305,
+      871,
+      1159,
+      1159,
+      1159
+    ],
+    "intervals_305_ticks": 2,
+    "intervals_197_ticks": 0,
+    "crossings_above_40mm": [
+      3,
+      5,
+      5,
+      4
+    ],
+    "max_horizontal_motion_mm": [
+      299.899,
+      336.799,
+      337.588,
+      308.799
+    ]
+  },
+  {
+    "index": 9,
+    "fruit": "банан",
+    "correct": 1,
+    "assembled_and_stopped": false,
+    "terminal": "reject",
+    "steps": 2259,
+    "park_end_ticks": [
+      32,
+      615,
+      1100,
+      2259
+    ],
+    "park_intervals": [
+      32,
+      583,
+      485,
+      1159
+    ],
+    "intervals_305_ticks": 0,
+    "intervals_197_ticks": 0,
+    "crossings_above_40mm": [
+      2,
+      1,
+      0,
+      4
+    ],
+    "max_horizontal_motion_mm": [
+      375.049,
+      207.6,
+      0.0,
+      408.734
+    ]
+  }
+]

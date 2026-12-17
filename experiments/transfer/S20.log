@@ -1,0 +1,10 @@
+13 яблоко True 4 4973 ('stop',) 0 [0.54 1.26 0.93 0.77]
+development wins 1 cells 4
+17 виноград False 3 4126 ('stop',) 0 [0.74 2.39 1.35 0.74]
+development wins 0 cells 3
+12 клубника True 4 4109 ('stop',) 0 [0.73 0.96 0.56 0.8 ]
+development wins 1 cells 4
+14 вишня True 4 3533 ('stop',) 0 [0.71 0.7  0.61 0.98]
+15 банан True 4 3533 ('stop',) 0 [0.55 0.89 0.88 1.12]
+16 груша True 4 4143 ('stop',) 0 [0.92 0.71 0.66 0.79]
+development wins 3 cells 12

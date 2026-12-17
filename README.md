@@ -1,8 +1,39 @@
-# SO-101 · перенос со стола в MuJoCo на реальную установку
+# SO-101 · сборка фруктов в MuJoCo с изменяемыми условиями
 
 **Статус экспериментальный. На физической руке испытаний не было.** Ветка feature/sim2real проверяет, как меняется поведение при смещении основания относительно камеры, новом стартовом положении суставов, другом свете и занятом участке сборки. Здесь нет драйвера реальных приводов.
 
 [Журнал экспериментов](experiments/transfer/README.md) · [Модели](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/tree/sim2real/transfer) · [Данные](https://huggingface.co/datasets/goodfellovv/so101-puzzle-brain-act-data/tree/sim2real/transfer) · [VLA3R и старая приёмка](VLA3.md)
+
+## Приёмка S20 на новых раскладках tabletop-v1
+
+Версия для воспроизведения отмечена тегом `tabletop-s20` в Git, в [репозитории весов](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/tree/tabletop-s20/transfer) и в [репозитории данных](https://huggingface.co/datasets/goodfellovv/so101-puzzle-brain-act-data/tree/tabletop-s20/transfer).
+
+**8/10 самостоятельных полных сборок со STOP и отводом. Верно 33/40 ячеек.** Удалось собрать каждый из шести фруктов. Условия ограничены по радиусу, повороту камеры, начальным позам и изменениям освещения. Проверка только в MuJoCo.
+
+[Эпизод 00, виноград, собрано](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/tabletop-s20/transfer/S20-00.mp4?download=true) · [Эпизод 01, клубника, сборка не завершена](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/tabletop-s20/transfer/S20-01.mp4?download=true)
+
+Видео восстановлены из журналов и показаны с ускорением в четыре раза с облегчённым отображением робота. На самой приёмке визуализация полная. Показаны первая попытка и первая попытка с другим результатом.
+
+[Данные для дообучения S20](https://huggingface.co/datasets/goodfellovv/so101-puzzle-brain-act-data/resolve/tabletop-s20/transfer/S20-data.zip?download=true) · [Веса S20](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/tabletop-s20/transfer/S20.pt) · [Все десять записей](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/tabletop-s20/transfer/S20-trials.zip?download=true) · [План](experiments/transfer/A06-plan.json) · [Результаты](experiments/transfer/A06-results.json) · [Движения](experiments/transfer/A06-motion.json) · [Покрытие](experiments/transfer/A06-coverage.json)
+
+| № | Цель | Ячейки | Такты | Завершение |
+|---|---|---:|---:|---|
+| 00 | Виноград | 4/4 | 4126 | STOP и отвод |
+| 01 | Клубника | 0/4 | 2277 | Нет кандидата |
+| 02 | Груша | 4/4 | 4109 | STOP и отвод |
+| 03 | Яблоко | 4/4 | 4685 | STOP и отвод |
+| 04 | Клубника | 4/4 | 3821 | STOP и отвод |
+| 05 | Вишня | 4/4 | 4126 | STOP и отвод |
+| 06 | Вишня | 4/4 | 4685 | STOP и отвод |
+| 07 | Виноград | 4/4 | 4414 | STOP и отвод |
+| 08 | Банан | 4/4 | 4990 | STOP и отвод |
+| 09 | Банан | 1/4 | 2259 | Отказ |
+
+В этих десяти раскладках радиус положения центров от оси поворота составил 105,9–276,1 мм, минимальное расстояние между двумя центрами — 46,7 мм. В эпизоде 01 система перестала распознавать следующую деталь, в 09 сама отказалась продолжать после одной правильной ячейки. На банане в 08 до лимита осталось 10 тактов из 5000.
+
+Это отдельная проверка фиксированных весов. В предыдущих сериях на других случайных сценах S11 прошла 5/10, S17 прошла 6/10. Серии охватывают по десять раскладок и не позволяют гарантировать заданную вероятность успеха на новой установке. Данные приёмки не использовались для обучения.
+
+В [свежем клоне](experiments/transfer/A06-verification.txt) заново предсказаны все 4126 команд первого эпизода и физически воспроизведены записи всех десяти эпизодов. Состояния совпали на каждом такте. В [аудите приводов](experiments/transfer/A06-audit.json) в этой серии предельных команд на первых пяти осях не было. Для первого эпизода максимальная поправка к команде захвата при ограничении углов составила 0,000177°.
 
 ## Приёмка S17 на новых раскладках tabletop-v1
 
@@ -10,7 +41,7 @@
 
 [Эпизод 00, яблоко, сборка не завершена](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/sim2real/transfer/S17-00.mp4?download=true) · [Эпизод 01, вишня, собрано](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/sim2real/transfer/S17-01.mp4?download=true)
 
-Оба видео показывают две камеры. Состояния восстановлены из журналов и показаны с ускорением в четыре раза с облегчённым отображением робота. На самой приёмке визуализация полная. Взяты первый эпизод и первый эпизод с другим исходом, а при одинаковых исходах — первые два.
+Оба видео показывают две камеры. Состояния восстановлены из журналов и показаны с ускорением в четыре раза с облегчённым отображением робота. На самой приёмке визуализация полная. Показаны первая попытка и первая попытка с другим результатом.
 
 [Веса S17](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/sim2real/transfer/S17.pt) · [Все десять записей](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/sim2real/transfer/S17-trials.zip?download=true) · [План](experiments/transfer/A04-plan.json) · [Результаты](experiments/transfer/A04-results.json) · [Движения](experiments/transfer/A04-motion.json) · [Покрытие](experiments/transfer/A04-coverage.json)
 
@@ -103,22 +134,22 @@
 В Linux с Python 3.12 и OSMesa из чистого клона используются следующие команды.
 
 ```bash
-git clone --branch feature/sim2real https://github.com/goodfellovv/so101-puzzle-brain-act.git
+git clone --branch tabletop-s20 https://github.com/goodfellovv/so101-puzzle-brain-act.git
 cd so101-puzzle-brain-act
 python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements-train.txt
 export MUJOCO_GL=osmesa LP_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
 mkdir -p checkpoints outputs/transfer
-curl -fL https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/sim2real/transfer/S17.pt -o checkpoints/S17.pt
-echo 'fbd9da2e1c1aadbea6635dea9322bb25ee4afd16a14aa3871fefa43fa1c82088  checkpoints/S17.pt' | sha256sum -c
-curl -fL https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/sim2real/transfer/S17-trials.zip -o trials.zip
-echo 'd67f398a51453385e14b9efc47dcd9c6168c4417e793a4cf523dd67ac73f611d  trials.zip' | sha256sum -c
+curl -fL https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/tabletop-s20/transfer/S20.pt -o checkpoints/S20.pt
+echo 'abec191d67120741b2510b774dd16602490905d9745f6aa5446749f7e20ab821  checkpoints/S20.pt' | sha256sum -c
+curl -fL https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/tabletop-s20/transfer/S20-trials.zip -o trials.zip
+echo '3d63941244b54be9165998fbee8f48c9d6d8e9685807f1f71a8ffab767470bd5  trials.zip' | sha256sum -c
 python -m zipfile -e trials.zip runs/published
-python verify_run.py runs/published checkpoints/S17.pt --repredict-first --audit audit.json
+python verify_run.py runs/published checkpoints/S20.pt --repredict-first --audit audit.json
 python report_transfer.py runs/published
 ## Для самостоятельного запуска на десяти новых раскладках
-python evaluate.py --distribution tabletop-v1 --factory brain_act.transfer:load --checkpoint checkpoints/S17.pt --out runs/transfer-A04
+python evaluate.py --distribution tabletop-v1 --factory brain_act.transfer:load --checkpoint checkpoints/S20.pt --out runs/transfer-A06
 ## Для ранних отладочных проверок
 curl -fL https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/sim2real/transfer/S07.pt -o checkpoints/S07.pt
 python -m pytest -q tests/test_transfer.py
@@ -126,7 +157,7 @@ python -m training.domain_clear_test
 python -m training.domain_loop --model S07 --group tabletop --out runs/transfer-S08
 ```
 
-[Сценарий дообучения](training/reproduce_transfer.sh) из VLA3R создаёт промежуточные модели вплоть до S19 в checkpoints. Запускайте в отдельной копии. Для упаковки отдельной ранней версии S05 доступна команда `python -m training.domain_entry --full` после основного сценария.
+[Сценарий дообучения](training/reproduce_transfer.sh) из VLA3R создаёт промежуточные модели вплоть до S20 в checkpoints. Запускайте в отдельной копии. Для упаковки отдельной ранней версии S05 доступна команда `python -m training.domain_entry --full` после основного сценария.
 
 Каждый новый запуск evaluate.py создаёт новую выборку случайным образом. Для воспроизведения опубликованной проверки используйте verify_run.py. Отладочные запуски не входят в приёмку.
 
@@ -155,3 +186,5 @@ python -m training.domain_loop --model S07 --group tabletop --out runs/transfer-
 На [следующих шести отладочных сценах](experiments/transfer/S19.json) с полной отрисовкой S19 прошла 4/6, 19/24 ячеек. На яблоке два кубика с расстоянием между центрами 44,7 мм на изображении слились в один объект. Другая деталь переносилась 17 раз. На винограде после установки трёх деталей модель перестала различать четвёртую рядом с ними.
 
 В S20 при обнаружении менее четырёх деталей повторно применяется та же нейросетевая маска на полном разрешении. [Код](brain_act/separation.py) оценивает центры слившихся областей и направления границ квадрата, исключает дубликаты. Распознавание фрагмента, выбор детали и действия остаются за сетями. На [24 отладочных изображениях](experiments/transfer/S20-recall.log) число верных идентификаций в пределах 10 мм выросло с 80/96 до 96/96. Для 94 из 96 ошибка по центру не превышала 2 мм. Метрика распознавания не отражает, можно ли взять деталь без столкновения.
+
+На [тех же шести отладочных сценах](experiments/transfer/S20.json) S20 завершила 5/6 сборок, 23/24 ячеек. Яблоко удалось собрать после одного временного переноса. На винограде робот поставил четвёртую деталь, но при её захвате сдвинул соседнюю. Сеть выдала STOP при ошибке центра 2,39 мм. Успех засчитывается при допуске 2 мм.

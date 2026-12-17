@@ -1,0 +1,17 @@
+d2b357853c11fd4ffb15815954f89a2223f085af
+No broken requirements found.
+abec191d67120741b2510b774dd16602490905d9745f6aa5446749f7e20ab821  checkpoints/S20.pt
+43e9a0013a753a586bb8e114dbe2fa11a98a1fc0d51e78aaefc0e74b6778336a  downloads/updates.zip
+3d63941244b54be9165998fbee8f48c9d6d8e9685807f1f71a8ffab767470bd5  downloads/trials.zip
+First trial, predicted all actions again from RGB and measured joints.
+0 виноград True 4126
+1 клубника False 2277
+2 груша True 4109
+3 яблоко True 4685
+4 клубника True 3821
+5 вишня True 4126
+6 вишня True 4685
+7 виноград True 4414
+8 банан True 4990
+9 банан False 2259
+Verified 8 / 10; acceptance: True

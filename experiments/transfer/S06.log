@@ -1,0 +1,11 @@
+S03
+raised far examples 575
+readout residual p99/max [7.30223400e-07 1.09056737e-05]
+mixed located 44 held 11 clean 11 joint jump max 0.008 Counter({'pick': 12})
+0 клубника True 4 4080 ('stop',) 0 [0.36 1.19 0.85 0.71]
+1 яблоко True 4 4080 ('stop',) 0 [0.72 1.26 0.33 0.79]
+2 вишня False 1 2214 ('reject',) 0 [  0.44 100.69  86.    42.06]
+3 банан True 4 4080 ('stop',) 0 [0.76 0.85 0.84 0.74]
+4 груша True 4 3448 ('stop',) 0 [0.81 0.83 0.9  0.8 ]
+5 виноград True 4 4080 ('stop',) 0 [0.63 0.83 0.87 0.75]
+development wins 5 cells 21

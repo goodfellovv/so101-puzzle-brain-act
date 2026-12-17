@@ -112,6 +112,13 @@ def distribution_spec(name):
             "distribution": free_layout.NAME,
             "layout_sha256": checksum(Path(free_layout.__file__)),
         }
+    if name == "tabletop-v1":
+        import transfer_layout
+
+        return transfer_layout.layout, {
+            "distribution": transfer_layout.NAME,
+            "layout_sha256": checksum(Path(transfer_layout.__file__)),
+        }
     raise ValueError(f"Unknown distribution {name}")
 
 
@@ -173,5 +180,5 @@ if __name__ == "__main__":
         "--development", action="store_true", help="Fixed comparison set, never counts as acceptance"
     )
     parser.add_argument("--out", type=Path, default=Path("runs"))
-    parser.add_argument("--distribution", choices=["scatter", "free-v1"], default="scatter")
+    parser.add_argument("--distribution", choices=["scatter", "free-v1", "tabletop-v1"], default="scatter")
     evaluate(**vars(parser.parse_args()))

@@ -1,0 +1,7 @@
+control located 48 held 12 clean 12 joint jump max 0.49 Counter({'pick': 12})
+light located 12 held 3 clean 3 joint jump max 0.49 Counter({'no_detection': 9, 'pick': 3})
+mount located 0 held 0 clean 0 joint jump max 0.49 Counter({'reject': 9, 'pick': 3})
+joints located 47 held 12 clean 12 joint jump max 0.561 Counter({'pick': 12})
+close located 42 held 9 clean 4 joint jump max 0.49 Counter({'pick': 12})
+board located 48 held 1 clean 1 joint jump max 0.49 Counter({'reject': 10, 'pick': 2})
+mixed located 0 held 0 clean 0 joint jump max 0.549 Counter({'no_detection': 8, 'pick': 4})

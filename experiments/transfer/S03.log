@@ -1,0 +1,6 @@
+entry packaged
+control located 48 held 12 clean 12 joint jump max 0.008 Counter({'pick': 12})
+light located 47 held 12 clean 12 joint jump max 0.008 Counter({'pick': 12})
+mount located 45 held 11 clean 11 joint jump max 0.008 Counter({'pick': 12})
+joints located 48 held 12 clean 12 joint jump max 0.008 Counter({'pick': 12})
+mixed located 44 held 11 clean 11 joint jump max 0.008 Counter({'pick': 12})

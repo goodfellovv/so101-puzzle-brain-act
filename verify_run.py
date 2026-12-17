@@ -78,7 +78,9 @@ def verify(folder, checkpoint, repredict_first=False, audit=None):
     require(
         all(plan.get(k) == v for k, v in metadata.items()), "layout generator differs"
     )
-    if plan["factory"] == "brain_act.free_vla:load":
+    if plan["factory"] == "brain_act.transfer:load":
+        from brain_act.transfer import load
+    elif plan["factory"] == "brain_act.free_vla:load":
         from brain_act.free_vla import load
     elif plan["factory"] == "brain_act.hierarchy:load":
         from brain_act.hierarchy import load

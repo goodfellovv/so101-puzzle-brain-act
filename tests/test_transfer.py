@@ -1,0 +1,122 @@
+"""Contracts for the transfer distribution and the RGB-only policy."""
+
+import subprocess
+import sys
+from pathlib import Path
+
+import numpy as np
+import pytest
+
+from brain_act.mount import balance, correct, features, rectify, transform
+from evaluate import distribution_spec
+from sim import CUBES, Sim
+from task import top_face
+from transfer_layout import NAME, disjoint, layout, sample
+
+
+def test_separating_axis_uses_the_actual_yaw():
+    centers = np.array([[0, 0], [0.045, 0], [0.17, 0], [0.17, 0.08]])
+    assert disjoint(centers, np.zeros(4))
+    assert not disjoint(centers, np.array([0, np.pi / 4, 0, 0]))
+
+
+def test_sampling_covers_board_and_close_objects():
+    cases = [sample(918048, i) for i in range(120)]
+    assert all(disjoint(x, yaw) for x, _, yaw in cases)
+    x = np.stack([r[0] for r in cases])
+    d = np.linalg.norm(x[:, None] - x[:, :, None], axis=-1) + np.eye(4)
+    assert d.min() < 0.055
+    assert (np.linalg.norm(x - [0.24, 0], axis=2) < 0.03).any()
+    assert all(len(set(col)) == 6 for col in np.stack([r[1] for r in cases]).T)
+    fn, metadata = distribution_spec(NAME)
+    assert fn is layout and len(metadata["layout_sha256"]) == 64
+
+
+def test_replayable_setup_includes_camera_and_pose():
+    s = Sim(render=False)
+
+    def state(i):
+        layout(s, 918048, i, "яблоко")
+        faces = sample(918048, i)[1]
+        assert [top_face(s.data.body(n)) for n in CUBES] == faces.tolist()
+        return [
+            s.data.qpos.copy(),
+            s.model.cam_pos[0].copy(),
+            s.model.cam_quat[0].copy(),
+            s.model.light_diffuse.copy(),
+        ]
+
+    try:
+        a, b, c = state(0), state(1), state(0)
+        for initial, other, repeated in zip(a, b, c, strict=True):
+            np.testing.assert_array_equal(initial, repeated)
+            assert not np.array_equal(initial, other)
+    finally:
+        s.close()
+
+
+def test_rectification_directions_and_image_shape():
+    scale = [1500.0, -1500.0]
+    rgb = np.full((480, 640, 3), [109, 98, 82], dtype=np.uint8)
+    np.testing.assert_array_equal(correct(rgb, balance(rgb))[100, 100], [218, 196, 164])
+    assert features(rgb).shape == (338,)
+    np.testing.assert_array_equal(rectify(rgb, [0, 0, 0], scale), rgb)
+    np.testing.assert_allclose(transform([0.010, 0.012, 0], scale)[:, 2], [15.0, -18.0])
+
+
+def test_no_physics_imported_by_actor():
+    pytest.importorskip("torch")
+    subprocess.run(
+        [
+            sys.executable,
+            "-c",
+            """
+import sys
+import brain_act.transfer
+for k in ('mujoco','sim','expert','training','task','transfer_layout','evaluate'):
+    assert k not in sys.modules,k
+""",
+        ],
+        check=True,
+    )
+
+
+def test_calibration_precedes_transfer_without_new_commands():
+    torch = pytest.importorskip("torch")
+    from brain_act.router import Observation
+    from brain_act.transfer import load
+
+    ckpt = Path("checkpoints/S07.pt")
+    if not ckpt.is_file():
+        pytest.skip("S07.pt is required for the physical policy test")
+    actor = load(ckpt)
+    rgb = np.full((480, 640, 3), 127, dtype=np.uint8)
+    q = actor.entry.center.numpy() + [0.15, 0.12, 0.08, 0.04, 0.12, 0.1]
+    obs = Observation("Собери грушу.", rgb, rgb, q)
+    u = actor(obs)
+    assert actor.decision == ("align",)
+    assert np.abs(u[0] - q).max() < 0.01
+    np.testing.assert_allclose(u[-1], actor.entry.center.numpy(), atol=1e-8)
+    with pytest.raises(ValueError):
+        actor(Observation("Собери яблоко.", rgb, rgb, q))
+    actor.reset()
+    assert actor.initial_command is None and actor.offset is None
+    with torch.inference_mode():
+        scene = np.array([[0.24, 0], [0.14, 0.11], [0.145, -0.113], [0.22, 0.11]])
+        assert actor.clearance.select(scene) == (0, 2)
+        assert actor.clearance.select(scene[[3, 0, 1, 2]]) == (1, 2)
+        assert actor.clearance.select(scene[1:]) is None
+
+
+def test_split_touching_components_preserves_isolated_detection():
+    pytest.importorskip("torch")
+    from brain_act.free_vision import rectangles
+
+    m = np.zeros((120, 160), np.uint8)
+    m[10:42, 12:44] = 1
+    m[40:72, 43:75] = 1
+    m[30:62, 95:127] = 1
+    isolated = list(rectangles(m, 31.0))
+    boxes = list(rectangles(m, 31.0, split_contacts=True))
+    assert len(isolated) == 1 and len(boxes) == 3
+    assert isolated[0] in boxes

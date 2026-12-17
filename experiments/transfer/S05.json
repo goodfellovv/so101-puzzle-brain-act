@@ -1,0 +1,52 @@
+{
+  "mixed": [
+    {
+      "correct": 4,
+      "held": true,
+      "clean": true,
+      "decision": "pick",
+      "jump": 0.004650695193896048,
+      "drift": 0.0
+    },
+    {
+      "correct": 3,
+      "held": true,
+      "clean": true,
+      "decision": "pick",
+      "jump": 0.007972925194926761,
+      "drift": 0.0
+    },
+    {
+      "correct": 3,
+      "held": true,
+      "clean": true,
+      "decision": "pick",
+      "jump": 0.007160796650609091,
+      "drift": 0.0
+    },
+    {
+      "correct": 3,
+      "held": true,
+      "clean": true,
+      "decision": "pick",
+      "jump": 0.005800383422301936,
+      "drift": 0.0
+    },
+    {
+      "correct": 4,
+      "held": true,
+      "clean": true,
+      "decision": "pick",
+      "jump": 0.004334022236838431,
+      "drift": 0.0
+    },
+    {
+      "correct": 4,
+      "held": true,
+      "clean": true,
+      "decision": "pick",
+      "jump": 0.007846676629004179,
+      "drift": 0.0
+    }
+  ]
+}

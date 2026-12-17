@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# Run in a separate clone. Only synthetic training and development data are used.
+set -euo pipefail
+export MUJOCO_GL=osmesa LP_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+mkdir -p downloads checkpoints data/transfer outputs/transfer
+curl -fL https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/vla3-release/free/VLA3R.pt -o checkpoints/VLA3R.pt
+echo 'dd2402b4b62340a7c75f3723f324890a382cffccc5274a00b4a1c9a6c676d059  checkpoints/VLA3R.pt' | sha256sum -c
+curl -fL https://huggingface.co/datasets/goodfellovv/so101-puzzle-brain-act-data/resolve/vla3-release/free/training.zip -o downloads/vla3-training.zip
+echo 'ab6af7eb1a61cd41dfedc45e01e64172c04d974a570df62ff587ea480cd6d2ea  downloads/vla3-training.zip' | sha256sum -c
+python -m zipfile -e downloads/vla3-training.zip .
+timeout 480 python -u -m training.mount_estimator
+timeout 75 python -u -m training.domain_entry
+timeout 110 python -u -m training.domain_carry --source S03
+timeout 140 python -u -m training.domain_space --source S06
+timeout 650 python -u -m training.domain_clear_test
+timeout 600 python -u -m training.domain_loop --model S07 --group tabletop --out runs/transfer-S08
+curl -fL https://huggingface.co/datasets/goodfellovv/so101-puzzle-brain-act-data/resolve/vla2-release/vla/training.zip -o downloads/vla2-training.zip
+echo 'd2d4da941561f52ec948a4159a423a6c7ea1b102a27772231fdbd244f58890e2  downloads/vla2-training.zip' | sha256sum -c
+python -m zipfile -e downloads/vla2-training.zip .
+timeout 65 python -u -m training.domain_progress
+timeout 560 python -u -m training.domain_loop --model S09 --group tabletop --out runs/transfer-S09
+timeout 35 python -u -m training.domain_contacts
+timeout 135 python -u -m training.domain_probe --model S10 --groups close --out outputs/transfer/S10.json
+timeout 520 python -u -m training.domain_loop --model S10 --group tabletop --out runs/transfer-S10
+timeout 65 python -u -m training.domain_priority
+timeout 525 python -u -m training.domain_loop --model S11 --group tabletop --out runs/transfer-S11

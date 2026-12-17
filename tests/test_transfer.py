@@ -120,3 +120,21 @@ def test_split_touching_components_preserves_isolated_detection():
     boxes = list(rectangles(m, 31.0, split_contacts=True))
     assert len(isolated) == 1 and len(boxes) == 3
     assert isolated[0] in boxes
+
+
+def test_color_and_yaw_change_without_telling_the_policy():
+    from transfer_layout import configure
+
+    s = Sim(render=False)
+    try:
+        s.reset("scatter_0")
+        configure(s, 918048, 3)
+        changed = s.model.cam_quat[0].copy()
+        lighting = s.model.light_diffuse.copy()
+        configure(s, 918048, 3)
+        np.testing.assert_array_equal(changed, s.model.cam_quat[0])
+        np.testing.assert_array_equal(lighting, s.model.light_diffuse)
+        assert abs(changed[3]) > 0.003
+        assert np.ptp(lighting[0]) > 0
+    finally:
+        s.close()

@@ -1,0 +1,8 @@
+close located 48 held 6 clean 4 joint jump max 0.008 Counter({'clear': 6, 'pick': 6})
+0 клубника True 4 4361 ('stop',) 0 [0.8  0.78 0.95 0.77]
+1 яблоко True 4 4982 ('stop',) 0 [0.83 0.81 0.76 0.81]
+2 вишня True 4 4982 ('stop',) 0 [0.52 0.87 0.54 0.82]
+3 банан False 3 5000 ('continue',) 0 [  0.43   0.71   0.52 315.4 ]
+4 груша True 4 4677 ('stop',) 0 [0.57 0.83 0.7  0.99]
+5 виноград True 4 4982 ('stop',) 0 [0.48 1.16 0.88 1.55]
+development wins 5 cells 23

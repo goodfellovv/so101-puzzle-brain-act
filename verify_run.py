@@ -147,6 +147,12 @@ def verify(folder, checkpoint, repredict_first=False, audit=None):
                         with np.load(trial, allow_pickle=False) as repeat:
                             np.testing.assert_array_equal(repeat["action"], actions)
                         require(result["stopped"] == row["stopped"], "different STOP")
+                        if "terminal_decision" in row:
+                            decision = actor.windows[-1]["decision"]
+                            require(
+                                (decision[0] if decision else None) == row["terminal_decision"],
+                                "different terminal decision",
+                            )
                         print(
                             "First trial, predicted all actions again from RGB and measured joints."
                         )

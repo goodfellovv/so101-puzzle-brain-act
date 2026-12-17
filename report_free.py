@@ -1,4 +1,4 @@
-"""Summarize actual coverage and repeated actions in an existing free-v1 run."""
+"""Summarize actual coverage and repeated actions in an existing continuous-layout run."""
 
 import argparse
 import json
@@ -23,8 +23,11 @@ def repeated_tail(actions, max_window=48):
 def summarize(folder):
     plan = json.loads((folder / "plan.json").read_text())
     report = json.loads((folder / "results.json").read_text())
-    if plan.get("distribution") != "free-v1" or not report["complete"]:
-        raise ValueError("Expected a complete free-v1 evaluation")
+    if (
+        plan.get("distribution") not in {"free-v1", "tabletop-v1"}
+        or not report["complete"]
+    ):
+        raise ValueError("Expected a complete continuous-layout evaluation")
     q = []
     tails = {}
     for trial in report["trials"]:

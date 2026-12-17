@@ -155,6 +155,11 @@ def evaluate(factory, checkpoint, development=False, out=Path("runs"), distribut
         for index, fruit in enumerate(fruits):
             key = arrange(env, seed, index, fruit)
             result = run_trial(env, policy, fruit, folder / f"{index:02d}.npz")
+            if distribution == "tabletop-v1":
+                # None can also signal refusal or failure to see a candidate.
+                # Keep the original physics score, and audit STOP separately.
+                terminal = getattr(policy, "decision", None)
+                result["terminal_decision"] = terminal[0] if terminal else None
             trials.append(dict(index=index, key=key, **result))
             wins = sum(r["success"] for r in trials)
             complete = len(trials) == 10

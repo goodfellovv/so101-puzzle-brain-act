@@ -19,6 +19,10 @@ def render(trial, output, *, stride=1, light=False):
         poses = data["qpos"]
         command = str(data["command"])
     sim = Sim(light_render=light or plan["light_render"])
+    if plan.get("distribution") == "tabletop-v1":
+        from transfer_layout import configure
+
+        configure(sim, int(plan["seed"]), int(trial.stem))
     cmd = [
         "ffmpeg",
         "-v",

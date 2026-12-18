@@ -6,7 +6,7 @@ mkdir -p downloads data/pixel checkpoints outputs/pixel
 if ! test -f downloads/pixel-training.zip; then
     curl -fL https://huggingface.co/datasets/goodfellovv/so101-puzzle-brain-act-data/resolve/pixel-act/pixel/pixel-training.zip -o downloads/pixel-training.zip
 fi
-echo 'f58f3015b67da57a75360b8be9482996ee7d24b793e879892cde3f07148f16f5  downloads/pixel-training.zip' | sha256sum --check
+echo '79a106ae45b3883861b1d74ea0a9bdfa8f4ae29c48c47a00b24e2c55c8287a97  downloads/pixel-training.zip' | sha256sum --check
 python -m zipfile -e downloads/pixel-training.zip .
 if [[ "${REGENERATE:-0}" == 1 ]]; then
     timeout 240 python -u -m training.pixel_data
@@ -38,3 +38,8 @@ for i in 1 2; do
     cp outputs/pixel/dev.npz "outputs/pixel/v4dev$i.npz"
 done
 timeout 130 python -u -m training.pixel_focus
+timeout 300 python -u pixel_trial.py checkpoints/pixel-v5.pt 1
+cp outputs/pixel/dev.npz outputs/pixel/v5dev1.npz
+timeout 130 python -u -m training.pixel_progress
+timeout 90 python -u -m training.pixel_stall checkpoints/pixel-v6.pt
+timeout 90 python -u -m training.pixel_robust

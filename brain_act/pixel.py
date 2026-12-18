@@ -440,6 +440,7 @@ def load(path):
 
         brain.order = Order()
     brain.load_state_dict(weights["brain"])
+    brain.attention.temperature = weights.get("top_temperature", 1.5)
     if "smoothing.weight" in weights["act"]:
         act.smoothing = nn.Embedding(60, 1)
     act.load_state_dict(weights["act"])

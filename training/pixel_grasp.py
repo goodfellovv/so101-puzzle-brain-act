@@ -27,7 +27,7 @@ def fit(module, pairs):
     raise ValueError("missed orientation transition")
 
 
-def curriculum(m):
+def curriculum(m, robust=False):
     intent = []
     for f, k in itertools.product(range(6), range(24)):
         intent.append((np.r_[oh(6, f), oh(24, k)], token(ALL[k] @ BASES[f])))
@@ -47,6 +47,13 @@ def curriculum(m):
             else -100.0
         )
     adjust_scores(w)
+    if robust:
+        trials = np.load("data/vla/neighbors.npz")["results"]
+        for g, h in np.unique(trials[:, :2].astype(int), axis=0):
+            pair = trials[(trials[:, :2] == [g, h]).all(1)]
+            free = pair[pair[:, 2] == 0, 3].mean()
+            occupied = pair[pair[:, 2] == 1, 3].mean()
+            w["quality"][2, g + 1, h + 1] -= 10 * (free - min(free, occupied))
     transitions = np.array([[token(t @ r) for t in TRANSFORMS] for r in ALL])
     modes = []
     for c in range(4):

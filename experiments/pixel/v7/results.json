@@ -1,0 +1,1032 @@
+{
+  "trials": [
+    {
+      "index": 0,
+      "key": "pixel-v1",
+      "command": "Собери вишню.",
+      "steps": 5000,
+      "stopped": false,
+      "clipped_ticks": 0,
+      "audit": {
+        "network": 5000,
+        "camera": 5000
+      },
+      "decisions": [
+        [
+          0,
+          "start",
+          [
+            1,
+            1,
+            0,
+            1
+          ]
+        ],
+        [
+          950,
+          "next",
+          [
+            0,
+            1,
+            0,
+            0
+          ]
+        ],
+        [
+          2645,
+          "retry",
+          [
+            0,
+            1,
+            0,
+            0
+          ]
+        ],
+        [
+          4365,
+          "retry",
+          [
+            0,
+            1,
+            0,
+            0
+          ]
+        ]
+      ],
+      "cells": [
+        {
+          "success": false,
+          "face_up": 1,
+          "center_error_mm": 278.4673746172678,
+          "yaw_error_deg": 170.62877804421734,
+          "tilt_deg": 19.62935064670927,
+          "supported": false,
+          "home_error_rad": 2.843175213944494
+        },
+        {
+          "success": true,
+          "face_up": 1,
+          "center_error_mm": 1.7620022066562233,
+          "yaw_error_deg": 0.8586731905806333,
+          "tilt_deg": 2.4148365394514667e-06,
+          "supported": true,
+          "home_error_rad": 2.843175213944494
+        },
+        {
+          "success": false,
+          "face_up": 1,
+          "center_error_mm": 129.78304660930618,
+          "yaw_error_deg": 31.064215456364295,
+          "tilt_deg": 0.0,
+          "supported": true,
+          "home_error_rad": 2.843175213944494
+        },
+        {
+          "success": false,
+          "face_up": 4,
+          "center_error_mm": 162.39581550259314,
+          "yaw_error_deg": 69.89680787220854,
+          "tilt_deg": 90.00000000000006,
+          "supported": true,
+          "home_error_rad": 2.843175213944494
+        }
+      ],
+      "sim_success": false,
+      "withdrawn": false,
+      "success": false
+    },
+    {
+      "index": 1,
+      "key": "pixel-v1",
+      "command": "Собери банан.",
+      "steps": 5000,
+      "stopped": false,
+      "clipped_ticks": 0,
+      "audit": {
+        "network": 5000,
+        "camera": 5000
+      },
+      "decisions": [
+        [
+          0,
+          "start",
+          [
+            3,
+            2,
+            0,
+            3
+          ]
+        ],
+        [
+          1240,
+          "next",
+          [
+            0,
+            2,
+            0,
+            0
+          ]
+        ],
+        [
+          2190,
+          "next",
+          [
+            1,
+            2,
+            0,
+            1
+          ]
+        ],
+        [
+          3930,
+          "retry",
+          [
+            1,
+            2,
+            0,
+            1
+          ]
+        ]
+      ],
+      "cells": [
+        {
+          "success": true,
+          "face_up": 2,
+          "center_error_mm": 1.9007923481875144,
+          "yaw_error_deg": 0.5765665759173685,
+          "tilt_deg": 2.9575586669421963e-06,
+          "supported": true,
+          "home_error_rad": 0.0004220910484231677
+        },
+        {
+          "success": false,
+          "face_up": 2,
+          "center_error_mm": 3.1499611139787436,
+          "yaw_error_deg": 0.7137410249016473,
+          "tilt_deg": 2.699869328381916e-06,
+          "supported": true,
+          "home_error_rad": 0.0004220910484231677
+        },
+        {
+          "success": false,
+          "face_up": 5,
+          "center_error_mm": 90.38194224587028,
+          "yaw_error_deg": 75.96375653207353,
+          "tilt_deg": 90.0,
+          "supported": true,
+          "home_error_rad": 0.0004220910484231677
+        },
+        {
+          "success": true,
+          "face_up": 2,
+          "center_error_mm": 0.7762948161718753,
+          "yaw_error_deg": 0.4701572820086059,
+          "tilt_deg": 1.9090959104164224e-06,
+          "supported": true,
+          "home_error_rad": 0.0004220910484231677
+        }
+      ],
+      "sim_success": false,
+      "withdrawn": true,
+      "success": false
+    },
+    {
+      "index": 2,
+      "key": "pixel-v1",
+      "command": "Собери яблоко.",
+      "steps": 5000,
+      "stopped": false,
+      "clipped_ticks": 0,
+      "audit": {
+        "network": 5000,
+        "camera": 5000
+      },
+      "decisions": [
+        [
+          0,
+          "start",
+          [
+            0,
+            3,
+            0,
+            0
+          ]
+        ],
+        [
+          655,
+          "next",
+          [
+            1,
+            3,
+            0,
+            1
+          ]
+        ],
+        [
+          950,
+          "retry",
+          [
+            1,
+            3,
+            0,
+            1
+          ]
+        ],
+        [
+          2670,
+          "retry",
+          [
+            1,
+            3,
+            0,
+            1
+          ]
+        ],
+        [
+          3325,
+          "next",
+          [
+            3,
+            3,
+            0,
+            3
+          ]
+        ],
+        [
+          3605,
+          "retry",
+          [
+            3,
+            3,
+            0,
+            3
+          ]
+        ]
+      ],
+      "cells": [
+        {
+          "success": true,
+          "face_up": 3,
+          "center_error_mm": 1.4884050660421928,
+          "yaw_error_deg": 0.28236208257051243,
+          "tilt_deg": 0.0,
+          "supported": true,
+          "home_error_rad": 0.00040779109547650627
+        },
+        {
+          "success": false,
+          "face_up": 3,
+          "center_error_mm": 4.112089886166884,
+          "yaw_error_deg": 0.15004098981421363,
+          "tilt_deg": 1.7075472925031877e-06,
+          "supported": true,
+          "home_error_rad": 0.00040779109547650627
+        },
+        {
+          "success": false,
+          "face_up": 3,
+          "center_error_mm": 96.62146831648411,
+          "yaw_error_deg": 87.22645696910996,
+          "tilt_deg": 0.0,
+          "supported": true,
+          "home_error_rad": 0.00040779109547650627
+        },
+        {
+          "success": false,
+          "face_up": 3,
+          "center_error_mm": 87.00809524917548,
+          "yaw_error_deg": 72.18792001361726,
+          "tilt_deg": 2.4148365394514667e-06,
+          "supported": true,
+          "home_error_rad": 0.00040779109547650627
+        }
+      ],
+      "sim_success": false,
+      "withdrawn": true,
+      "success": false
+    },
+    {
+      "index": 3,
+      "key": "pixel-v1",
+      "command": "Собери клубнику.",
+      "steps": 3475,
+      "stopped": true,
+      "clipped_ticks": 0,
+      "audit": {
+        "network": 3475,
+        "camera": 3476
+      },
+      "decisions": [
+        [
+          0,
+          "start",
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          270,
+          "retry",
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          560,
+          "retry",
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          1215,
+          "next",
+          [
+            1,
+            0,
+            0,
+            1
+          ]
+        ],
+        [
+          2165,
+          "next",
+          [
+            2,
+            0,
+            0,
+            2
+          ]
+        ],
+        [
+          2820,
+          "next",
+          [
+            3,
+            0,
+            0,
+            3
+          ]
+        ],
+        [
+          3475,
+          "stop",
+          null
+        ]
+      ],
+      "cells": [
+        {
+          "success": true,
+          "face_up": 0,
+          "center_error_mm": 0.8724272347454245,
+          "yaw_error_deg": 0.15772617298720784,
+          "tilt_deg": 0.0,
+          "supported": true,
+          "home_error_rad": 0.17898003388972406
+        },
+        {
+          "success": true,
+          "face_up": 0,
+          "center_error_mm": 0.9147104639823811,
+          "yaw_error_deg": 0.31945324450136936,
+          "tilt_deg": 8.537736462515939e-07,
+          "supported": true,
+          "home_error_rad": 0.17898003388972406
+        },
+        {
+          "success": true,
+          "face_up": 0,
+          "center_error_mm": 0.37943212067229537,
+          "yaw_error_deg": 0.4316173108804986,
+          "tilt_deg": 3.1945284701301985e-06,
+          "supported": true,
+          "home_error_rad": 0.17898003388972406
+        },
+        {
+          "success": true,
+          "face_up": 0,
+          "center_error_mm": 0.8455989661624091,
+          "yaw_error_deg": 0.12716783800340664,
+          "tilt_deg": 0.0,
+          "supported": true,
+          "home_error_rad": 0.17898003388972406
+        }
+      ],
+      "sim_success": true,
+      "withdrawn": true,
+      "success": true
+    },
+    {
+      "index": 4,
+      "key": "pixel-v1",
+      "command": "Собери клубнику.",
+      "steps": 4065,
+      "stopped": true,
+      "clipped_ticks": 0,
+      "audit": {
+        "network": 4065,
+        "camera": 4066
+      },
+      "decisions": [
+        [
+          0,
+          "start",
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          940,
+          "next",
+          [
+            1,
+            0,
+            0,
+            1
+          ]
+        ],
+        [
+          2175,
+          "next",
+          [
+            2,
+            0,
+            0,
+            2
+          ]
+        ],
+        [
+          2830,
+          "next",
+          [
+            3,
+            0,
+            0,
+            3
+          ]
+        ],
+        [
+          4065,
+          "stop",
+          null
+        ]
+      ],
+      "cells": [
+        {
+          "success": true,
+          "face_up": 0,
+          "center_error_mm": 1.0215305483260178,
+          "yaw_error_deg": 0.14815857432701868,
+          "tilt_deg": 2.561320938754782e-06,
+          "supported": true,
+          "home_error_rad": 0.022196810736573314
+        },
+        {
+          "success": true,
+          "face_up": 0,
+          "center_error_mm": 1.4601397267398404,
+          "yaw_error_deg": 0.18693833756937236,
+          "tilt_deg": 1.4787793334710982e-06,
+          "supported": true,
+          "home_error_rad": 0.022196810736573314
+        },
+        {
+          "success": true,
+          "face_up": 0,
+          "center_error_mm": 0.2668262459158367,
+          "yaw_error_deg": 0.6489334193965154,
+          "tilt_deg": 0.0,
+          "supported": true,
+          "home_error_rad": 0.022196810736573314
+        },
+        {
+          "success": true,
+          "face_up": 0,
+          "center_error_mm": 0.7863627371139513,
+          "yaw_error_deg": 0.21870782278419792,
+          "tilt_deg": 1.2074182697257333e-06,
+          "supported": true,
+          "home_error_rad": 0.022196810736573314
+        }
+      ],
+      "sim_success": true,
+      "withdrawn": true,
+      "success": true
+    },
+    {
+      "index": 5,
+      "key": "pixel-v1",
+      "command": "Собери вишню.",
+      "steps": 3215,
+      "stopped": true,
+      "clipped_ticks": 0,
+      "audit": {
+        "network": 3215,
+        "camera": 3216
+      },
+      "decisions": [
+        [
+          0,
+          "start",
+          [
+            0,
+            1,
+            0,
+            0
+          ]
+        ],
+        [
+          950,
+          "next",
+          [
+            1,
+            1,
+            0,
+            1
+          ]
+        ],
+        [
+          1900,
+          "next",
+          [
+            2,
+            1,
+            0,
+            2
+          ]
+        ],
+        [
+          2555,
+          "next",
+          [
+            3,
+            1,
+            0,
+            3
+          ]
+        ],
+        [
+          3215,
+          "stop",
+          null
+        ]
+      ],
+      "cells": [
+        {
+          "success": true,
+          "face_up": 1,
+          "center_error_mm": 1.2926092280540524,
+          "yaw_error_deg": 0.37202078723508386,
+          "tilt_deg": 1.4787793334710982e-06,
+          "supported": true,
+          "home_error_rad": 0.007936085533284488
+        },
+        {
+          "success": true,
+          "face_up": 1,
+          "center_error_mm": 1.5204717507351797,
+          "yaw_error_deg": 0.1622246425893989,
+          "tilt_deg": 0.0,
+          "supported": true,
+          "home_error_rad": 0.007936085533284488
+        },
+        {
+          "success": true,
+          "face_up": 1,
+          "center_error_mm": 0.5747556168213788,
+          "yaw_error_deg": 0.046546866861535356,
+          "tilt_deg": 0.0,
+          "supported": true,
+          "home_error_rad": 0.007936085533284488
+        },
+        {
+          "success": true,
+          "face_up": 1,
+          "center_error_mm": 1.6099554706350148,
+          "yaw_error_deg": 0.6170514567937103,
+          "tilt_deg": 2.091309789151873e-06,
+          "supported": true,
+          "home_error_rad": 0.007936085533284488
+        }
+      ],
+      "sim_success": true,
+      "withdrawn": true,
+      "success": true
+    },
+    {
+      "index": 6,
+      "key": "pixel-v1",
+      "command": "Собери виноград.",
+      "steps": 4070,
+      "stopped": true,
+      "clipped_ticks": 0,
+      "audit": {
+        "network": 4070,
+        "camera": 4071
+      },
+      "decisions": [
+        [
+          0,
+          "start",
+          [
+            0,
+            5,
+            0,
+            0
+          ]
+        ],
+        [
+          945,
+          "next",
+          [
+            1,
+            5,
+            0,
+            1
+          ]
+        ],
+        [
+          1895,
+          "next",
+          [
+            2,
+            5,
+            0,
+            2
+          ]
+        ],
+        [
+          3125,
+          "next",
+          [
+            3,
+            5,
+            0,
+            3
+          ]
+        ],
+        [
+          4070,
+          "stop",
+          null
+        ]
+      ],
+      "cells": [
+        {
+          "success": true,
+          "face_up": 5,
+          "center_error_mm": 0.40350847027109105,
+          "yaw_error_deg": 0.3016376053057407,
+          "tilt_deg": 1.2074182697257333e-06,
+          "supported": true,
+          "home_error_rad": 0.11519767056494327
+        },
+        {
+          "success": true,
+          "face_up": 5,
+          "center_error_mm": 0.6077176775189985,
+          "yaw_error_deg": 0.041398342240218634,
+          "tilt_deg": 0.0,
+          "supported": true,
+          "home_error_rad": 0.11519767056494327
+        },
+        {
+          "success": true,
+          "face_up": 5,
+          "center_error_mm": 0.701933452714119,
+          "yaw_error_deg": 0.12596165475330867,
+          "tilt_deg": 1.2074182697257333e-06,
+          "supported": true,
+          "home_error_rad": 0.11519767056494327
+        },
+        {
+          "success": true,
+          "face_up": 5,
+          "center_error_mm": 0.6984108389555506,
+          "yaw_error_deg": 1.638620605860508,
+          "tilt_deg": 0.0,
+          "supported": true,
+          "home_error_rad": 0.11519767056494327
+        }
+      ],
+      "sim_success": true,
+      "withdrawn": true,
+      "success": true
+    },
+    {
+      "index": 7,
+      "key": "pixel-v1",
+      "command": "Собери яблоко.",
+      "steps": 3215,
+      "stopped": true,
+      "clipped_ticks": 0,
+      "audit": {
+        "network": 3215,
+        "camera": 3216
+      },
+      "decisions": [
+        [
+          0,
+          "start",
+          [
+            0,
+            3,
+            0,
+            0
+          ]
+        ],
+        [
+          950,
+          "next",
+          [
+            1,
+            3,
+            0,
+            1
+          ]
+        ],
+        [
+          1905,
+          "next",
+          [
+            2,
+            3,
+            0,
+            2
+          ]
+        ],
+        [
+          2560,
+          "next",
+          [
+            3,
+            3,
+            0,
+            3
+          ]
+        ],
+        [
+          3215,
+          "stop",
+          null
+        ]
+      ],
+      "cells": [
+        {
+          "success": true,
+          "face_up": 3,
+          "center_error_mm": 0.30862375565568506,
+          "yaw_error_deg": 0.3517226772573844,
+          "tilt_deg": 0.0,
+          "supported": true,
+          "home_error_rad": 0.2438872049377729
+        },
+        {
+          "success": true,
+          "face_up": 3,
+          "center_error_mm": 1.1293421251079743,
+          "yaw_error_deg": 0.2114565938095752,
+          "tilt_deg": 2.2588727439225506e-06,
+          "supported": true,
+          "home_error_rad": 0.2438872049377729
+        },
+        {
+          "success": true,
+          "face_up": 3,
+          "center_error_mm": 0.38439431660319023,
+          "yaw_error_deg": 0.10465813591232158,
+          "tilt_deg": 1.7075472925031877e-06,
+          "supported": true,
+          "home_error_rad": 0.2438872049377729
+        },
+        {
+          "success": true,
+          "face_up": 3,
+          "center_error_mm": 0.6911440982668403,
+          "yaw_error_deg": 0.9868431773083997,
+          "tilt_deg": 2.091309789151873e-06,
+          "supported": true,
+          "home_error_rad": 0.2438872049377729
+        }
+      ],
+      "sim_success": true,
+      "withdrawn": true,
+      "success": true
+    },
+    {
+      "index": 8,
+      "key": "pixel-v1",
+      "command": "Собери виноград.",
+      "steps": 4370,
+      "stopped": true,
+      "clipped_ticks": 0,
+      "audit": {
+        "network": 4370,
+        "camera": 4371
+      },
+      "decisions": [
+        [
+          0,
+          "start",
+          [
+            3,
+            5,
+            0,
+            3
+          ]
+        ],
+        [
+          950,
+          "next",
+          [
+            0,
+            5,
+            0,
+            0
+          ]
+        ],
+        [
+          2180,
+          "next",
+          [
+            1,
+            5,
+            0,
+            1
+          ]
+        ],
+        [
+          3420,
+          "next",
+          [
+            2,
+            5,
+            0,
+            2
+          ]
+        ],
+        [
+          4370,
+          "stop",
+          null
+        ]
+      ],
+      "cells": [
+        {
+          "success": true,
+          "face_up": 5,
+          "center_error_mm": 1.059352285062599,
+          "yaw_error_deg": 0.12324286978071193,
+          "tilt_deg": 0.0,
+          "supported": true,
+          "home_error_rad": 0.000476337088993084
+        },
+        {
+          "success": true,
+          "face_up": 5,
+          "center_error_mm": 1.0281632910788763,
+          "yaw_error_deg": 0.3387764564105802,
+          "tilt_deg": 1.7075472925031877e-06,
+          "supported": true,
+          "home_error_rad": 0.000476337088993084
+        },
+        {
+          "success": true,
+          "face_up": 5,
+          "center_error_mm": 0.6234473388132743,
+          "yaw_error_deg": 0.044480305273737544,
+          "tilt_deg": 0.0,
+          "supported": true,
+          "home_error_rad": 0.000476337088993084
+        },
+        {
+          "success": true,
+          "face_up": 5,
+          "center_error_mm": 0.759397776271549,
+          "yaw_error_deg": 0.4434771062390092,
+          "tilt_deg": 0.0,
+          "supported": true,
+          "home_error_rad": 0.000476337088993084
+        }
+      ],
+      "sim_success": true,
+      "withdrawn": true,
+      "success": true
+    },
+    {
+      "index": 9,
+      "key": "pixel-v1",
+      "command": "Собери грушу.",
+      "steps": 4375,
+      "stopped": true,
+      "clipped_ticks": 0,
+      "audit": {
+        "network": 4375,
+        "camera": 4376
+      },
+      "decisions": [
+        [
+          0,
+          "start",
+          [
+            0,
+            4,
+            0,
+            0
+          ]
+        ],
+        [
+          1235,
+          "next",
+          [
+            2,
+            4,
+            0,
+            2
+          ]
+        ],
+        [
+          2185,
+          "next",
+          [
+            1,
+            4,
+            0,
+            1
+          ]
+        ],
+        [
+          3140,
+          "next",
+          [
+            3,
+            4,
+            0,
+            3
+          ]
+        ],
+        [
+          4375,
+          "stop",
+          null
+        ]
+      ],
+      "cells": [
+        {
+          "success": true,
+          "face_up": 4,
+          "center_error_mm": 0.5261835906300235,
+          "yaw_error_deg": 0.3377115075195759,
+          "tilt_deg": 8.537736462515939e-07,
+          "supported": true,
+          "home_error_rad": 0.022266071334750892
+        },
+        {
+          "success": true,
+          "face_up": 4,
+          "center_error_mm": 0.985040476687564,
+          "yaw_error_deg": 0.08003004065276667,
+          "tilt_deg": 8.537736462515939e-07,
+          "supported": true,
+          "home_error_rad": 0.022266071334750892
+        },
+        {
+          "success": true,
+          "face_up": 4,
+          "center_error_mm": 0.7475554099236401,
+          "yaw_error_deg": 0.22516557244879284,
+          "tilt_deg": 8.537736462515939e-07,
+          "supported": true,
+          "home_error_rad": 0.022266071334750892
+        },
+        {
+          "success": true,
+          "face_up": 4,
+          "center_error_mm": 0.6924725733401726,
+          "yaw_error_deg": 0.011895503465482087,
+          "tilt_deg": 1.2074182697257333e-06,
+          "supported": true,
+          "home_error_rad": 0.022266071334750892
+        }
+      ],
+      "sim_success": true,
+      "withdrawn": true,
+      "success": true
+    }
+  ],
+  "successes": 7,
+  "complete": true,
+  "passed": true
+}

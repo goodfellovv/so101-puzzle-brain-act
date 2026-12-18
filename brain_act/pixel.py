@@ -287,11 +287,70 @@ class PixelACT(nn.Module):
         )
 
 
+class Match(nn.Module):
+    """Learn a fine alignment score from the face texture, excluding most of its rim."""
+
+    def __init__(self):
+        super().__init__()
+        self.encode = nn.Sequential(
+            nn.Conv2d(9, 20, 3, 1, 1),
+            nn.GELU(),
+            nn.Conv2d(20, 24, 4, 2, 1),
+            nn.GELU(),
+            nn.Conv2d(24, 24, 3, 1, 1),
+            nn.GELU(),
+            nn.AvgPool2d(2),
+            nn.Flatten(),
+        )
+        self.head = mlp(384, 80, 4)
+
+    def forward(self, pairs):
+        current, reference = pairs[:, :, :, 4:20, 4:20].unbind(1)
+        delta = (current - reference) * 4
+        return self.head(
+            self.encode(torch.cat([delta, delta.abs(), (reference - 0.5) * 2], 1))
+        )
+
+
+class FineAlignment(nn.Module):
+    """Face-conditioned linear image features followed by learned confidence."""
+
+    def __init__(self):
+        super().__init__()
+        self.projection = nn.Parameter(torch.zeros(24, 2 * 3 * 20 * 20, 7))
+        self.confidence = mlp(13, 32, 1)
+
+    def inputs(self, pairs):
+        d = (pairs[:, 0] - pairs[:, 1])[:, :, 2:22, 2:22].flatten(1)
+        return torch.cat([d, d.abs()], 1)
+
+    def features(self, pairs, indices, initial):
+        x = self.inputs(pairs)
+        z = (x[:, None] @ self.projection[indices]).squeeze(1)
+        return torch.cat(
+            [
+                z.abs(),
+                z[:, :2].norm(dim=-1, keepdim=True),
+                x.abs().mean(1, keepdim=True) * 20,
+                x.square().mean(1, keepdim=True) * 20,
+                initial[:, None].clamp(-12, 12) * 0.25,
+                initial[:, None].sigmoid(),
+                z[:, 3:5].norm(dim=-1, keepdim=True),
+            ],
+            1,
+        )
+
+    def forward(self, pairs, indices, initial):
+        return self.confidence(self.features(pairs, indices, initial)).flatten()
+
+
 class Board(nn.Module):
     """Top vision. Compare each goal embedding to a learned appearance of the cell."""
 
     def __init__(self):
         super().__init__()
+        self.fine = None
+        self.match = None
         self.boxes = nn.Parameter(torch.zeros(4, 24, 24, 2))
         self.prototype = nn.Parameter(torch.zeros(4, 6, 3, 24, 24))
         self.verify = mlp(6 * 6 * 3, 64, 1)
@@ -309,21 +368,64 @@ class Board(nn.Module):
         )
 
     def compare(self, pairs):
+        if self.match is not None:
+            return self.match(pairs)[:, 0]
         d = (pairs[:, 0] - pairs[:, 1]).abs()
         return self.verify(F.avg_pool2d(d, 4).flatten(1) * 12).flatten()
 
     def forward(self, top, face):
         pair = torch.stack([self.cells(top)[0], self.prototype[:, face]], 1)
-        return self.compare(pair).sigmoid()
+        base = self.compare(pair)
+        if self.fine is not None:
+            base = self.fine(pair, face * 4 + torch.arange(4), base)
+        return base.sigmoid()
 
 
 CONTINUE, ADVANCE, RETRY, SKIP = range(4)
+
+
+class Tracking(nn.Module):
+    """Estimate whether the current target has been sitting still on the table."""
+
+    def __init__(self):
+        super().__init__()
+        self.visible = mlp(4 * 8 + 4 + 8 * 8 + 12 * 16, 48, 1)
+
+    def features(self, attention, top, cube):
+        pair = top[:, None].expand(-1, 2, -1, -1, -1)
+        xy, _, logit = attention.candidates(pair)
+        peaks = logit.transpose(1, 2).topk(8, dim=2).values
+        weight = (logit[:, :, cube] * 8).softmax(-1)
+        center = weight[:, None] @ xy
+        patch = attention.patches(
+            attention.fuse(pair), center, top.new_zeros(len(top), 1)
+        )
+        detail = patch.reshape(len(top), 3, 12, 12)[:, :, 2:10, 2:10].mean(1)
+        view = F.avg_pool2d(top.mean(1, keepdim=True), 20)
+        feat = torch.cat(
+            [
+                peaks.roll(-int(cube), 1).flatten(1).clamp(-8, 8),
+                peaks[:, :, 0].sort(1).values.clamp(-8, 8),
+                detail.flatten(1),
+                view.flatten(1),
+            ],
+            1,
+        )
+        return feat, patch.flatten(1)
+
+    def forward(self, attention, top, cube, last):
+        feat, patch = self.features(attention, top, cube)
+        evidence = self.visible(feat).sigmoid()
+        if last is not None:
+            evidence = evidence * (-(patch - last).abs().mean() * 12).exp()
+        return float(evidence), patch
 
 
 class PixelBrain(nn.Module):
     def __init__(self):
         super().__init__()
         self.order = None
+        self.tracking = None
         self.board = Board()
         self.attention = Attention()
         self.instruction = mlp(96, 48, 6)
@@ -337,6 +439,8 @@ class PixelBrain(nn.Module):
         self.age = self.retries = 0
         self.progress = self.success = 0.0
         self.reference = self.location = None
+        self.still = 0.0
+        self.previous = None
 
     @staticmethod
     def encode(command):
@@ -373,6 +477,12 @@ class PixelBrain(nn.Module):
                     float(changed),
                 ]
             )
+            if self.tracking is not None:
+                idle, self.previous = self.tracking(
+                    self.attention, top, self.target.cube, self.previous
+                )
+                self.still = 0.94 * self.still + 0.06 * idle
+                state = torch.cat([state, torch.tensor([self.still])])
             event = int(self.outcome(state).argmax())
             if event == CONTINUE:
                 return "continue", self.target
@@ -380,7 +490,8 @@ class PixelBrain(nn.Module):
                 self.skipped[self.target.cube] = 1.0
         self.age = 0
         self.progress = self.success = 0.0
-        self.location = None
+        self.location = self.previous = None
+        self.still = 0.0
         if event == RETRY:
             self.retries += 1
             action = "retry"
@@ -439,6 +550,13 @@ def load(path):
         from brain_act.pixel_order import Order
 
         brain.order = Order()
+    if "board.fine.projection" in weights["brain"]:
+        brain.board.fine = FineAlignment()
+    if "board.match.head.0.weight" in weights["brain"]:
+        brain.board.match = Match()
+    if "tracking.visible.0.weight" in weights["brain"]:
+        brain.tracking = Tracking()
+        brain.outcome = mlp(6, 64, 4)
     brain.load_state_dict(weights["brain"])
     brain.attention.temperature = weights.get("top_temperature", 1.5)
     if "smoothing.weight" in weights["act"]:

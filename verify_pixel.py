@@ -27,7 +27,7 @@ def digest(frame):
     return hashlib.sha256(frame.tobytes()).hexdigest()
 
 
-def repredict(folder, plan, weights, ticks):
+def repredict(folder, plan, weights, ticks, episode=0):
     """Regenerate the prefix and intervene on exactly one input, preserving state."""
     import torch
 
@@ -37,11 +37,11 @@ def repredict(folder, plan, weights, ticks):
 
     sim = PixelSim()
     actor = load(weights)
-    fruit = plan["fruits"][0]
-    layout(sim, int(plan["seed"]), 0, fruit)
+    fruit = plan["fruits"][episode]
+    layout(sim, int(plan["seed"]), episode, fruit)
     results = []
     try:
-        with np.load(folder / "00.npz") as log, torch.inference_mode():
+        with np.load(folder / f"{episode:02d}.npz") as log, torch.inference_mode():
             command = str(log["command"])
             actions = log["action"]
             targets = log["goal"]
@@ -86,7 +86,7 @@ def repredict(folder, plan, weights, ticks):
     finally:
         sim.close()
     print("Repredicted", count, "ticks", results[:2], flush=True)
-    return {"repredicted": count, "interventions": results}
+    return {"episode": episode, "repredicted": count, "interventions": results}
 
 
 def replay(sim, layout, seed, fruit, index, row, log):
@@ -144,7 +144,7 @@ def replay(sim, layout, seed, fruit, index, row, log):
     return int(check["success"])
 
 
-def verify(folder, checkpoint, prefix=226, partial=False):
+def verify(folder, checkpoint, prefix=226, partial=False, episode=0):
     plan = json.loads((folder / "plan.json").read_text())
     report = json.loads((folder / "results.json").read_text())
     require(
@@ -161,7 +161,8 @@ def verify(folder, checkpoint, prefix=226, partial=False):
     require(all(plan.get(k) == v for k, v in meta.items()), "distribution changed")
     if not partial:
         require(report["complete"] and len(report["trials"]) == 10, "incomplete")
-    trace = repredict(folder, plan, checkpoint, prefix) if prefix else {}
+    require(0 <= episode < len(report["trials"]), "episode out of range")
+    trace = repredict(folder, plan, checkpoint, prefix, episode) if prefix else {}
     sim = Sim(render=False)
     wins = 0
     try:
@@ -179,7 +180,11 @@ def verify(folder, checkpoint, prefix=226, partial=False):
         "total",
     )
     return dict(
-        seed=plan["seed"], episodes=len(report["trials"]), successes=wins, **trace
+        seed=plan["seed"],
+        episodes=len(report["trials"]),
+        successes=wins,
+        commands=sum(r["steps"] for r in report["trials"]),
+        **trace,
     )
 
 
@@ -188,6 +193,7 @@ if __name__ == "__main__":
     p.add_argument("folder", type=Path)
     p.add_argument("checkpoint", type=Path)
     p.add_argument("--prefix", type=int, default=226)
+    p.add_argument("--episode", type=int, default=0, help="Closed-loop replay index")
     p.add_argument("--partial", action="store_true")
     p.add_argument("--output", type=Path)
     options = vars(p.parse_args())

@@ -6,6 +6,10 @@ Seed `310964749239738848750547066217573266784`. Все шесть фруктов
 
 [Все результаты v7](experiments/pixel/v7) · [Видео сборки клубники](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/pixel-act/pixel/so101-pixel-v7-03.mp4?download=true) · [Веса обеих сетей](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/pixel-act/pixel/pixel-v7.pt?download=true) · [Обучающий архив](https://huggingface.co/datasets/goodfellovv/so101-puzzle-brain-act-data/resolve/pixel-act/pixel/pixel-training.zip?download=true) · [Десять записей v7](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/pixel-act/pixel/pixel-v7-trials.zip?download=true)
 
+[Скачать PDF](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/pixel-act/pixel/so101-pixel-v7.pdf?download=true) · [Сводное видео десяти эпизодов](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/pixel-act/pixel/so101-pixel-v7-all.mp4?download=true) · [Кадр и шесть команд на такте 120](experiments/pixel/v7#команда-на-такте-120)
+
+В чистом клоне повторно предсказаны все 3 475 действий эпизода 03. Исходная физическая модель воспроизвела все десять записей с совпадением состояний на каждом такте. В эпизоде 03 после двух перезапусков цель сохранилась и клубника была собрана. При частичном сдвиге без попадания в клетку мозг иногда слишком долго ждёт следующего повтора.
+
 ## Архитектура
 
 Ветка `feature/pixel-act`. Две сети обучены заново для MuJoCo. Код запускает их, хранит решение между тактами и передаёт шесть чисел из ACT в приводы. Для выбора действия доступны только изображения, одна команда, шесть углов и память сетей.

@@ -18,7 +18,7 @@ def probe(path):
     policy = load(path)
     env = PixelSim()
     try:
-        fruit = list(COMMANDS)[0]
+        fruit = next(iter(COMMANDS))
         layout(env, 627216, 0, fruit)
         cmd = COMMANDS[fruit]
         arm = env.data.qpos[:6].copy()

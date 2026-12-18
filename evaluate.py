@@ -66,7 +66,12 @@ def run_trial(sim, policy, fruit, path, ticks=ACCEPTANCE_TICKS):
             stopped = True
             break
         chunk = np.asarray(chunk, dtype=float)
-        if chunk.ndim != 2 or not len(chunk) or chunk.shape[1] != 6 or not np.isfinite(chunk).all():
+        if (
+            chunk.ndim != 2
+            or not len(chunk)
+            or chunk.shape[1] != 6
+            or not np.isfinite(chunk).all()
+        ):
             raise ValueError("Invalid motor output")
         for proposed in chunk[: ticks - len(actions)]:
             control = np.clip(proposed, lower, upper)
@@ -79,7 +84,11 @@ def run_trial(sim, policy, fruit, path, ticks=ACCEPTANCE_TICKS):
         sim.step(hold, render=False)
         poses.append(sim.data.qpos.copy())
     np.savez_compressed(
-        path, action=np.asarray(actions).reshape(-1, 6), qpos=poses, command=command, settle=SETTLE_TICKS
+        path,
+        action=np.asarray(actions).reshape(-1, 6),
+        qpos=poses,
+        command=command,
+        settle=SETTLE_TICKS,
     )
     return dict(
         command=command,
@@ -119,11 +128,35 @@ def distribution_spec(name):
             "distribution": transfer_layout.NAME,
             "layout_sha256": checksum(Path(transfer_layout.__file__)),
         }
+    if name == "pixel-v1":
+        import pixel_layout
+        import pixel_render
+        import pixel_trial
+
+        return pixel_layout.layout, {
+            "distribution": pixel_layout.NAME,
+            "layout_sha256": checksum(Path(pixel_layout.__file__)),
+            "render_sha256": checksum(Path(pixel_render.__file__)),
+            "trial_sha256": checksum(Path(pixel_trial.__file__)),
+            "wrist_hz": 30,
+            "top_hz": 6,
+            "shape": [240, 320, 3],
+            "required": 7,
+        }
     raise ValueError(f"Unknown distribution {name}")
 
 
-def evaluate(factory, checkpoint, development=False, out=Path("runs"), distribution="scatter"):
+def evaluate(
+    factory, checkpoint, development=False, out=Path("runs"), distribution="scatter"
+):
     arrange, metadata = distribution_spec(distribution)
+    trial = run_trial
+    environment = Sim
+    if distribution == "pixel-v1":
+        from pixel_render import PixelSim
+        from pixel_trial import run_trial as pixel_run
+
+        environment, trial = PixelSim, pixel_run
     module, function = factory.split(":")
     policy = getattr(importlib.import_module(module), function)(checkpoint)
     seed, fruits = schedule(development)
@@ -131,7 +164,9 @@ def evaluate(factory, checkpoint, development=False, out=Path("runs"), distribut
     folder = out / f"{mode}-{secrets.token_hex(12)}"
     folder.mkdir(parents=True, exist_ok=False)
     files = (
-        [checkpoint] if checkpoint.is_file() else sorted(f for f in checkpoint.rglob("*") if f.is_file())
+        [checkpoint]
+        if checkpoint.is_file()
+        else sorted(f for f in checkpoint.rglob("*") if f.is_file())
     )
     if not files:
         raise ValueError("Checkpoint is empty")
@@ -144,17 +179,19 @@ def evaluate(factory, checkpoint, development=False, out=Path("runs"), distribut
         ticks=ACCEPTANCE_TICKS,
         scene=checksum(SCENE_PATH),
         weights=weights,
-        light_render=False,
+        light_render=distribution == "pixel-v1",
         **metadata,
     )
     write(folder / "plan.json", plan)
     print(folder, flush=True)
-    env = Sim()
+    env = environment()
     trials = []
     try:
         for index, fruit in enumerate(fruits):
             key = arrange(env, seed, index, fruit)
-            result = run_trial(env, policy, fruit, folder / f"{index:02d}.npz")
+            result = trial(
+                env, policy, fruit, folder / f"{index:02d}.npz", ACCEPTANCE_TICKS
+            )
             if distribution == "tabletop-v1":
                 # None can also signal refusal or failure to see a candidate.
                 # Keep the original physics score, and audit STOP separately.
@@ -169,7 +206,9 @@ def evaluate(factory, checkpoint, development=False, out=Path("runs"), distribut
                     trials=trials,
                     successes=wins,
                     complete=complete,
-                    passed=not development and complete and wins >= 8,
+                    passed=not development
+                    and complete
+                    and wins >= metadata.get("required", 8),
                 ),
             )
             print(index, fruit, result["success"], wins, "/", len(trials), flush=True)
@@ -179,11 +218,19 @@ def evaluate(factory, checkpoint, development=False, out=Path("runs"), distribut
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--factory", required=True, help="Local module:function loading a policy")
+    parser.add_argument(
+        "--factory", required=True, help="Local module:function loading a policy"
+    )
     parser.add_argument("--checkpoint", type=Path, required=True)
     parser.add_argument(
-        "--development", action="store_true", help="Fixed comparison set, never counts as acceptance"
+        "--development",
+        action="store_true",
+        help="Fixed comparison set, never counts as acceptance",
     )
     parser.add_argument("--out", type=Path, default=Path("runs"))
-    parser.add_argument("--distribution", choices=["scatter", "free-v1", "tabletop-v1"], default="scatter")
+    parser.add_argument(
+        "--distribution",
+        choices=["scatter", "free-v1", "tabletop-v1", "pixel-v1"],
+        default="scatter",
+    )
     evaluate(**vars(parser.parse_args()))

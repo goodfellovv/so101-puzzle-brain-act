@@ -88,6 +88,10 @@ class Sim:
             raise ValueError("Expected six finite joint targets in radians")
         self.data.ctrl[self._actuators] = action
 
+        return self.advance(render=render)
+
+    def advance(self, *, render=False):
+        """One frame of physics, leaving all actuator targets untouched."""
         physics_step = self.model.opt.timestep
         end_time = self.data.time + FRAME_DURATION
         mujoco.mj_step(self.model, self.data, nstep=int(FRAME_DURATION / physics_step))

@@ -32,13 +32,20 @@ def test_new_distribution():
 def test_actor_api():
     pytest.importorskip("torch")
     import brain_act.pixel as p
+    import brain_act.pixel_order as priority
 
-    code = ast.parse(inspect.getsource(p))
+    code = ast.parse(inspect.getsource(p) + "\n" + inspect.getsource(priority))
     imports = {
         i.name for n in ast.walk(code) if isinstance(n, ast.Import) for i in n.names
     }
     imports.update(n.module for n in ast.walk(code) if isinstance(n, ast.ImportFrom))
-    assert imports <= {"dataclasses", "numpy", "torch", "torch.nn"}
+    assert imports <= {
+        "dataclasses",
+        "torch",
+        "torch.nn",
+        "brain_act.pixel",
+        "brain_act.pixel_order",
+    }
     assert list(inspect.signature(p.PixelACT.forward).parameters) == [
         "self",
         "wrist",
@@ -93,11 +100,12 @@ def test_reject_skipping_one_tick(tmp_path):
         env.close()
 
 
-def test_act_responds_to_rgb_even_between_observation_poses():
+@pytest.mark.parametrize("version", ["v2", "v7"])
+def test_act_responds_to_rgb_even_between_observation_poses(version):
     torch = pytest.importorskip("torch")
     from brain_act.pixel import Target, load
 
-    weights = Path("checkpoints/pixel-v2.pt")
+    weights = Path(f"checkpoints/pixel-{version}.pt")
     if not weights.exists():
         pytest.skip("Optional pixel checkpoint")
     net = load(weights).act

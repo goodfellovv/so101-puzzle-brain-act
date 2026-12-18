@@ -35,7 +35,6 @@ def collect(n=1800):
             s.reset("scatter_0")
             p, f, a = sample(340673, i)
             target = rng.integers(6, size=4)
-            np.arange(4)
             valid = np.zeros(4, dtype=bool)
             kind = np.zeros(4, dtype=int)
             if i % 6:

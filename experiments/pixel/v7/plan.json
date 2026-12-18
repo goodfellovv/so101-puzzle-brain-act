@@ -1,0 +1,35 @@
+{
+  "seed": "310964749239738848750547066217573266784",
+  "fruits": [
+    "вишня",
+    "банан",
+    "яблоко",
+    "клубника",
+    "клубника",
+    "вишня",
+    "виноград",
+    "яблоко",
+    "виноград",
+    "груша"
+  ],
+  "factory": "brain_act.pixel:load",
+  "acceptance": true,
+  "ticks": 5000,
+  "scene": "f2cdb2baeb995c406449c2ce85baf10743ff1ed92dd1fa74f3901fa605a61768",
+  "weights": {
+    "pixel-v7.pt": "490428658dc2529cef673c1744c9a308b51274d1d5ac85eba5e82cf49022b872"
+  },
+  "light_render": true,
+  "distribution": "pixel-v1",
+  "layout_sha256": "11328e67d2e70ffe02372b3817d4529d65aef11aa6820cc2fdbd463a113e4393",
+  "render_sha256": "287bd922712f708360711f7773bc0081621aefea526b8794c2d691396025dce6",
+  "trial_sha256": "d6580582e4b7ac12d492bc054ca8f88a9872cb3599a677d12de1bac5fa037d8b",
+  "wrist_hz": 30,
+  "top_hz": 6,
+  "shape": [
+    240,
+    320,
+    3
+  ],
+  "required": 7
+}

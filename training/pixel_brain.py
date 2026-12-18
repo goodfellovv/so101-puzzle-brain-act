@@ -57,20 +57,22 @@ def choices(m):
         opt.step()
 
 
-def history(m):
+def history(m, longer=False):
     opt = torch.optim.AdamW(m.outcome.parameters(), lr=0.023)
     for i in range(900):
         x = torch.rand(512, 5)
-        x[:, 0] *= 5.8
+        x[:, 0] *= 7.5 if longer else 5.8
         x[:, 1] = x[:, 1].square()
         x[:, 2] = x[:, 2].square()
         x[:, 3] = torch.randint(3, (len(x),)) / 2
         y = torch.full((len(x),), CONTINUE)
         # Training-only failed windows. A mobile arm without cube progress is a negative.
-        failed = ((x[:, 0] > 1.03) & (x[:, 1] < 0.175)) | (x[:, 0] > 5.36)
+        failed = ((x[:, 0] > 1.03) & (x[:, 1] < 0.175)) | (
+            x[:, 0] > (6.72 if longer else 5.36)
+        )
         y[failed] = RETRY
         y[failed & (x[:, 3] > 0.75)] = SKIP
-        y[(x[:, 2] > 0.82) & (x[:, 0] > 0.3)] = ADVANCE
+        y[(x[:, 2] > (0.72 if longer else 0.82)) & (x[:, 0] > 0.3)] = ADVANCE
         pred = m.outcome(x)
         opt.zero_grad()
         F.cross_entropy(pred, y).backward()
@@ -78,7 +80,7 @@ def history(m):
     for changed in [0.0, 1.0]:
         for retry in [0, 1, 2]:
             seq = torch.tensor(
-                [[age / 50, changed, 0.0, retry / 2, changed] for age in range(300)]
+                [[age / 50, changed, 0.0, retry / 2, changed] for age in range(400)]
             )
             labels = m.outcome(seq).argmax(1)
             k = int((labels != 0).nonzero()[0])

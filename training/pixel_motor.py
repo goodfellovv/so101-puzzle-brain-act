@@ -66,10 +66,10 @@ def examples(m, s):
     yield 59, q, np.tile(e.home, (len(q), 16, 1))
 
 
-def events(m):
+def events(m, turn_ticks=316):
     # Distil the transition margin at each boundary, including failed grasps.
     x, y = [], []
-    for family, duration in enumerate([80, 145, 316, 156, 52, 16]):
+    for family, duration in enumerate([80, 145, turn_ticks, 156, 52, 16]):
         for age in range(duration + 1):
             for jaw in [-0.15, 0.3, 0.49]:
                 scores = np.full(6, age - 2000.0)
@@ -97,10 +97,10 @@ def events(m):
         raise ValueError("unlearned boundaries")
 
 
-def train(m):
+def train(m, shorten=False):
     sim = Sim(render=False)
     m.bounds.copy_(torch.tensor(sim.model.actuator_ctrlrange.T))
-    events(m)
+    events(m, 288 if shorten else 316)
     fit(
         m.region,
         [
@@ -120,6 +120,10 @@ def train(m):
     keys, coeffs = [], []
     try:
         for code, x, y in examples(m, sim):
+            if shorten and 4 <= code < 22:
+                from training.domain_pauses import compact
+
+                y = compact(torch.from_numpy(y)).numpy()
             inputs = dec.features(torch.from_numpy(x)).numpy()
             # Calibrate only features identified by the particular subtask.
             indices = (
@@ -176,7 +180,8 @@ def train(m):
             "decoder deviation",
             float((dec.control(torch.tensor(phi).float()) - beta).abs().max()),
         )
-    torch.save(m.state_dict(), "checkpoints/pixel-base.pt")
+    if not shorten:
+        torch.save(m.state_dict(), "checkpoints/pixel-base.pt")
 
 
 if __name__ == "__main__":

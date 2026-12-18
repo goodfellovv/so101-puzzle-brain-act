@@ -22,3 +22,19 @@ timeout 180 python -u -m training.pixel_brain
 timeout 300 python -u pixel_trial.py checkpoints/pixel-v1.pt
 timeout 110 python -u -m training.pixel_feedback
 timeout 90 python -u -m training.pixel_stall checkpoints/pixel-v2.pt
+timeout 180 python -u -m training.pixel_order
+timeout 180 python -u -m training.pixel_v3
+timeout 90 python -u -m training.pixel_stall checkpoints/pixel-v3.pt
+for i in 0 1; do
+    timeout 300 python -u pixel_trial.py checkpoints/pixel-v3.pt "$i"
+    cp outputs/pixel/dev.npz "outputs/pixel/v3dev$i.npz"
+done
+timeout 60 python -u -m training.pixel_diagnose
+timeout 240 python -u -m training.pixel_verify
+timeout 240 python -u -m training.pixel_smooth
+timeout 90 python -u -m training.pixel_stall checkpoints/pixel-v4.pt
+for i in 1 2; do
+    timeout 300 python -u pixel_trial.py checkpoints/pixel-v4.pt "$i"
+    cp outputs/pixel/dev.npz "outputs/pixel/v4dev$i.npz"
+done
+timeout 130 python -u -m training.pixel_focus

@@ -62,7 +62,7 @@ class Attention(nn.Module):
             1, 2
         )
 
-    def forward(self, pair):
+    def candidates(self, pair):
         img = (self.fuse(pair) - 0.55) * 3
         pred = self.propose(img).flatten(2).transpose(1, 2)
         # Sparse self-attention, with learned offsets and a 4-fold angular embedding.
@@ -76,8 +76,12 @@ class Attention(nn.Module):
             identities.flatten(2).log_softmax(-1).unflatten(-1, (4, 24)).logsumexp(-1)
         )
         logits = score[:, :, None] + logp * 3
-        att = (logits.transpose(1, 2) * 1.5).softmax(-1)
-        return att @ xy, att @ p[:, :, 3:5], logits.amax(1)
+        return xy, p[:, :, 3:5], logits
+
+    def forward(self, pair):
+        xy, rot, logits = self.candidates(pair)
+        att = (logits.transpose(1, 2) * getattr(self, "temperature", 1.5)).softmax(-1)
+        return att @ xy, att @ rot, logits.amax(1)
 
 
 def mlp(d, h, out):
@@ -210,6 +214,7 @@ class PixelACT(nn.Module):
         self.grasp = Grasp()
         self.decoder = Decoder()
         self.servo = Servo()
+        self.smoothing = None
         self.region = mlp(1, 32, 3)
         self.event = nn.Linear(8, 6)
         self.register_buffer("bounds", torch.zeros(2, 6))
@@ -220,7 +225,7 @@ class PixelACT(nn.Module):
     def reset(self):
         self.token, self.age = SCAN, 0
         self.prev, self.family = 3, 0
-        self.first = self.z = None
+        self.first = self.z = self.residual = None
 
     def transition(self, rgb, q, goal):
         family = sum(self.token >= i for i in [REACH, TURN, PUT, EMPTY, REST])
@@ -271,6 +276,11 @@ class PixelACT(nn.Module):
         delta = self.servo(
             wrist[:, :, ::2, ::2], joints[None], goal.vector()[None], out[ix : ix + 1]
         )
+        if self.smoothing is not None:
+            rho = self.smoothing.weight[self.token]
+            if self.residual is not None:
+                delta = (1 - rho) * delta + rho * self.residual
+            self.residual = delta
         self.age += 1
         return torch.maximum(
             self.bounds[0], torch.minimum(self.bounds[1], out[ix : ix + 1] + delta)
@@ -313,6 +323,7 @@ CONTINUE, ADVANCE, RETRY, SKIP = range(4)
 class PixelBrain(nn.Module):
     def __init__(self):
         super().__init__()
+        self.order = None
         self.board = Board()
         self.attention = Attention()
         self.instruction = mlp(96, 48, 6)
@@ -375,7 +386,13 @@ class PixelBrain(nn.Module):
             action = "retry"
         else:
             self.retries = 0
-            decision = self.select(torch.cat([matches, self.skipped, hot(face, 6)]))
+            if self.order is not None:
+                xy = self.attention(top[:, None].expand(-1, 2, -1, -1, -1))[0]
+                decision = self.order(
+                    xy, torch.cat([matches, self.skipped])[None], hot(face, 6)[None]
+                )[0]
+            else:
+                decision = self.select(torch.cat([matches, self.skipped, hot(face, 6)]))
             obj, cell, side, yaw = [
                 int(x.argmax()) for x in decision.split([5, 4, 6, 4])
             ]
@@ -418,6 +435,13 @@ class Policy:
 def load(path):
     weights = torch.load(path, weights_only=True, map_location="cpu")
     brain, act = PixelBrain(), PixelACT()
+    if "order" in weights:
+        from brain_act.pixel_order import Order
+
+        brain.order = Order()
     brain.load_state_dict(weights["brain"])
+    if "smoothing.weight" in weights["act"]:
+        act.smoothing = nn.Embedding(60, 1)
     act.load_state_dict(weights["act"])
+    act.attention.temperature = weights.get("temperature", 1.5)
     return Policy(brain.eval(), act.eval())

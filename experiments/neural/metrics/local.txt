@@ -1,0 +1,18 @@
+200
+old, swaps, false negative, false positive 82 0 363 395
+400
+old, swaps, false negative, false positive 57 0 85 467
+600
+old, swaps, false negative, false positive 54 0 123 424
+800
+old, swaps, false negative, false positive 44 0 216 224
+1000
+old, swaps, false negative, false positive 44 0 205 205
+1200
+old, swaps, false negative, false positive 40 0 116 275
+1400
+old, swaps, false negative, false positive 36 0 112 266
+1600
+old, swaps, false negative, false positive 43 0 225 160
+1800
+old, swaps, false negative, false positive 33 0 138 167

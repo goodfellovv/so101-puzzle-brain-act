@@ -312,6 +312,26 @@ class Board(nn.Module):
         return self.compare(pairs).sigmoid().reshape(-1, 4)
 
 
+class LocalBoard(Board):
+    def __init__(self):
+        with torch.random.fork_rng(devices=[]):
+            super().__init__()
+        self.verify = nn.Sequential(
+            nn.Conv2d(9, 16, 4, 2, 1),
+            nn.SiLU(),
+            nn.Conv2d(16, 32, 4, 2, 1),
+            nn.SiLU(),
+            nn.Conv2d(32, 48, 4, 2, 1),
+            nn.SiLU(),
+            nn.Flatten(),
+            mlp(432, 64, 1),
+        )
+
+    def compare(self, pairs):
+        a, b = pairs.unbind(1)
+        return self.verify(torch.cat([a, b, (a - b) * 4], 1)).flatten()
+
+
 EVENTS = ("continue", "advance", "retry", "skip", "start", "stop")
 
 
@@ -473,7 +493,10 @@ class Controller(nn.Module):
 
 def load(path):
     net = Controller()
-    net.load_state_dict(
-        torch.load(path, weights_only=True, map_location="cpu"), assign=True
-    )
+    state = torch.load(path, weights_only=True, map_location="cpu")
+    # Checkpoint format is selected once, before the first observation.
+    boards = {2: Board, 4: LocalBoard}
+    with torch.random.fork_rng(devices=[]):
+        net.brain.board = boards[state["brain.board.verify.0.weight"].ndim]()
+    net.load_state_dict(state, assign=True)
     return net.eval()

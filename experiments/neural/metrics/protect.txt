@@ -1,0 +1,11 @@
+order errors 0 invalid 0 park agreement 0.9915771484375
+required 350 recalled 348 park 354 safe 347 direct errors 0
+top [[[0.219  0.021 ]
+  [0.2601 0.0212]
+  [0.2621 0.0845]
+  [0.239  0.0201]]] scores [[0.988 1.    0.    0.   ]] request [[-17.74 -14.27 -34.73   1.31  28.28]]
+wrist [[[0.218  0.0205]
+  [0.2605 0.0217]
+  [0.1842 0.1118]
+  [0.2632 0.0844]]]
+bad identity, temporary, wrong focus /256 [0 0 6]

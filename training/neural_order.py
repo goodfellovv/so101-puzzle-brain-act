@@ -82,11 +82,11 @@ def train(m):
 
 
 @torch.no_grad()
-def check(m):
+def check(m, teacher=targets):
     torch.manual_seed(478922)
     v = torch.rand(32768, 4)
     status = (torch.rand(32768, 8) < 0.4).float()
-    first, park = targets(v, status[:, :4].bool(), status[:, 4:].bool())
+    first, park = teacher(v, status[:, :4].bool(), status[:, 4:].bool())
     direct = m.select(torch.cat([torch.rand(len(v), 16), status], 1))
     k = m.temporary.request(torch.cat([v, status], 1)).argmax(1)
     invalid = ((status[:, :4] + status[:, 4:]) * hot(k, 5)[:, :4]).sum(1) > 0

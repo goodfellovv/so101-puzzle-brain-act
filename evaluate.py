@@ -139,6 +139,7 @@ def distribution_spec(name):
             "layout_sha256": checksum(Path(pixel_layout.__file__)),
             "render_sha256": checksum(Path(pixel_render.__file__)),
             "trial_sha256": checksum(root / "neural_trial.py"),
+            "sim_sha256": checksum(root / "sim.py"),
             "network_sha256": checksum(root / "brain_act" / "neural.py"),
             "evaluator_sha256": checksum(Path(__file__)),
             "wrist_hz": 30,

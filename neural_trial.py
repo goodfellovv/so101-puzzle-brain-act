@@ -24,7 +24,7 @@ def control_tick(sim, net, cmd, state, bounds):
     event, goal, raw, state = net(cmd, top, wrist, q, state)
     action = np.clip(raw[0].numpy().astype(np.float64), *bounds)
     if EVENTS[event.item()] != "stop":
-        sim.step(action, render=False)
+        sim.step(action, render=False, telemetry=False)
     return state, (top, wrist, q, event, goal, raw, action)
 
 
@@ -88,7 +88,6 @@ def run_trial(sim, policy, fruit, path, ticks=5000, *, verbose=False):
                     target,
                     int(state[1][0].argmax()),
                     state[0][3].numpy().round(3),
-                    [int(c["success"]) for c in final_score(sim, fruit)["cells"]],
                     flush=True,
                 )
             if tick in (0, 40, 80, 120, 225, 270, 340, 500) or event_name != "continue":
@@ -111,7 +110,7 @@ def run_trial(sim, policy, fruit, path, ticks=5000, *, verbose=False):
         for h in handles:
             h.remove()
     for _ in range(SETTLE_TICKS):
-        sim.advance()
+        sim.advance(telemetry=False)
         poses.append(sim.data.qpos.copy())
     np.savez_compressed(
         path,

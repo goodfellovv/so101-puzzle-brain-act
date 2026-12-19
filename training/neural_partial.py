@@ -93,6 +93,7 @@ def check(net):
             np.sum(rows, axis=0),
             flush=True,
         )
+        return np.sum(rows, axis=0)
     finally:
         s.close()
 

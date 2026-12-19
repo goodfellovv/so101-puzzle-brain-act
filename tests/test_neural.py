@@ -188,3 +188,40 @@ def test_grasp_history_changes_on_retry_and_is_local_to_target():
         assert not torch.equal(retry, y)
         other, _ = m(second, token, h, *extras)
         torch.testing.assert_close(other, y)
+
+
+def test_physics_only_and_replayed_call_list():
+    torch = pytest.importorskip("torch")
+    from brain_act.neural import Controller, initial, text_input
+    from neural_trial import control_tick
+    from sim import Sim
+    from task import COMMANDS
+    from verify_neural import traced_tick
+
+    torch.set_num_threads(1)
+    net = Controller().eval()
+    s = Sim(render=False)
+    reference = Sim(render=False)
+    try:
+        s.reset("scatter_0")
+        reference.reset("scatter_0")
+        s.frames = lambda keys: {key: np.zeros((240, 320, 3), np.uint8) for key in keys}
+        cmd = text_input(COMMANDS["яблоко"])
+        with torch.inference_mode():
+            # Force an active event only in this test of the simulation adapter.
+            net.brain.emit[-1].weight.zero_()
+            net.brain.emit[-1].bias.zero_()
+            net.brain.emit[-1].bias[4] = 1.0
+            (_, result), calls = traced_tick(
+                control_tick, s, net, cmd, initial(), s.model.actuator_ctrlrange.T
+            )
+        assert "sim.Sim.step" in calls and "sim.Sim.advance" in calls
+        assert "brain_act.neural.ActionDecoder.forward" in calls
+        assert "sim.Sim._is_success" not in calls
+        assert "numpy.clip" in calls
+        reference.step(result[-1], render=False)
+        np.testing.assert_array_equal(s.data.qpos, reference.data.qpos)
+        np.testing.assert_array_equal(s.data.qvel, reference.data.qvel)
+    finally:
+        reference.close()
+        s.close()

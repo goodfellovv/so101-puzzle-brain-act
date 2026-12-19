@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -25,6 +26,48 @@ def require(condition, detail):
 
 def digest(frame):
     return hashlib.sha256(frame.tobytes()).hexdigest()
+
+
+def traced_tick(tick, sim, net, *args):
+    """Observe a replay. Record project calls, neural layers and actuator I/O."""
+    names = {id(m): k for k, m in net.named_modules()}
+    calls = []
+
+    def profile(frame, event, fn):
+        module = frame.f_globals.get("__name__", "")
+        if (
+            event == "c_call"
+            and module in {"sim", "neural_trial"}
+            and fn.__name__ in {"mj_step", "mj_forward", "from_numpy", "tensor"}
+        ):
+            calls.append(fn.__name__)
+        if event != "call":
+            return
+        code = frame.f_code
+        key = code.co_name
+        if module in {"sim", "neural_trial", "brain_act.neural"} and not key.startswith(
+            "<"
+        ):
+            calls.append(f"{module}.{code.co_qualname}")
+        elif module.startswith("torch.nn.") and key == "forward":
+            layer = names.get(id(frame.f_locals.get("self")))
+            if layer:
+                calls.append(f"{layer} ({code.co_qualname})")
+        elif module.startswith("mujoco.") and key in {"update_scene", "render"}:
+            calls.append(code.co_qualname)
+        elif module.startswith("numpy.") and key == "clip":
+            calls.append("numpy.clip")
+
+    old = sys.getprofile()
+    sys.setprofile(profile)
+    try:
+        record = tick(sim, net, *args)
+    finally:
+        sys.setprofile(old)
+    require("sim.Sim._is_success" not in calls, "on-tick score computation")
+    require(calls.count("brain_act.neural.NeuralACT.forward") == 1, "ACT calls")
+    require(calls.count("brain_act.neural.Brain.forward") == 1, "Brain calls")
+    return record, calls
 
 
 def repredict(folder, plan, weights, ticks, episode=0):
@@ -55,7 +98,12 @@ def repredict(folder, plan, weights, ticks, episode=0):
             count = min(ticks, len(events))
             for i in range(count):
                 old = state
-                state, record = control_tick(sim, net, command, state, bounds)
+                if i == 270:
+                    (state, record), calls = traced_tick(
+                        control_tick, sim, net, command, state, bounds
+                    )
+                else:
+                    state, record = control_tick(sim, net, command, state, bounds)
                 top, wrist, q, event, goal, u, action = record
                 require(int(event) == events[i], f"event {i}")
                 require(
@@ -89,6 +137,7 @@ def repredict(folder, plan, weights, ticks, episode=0):
                             "sent": action.tolist(),
                             "swap_wrist_with_tick_0": other.tolist(),
                             "max_difference_rad": float(np.abs(other - raw[i]).max()),
+                            **({"calls": calls} if i == 270 else {}),
                         }
                     )
         return {"episode": episode, "predictions": count, "examples": samples}

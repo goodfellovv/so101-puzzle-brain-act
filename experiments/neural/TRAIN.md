@@ -139,3 +139,15 @@ python -m training.neural_distill
 python -m training.neural_candidate
 cp checkpoints/neural/candidate46.pt checkpoints/neural/policy.pt
 ```
+
+## Защита уже собранного ряда
+
+Для N47 обучается только голова выбора временной цели. На синтетических примерах без готовых клеток сохранены мягкие ответы N41. Если клетка уже подтверждена, метка при обучении указывает на прямую постановку. На исполнении каждый такт выполняется одна и та же сеть. Ложное распознавание части стыка остаётся возможным, совместная проверка не доказывает безошибочность распознавания.
+
+```bash
+python -m training.neural_protect
+cp checkpoints/neural/protected.pt checkpoints/neural/policy.pt
+python -m pytest -q tests/test_neural.py tests/test_starter.py
+python neural_trial.py checkpoints/neural/policy.pt 6 7
+python audit_neural.py checkpoints/neural/policy.pt outputs/neural/dev6.npz outputs/neural/audit.json --export outputs/neural/net.pt
+```

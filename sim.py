@@ -77,20 +77,21 @@ class Sim:
         mujoco.mj_forward(self.model, self.data)
         self._goal = target
 
-    def step(self, action, *, render=True):
+    def step(self, action, *, render=True, telemetry=True):
         """Apply six joint targets in radians and return (frames, qpos, (poses, success)).
 
         Frames are RGB arrays keyed by camera name. Poses are keyed by cube
         name and contain a world position (x, y, z) and quaternion (w, x, y, z).
+        With telemetry disabled, integrate only and return None.
         """
         action = np.asarray(action, dtype=float)
         if action.shape != (len(JOINTS),) or not np.isfinite(action).all():
             raise ValueError("Expected six finite joint targets in radians")
         self.data.ctrl[self._actuators] = action
 
-        return self.advance(render=render)
+        return self.advance(render=render, telemetry=telemetry)
 
-    def advance(self, *, render=False):
+    def advance(self, *, render=False, telemetry=True):
         """One frame of physics, leaving all actuator targets untouched."""
         physics_step = self.model.opt.timestep
         end_time = self.data.time + FRAME_DURATION
@@ -105,6 +106,9 @@ class Sim:
                 self.model.opt.timestep = physics_step
         # Refresh poses and both cameras at the integrated joint positions.
         mujoco.mj_forward(self.model, self.data)
+
+        if not telemetry:
+            return None
 
         frames = self.frames() if render and self._renderer is not None else {}
 

@@ -1,4 +1,4 @@
-"""Synchronize the ten recorded top views from a pixel-v1 evaluation."""
+"""Synchronize the ten recorded top views from a pixel-v1 or neural-v1 evaluation."""
 
 import argparse
 import json
@@ -15,8 +15,14 @@ from pixel_render import PixelSim
 def render(folder, output, speed):
     plan = json.loads((folder / "plan.json").read_text())
     report = json.loads((folder / "results.json").read_text())
-    if not report["complete"] or plan["distribution"] != "pixel-v1" or speed < 1:
-        raise ValueError("Expected complete pixel-v1 run and a positive speed")
+    if (
+        not report["complete"]
+        or plan["distribution"] not in ("pixel-v1", "neural-v1")
+        or speed < 1
+    ):
+        raise ValueError(
+            "Expected complete pixel-v1 or neural-v1 run and a positive speed"
+        )
     poses = []
     for i in range(10):
         with np.load(folder / f"{i:02}.npz") as record:
@@ -97,7 +103,11 @@ def render(folder, output, speed):
                     if i in frozen:
                         cells = sum(c["success"] for c in row["cells"])
                         status = f"{cells}/4    ·    " + (
-                            "Собрано" if row["success"] else "Лимит тактов"
+                            "Собрано"
+                            if row["success"]
+                            else "STOP без сборки"
+                            if row["stopped"]
+                            else "Лимит тактов"
                         )
                         color = "#07675d" if row["success"] else "#933f33"
                     d.rectangle((left, top + 270, left + 319, top + 296), fill=color)

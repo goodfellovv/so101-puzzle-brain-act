@@ -17,7 +17,10 @@ from training.train_brain import TRANSFORMS, token
 
 
 def assemble():
+    from training.neural_strategy import preference
+
     net = NeuralACT()
+    preference(net.strategy)
     for module, file in [
         (net.attention, "tokens"),
         (net.contact, "contact"),
@@ -55,6 +58,7 @@ def run(count=10, limit=514, offset=0):
                 torch.zeros(1, 288),
                 torch.zeros(1, 6),
                 torch.zeros(1, 3, 240, 320),
+                torch.zeros(1, 6),
             )
             c = i % 4
             goal = target(c, i % 6)

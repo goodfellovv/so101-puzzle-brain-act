@@ -125,10 +125,11 @@ class Readout(nn.Module):
         h = (values.unsqueeze(2) @ self.keys(indices).unflatten(-1, (69, 9))).squeeze(2)
         z = ((request[:, None] @ attention) @ h).squeeze(1)
         mode = hard(z[:, :3])
+        codes = self.bank[1](self.bank[0](z[:, 7:9]))
         latent = torch.cat(
-            [(mode * z[:, 3:6]).sum(-1, True), z[:, 6:7], self.bank(z[:, 7:9])], -1
+            [(mode * z[:, 3:6]).sum(-1, True), z[:, 6:7], self.bank[2](codes)], -1
         )
-        return mode, latent
+        return mode, latent, codes
 
 
 class ActionDecoder(nn.Module):
@@ -203,6 +204,24 @@ class RecurrentQuery(nn.Module):
         )
 
 
+class Strategy(nn.Module):
+    """Slow recurrent preferences survive a reset of the movement context."""
+
+    def __init__(self):
+        super().__init__()
+        self.preference = mlp(11, 48, 2)
+        self.route = mlp(6, 32, 3)
+        self.variants = nn.Linear(160, 2)
+
+    def forward(self, obj, token, history, mode, latent, codes):
+        active = token.sum(-1, True)
+        style = hard(self.preference(torch.cat([obj, history, active], -1)))
+        routing = hard(self.route(torch.cat([mode, style, latent[:, 2:]], -1)))
+        values = torch.cat([latent[:, 2:], self.variants(codes)], -1)
+        feature = (routing * values).sum(-1, True)
+        return torch.cat([latent[:, :2], feature], -1), torch.cat([obj, style], -1)
+
+
 class NeuralACT(nn.Module):
     def __init__(self):
         super().__init__()
@@ -212,13 +231,16 @@ class NeuralACT(nn.Module):
         self.wrist = Wrist()
         self.core = RecurrentQuery()
         self.decoder = ActionDecoder()
+        with torch.random.fork_rng(devices=[]):
+            self.strategy = Strategy()
 
     def forward(self, wrist, q, goal, hidden):
-        token, time, z, first = hidden
+        token, time, z, first, history = hidden
         obj, face, _, cell = goal.split([4, 6, 4, 4], -1)
         rgb = wrist[:, :, ::2, ::2]
         pair = torch.stack([first, wrist], 1)
-        plan, reach = self.readout(*self.attention(pair), obj)
+        plan, latent, codes = self.readout(*self.attention(pair), obj)
+        reach, history = self.strategy(obj, token, history, plan, latent, codes)
         evidence = self.wrist(rgb)
         code, offset = self.contact(rgb, face, cell, hard(self.core.previous(token)))
         action, clock, context, block, slot, record = self.core(
@@ -226,7 +248,13 @@ class NeuralACT(nn.Module):
         )
         memory = (record[:, :, None, None, None] * pair).sum(1)
         chunk = self.decoder(action, block, context, evidence, q)
-        return (slot[:, None] @ chunk).squeeze(1), (action, clock, context, memory)
+        return (slot[:, None] @ chunk).squeeze(1), (
+            action,
+            clock,
+            context,
+            memory,
+            history,
+        )
 
 
 class Board(nn.Module):
@@ -364,6 +392,7 @@ def initial():
         torch.zeros(1, 288),
         torch.zeros(1, 6),
         torch.zeros(1, 3, 240, 320),
+        torch.zeros(1, 6),
     )
     return brain, motor
 
@@ -385,7 +414,7 @@ class Controller(nn.Module):
         rgb = top.permute(2, 0, 1)[None].float() / 255
         hand = wrist.permute(2, 0, 1)[None].float() / 255
         event, goal, context, gate = self.brain(instruction, rgb, context)
-        memory = tuple(t * gate.reshape(1, 1) for t in motor)
+        memory = tuple(t * gate.reshape(1, 1) for t in motor[:4]) + motor[4:]
         u, motor = self.act(hand, q, goal, memory)
         return event, goal, u, (context, motor)
 

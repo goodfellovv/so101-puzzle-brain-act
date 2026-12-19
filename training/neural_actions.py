@@ -47,8 +47,8 @@ def appearance(m):
         print("appearance", m.appearance.weight, m.appearance.bias)
 
 
-def pairs(m, s):
-    for code, x, y in samples(s):
+def pairs(m, s, source=samples):
+    for code, x, y in source(s):
         z = m.encode(torch.tensor(x).float()).detach().double().numpy()
         # The linear solve trains one layer jointly for visual conditions and poses.
         axes_ = (
@@ -94,14 +94,14 @@ def pairs(m, s):
         yield code, w.reshape(90, blocks, -1).transpose(1, 2, 0), x, Y
 
 
-def train(m):
+def train(m, source=samples, name="actions.pt"):
     appearance(m)
     sim = Sim(render=False)
     keys = []
     weights = []
     tests = []
     try:
-        for code, beta, x, y in pairs(m, sim):
+        for code, beta, x, y in pairs(m, sim, source):
             keys.extend([(code, i) for i in range(len(beta))])
             weights.extend(beta)
             tests.append((code, x, y))
@@ -176,7 +176,7 @@ def train(m):
             "visual difference",
             np.median(changes),
         )
-        torch.save(m.state_dict(), C + "actions.pt")
+        torch.save(m.state_dict(), C + name)
 
 
 if __name__ == "__main__":

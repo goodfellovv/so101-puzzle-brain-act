@@ -14,7 +14,7 @@ from training.neural_refine import updates
 
 
 @torch.no_grad()
-def collect(m):
+def collect(m, count=640, seed=660192):
     s = PixelSim()
     rng = np.random.default_rng(952580)
     rgb = []
@@ -23,13 +23,13 @@ def collect(m):
         s.reset("scatter_0")
         cells = np.stack([cell_xy(s, j) for j in range(4)])
         dev = np.load("outputs/neural/dev-n13/dev1.npz")["qpos"][949]
-        for i in range(640 + 96 + 1):
+        for i in range(count + 96 + 1):
             s.reset("scatter_0")
-            if i == 736:
+            if i == count + 96:
                 s.data.qpos[:] = dev
             else:
-                p, f, a = sample(525478, i - 640) if i >= 640 else sample(660192, i)
-                if i < 640 and i % 3 == 0:
+                p, f, a = sample(525478, i - count) if i >= count else sample(seed, i)
+                if i < count and i % 3 == 0:
                     c = i % 4
                     if (
                         min(

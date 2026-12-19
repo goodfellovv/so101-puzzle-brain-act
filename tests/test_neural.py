@@ -162,3 +162,28 @@ def test_counter_survives_continue():
             x = torch.cat([torch.eye(5)[event : event + 1], r], dim=1)
             r = hard(brain.attempt(x))
             assert r.argmax().item() == after
+
+
+def test_grasp_history_changes_on_retry_and_is_local_to_target():
+    torch = pytest.importorskip("torch")
+    from brain_act.neural import load
+
+    path = Path("checkpoints/neural/policy.pt")
+    if not path.exists():
+        pytest.skip("Download the neural weights first")
+    with torch.inference_mode():
+        m = load(path).act.strategy
+        mode = torch.eye(3)[1:2]
+        latent = torch.tensor([[0.1, 0.3, 0.25625]])
+        codes = torch.eye(160)[100:101]
+        token = torch.zeros(1, 60)
+        first = torch.eye(4)[:1]
+        second = torch.eye(4)[1:2]
+        y, h = m(first, token, torch.zeros(1, 6), mode, latent, codes)
+        torch.testing.assert_close(y, latent)
+        retained, h = m(first, torch.eye(60)[1:2], h, mode, latent, codes)
+        torch.testing.assert_close(retained, y)
+        retry, h = m(first, token, h, mode, latent, codes)
+        assert not torch.equal(retry, y)
+        other, _ = m(second, token, h, mode, latent, codes)
+        torch.testing.assert_close(other, y)

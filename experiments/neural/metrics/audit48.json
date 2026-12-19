@@ -1,0 +1,169 @@
+{
+  "operators": [
+    "aten::Int",
+    "aten::_convolution",
+    "aten::_native_multi_head_attention",
+    "aten::abs",
+    "aten::add",
+    "aten::argmax",
+    "aten::avg_pool2d",
+    "aten::bilinear",
+    "aten::cat",
+    "aten::contiguous",
+    "aten::div",
+    "aten::embedding",
+    "aten::expand",
+    "aten::flatten",
+    "aten::gather",
+    "aten::gelu",
+    "aten::grid_sampler",
+    "aten::im2col",
+    "aten::layer_norm",
+    "aten::linear",
+    "aten::log_softmax",
+    "aten::logsumexp",
+    "aten::matmul",
+    "aten::mean",
+    "aten::mul",
+    "aten::new_zeros",
+    "aten::one_hot",
+    "aten::ones_like",
+    "aten::pad",
+    "aten::permute",
+    "aten::relu",
+    "aten::repeat",
+    "aten::reshape",
+    "aten::reshape_as",
+    "aten::scaled_dot_product_attention",
+    "aten::scatter",
+    "aten::select",
+    "aten::sigmoid",
+    "aten::silu",
+    "aten::size",
+    "aten::slice",
+    "aten::softmax",
+    "aten::split_with_sizes",
+    "aten::squeeze",
+    "aten::stack",
+    "aten::sub",
+    "aten::sum",
+    "aten::tanh",
+    "aten::to",
+    "aten::topk",
+    "aten::transpose",
+    "aten::unflatten",
+    "aten::unfold",
+    "aten::unsqueeze",
+    "aten::view",
+    "prim::Constant",
+    "prim::ListConstruct",
+    "prim::ListUnpack",
+    "prim::NumToTensor",
+    "prim::TupleConstruct",
+    "prim::TupleUnpack"
+  ],
+  "static_scene": [
+    [
+      0,
+      "start",
+      1
+    ],
+    [
+      195,
+      "retry",
+      1
+    ],
+    [
+      399,
+      "retry",
+      1
+    ],
+    [
+      612,
+      "skip",
+      0
+    ]
+  ],
+  "intervention": [
+    {
+      "tick": 40,
+      "baseline": [
+        1.295243501663208,
+        -0.6016188859939575,
+        -0.5406686067581177,
+        1.5087335109710693,
+        -0.7119326591491699,
+        0.3199999928474426
+      ],
+      "other": [
+        1.295243501663208,
+        -0.6016188859939575,
+        -0.5406686067581177,
+        1.5087335109710693,
+        -0.7119326591491699,
+        0.3199999928474426
+      ],
+      "max_arm_rad": 0.0
+    },
+    {
+      "tick": 80,
+      "baseline": [
+        0.20051778852939606,
+        -0.9722269177436829,
+        -0.25728273391723633,
+        1.629037857055664,
+        -0.6941477656364441,
+        0.49000152945518494
+      ],
+      "other": [
+        0.19972488284111023,
+        -0.9698354601860046,
+        -0.26024267077445984,
+        1.628953218460083,
+        -0.6980695128440857,
+        0.49000000953674316
+      ],
+      "max_arm_rad": 0.0039217472076416016
+    },
+    {
+      "tick": 100,
+      "baseline": [
+        0.3244013488292694,
+        -0.45334795117378235,
+        0.31046050786972046,
+        1.4598664045333862,
+        0.23993511497974396,
+        0.49000152945518494
+      ],
+      "other": [
+        0.1338195651769638,
+        0.12119727581739426,
+        -0.4017295837402344,
+        1.4407072067260742,
+        -0.7039353847503662,
+        0.49000000953674316
+      ],
+      "max_arm_rad": 0.943870484828949
+    },
+    {
+      "tick": 120,
+      "baseline": [
+        0.3586750030517578,
+        -0.2703530192375183,
+        0.576542317867279,
+        1.264611840248108,
+        0.4983587861061096,
+        0.49000152945518494
+      ],
+      "other": [
+        0.11558618396520615,
+        0.5948522090911865,
+        -0.5749107599258423,
+        1.440484642982483,
+        -0.7055582404136658,
+        0.49000000953674316
+      ],
+      "max_arm_rad": 1.2039170265197754
+    }
+  ]
+}

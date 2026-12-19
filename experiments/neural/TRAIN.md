@@ -151,3 +151,16 @@ python -m pytest -q tests/test_neural.py tests/test_starter.py
 python neural_trial.py checkpoints/neural/policy.pt 6 7
 python audit_neural.py checkpoints/neural/policy.pt outputs/neural/dev6.npz outputs/neural/audit.json --export outputs/neural/net.pt
 ```
+
+## Проверка преждевременного сброса
+
+В N49 переучен `Brain.respond` по синтетическим сочетаниям решений, степени подтверждения цели, признака возврата, истории повторов и времени. Положение кубика в симуляторе не запрашивается этой сетью. Прежняя отладочная запись нужна для проверки ложного сброса на кадрах, которые были ошибочно истолкованы как застой. Для проверки всей системы после этого требуется новая сборка с начала.
+
+```bash
+url=https://huggingface.co/datasets/goodfellovv/so101-puzzle-brain-act-data/resolve/neural-control/neural
+curl -fL "$url/dev-n48.zip" -o downloads/dev-n48.zip
+echo 'a0bf39c8f7a542c38b848673cba34998d24e1ffa24bc24613935ec1e3904f20b  downloads/dev-n48.zip' | sha256sum --check
+python -m zipfile -e downloads/dev-n48.zip .
+python -m training.neural_patience
+cp checkpoints/neural/patient.pt checkpoints/neural/policy.pt
+```

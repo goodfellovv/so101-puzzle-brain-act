@@ -1,0 +1,4 @@
+400 9862 9862 0.9983874559402466
+active goal 2
+retained through 2825
+[(0, 'start', 1), (249, 'retry', 1), (490, 'retry', 1), (745, 'skip', 0)]

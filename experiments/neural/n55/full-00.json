@@ -1,0 +1,78 @@
+{
+  "episode": 0,
+  "predictions": 4562,
+  "commands": 4561,
+  "stopped": true,
+  "success": true,
+  "seed": "317096694277647063246852845529070635839",
+  "weights": {
+    "policy.pt": "d253ac4ecc8ca62a47a36eedc33207b7362e4f8dd1e22bcb9bc9885b1f1774b8"
+  },
+  "decisions": [
+    [
+      0,
+      "start",
+      [
+        2,
+        5,
+        0,
+        5
+      ]
+    ],
+    [
+      387,
+      "advance",
+      [
+        3,
+        5,
+        0,
+        4
+      ]
+    ],
+    [
+      766,
+      "advance",
+      [
+        0,
+        5,
+        0,
+        0
+      ]
+    ],
+    [
+      1427,
+      "advance",
+      [
+        1,
+        5,
+        0,
+        1
+      ]
+    ],
+    [
+      2375,
+      "advance",
+      [
+        2,
+        5,
+        0,
+        2
+      ]
+    ],
+    [
+      3323,
+      "advance",
+      [
+        3,
+        5,
+        0,
+        3
+      ]
+    ],
+    [
+      4561,
+      "stop",
+      null
+    ]
+  ]
+}

@@ -72,7 +72,7 @@ def run_trial(sim, policy, fruit, path, ticks=5000, *, verbose=False):
             ):
                 raise ValueError("Invalid RGB -> brain -> ACT -> action path")
             event_name = EVENTS[event.item()]
-            target = [int(k.argmax()) for k in goal.split([4, 6, 4, 4], -1)]
+            target = [int(k.argmax()) for k in goal.split([4, 6, 4, 8], -1)]
             if event_name in ("continue", "retry") and (
                 not goals or goals[-1] != target
             ):

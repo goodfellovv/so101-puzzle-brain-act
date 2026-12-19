@@ -112,9 +112,10 @@ def test_from_frames_through_brain_and_act():
                 event, g, u, state = m(text, top, wrist, q, initial())
                 assert EVENTS[event.item()] == "start"
                 c, face, yaw, cell = [
-                    int(v.argmax()) for v in g.split([4, 6, 4, 4], -1)
+                    int(v.argmax()) for v in g.split([4, 6, 4, 8], -1)
                 ]
-                assert tuple(GOALS[name][cell]) == (c, face, yaw)
+                assert tuple(GOALS[name][c]) == (c, face, yaw)
+                assert cell == c or 4 <= cell < 8
                 assert u.shape == (1, 6) and u.isfinite().all()
                 event, ng, _, _ = m(text, top, wrist, q, state)
                 assert EVENTS[event.item()] == "continue"
@@ -176,12 +177,12 @@ def test_grasp_history_changes_on_retry_and_is_local_to_target():
         mode = torch.eye(3)[1:2]
         latent = torch.tensor([[0.1, 0.3, 0.25625]])
         codes = torch.eye(160)[100:101]
-        token = torch.zeros(1, 60)
+        token = torch.zeros(1, 64)
         first = torch.eye(4)[:1]
         second = torch.eye(4)[1:2]
         extras = (mode, latent, codes, torch.eye(24)[:1], first)
         y, h = m(first, token, torch.zeros(1, 6), *extras)
-        retained, h = m(first, torch.eye(60)[1:2], h, *extras)
+        retained, h = m(first, torch.eye(64)[1:2], h, *extras)
         torch.testing.assert_close(retained, y)
         retry, h = m(first, token, h, *extras)
         assert not torch.equal(retry, y)

@@ -47,7 +47,7 @@ def appearance(m):
         print("appearance", m.appearance.weight, m.appearance.bias)
 
 
-def pairs(m, s, source=samples):
+def pairs(m, s, source=samples, guarded=False):
     for code, x, y in source(s):
         z = m.encode(torch.tensor(x).float()).detach().double().numpy()
         # The linear solve trains one layer jointly for visual conditions and poses.
@@ -71,18 +71,30 @@ def pairs(m, s, source=samples):
         # Counterfactual demonstrations if the hand has closed without an object.
         # These targets are *only* used during training, along with regular examples.
         w[45:] = w[:45]
-        if 1 <= code < 58:
+        if guarded or 1 <= code < 58 or code >= 60:
             end = 145 if code <= 3 else 288 if code < 22 else 94
+            if guarded:
+                end = Y.shape[1]
             w[45:, :end] = 0.0
             # Fit the absolute commands of the stop-and-open demonstration.
             rng = np.random.default_rng(4307)
             measured = rng.uniform(*s.model.actuator_ctrlrange.T, (300, 6))
             recovery = measured.copy()
             recovery[:, 5] = 0.5
+            if guarded and code in (0, 58, 59):
+                recovery[:, 5] = 0.85
             fit = np.linalg.lstsq(np.c_[np.ones(300), measured], recovery, rcond=None)[
                 0
             ]
             w[[45, *range(84, 90)], :end] = fit[:, None, :]
+            if guarded and code >= 22 and code not in (58, 59):
+                # Empty, closed fingers while withdrawing: pause and open wider.
+                wide = measured.copy()
+                wide[:, 5] = 0.85
+                fit = np.linalg.lstsq(np.c_[np.ones(300), measured], wide, rcond=None)[
+                    0
+                ]
+                w[[45, *range(84, 90)], 94:end] = fit[:, None, :]
         if code in (0, 1, 2, 3, 4, 11, 22, 57, 58, 59):
             print(
                 "action",
@@ -94,14 +106,14 @@ def pairs(m, s, source=samples):
         yield code, w.reshape(90, blocks, -1).transpose(1, 2, 0), x, Y
 
 
-def train(m, source=samples, name="actions.pt"):
+def train(m, source=samples, name="actions.pt", guarded=False):
     appearance(m)
     sim = Sim(render=False)
     keys = []
     weights = []
     tests = []
     try:
-        for code, beta, x, y in pairs(m, sim, source):
+        for code, beta, x, y in pairs(m, sim, source, guarded):
             keys.extend([(code, i) for i in range(len(beta))])
             weights.extend(beta)
             tests.append((code, x, y))
@@ -109,7 +121,7 @@ def train(m, source=samples, name="actions.pt"):
         sim.close()
     print("queries", len(keys), flush=True)
     mode, pos = torch.tensor(keys).T
-    mode = F.one_hot(mode, 60).float()
+    mode = F.one_hot(mode, 64).float()
     pos = F.one_hot(pos, 18).float()
     beta = torch.tensor(np.array(weights)).float()
     print("maximum coefficient", float(beta.abs().max()), flush=True)

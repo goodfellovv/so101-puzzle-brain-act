@@ -1,0 +1,12 @@
+fit [5, 8] 100 steps 20
+fit [2] 242 steps 220
+invalid 3
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/root/so101-puzzle-brain-act/training/neural_space.py", line 134, in <module>
+    train(net.brain.temporary)
+  File "/root/so101-puzzle-brain-act/training/neural_space.py", line 70, in train
+    assert not invalid.any()
+           ^^^^^^^^^^^^^^^^^
+AssertionError

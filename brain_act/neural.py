@@ -140,7 +140,7 @@ class ActionDecoder(nn.Module):
 
     def __init__(self):
         super().__init__()
-        self.intent = nn.Linear(60, 64, bias=False)
+        self.intent = nn.Linear(64, 64, bias=False)
         self.position = nn.Linear(18, 64, bias=False)
         self.memory = nn.Parameter(torch.randn(1, 2, 64))
         self.attend = nn.TransformerDecoderLayer(
@@ -176,12 +176,12 @@ class RecurrentQuery(nn.Module):
 
     def __init__(self):
         super().__init__()
-        self.previous = nn.Linear(60, 4)
-        self.group = nn.Linear(60, 7)
+        self.previous = nn.Linear(64, 4)
+        self.group = nn.Linear(64, 7)
         self.boundary = mlp(7 + 288 + 1, 80, 7)
         self.query = nn.Linear(7 + 288, 288 + 18 + 16)
-        self.cell = mlp(60 + 7 + 3 + 6 + 4, 192, 60)
-        self.write = nn.Linear(7 + 6, 5)
+        self.cell = mlp(64 + 7 + 3 + 6 + 8, 192, 64)
+        self.write = mlp(7 + 6 + 8, 48, 5)
         self.frame = nn.Linear(7, 2)
         self.finger = nn.Linear(6, 6)
 
@@ -192,7 +192,7 @@ class RecurrentQuery(nn.Module):
             [288, 18, 16], -1
         )
         next_token = hard(self.cell(torch.cat([token, signal, visual, code, cell], -1)))
-        gate = hard(self.write(torch.cat([signal, code], -1)))
+        gate = hard(self.write(torch.cat([signal, code, cell], -1)))
         values = torch.stack(
             [z, q, F.pad(reach, (0, 3)), self.finger(q), F.pad(shift, (0, 5))], 1
         )
@@ -250,7 +250,7 @@ class NeuralACT(nn.Module):
 
     def forward(self, wrist, q, goal, hidden):
         token, time, z, first, history = hidden
-        obj, face, _, cell = goal.split([4, 6, 4, 4], -1)
+        obj, face, _, cell = goal.split([4, 6, 4, 8], -1)
         rgb = wrist[:, :, ::2, ::2]
         pair = torch.stack([first, wrist], 1)
         att, indices, features, identity = self.attention(pair)
@@ -258,10 +258,10 @@ class NeuralACT(nn.Module):
         forecast = self.strategy.predict(obj, att, identity, latent)
         intent = hard(self.contact.intent(torch.cat([face, forecast], -1)))
         reach, history = self.strategy(
-            obj, token, history, plan, latent, codes, intent, cell
+            obj, token, history, plan, latent, codes, intent, obj
         )
         evidence = self.wrist(rgb)
-        code, offset = self.contact(rgb, face, cell, hard(self.core.previous(token)))
+        code, offset = self.contact(rgb, face, obj, hard(self.core.previous(token)))
         action, clock, context, block, slot, record = self.core(
             token, time, z, q, cell, plan, code, offset, reach
         )
@@ -312,6 +312,33 @@ class Board(nn.Module):
 EVENTS = ("continue", "advance", "retry", "skip", "start", "stop")
 
 
+class Temporary(nn.Module):
+    """Learned intermediate-cell decisions and top-view confirmation."""
+
+    def __init__(self):
+        super().__init__()
+        self.visual = nn.Embedding(1156, 9)
+        self.request = mlp(12, 96, 5)
+        self.vacancy = mlp(4, 48, 1)
+        self.assign = mlp(14, 64, 13)
+        self.confirm = mlp(3, 32, 2)
+
+    def reached(self, visual, previous, idle):
+        region = (previous[:, None, :4] @ visual[:, :, 5:]).squeeze(1)
+        location = previous[:, 18:]
+        present = (region * location).sum(-1, True)
+        x = torch.cat([present, location.sum(-1, True), idle], -1)
+        return hard(self.confirm(x))[:, 1:]
+
+    def forward(self, visual, matches, skipped, choice):
+        request = hard(self.request(torch.cat([visual[:, :, 0], matches, skipped], -1)))
+        clear = hard(self.vacancy(visual[:, :, 1:5].transpose(1, 2)).squeeze(-1))
+        obj, cell = self.assign(torch.cat([choice, request, clear], -1)).split(
+            [5, 8], -1
+        )
+        return hard(obj), hard(cell)
+
+
 class Brain(nn.Module):
     """Attend to the goal in the top image. All recurrent writes are neural gates."""
 
@@ -334,6 +361,7 @@ class Brain(nn.Module):
             self.idle = mlp(3 * 24 * 32, 48, 2)
             self.idle_history = nn.Linear(2, 1)
             self.respond = mlp(11, 48, 5)
+            self.temporary = Temporary()
 
     def forward(self, command, top, history):
         previous, skipped, retries, trace, ref, focus, rest = history
@@ -346,13 +374,15 @@ class Brain(nn.Module):
         patches = F.avg_pool2d((ref - x).abs(), 2)[:, :, 1:-1, 1:-1]
         delta = F.unfold(patches, 12, stride=2) @ focus[:, :, None]
         change = self.board.motion(delta.squeeze(-1) * 3).softmax(-1)[:, 1:]
-        hit = (matches * previous[:, 14:]).sum(-1, True)
+        idle = self.idle(F.avg_pool2d(top, 10).flatten(1)).softmax(-1)[:, :1]
+        visual = att @ self.temporary.visual(ix)
+        hit = (matches * previous[:, 14:18]).sum(-1, True)
+        hit = hit + self.temporary.reached(visual, previous, idle)
         summary = self.trace(torch.cat([trace, change, hit], 1))
         obj = previous[:, :4]
         decision = hard(
             self.outcome(torch.cat([summary, retries, change, obj.sum(-1, True)], 1))
         )
-        idle = self.idle(F.avg_pool2d(top, 10).flatten(1)).softmax(-1)[:, :1]
         rest = self.idle_history(torch.cat([rest, idle], 1))
         decision = hard(
             self.respond(
@@ -371,9 +401,9 @@ class Brain(nn.Module):
         )
         skipped = hard(omit)[:, :, 1]
         scores = self.select(torch.cat([occupied.flatten(1), matches, skipped], 1))
-        choice = hard(scores)
+        choice, cell = self.temporary(visual, matches, skipped, hard(scores))
         fields = self.goal(torch.cat([choice, face], 1)).split([4, 6, 4], -1)
-        cell, side, yaw = [hard(f) for f in fields]
+        _, side, yaw = [hard(f) for f in fields]
         candidate = torch.cat([choice[:, :4], side, yaw, cell], 1)
         lock, save = self.retain(decision).split([2, 2], -1)
         target = (hard(lock)[:, None] @ torch.stack([candidate, previous], 1)).squeeze(
@@ -398,7 +428,7 @@ class Brain(nn.Module):
 
 def initial():
     brain = (
-        torch.zeros(1, 18),
+        torch.zeros(1, 22),
         torch.zeros(1, 4),
         torch.zeros(1, 3),
         torch.zeros(1, 3),
@@ -407,7 +437,7 @@ def initial():
         torch.zeros(1, 1),
     )
     motor = (
-        torch.zeros(1, 60),
+        torch.zeros(1, 64),
         torch.zeros(1, 288),
         torch.zeros(1, 6),
         torch.zeros(1, 3, 240, 320),

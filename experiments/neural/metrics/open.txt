@@ -1,0 +1,19 @@
+appearance Parameter containing:
+tensor([[-49.0944,  28.1388,  36.4381,  11.6468],
+        [ 46.3619, -28.0163, -38.2364,  -9.7282]], requires_grad=True) Parameter containing:
+tensor([  6.7096, -11.5436], requires_grad=True)
+action 0 p99 max [0.e+00 1.e-07]
+action 1 p99 max [6.350e-05 2.186e-04]
+additional 2 600
+action 2 p99 max [0.0006433 0.0045094]
+additional 3 587
+action 3 p99 max [0.0026881 0.0363002]
+action 4 p99 max [4.680e-05 1.008e-04]
+action 11 p99 max [4.680e-05 1.008e-04]
+action 22 p99 max [1.e-07 1.e-07]
+action 57 p99 max [0. 0.]
+action 58 p99 max [0.e+00 1.e-07]
+action 59 p99 max [0. 0.]
+queries 764
+maximum coefficient 14.424908638000488
+fused error [4.55826521e-05 3.55303288e-04 6.23884966e-04 5.75066053e-03] visual difference 1.546872854232788

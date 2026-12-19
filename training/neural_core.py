@@ -35,9 +35,9 @@ def fit(net, x, y, parts, steps=600, lr=0.03):
 
 
 def history(m):
-    tokens = torch.cat([torch.eye(60), torch.zeros(1, 60)])
-    groups = torch.tensor([0] + [1] * 3 + [2] * 18 + [3] * 36 + [4, 5, 6])
-    previous = torch.tensor([3] * 4 + [i % 3 for i in range(18)] + [3] * 39)
+    tokens = torch.cat([torch.eye(64), torch.zeros(1, 64)])
+    groups = torch.tensor([0] + [1] * 3 + [2] * 18 + [3] * 36 + [4, 5, 3, 3, 3, 3, 6])
+    previous = torch.tensor([3] * 4 + [i % 3 for i in range(18)] + [3] * 43)
     fit(m.previous, tokens, previous[:, None], [4], lr=0.15)
     fit(m.group, tokens, groups[:, None], [7], lr=0.15)
     lengths = [80, 145, 288, 156, 52, 16, 0]
@@ -74,10 +74,18 @@ def history(m):
     e, t, *out = torch.tensor(rows).T
     x = torch.cat([hot(e, 7), hot(t, 289)[:, 1:]], 1)
     fit(m.query, x, torch.stack(out, 1), [288, 18, 16], lr=0.18)
-    e, k = torch.cartesian_prod(torch.arange(7), torch.arange(6)).T
+    e, k, cell = torch.cartesian_prod(
+        torch.arange(7), torch.arange(6), torch.arange(8)
+    ).T
     write = torch.tensor([0, 1, 0, 2, 3, 1, 1])[e]
-    write[(e == 4) & (k >= 3)] = 4
-    fit(m.write, torch.cat([hot(e, 7), hot(k, 6)], 1), write[:, None], [5], lr=0.14)
+    write[(e == 4) & (k >= 3) & (cell < 4)] = 4
+    fit(
+        m.write,
+        torch.cat([hot(e, 7), hot(k, 6), hot(cell, 8)], 1),
+        write[:, None],
+        [5],
+        lr=0.025,
+    )
     fit(m.frame, hot(e, 7), (e == 2).long()[:, None], [2], lr=0.14)
     q = torch.randn(128, 6)
     m.finger.weight.data.copy_(
@@ -88,9 +96,9 @@ def history(m):
 
 def transitions(m):
     rows = []
-    for old in range(61):
+    for old in range(65):
         events = [0]
-        if old == 60:
+        if old == 64:
             events = [1]
         elif old == 0:
             events.extend([2, 3])
@@ -98,7 +106,7 @@ def transitions(m):
             events.extend([4, 5])
         else:
             events.append(6)
-        for e, v, g, c in itertools.product(events, range(3), range(6), range(4)):
+        for e, v, g, c in itertools.product(events, range(3), range(6), range(8)):
             label = old
             if e == 1:
                 label = 0
@@ -106,7 +114,9 @@ def transitions(m):
                 label = 1 + v
             if e == 4:
                 f = 3 - old if old <= 3 else 3 + (old - 4) % 3
-                if g < 3:
+                if c >= 4:
+                    label = 60 + c - 4
+                elif g < 3:
                     label = 4 + 3 * f + g
                 elif old > 3:
                     label = 22 + c * 9 + ((old - 4) % 3) * 3 + g - 3
@@ -118,8 +128,8 @@ def transitions(m):
                 label = 59
             rows.append([old, e, v, g, c, label])
     k, e, v, g, c, y = torch.tensor(rows).T
-    x = torch.cat([hot(k, 61)[:, :60], hot(e, 7), hot(v, 3), hot(g, 6), hot(c, 4)], 1)
-    fit(m.cell, x, y[:, None], [60], lr=0.02)
+    x = torch.cat([hot(k, 65)[:, :64], hot(e, 7), hot(v, 3), hot(g, 6), hot(c, 8)], 1)
+    fit(m.cell, x, y[:, None], [64], lr=0.02)
 
 
 if __name__ == "__main__":

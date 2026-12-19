@@ -68,7 +68,7 @@ def repredict(folder, plan, weights, ticks, episode=0):
                     break
                 np.testing.assert_array_equal(action, actions[i])
                 np.testing.assert_array_equal(
-                    targets[i], [int(s.argmax()) for s in goal.split([4, 6, 4, 4], -1)]
+                    targets[i], [int(s.argmax()) for s in goal.split([4, 6, 4, 8], -1)]
                 )
                 if i == 0:
                     first = wrist

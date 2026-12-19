@@ -1,0 +1,4 @@
+fit [5, 8] 100 steps 20
+fit [2] 242 steps 220
+invalid 0
+required 237 recalled 225 park 261 safe 254

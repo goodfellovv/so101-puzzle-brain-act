@@ -39,7 +39,7 @@ def image(a):
 
 def target(c, f):
     return torch.cat(
-        [F.one_hot(torch.tensor([n]), k) for n, k in [(c, 4), (f, 6), (0, 4), (c, 4)]],
+        [F.one_hot(torch.tensor([n]), k) for n, k in [(c, 4), (f, 6), (0, 4), (c, 8)]],
         -1,
     ).float()
 
@@ -54,7 +54,7 @@ def run(count=10, limit=514, offset=0):
         for i in range(offset, offset + count):
             layout(env, 916531, i, next(iter(COMMANDS)))
             hidden = (
-                torch.zeros(1, 60),
+                torch.zeros(1, 64),
                 torch.zeros(1, 288),
                 torch.zeros(1, 6),
                 torch.zeros(1, 3, 240, 320),

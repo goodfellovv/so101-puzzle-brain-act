@@ -1,0 +1,60 @@
+...F.........                                                            [100%]
+=================================== FAILURES ===================================
+____________________ test_from_frames_through_brain_and_act ____________________
+
+    def test_from_frames_through_brain_and_act():
+        torch = pytest.importorskip("torch")
+        from brain_act.neural import EVENTS, initial, load, text_input
+        from pixel_layout import layout
+        from pixel_render import PixelSim
+        from task import COMMANDS, GOALS
+    
+        path = Path("checkpoints/neural/policy.pt")
+        if not path.exists():
+            pytest.skip("Download the neural weights first")
+        torch.set_num_threads(1)
+        m = load(path)
+        s = PixelSim()
+        try:
+            layout(s, 916531, 0, "яблоко")
+            f = s.frames()
+            q = torch.tensor(s.data.qpos[:6], dtype=torch.float32)[None]
+            top, wrist = [torch.from_numpy(f[c]) for c in ("top", "wrist")]
+            with torch.inference_mode():
+                for name, cmd in COMMANDS.items():
+                    text = text_input(cmd)
+                    event, g, u, state = m(text, top, wrist, q, initial())
+                    assert EVENTS[event.item()] == "start"
+                    c, face, yaw, cell = [
+                        int(v.argmax()) for v in g.split([4, 6, 4, 8], -1)
+                    ]
+                    assert tuple(GOALS[name][c]) == (c, face, yaw)
+                    assert cell == c or 4 <= cell < 8
+                    assert u.shape == (1, 6) and u.isfinite().all()
+                    event, ng, _, _ = m(text, top, wrist, q, state)
+                    assert EVENTS[event.item()] == "continue"
+                    torch.testing.assert_close(ng, g)
+                text = text_input(COMMANDS["яблоко"])
+                seen = []
+                state = initial()
+                for i in range(341):
+                    f = s.frames()
+                    top, hand = [torch.from_numpy(f[c]) for c in ("top", "wrist")]
+                    q = torch.tensor(s.data.qpos[:6], dtype=torch.float32)[None]
+                    _, _, u, new = m(text, top, hand, q, state)
+                    if i in (120, 270, 340):
+                        alt = m(text, top, wrist, q, state)[2]
+                        seen.append(float((u - alt).abs().max()))
+                    state = new
+                    s.step(
+                        np.clip(u[0].numpy(), *s.model.actuator_ctrlrange.T), render=False
+                    )
+>               assert seen[0] > 0.005 and min(seen[1:]) > 0.1
+E               assert (0.013423681259155273 > 0.005 and 0.00015306472778320312 > 0.1)
+E                +  where 0.00015306472778320312 = min([0.6745223999023438, 0.00015306472778320312])
+
+tests/test_neural.py:138: AssertionError
+----------------------------- Captured stderr call -----------------------------
+=========================== short test summary info ============================
+FAILED tests/test_neural.py::test_from_frames_through_brain_and_act - assert ...
+1 failed, 12 passed in 58.56s

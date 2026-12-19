@@ -1,0 +1,13 @@
+scene 0 1 клубника 3 4
+tick 382 advance delta 0.03 others 0.0 pass True
+scene 1 2 яблоко 0 6
+tick 384 advance delta 0.27 others 0.0 pass True
+scene 2 3 вишня 0 5
+tick 386 advance delta 2.18 others 0.0 pass True
+scene 3 7 банан 2 4
+tick 381 advance delta 0.11 others 0.0 pass True
+scene 4 10 груша 2 4
+tick 382 advance delta 0.06 others 0.0 pass True
+scene 5 11 виноград 3 6
+tick 383 advance delta 1.03 others 0.0 pass True
+passed 6 of 6

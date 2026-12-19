@@ -39,6 +39,11 @@ def preference(m):
         w = targets.reshape(160, 40, 2).mean(1)
         m.variants.weight.data.copy_(w.T)
         m.variants.bias.data.zero_()
+        # At this stage the first choice is independent of remaining work.
+        # N30 retrains both forecast and effort on duration labels.
+        v = torch.randn(4096, 30)
+        option = torch.randint(2, (len(v),))
+        fit(m.effort, torch.cat([v, hot(option, 2)], 1), option[:, None], [2])
 
 
 def augmented(s):

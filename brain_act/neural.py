@@ -70,7 +70,7 @@ class SceneTokens(nn.Module):
         )
         return (p.unflatten(0, (-1, 2)) * self.mix.softmax(1)).sum(1)
 
-    def sparse(self, x):
+    def candidates(self, x):
         pred = self.propose(x).flatten(2).transpose(1, 2)
         score, ix = pred[:, :, 0].topk(48, dim=-1)
         features = pred.gather(1, ix.unsqueeze(2).expand(-1, -1, 5))
@@ -85,10 +85,13 @@ class SceneTokens(nn.Module):
         identities = self.identify(crop.flatten(2))
         evidence = identities.log_softmax(-1).unflatten(-1, (4, 24)).logsumexp(-1)
         att = ((score[:, :, None] + evidence * 3).transpose(1, 2) * 8).softmax(-1)
-        return att, ix, features
+        return att, ix, features, identities
+
+    def sparse(self, x):
+        return self.candidates(x)[:3]
 
     def forward(self, pair):
-        return self.sparse((self.fuse(pair) - 0.55) * 3)
+        return self.candidates((self.fuse(pair) - 0.55) * 3)
 
 
 class Wrist(nn.Module):
@@ -213,10 +216,21 @@ class Strategy(nn.Module):
         self.route = mlp(6, 32, 3)
         self.variants = nn.Linear(160, 2)
 
-    def forward(self, obj, token, history, mode, latent, codes):
+        self.forecast = mlp(26, 128, 24)
+        self.direction = nn.Linear(1, 2)
+        self.effort = mlp(32, 96, 2)
+
+    def predict(self, obj, attention, identities, latent):
+        appearance = identities.softmax(-1).unflatten(-1, (4, 24)).sum(2)
+        token = (obj[:, None] @ attention @ appearance).squeeze(1)
+        return hard(self.forecast(torch.cat([hard(token), latent[:, 1:]], -1)))
+
+    def forward(self, obj, token, history, mode, latent, codes, intent, cell):
         active = token.sum(-1, True)
         style = hard(self.preference(torch.cat([obj, history, active], -1)))
-        routing = hard(self.route(torch.cat([mode, style, latent[:, 2:]], -1)))
+        direction = hard(self.direction(latent[:, 2:]))
+        choice = hard(self.effort(torch.cat([intent, cell, direction, style], -1)))
+        routing = hard(self.route(torch.cat([mode, choice, latent[:, 2:]], -1)))
         values = torch.cat([latent[:, 2:], self.variants(codes)], -1)
         feature = (routing * values).sum(-1, True)
         return torch.cat([latent[:, :2], feature], -1), torch.cat([obj, style], -1)
@@ -239,8 +253,13 @@ class NeuralACT(nn.Module):
         obj, face, _, cell = goal.split([4, 6, 4, 4], -1)
         rgb = wrist[:, :, ::2, ::2]
         pair = torch.stack([first, wrist], 1)
-        plan, latent, codes = self.readout(*self.attention(pair), obj)
-        reach, history = self.strategy(obj, token, history, plan, latent, codes)
+        att, indices, features, identity = self.attention(pair)
+        plan, latent, codes = self.readout(att, indices, features, obj)
+        forecast = self.strategy.predict(obj, att, identity, latent)
+        intent = hard(self.contact.intent(torch.cat([face, forecast], -1)))
+        reach, history = self.strategy(
+            obj, token, history, plan, latent, codes, intent, cell
+        )
         evidence = self.wrist(rgb)
         code, offset = self.contact(rgb, face, cell, hard(self.core.previous(token)))
         action, clock, context, block, slot, record = self.core(

@@ -18,15 +18,17 @@ if EVENTS[event.item()] != "stop":
 |---|---|---|
 | 1 | `observe`, `Sim.frames`, `Renderer.update_scene`, `Renderer.render`, `torch.from_numpy`, `torch.tensor` | Два новых RGB uint8 240×320 и шесть измеренных углов в радианах |
 | 2 | `Controller.forward` | Приведение RGB к тензорам 1×3×240×320 в диапазоне от 0 до 1 |
-| 3 | `Brain.forward`, `instruction`, `Board.forward`, `Board.cells`, `Board.compare`, `SceneTokens.fuse`, `SceneTokens.sparse` | Код команды, оценки четырёх клеток и внимание по изображению сверху |
-| 4 | `motion`, `trace`, `outcome`, `idle`, `idle_history`, `respond`, `omit`, `select`, `goal`, `retain`, `attempt`, `emit`, `hard` | Решение, цель и новое состояние. Выход `retain` управляет переносом памяти ACT. На RETRY сохраняется цель и сбрасывается память движения |
-| 5 | `NeuralACT.forward`, `SceneTokens.forward`, `fuse`, `sparse`, `Readout.forward` | Текущая и запомненная картинки кисти дают зрительные признаки запрошенного кубика |
+| 3 | `Brain.forward`, `instruction`, `Board.forward`, `Board.cells`, `Board.compare`, `SceneTokens.fuse`, `SceneTokens.sparse`, `SceneTokens.candidates` | Код команды, оценки четырёх клеток и внимание по изображению сверху |
+| 4 | `motion`, `trace`, `outcome`, `idle`, `idle_history`, `respond`, `omit`, `select`, `goal`, `retain`, `attempt`, `emit`, `hard` | Решение, цель и новое состояние. Выход `retain` управляет переносом памяти ACT. На RETRY сохраняется цель и сбрасывается память движения. Отдельная память о варианте захвата остаётся в ACT |
+| 5 | `NeuralACT.forward`, `SceneTokens.forward`, `fuse`, `candidates`, `Readout.forward`, `Strategy.predict`, `Contact.intent`, `Strategy.forward` | Текущая и запомненная картинки кисти дают зрительные признаки запрошенного кубика. Нейронные слои `forecast`, `preference`, `direction`, `effort`, `route` и `variants` выбирают представление для дальнейшего движения |
 | 6 | `Wrist.forward`, `Wrist.encode`, `Contact.forward`, `Contact.vision`, `RecurrentQuery.forward` | Из текущего RGB, суставов, цели и памяти сеть предсказывает состояние захвата, скрытый код, признаки для декодера и временной запрос |
 | 7 | `ActionDecoder.forward`, `appearance`, `encode`, `decode`, `TransformerDecoderLayer.forward`, `expand`, `Bilinear.forward` | Текущий зрительный признак входит в проекцию, выдающую 16×6 абсолютных углов. Нейронный запрос выбирает одну строку внутри ACT. На следующем такте сеть заново выдаёт весь блок |
 | 8 | `np.clip`, `Sim.step`, `Sim.advance`, `mj_step`, `mj_forward` | Только ограничение по актуаторам, присваивание `data.ctrl` и интегрирование физики |
 | 9 | Обработчики `audit`, сверки в `run_trial`, `hashlib.sha256`, в конце `np.savez_compressed` и `final_score` | Сверка входов и необработанного выхода, фактической записи, сохранение журнала и независимая оценка |
 
 Внутри обеих сетей `hard` переводит классы через argmax и one-hot. Операции внимания, свёртки, линейные слои, softmax, объединение признаков и выбор памяти входят в [граф PyTorch](../../brain_act/neural.py). В списке [операторов экспортированного графа](metrics/audit22.json) можно проверить, что нет Python-вызова планировщика, ветвления по номеру движения и тригонометрии. Выходы симулятора о положении предметов и успехе, возвращаемые `Sim.advance`, управляющий цикл игнорирует. Отладочная печать и итоговая оценка не изменяют состояние сетей.
+
+До N25 подмодуля `Strategy` не было. В N14 также не было голов `idle`, `idle_history`, `respond`. Для точного воспроизведения каждой старой серии используйте соответствующий коммит и веса из README.
 
 ## Проверка влияния изображения
 

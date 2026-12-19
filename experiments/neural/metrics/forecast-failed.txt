@@ -1,0 +1,17 @@
+training from variety.pt
+forecast 200 499
+forecast 400 500
+forecast 600 507
+forecast 800 504
+forecast 1000 504
+forecast 1200 509
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/root/so101-puzzle-brain-act/training/neural_forecast.py", line 134, in <module>
+    train(net.act.strategy)
+  File "/root/so101-puzzle-brain-act/training/neural_forecast.py", line 69, in train
+    fit(m.effort, x, target[:, None], [2], steps=1800, lr=0.018)
+  File "/root/so101-puzzle-brain-act/training/neural_core.py", line 34, in fit
+    raise RuntimeError(f"unlearned classes {parts} {errors} / {len(x)}")
+RuntimeError: unlearned classes [2] 8 / 2688

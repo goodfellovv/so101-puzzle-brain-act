@@ -1,0 +1,26 @@
+case 0 layout 0 option 0 held True roll 0.424
+case 1 layout 6 option 0 held True roll 0.675
+case 2 layout 10 option 0 held True roll -0.22
+case 3 layout 11 option 0 held True roll -0.076
+case 4 layout 13 option 0 held True roll -0.399
+case 5 layout 16 option 0 held True roll 0.528
+case 6 layout 18 option 0 held True roll 0.155
+case 7 layout 37 option 0 held True roll 0.858
+case 8 layout 41 option 0 held True roll -0.398
+case 9 layout 46 option 0 held True roll 0.524
+case 10 layout 49 option 0 held True roll -0.184
+case 11 layout 55 option 0 held True roll 0.735
+case 12 layout 56 option 0 held True roll -0.697
+case 13 layout 61 option 0 held True roll 0.309
+case 14 layout 62 option 0 held True roll -0.031
+case 15 layout 69 option 0 held False roll -0.14
+case 15 layout 69 option 1 held True roll 1.498
+case 16 layout 71 option 0 held True roll -0.773
+case 17 layout 79 option 0 held True roll -0.23
+case 18 layout 84 option 0 held True roll -0.561
+case 19 layout 86 option 0 held True roll 0.304
+case 20 layout 89 option 0 held True roll -0.759
+case 21 layout 93 option 0 held True roll 0.788
+case 22 layout 102 option 0 held True roll -0.267
+case 23 layout 116 option 0 held True roll -0.753
+first 23 extra 1 of 24

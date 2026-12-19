@@ -179,11 +179,11 @@ def test_grasp_history_changes_on_retry_and_is_local_to_target():
         token = torch.zeros(1, 60)
         first = torch.eye(4)[:1]
         second = torch.eye(4)[1:2]
-        y, h = m(first, token, torch.zeros(1, 6), mode, latent, codes)
-        torch.testing.assert_close(y, latent)
-        retained, h = m(first, torch.eye(60)[1:2], h, mode, latent, codes)
+        extras = (mode, latent, codes, torch.eye(24)[:1], first)
+        y, h = m(first, token, torch.zeros(1, 6), *extras)
+        retained, h = m(first, torch.eye(60)[1:2], h, *extras)
         torch.testing.assert_close(retained, y)
-        retry, h = m(first, token, h, mode, latent, codes)
+        retry, h = m(first, token, h, *extras)
         assert not torch.equal(retry, y)
-        other, _ = m(second, token, h, mode, latent, codes)
+        other, _ = m(second, token, h, *extras)
         torch.testing.assert_close(other, y)

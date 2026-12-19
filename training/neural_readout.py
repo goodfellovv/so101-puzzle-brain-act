@@ -80,7 +80,7 @@ def check(m):
         enc = vision(batch)
         cols = []
         for goal in torch.eye(4):
-            k, f, _ = m(*enc, goal.expand(len(batch), -1))
+            k, f, _ = m(*enc[:3], goal.expand(len(batch), -1))
             cols.append(torch.cat([k.argmax(1, keepdim=True), f], 1).numpy())
         z.extend(np.stack(cols, 1))
     z = np.array(z)

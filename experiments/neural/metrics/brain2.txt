@@ -1,0 +1,15 @@
+fit [6] 6 steps 180
+fit [2] 20 steps 20
+fit [3] 15 steps 20
+fit [2, 2] 5 steps 30
+fit [6] 10 steps 20
+trial 0 change 0 success 0 tick 256 class 2
+trial 0 change 1 success 0 tick 1703 class 2
+trial 0 change 1 success 1 tick 67 class 1
+trial 1 change 0 success 0 tick 241 class 2
+trial 1 change 1 success 0 tick 1709 class 2
+trial 1 change 1 success 1 tick 69 class 1
+trial 2 change 0 success 0 tick 266 class 3
+trial 2 change 1 success 0 tick 1700 class 3
+trial 2 change 1 success 1 tick 69 class 1
+all 30 goals correct

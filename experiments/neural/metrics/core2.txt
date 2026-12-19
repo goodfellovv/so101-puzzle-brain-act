@@ -1,0 +1,7 @@
+fit [4] 61 steps 20
+fit [7] 61 steps 100
+fit [7] 9646 steps 190
+fit [288, 18, 16] 1445 steps 40
+fit [5] 42 steps 10
+fit [2] 42 steps 10
+fit [60] 10188 steps 80

@@ -1,0 +1,10 @@
+valid by group 299 [(2, 132), (13, 329), (25, 79), (0, 68), (5, 79), (1, 53), (2, 60)]
+valid by group 599 [(0, 132), (15, 329), (21, 79), (0, 68), (3, 79), (1, 53), (1, 60)]
+valid by group 899 [(0, 132), (14, 329), (16, 79), (0, 68), (3, 79), (2, 53), (1, 60)]
+movement correct 125 128
+zero signal 0.004107012879103422
+N07 misses by class [0, 14, 16, 0, 3, 2, 1] partial error 30 positive below .8 35
+N07 misses by class [0, 20, 16, 0, 2, 1, 0] partial error 26 positive below .8 46
+N07 misses by class [0, 21, 10, 0, 2, 1, 0] partial error 21 positive below .8 45
+N07 misses by class [0, 19, 13, 0, 2, 1, 0] partial error 21 positive below .8 39
+N07 misses by class [0, 20, 9, 0, 2, 1, 0] partial error 21 positive below .8 55

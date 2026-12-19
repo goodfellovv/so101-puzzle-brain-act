@@ -1,0 +1,150 @@
+audit 0 0 0 q5 -0.0 image [[0.998 0.001 0.001]] change 0.0
+code 0 0 0 hidden [[ 1.3963 -1.047   1.0477  0.4365  0.     -0.    ]]
+audit 0 40 0 q5 0.32 image [[0. 1. 0.]] change 0.0
+audit 0 80 3 q5 0.32 image [[0. 1. 0.]] change 0.003763
+code 0 80 3 hidden [[ 0.06    0.2642 -0.7881  0.      0.      0.    ]]
+audit 0 120 3 q5 0.49 image [[0.    0.002 0.998]] change 0.0
+audit 0 225 5 q5 0.298 image [[0. 1. 0.]] change 0.000202
+code 0 225 5 hidden [[-0.6027  0.      0.      0.      0.      0.    ]]
+hold 225 True [ -0.55   1.83 -10.38] 20 20
+audit 0 270 5 q5 0.297 image [[0. 1. 0.]] change 0.0
+audit 0 340 5 q5 0.293 image [[0. 1. 0.]] change 0.0
+audit 0 500 5 q5 0.3 image [[0. 1. 0.]] change 0.0
+code 0 513 27 hidden [[-0.9306  0.      0.      0.      0.      0.    ]]
+hold 513 True [ -0.97  -1.04 -10.85] 3 3
+totals 1 1 1 0 seconds 28.1
+audit 1 0 0 q5 -0.0 image [[0.998 0.001 0.001]] change 0.0
+code 1 0 0 hidden [[ 1.3963 -1.047   1.0477  0.4365  0.     -0.    ]]
+audit 1 40 0 q5 0.32 image [[0. 1. 0.]] change 0.0
+audit 1 80 3 q5 0.32 image [[0. 1. 0.]] change 0.004627
+code 1 80 3 hidden [[-0.4258  0.0627 -0.3563  0.      0.      0.    ]]
+audit 1 120 3 q5 0.49 image [[0.    0.001 0.999]] change 0.0
+audit 1 225 5 q5 0.298 image [[0. 1. 0.]] change 0.000166
+code 1 225 5 hidden [[-0.2489  0.      0.      0.      0.      0.    ]]
+hold 225 True [ -0.56   0.82 -11.03] 18 18
+audit 1 270 5 q5 0.297 image [[0. 1. 0.]] change 0.0
+audit 1 340 5 q5 0.292 image [[0. 1. 0.]] change 0.0
+audit 1 500 5 q5 0.301 image [[0. 1. 0.]] change 0.0
+code 1 513 34 hidden [[-0.3892  0.      0.      0.      0.      0.    ]]
+hold 513 True [ -0.93  -0.47 -10.38] 5 5
+totals 2 2 2 0 seconds 56.7
+audit 2 0 0 q5 -0.0 image [[0.998 0.001 0.001]] change 0.0
+code 2 0 0 hidden [[ 1.3963 -1.047   1.0477  0.4365  0.     -0.    ]]
+audit 2 40 0 q5 0.32 image [[0. 1. 0.]] change 0.0
+audit 2 80 2 q5 0.32 image [[0. 1. 0.]] change 5.3e-05
+code 2 80 2 hidden [[-0.5642 -0.23    0.3325  0.      0.      0.    ]]
+audit 2 120 2 q5 0.49 image [[0.    0.003 0.997]] change 0.0
+audit 2 225 9 q5 0.297 image [[0. 1. 0.]] change 7.1e-05
+code 2 225 9 hidden [[0.3308 0.     0.     0.     0.     0.    ]]
+hold 225 True [ -0.34   0.19 -11.39] 10 10
+audit 2 270 9 q5 0.296 image [[0. 1. 0.]] change 0.0
+audit 2 340 9 q5 0.291 image [[0. 1. 0.]] change 0.0
+audit 2 500 9 q5 0.299 image [[0. 1. 0.]] change 0.0
+code 2 513 20 hidden [[1.6846 0.     0.     0.     0.     0.    ]]
+hold 513 True [-0.44 -1.33 -9.28] 7 7
+totals 3 3 3 0 seconds 85.1
+audit 3 0 0 q5 -0.0 image [[0.998 0.001 0.001]] change 0.0
+code 3 0 0 hidden [[ 1.3963 -1.047   1.0477  0.4365  0.     -0.    ]]
+audit 3 40 0 q5 0.32 image [[0. 1. 0.]] change 0.0
+audit 3 80 3 q5 0.32 image [[0. 1. 0.]] change 0.00543
+code 3 80 3 hidden [[ 0.5789 -0.2151 -0.4383  0.      0.      0.    ]]
+audit 3 120 3 q5 0.49 image [[0.    0.001 0.999]] change 0.0
+audit 3 225 4 q5 0.299 image [[0. 1. 0.]] change 0.0
+code 3 225 4 hidden [[-0.314  0.     0.     0.     0.     0.   ]]
+hold 225 True [ -0.59  -2.9  -10.21] 23 23
+audit 3 270 4 q5 0.298 image [[0. 1. 0.]] change 0.0
+audit 3 340 4 q5 0.293 image [[0. 1. 0.]] change 0.0
+audit 3 500 4 q5 0.299 image [[0. 1. 0.]] change 0.0
+code 3 513 15 hidden [[-1.5485  0.      0.      0.      0.      0.    ]]
+hold 513 True [-0.38  0.99 -9.64] 15 15
+totals 4 4 4 0 seconds 113.7
+audit 4 0 0 q5 -0.0 image [[0.998 0.001 0.001]] change 0.0
+code 4 0 0 hidden [[ 1.3963 -1.047   1.0477  0.4365  0.     -0.    ]]
+audit 4 40 0 q5 0.32 image [[0. 1. 0.]] change 0.0
+audit 4 80 3 q5 0.32 image [[0. 1. 0.]] change 0.002956
+code 4 80 3 hidden [[-0.0513  0.3159 -0.2312  0.      0.      0.    ]]
+audit 4 120 3 q5 0.49 image [[0.    0.006 0.994]] change 0.0
+audit 4 225 5 q5 0.298 image [[0. 1. 0.]] change 0.000168
+code 4 225 5 hidden [[-0.1444  0.      0.      0.      0.      0.    ]]
+hold 225 True [ -0.55   1.13 -11.  ] 12 12
+audit 4 270 5 q5 0.297 image [[0. 1. 0.]] change 0.0
+audit 4 340 5 q5 0.292 image [[0. 1. 0.]] change 0.0
+audit 4 500 5 q5 0.301 image [[0. 1. 0.]] change 0.0
+code 4 513 18 hidden [[0.0682 0.     0.     0.     0.     0.    ]]
+hold 513 True [ -0.93  -0.6  -10.5 ] 0 0
+totals 5 5 5 0 seconds 142.0
+audit 5 0 0 q5 -0.0 image [[0.998 0.001 0.001]] change 0.0
+code 5 0 0 hidden [[ 1.3963 -1.047   1.0477  0.4365  0.     -0.    ]]
+audit 5 40 0 q5 0.32 image [[0. 1. 0.]] change 0.0
+audit 5 80 3 q5 0.32 image [[0. 1. 0.]] change 0.00525
+code 5 80 3 hidden [[ 0.158  -0.1907 -0.1248  0.      0.      0.    ]]
+audit 5 120 3 q5 0.49 image [[0.    0.001 0.999]] change 0.0
+audit 5 225 4 q5 0.299 image [[0. 1. 0.]] change 0.0
+code 5 225 4 hidden [[-0.056  0.     0.     0.     0.     0.   ]]
+hold 225 True [ -0.57  -0.44 -10.46] 9 9
+audit 5 270 4 q5 0.298 image [[0. 1. 0.]] change 0.0
+audit 5 340 4 q5 0.293 image [[0. 1. 0.]] change 0.0
+audit 5 500 4 q5 0.299 image [[0. 1. 0.]] change 0.0
+code 5 513 13 hidden [[-1.5485  0.      0.      0.      0.      0.    ]]
+hold 513 True [-0.42 -0.56 -9.25] 17 17
+totals 6 6 6 0 seconds 170.5
+audit 6 0 0 q5 -0.0 image [[0.998 0.001 0.001]] change 0.0
+code 6 0 0 hidden [[ 1.3963 -1.047   1.0477  0.4365  0.     -0.    ]]
+audit 6 40 0 q5 0.32 image [[0. 1. 0.]] change 0.0
+audit 6 80 2 q5 0.32 image [[0. 1. 0.]] change 0.006915
+code 6 80 2 hidden [[-0.7096 -0.5466  0.2301  0.      0.      0.    ]]
+audit 6 120 2 q5 0.49 image [[0.    0.001 0.999]] change 0.0
+audit 6 225 9 q5 0.297 image [[0. 1. 0.]] change 0.00015
+code 6 225 9 hidden [[0.2441 0.     0.     0.     0.     0.    ]]
+hold 225 True [ -0.33  -0.09 -11.07] 19 19
+audit 6 270 9 q5 0.297 image [[0. 1. 0.]] change 0.0
+audit 6 340 9 q5 0.291 image [[0. 1. 0.]] change 0.0
+audit 6 500 9 q5 0.299 image [[0. 1. 0.]] change 0.0
+code 6 513 20 hidden [[1.6846 0.     0.     0.     0.     0.    ]]
+hold 513 True [-0.41 -0.99 -9.4 ] 9 9
+totals 7 7 7 0 seconds 202.6
+audit 7 0 0 q5 -0.0 image [[0.998 0.001 0.001]] change 0.0
+code 7 0 0 hidden [[ 1.3963 -1.047   1.0477  0.4365  0.     -0.    ]]
+audit 7 40 0 q5 0.32 image [[0. 1. 0.]] change 0.0
+audit 7 80 3 q5 0.32 image [[0. 1. 0.]] change 0.006995
+code 7 80 3 hidden [[-0.5719  0.1831  0.1235  0.      0.      0.    ]]
+audit 7 120 3 q5 0.49 image [[0.    0.003 0.997]] change 0.0
+audit 7 225 5 q5 0.298 image [[0. 1. 0.]] change 0.000173
+code 7 225 5 hidden [[0.1499 0.     0.     0.     0.     0.    ]]
+hold 225 True [ -0.59   0.79 -10.91] 12 12
+audit 7 270 5 q5 0.297 image [[0. 1. 0.]] change 0.0
+audit 7 340 5 q5 0.292 image [[0. 1. 0.]] change 0.0
+audit 7 500 5 q5 0.3 image [[0. 1. 0.]] change 0.0
+code 7 513 16 hidden [[0.0682 0.     0.     0.     0.     0.    ]]
+hold 513 True [ -0.96  -0.52 -10.72] 0 0
+totals 8 8 8 0 seconds 233.1
+audit 8 0 0 q5 -0.0 image [[0.998 0.001 0.001]] change 0.0
+code 8 0 0 hidden [[ 1.3963 -1.047   1.0477  0.4365  0.     -0.    ]]
+audit 8 40 0 q5 0.32 image [[0. 1. 0.]] change 0.0
+audit 8 80 2 q5 0.32 image [[0. 1. 0.]] change 0.004772
+code 8 80 2 hidden [[-0.3879 -0.3923 -0.1523  0.      0.      0.    ]]
+audit 8 120 2 q5 0.49 image [[0.    0.001 0.999]] change 0.0
+audit 8 225 8 q5 0.297 image [[0. 1. 0.]] change 0.0
+code 8 225 8 hidden [[-0.0837  0.      0.      0.      0.      0.    ]]
+hold 225 True [ -0.38  -0.65 -11.86] 16 16
+audit 8 270 8 q5 0.296 image [[0. 1. 0.]] change 0.0
+audit 8 340 8 q5 0.291 image [[0. 1. 0.]] change 0.0
+audit 8 500 8 q5 0.3 image [[0. 1. 0.]] change 0.0
+code 8 513 18 hidden [[0.0681 0.     0.     0.     0.     0.    ]]
+hold 513 True [ -0.93  -0.1  -10.58] 1 1
+totals 9 9 9 0 seconds 261.7
+audit 9 0 0 q5 -0.0 image [[0.998 0.001 0.001]] change 0.0
+code 9 0 0 hidden [[ 1.3963 -1.047   1.0477  0.4365  0.     -0.    ]]
+audit 9 40 0 q5 0.32 image [[0. 1. 0.]] change 0.0
+audit 9 80 2 q5 0.32 image [[0. 1. 0.]] change 0.004129
+code 9 80 2 hidden [[-0.2778  0.2438 -0.6426  0.      0.      0.    ]]
+audit 9 120 2 q5 0.49 image [[0.    0.003 0.997]] change 0.0
+audit 9 225 7 q5 0.297 image [[0. 1. 0.]] change 6.3e-05
+code 9 225 7 hidden [[-0.4976  0.      0.      0.      0.      0.    ]]
+hold 225 True [ -0.34  -0.11 -11.83] 8 8
+audit 9 270 7 q5 0.296 image [[0. 1. 0.]] change 0.0
+audit 9 340 7 q5 0.292 image [[0. 1. 0.]] change 0.0
+audit 9 500 7 q5 0.299 image [[0. 1. 0.]] change 0.0
+code 9 513 14 hidden [[-1.5488  0.      0.      0.      0.      0.    ]]
+hold 513 True [-0.43  1.32 -9.24] 3 3
+totals 10 10 10 0 seconds 291.8

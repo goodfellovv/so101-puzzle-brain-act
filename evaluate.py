@@ -128,6 +128,24 @@ def distribution_spec(name):
             "distribution": transfer_layout.NAME,
             "layout_sha256": checksum(Path(transfer_layout.__file__)),
         }
+    if name == "neural-v1":
+        import pixel_layout
+        import pixel_render
+
+        root = Path(__file__).parent
+        return pixel_layout.layout, {
+            "distribution": name,
+            "layout": pixel_layout.NAME,
+            "layout_sha256": checksum(Path(pixel_layout.__file__)),
+            "render_sha256": checksum(Path(pixel_render.__file__)),
+            "trial_sha256": checksum(root / "neural_trial.py"),
+            "network_sha256": checksum(root / "brain_act" / "neural.py"),
+            "evaluator_sha256": checksum(Path(__file__)),
+            "wrist_hz": 30,
+            "top_hz": 30,
+            "shape": [240, 320, 3],
+            "required": 7,
+        }
     if name == "pixel-v1":
         import pixel_layout
         import pixel_render
@@ -146,8 +164,74 @@ def distribution_spec(name):
     raise ValueError(f"Unknown distribution {name}")
 
 
+def _neural_trial(args):
+    folder, checkpoint, index = args
+    plan = json.loads((folder / "plan.json").read_text())
+    arrange, meta = distribution_spec("neural-v1")
+    if any(plan[k] != v for k, v in meta.items()) or list(plan["weights"].values()) != [
+        checksum(checkpoint)
+    ]:
+        raise ValueError("Frozen weights or protocol changed")
+    import torch
+
+    from brain_act.neural import load
+    from neural_trial import run_trial as neural_run
+    from pixel_render import PixelSim
+
+    torch.set_num_threads(1)
+    torch.backends.nnpack.set_flags(False)
+    policy = load(checkpoint)
+    env = PixelSim()
+    try:
+        fruit = plan["fruits"][index]
+        key = arrange(env, int(plan["seed"]), index, fruit)
+        result = neural_run(
+            env, policy, fruit, folder / f"{index:02}.npz", plan["ticks"]
+        )
+        row = dict(index=index, key=key, **result)
+        write(folder / f"{index:02}.json", row)
+        print(index, fruit, row["steps"], row["success"], flush=True)
+        return row
+    finally:
+        env.close()
+
+
+def _neural_series(folder, checkpoint, workers):
+    from concurrent.futures import ProcessPoolExecutor
+    from multiprocessing import get_context
+
+    from visual_meshes import assets
+
+    assets()
+    plan = json.loads((folder / "plan.json").read_text())
+    trials = []
+    jobs = [(folder, checkpoint, i) for i in range(len(plan["fruits"]))]
+    with ProcessPoolExecutor(workers, mp_context=get_context("spawn")) as pool:
+        for row in pool.map(_neural_trial, jobs):
+            trials.append(row)
+            wins = sum(r["success"] for r in trials)
+            complete = len(trials) == 10
+            write(
+                folder / "results.json",
+                {
+                    "trials": trials,
+                    "successes": wins,
+                    "complete": complete,
+                    "passed": plan["acceptance"]
+                    and complete
+                    and wins >= plan["required"],
+                },
+            )
+            print("full assemblies", wins, "/", len(trials), flush=True)
+
+
 def evaluate(
-    factory, checkpoint, development=False, out=Path("runs"), distribution="scatter"
+    factory,
+    checkpoint,
+    development=False,
+    out=Path("runs"),
+    distribution="scatter",
+    workers=1,
 ):
     arrange, metadata = distribution_spec(distribution)
     trial = run_trial
@@ -157,8 +241,14 @@ def evaluate(
         from pixel_trial import run_trial as pixel_run
 
         environment, trial = PixelSim, pixel_run
-    module, function = factory.split(":")
-    policy = getattr(importlib.import_module(module), function)(checkpoint)
+    if distribution == "neural-v1":
+        if factory != "brain_act.neural:load" or not checkpoint.is_file():
+            raise ValueError(
+                "neural-v1 requires brain_act.neural:load with a single checkpoint"
+            )
+    else:
+        module, function = factory.split(":")
+        policy = getattr(importlib.import_module(module), function)(checkpoint)
     seed, fruits = schedule(development)
     mode = "dev" if development else "acceptance"
     folder = out / f"{mode}-{secrets.token_hex(12)}"
@@ -179,11 +269,13 @@ def evaluate(
         ticks=ACCEPTANCE_TICKS,
         scene=checksum(SCENE_PATH),
         weights=weights,
-        light_render=distribution == "pixel-v1",
+        light_render=distribution in ("pixel-v1", "neural-v1"),
         **metadata,
     )
     write(folder / "plan.json", plan)
     print(folder, flush=True)
+    if distribution == "neural-v1":
+        return _neural_series(folder, checkpoint, workers)
     env = environment()
     trials = []
     try:
@@ -227,10 +319,13 @@ if __name__ == "__main__":
         action="store_true",
         help="Fixed comparison set, never counts as acceptance",
     )
+    parser.add_argument(
+        "--workers", type=int, default=1, help="Concurrent neural-v1 episodes"
+    )
     parser.add_argument("--out", type=Path, default=Path("runs"))
     parser.add_argument(
         "--distribution",
-        choices=["scatter", "free-v1", "tabletop-v1", "pixel-v1"],
+        choices=["scatter", "free-v1", "tabletop-v1", "pixel-v1", "neural-v1"],
         default="scatter",
     )
     evaluate(**vars(parser.parse_args()))

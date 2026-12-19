@@ -1,0 +1,230 @@
+"""Audit an immutable neural-v1 run using the original high-detail physics model."""
+
+import argparse
+import hashlib
+import json
+from pathlib import Path
+
+import numpy as np
+
+from evaluate import (
+    ACCEPTANCE_TICKS,
+    SETTLE_TICKS,
+    checksum,
+    distribution_spec,
+    final_score,
+)
+from sim import SCENE_PATH, Sim
+from task import COMMANDS
+
+
+def require(condition, detail):
+    if not condition:
+        raise ValueError(detail)
+
+
+def digest(frame):
+    return hashlib.sha256(frame.tobytes()).hexdigest()
+
+
+def repredict(folder, plan, weights, ticks, episode=0):
+    """Repeat the real loop and substitute a prior RGB frame in a separate call."""
+    import torch
+
+    from brain_act.neural import EVENTS, initial, load, text_input
+    from neural_trial import control_tick
+    from pixel_layout import layout
+    from pixel_render import PixelSim
+
+    torch.set_num_threads(1)
+    torch.backends.nnpack.set_flags(False)
+    net = load(weights)
+    fruit = plan["fruits"][episode]
+    sim = PixelSim()
+    layout(sim, int(plan["seed"]), episode, fruit)
+    state = initial()
+    bounds = sim.model.actuator_ctrlrange[sim._actuators].T
+    samples = []
+    try:
+        with np.load(folder / f"{episode:02d}.npz") as log, torch.inference_mode():
+            command = text_input(COMMANDS[fruit])
+            hashes = log["sha256"]
+            raw, actions, targets, events = [
+                log[k] for k in ("raw", "action", "goal", "event")
+            ]
+            count = min(ticks, len(events))
+            for i in range(count):
+                old = state
+                state, record = control_tick(sim, net, command, state, bounds)
+                top, wrist, q, event, goal, u, action = record
+                require(int(event) == events[i], f"event {i}")
+                require(
+                    [digest(v.numpy()) for v in (top, wrist)] == hashes[i].tolist(),
+                    f"input {i}",
+                )
+                np.testing.assert_array_equal(raw[i], u[0].numpy())
+                if i == len(actions):
+                    require(EVENTS[events[i]] == "stop", "missing stop")
+                    break
+                np.testing.assert_array_equal(action, actions[i])
+                np.testing.assert_array_equal(
+                    targets[i], [int(s.argmax()) for s in goal.split([4, 6, 4, 4], -1)]
+                )
+                if i == 0:
+                    first = wrist
+                if i in (0, 40, 80, 120, 225, 270, 340, 500):
+                    intervention = net(command, top, first, q, old)
+                    require(torch.equal(intervention[1], goal), "wrist changed brain")
+                    other = intervention[2][0].numpy()
+                    samples.append(
+                        {
+                            "tick": i,
+                            "command": COMMANDS[fruit],
+                            "event": EVENTS[event.item()],
+                            "goal": targets[i].tolist(),
+                            "top_sha256": hashes[i, 0],
+                            "wrist_sha256": hashes[i, 1],
+                            "q": q[0].tolist(),
+                            "network": u[0].tolist(),
+                            "sent": action.tolist(),
+                            "swap_wrist_with_tick_0": other.tolist(),
+                            "max_difference_rad": float(np.abs(other - raw[i]).max()),
+                        }
+                    )
+        return {"episode": episode, "predictions": count, "examples": samples}
+    finally:
+        sim.close()
+
+
+def replay(sim, layout, seed, fruit, index, row, log):
+    key = layout(sim, seed, index, fruit)
+    q = log["qpos"]
+    act = log["action"]
+    n = len(act)
+    require(row["index"] == index and row["key"] == key, "episode mismatch")
+    require(
+        str(log["command"]) == row["command"] == COMMANDS[fruit], "command mismatch"
+    )
+    require(
+        n == row["steps"] <= ACCEPTANCE_TICKS and n == len(log["goal"]),
+        "length",
+    )
+    m = n + int(row["stopped"])
+    require(
+        row["audit"] == {"brain": m, "act": m, "cameras": m, "written": n}, "call count"
+    )
+    require(
+        log["sha256"].shape == (m, 2) and log["raw"].shape == (m, 6),
+        "missing predictions",
+    )
+    raw = log["raw"][:n].astype(float)
+    require(row["clipped_ticks"] == int(np.any(act != raw, axis=1).sum()), "clipping")
+    np.testing.assert_array_equal(
+        np.clip(raw, *sim.model.actuator_ctrlrange[sim._actuators].T), act
+    )
+    event = log["event"]
+    require(len(event) == m and (event[:n] < 5).all(), "event length or stop")
+    if row["stopped"]:
+        require(event[-1] == 5, "missing stop")
+    names = ["continue", "advance", "retry", "skip", "start", "stop"]
+    require(
+        [(int(i), names[event[i]]) for i in np.flatnonzero(event)]
+        == [(i, e) for i, e, _ in row["decisions"]],
+        "decisions",
+    )
+    require(n == ACCEPTANCE_TICKS or row["stopped"], "early termination")
+    require(
+        int(log["settle"]) == SETTLE_TICKS and len(q) == n + 1 + SETTLE_TICKS,
+        "settling",
+    )
+    require(
+        len(act.shape) == 2 and act.shape[1] == 6 and np.isfinite(act).all(),
+        "action shape",
+    )
+    goal = log["goal"]
+    prev = None
+    for j, (start, event, target) in enumerate(row["decisions"]):
+        next_start = row["decisions"][j + 1][0] if j + 1 < len(row["decisions"]) else n
+        if event == "stop":
+            require(start == n and row["stopped"], "invalid stop")
+        else:
+            require((goal[start:next_start] == target).all(), "mutating target")
+            if event == "retry":
+                require(prev == target, "retry changed goal")
+            if event == "skip":
+                require(prev[0] != target[0], "skip reused cube")
+            prev = target
+    np.testing.assert_array_equal(q[0], sim.data.qpos)
+    for k in range(n + SETTLE_TICKS):
+        if k < n:
+            sim.step(act[k], render=False)
+        else:
+            sim.advance()
+        require(
+            np.array_equal(q[k + 1], sim.data.qpos), f"trajectory mismatch {index}/{k}"
+        )
+    check = final_score(sim, fruit)
+    check["success"] = bool(row["stopped"] and check["success"])
+    require(all(row[k] == v for k, v in check.items()), "score mismatch")
+    print(index, fruit, n, check["success"], flush=True)
+    return int(check["success"])
+
+
+def verify(folder, checkpoint, prefix=341, partial=False, episode=0):
+    plan = json.loads((folder / "plan.json").read_text())
+    report = json.loads((folder / "results.json").read_text())
+    require(
+        plan["factory"] == "brain_act.neural:load"
+        and plan["distribution"] == "neural-v1",
+        "policy",
+    )
+    require(plan["scene"] == checksum(SCENE_PATH), "scene changed")
+    require(list(plan["weights"].values()) == [checksum(checkpoint)], "weights changed")
+    require(
+        len(plan["fruits"]) == 10 and set(plan["fruits"]) == set(COMMANDS), "coverage"
+    )
+    layout, meta = distribution_spec("neural-v1")
+    require(all(plan.get(k) == v for k, v in meta.items()), "distribution changed")
+    if not partial:
+        require(report["complete"] and len(report["trials"]) == 10, "incomplete")
+    require(0 <= episode < len(report["trials"]), "episode out of range")
+    trace = repredict(folder, plan, checkpoint, prefix, episode) if prefix else {}
+    sim = Sim(render=False)
+    wins = 0
+    try:
+        for i, row in enumerate(report["trials"]):
+            with np.load(folder / f"{i:02}.npz") as log:
+                wins += replay(
+                    sim, layout, int(plan["seed"]), plan["fruits"][i], i, row, log
+                )
+    finally:
+        sim.close()
+    require(
+        report["successes"] == wins
+        and report["passed"]
+        == (plan["acceptance"] and report["complete"] and wins >= 7),
+        "total",
+    )
+    return dict(
+        seed=plan["seed"],
+        episodes=len(report["trials"]),
+        successes=wins,
+        commands=sum(r["steps"] for r in report["trials"]),
+        **trace,
+    )
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("folder", type=Path)
+    p.add_argument("checkpoint", type=Path)
+    p.add_argument("--prefix", type=int, default=341)
+    p.add_argument("--episode", type=int, default=0, help="Closed-loop replay index")
+    p.add_argument("--partial", action="store_true")
+    p.add_argument("--output", type=Path)
+    options = vars(p.parse_args())
+    out = options.pop("output")
+    data = verify(**options)
+    if out:
+        out.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n")
+    print("Verified", data["successes"], "/", data["episodes"])

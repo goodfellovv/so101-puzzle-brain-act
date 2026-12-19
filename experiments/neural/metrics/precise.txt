@@ -1,0 +1,13 @@
+action 0 p99 max [0.e+00 1.e-07]
+action 1 p99 max [6.350e-05 2.186e-04]
+additional 2 600
+action 2 p99 max [0.0006433 0.0045094]
+additional 3 587
+action 3 p99 max [0.0026881 0.0363002]
+action 4 p99 max [4.680e-05 1.008e-04]
+action 11 p99 max [4.680e-05 1.008e-04]
+action 22 p99 max [1.e-07 1.e-07]
+action 57 p99 max [0. 0.]
+action 58 p99 max [0.e+00 1.e-07]
+action 59 p99 max [0. 0.]
+regression residual 1.0623835144940585e-11

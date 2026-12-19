@@ -1,0 +1,42 @@
+0 1 development [0.6 0.8 0.1 0.2]
+prior 354 partial 479
+0 3 development [0.6 0.8 0.1 0.2]
+prior 355 partial 479
+0 5 development [0.6 0.8 0.1 0.2]
+prior 362 partial 481
+0 8 development [0.6 0.8 0.1 0.2]
+prior 368 partial 481
+0 11 development [0.6 0.8 0.1 0.2]
+prior 368 partial 485
+0 15 development [0.6 0.8 0.1 0.2]
+prior 366 partial 489
+0 20 development [0.6 0.8 0.1 0.2]
+prior 367 partial 495
+0 30 development [0.6 0.8 0.1 0.2]
+prior 372 partial 497
+0 40 development [0.6 0.8 0.1 0.2]
+prior 372 partial 495
+0 60 development [0.6 0.8 0.1 0.2]
+prior 375 partial 497
+0 80 development [0.6 0.8 0.1 0.2]
+prior 375 partial 496
+1 1 development [0.6 0.7 0.3 0.3]
+prior 244 partial 457
+1 3 development [0.6 0.7 0.3 0.3]
+prior 249 partial 459
+1 5 development [0.6 0.7 0.3 0.3]
+prior 248 partial 462
+1 8 development [0.6 0.7 0.3 0.3]
+prior 249 partial 465
+1 11 development [0.6 0.7 0.3 0.3]
+prior 253 partial 480
+1 15 development [0.6 0.7 0.3 0.3]
+prior 252 partial 472
+1 20 development [0.6 0.7 0.3 0.3]
+prior 254 partial 471
+1 30 development [0.6 0.7 0.3 0.3]
+prior 252 partial 486
+1 40 development [0.6 0.7 0.3 0.3]
+prior 256 partial 482
+1 60 development [0.6 0.7 0.3 0.3]
+prior 253 partial 487

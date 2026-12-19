@@ -168,7 +168,10 @@ class ActionDecoder(nn.Module):
         x = torch.cat([self.encode(z), q], -1)
         values = (evidence[:, :, None] * x[:, None, :]).flatten(1)
         h = self.expand(self.decode(token, position))
-        return self.commands(h, values).unflatten(-1, (16, 6))
+        dtype = self.commands.weight.dtype
+        return (
+            self.commands(h.to(dtype), values.to(dtype)).float().unflatten(-1, (16, 6))
+        )
 
 
 class RecurrentQuery(nn.Module):
@@ -470,5 +473,7 @@ class Controller(nn.Module):
 
 def load(path):
     net = Controller()
-    net.load_state_dict(torch.load(path, weights_only=True, map_location="cpu"))
+    net.load_state_dict(
+        torch.load(path, weights_only=True, map_location="cpu"), assign=True
+    )
     return net.eval()

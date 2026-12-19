@@ -113,3 +113,29 @@ python -m pytest -q tests/test_neural.py tests/test_starter.py
 ```
 
 Команда `neural_order` сохраняет `ordered.pt` только после прохождения контрольных порогов. Это промежуточный набор признаков, мотор в нём ещё соответствует исходному расположению временных клеток. Перед исполнением обязателен следующий этап обучения `neural_open --ordered`.
+
+## Точность выпуска и обучение по ошибке частичной сборки
+
+N42–46 используют две отладочные раскладки с индексами 6 и 7 и seed 4611686018427388445. В N44 на 216 учебных состояниях проверяем команды перед отпусканием кубика. Для последнего билинейного слоя в функции обучения `neural_precise.fit` берётся представление декодера для одного запроса за раз, как при исполнении. Веса этого слоя подбираются методом наименьших квадратов в float64. Выход снова float32. Удержание сильно зависит от согласованности нескольких команд подряд.
+
+Для N45 один сложный вид из отладочной сцены 6 добавляется в набор с разметкой состояний симулятора только на обучении. Используются три момента из N41 и новая синтетическая выборка из 640 сцен. Другие 256 сцен оставлены для проверки. `neural_dagger` создаёт набор и испытывает полную настройку классификатора. Веса N43 не проходят проверку. `neural_distill` меняет только последний слой классификатора, штрафуя отклонение от прежней модели на других учебных примерах. В N46 перенесён только слой кисти, верхняя камера осталась без изменений. Данные приёмок в эти команды не поступают.
+
+```bash
+url=https://huggingface.co/datasets/goodfellovv/so101-puzzle-brain-act-data/resolve/neural-control/neural
+for k in 38 41
+do
+    curl -fL "$url/dev-n$k.zip" -o "downloads/dev-n$k.zip"
+done
+sha256sum --check <<'HASH'
+9d343e21f6f2197d307144077753680fd60805d5aa3d1fe770a2f57f1810417d  downloads/dev-n38.zip
+f76f961569d66e34ebd7f0c9ee89e7470c8c9975b82bdb88a71433be03dffec6  downloads/dev-n41.zip
+HASH
+python -m zipfile -e downloads/dev-n38.zip .
+python -m zipfile -e downloads/dev-n41.zip .
+python -m training.neural_precise
+python -m training.neural_release_bench
+python -m training.neural_dagger
+python -m training.neural_distill
+python -m training.neural_candidate
+cp checkpoints/neural/candidate46.pt checkpoints/neural/policy.pt
+```

@@ -1,0 +1,26 @@
+data 160
+data 320
+data 480
+data 640
+kind 0 step 0 valid 496 / 513 prior 379 hard [ 0.57  0.77 82.87 68.49]
+kind 0 step 40 valid 492 / 513 prior 370 hard [0.57 0.77 0.16 0.22]
+kind 0 step 80 valid 492 / 513 prior 367 hard [0.57 0.77 0.13 0.22]
+kind 0 step 120 valid 486 / 513 prior 360 hard [0.57 0.77 0.2  0.22]
+kind 0 step 160 valid 481 / 513 prior 361 hard [0.57 0.77 0.13 0.22]
+kind 0 step 200 valid 481 / 513 prior 357 hard [ 0.57  0.77 48.03  0.24]
+kind 0 step 240 valid 478 / 513 prior 351 hard [0.57 0.77 0.17 0.22]
+kind 0 step 280 valid 473 / 513 prior 350 hard [0.57 0.77 0.13 0.22]
+kind 0 step 320 valid 474 / 513 prior 345 hard [0.57 0.77 0.15 0.22]
+kind 0 step 360 valid 474 / 513 prior 346 hard [0.57 0.77 0.13 0.22]
+kind 0 step 400 valid 461 / 513 prior 340 hard [0.57 0.77 0.13 0.22]
+kind 1 step 0 valid 485 / 513 prior 253 hard [ 0.59  0.73 83.84 67.2 ]
+kind 1 step 40 valid 481 / 513 prior 254 hard [0.59 0.73 0.28 0.3 ]
+kind 1 step 80 valid 479 / 513 prior 251 hard [0.59 0.73 0.17 0.3 ]
+kind 1 step 120 valid 477 / 513 prior 252 hard [0.59 0.73 0.19 0.3 ]
+kind 1 step 160 valid 475 / 513 prior 249 hard [0.59 0.73 0.35 0.29]
+kind 1 step 200 valid 469 / 513 prior 250 hard [0.59 0.73 0.24 0.3 ]
+kind 1 step 240 valid 474 / 513 prior 250 hard [0.59 0.73 0.27 0.29]
+kind 1 step 280 valid 467 / 513 prior 248 hard [0.59 0.73 0.26 0.3 ]
+kind 1 step 320 valid 463 / 513 prior 246 hard [0.59 0.73 1.54 0.21]
+kind 1 step 360 valid 460 / 513 prior 243 hard [0.59 0.73 0.27 0.3 ]
+kind 1 step 400 valid 468 / 513 prior 240 hard [0.59 0.73 3.77 0.22]

@@ -1,0 +1,12 @@
+dev 0 0 before start after start 0
+dev 0 657 before advance after advance 1
+dev 0 1314 before advance after advance 2
+dev 0 2262 before advance after advance 3
+dev 0 2922 before stop after stop 0
+dev 1 0 before start after start 2
+dev 1 949 before advance after advance 3
+dev 1 1218 before retry after retry 3
+dev 1 1493 before retry after retry 3
+dev 1 1766 before skip after skip 0
+dev 1 2715 before advance after advance 1
+dev 1 2995 before continue after retry 1

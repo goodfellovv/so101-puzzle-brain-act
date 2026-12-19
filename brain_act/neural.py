@@ -282,9 +282,14 @@ class Brain(nn.Module):
         self.attempt = mlp(8, 32, 3)
         self.retain = nn.Linear(5, 4)
         self.emit = mlp(6, 24, 6)
+        # Keep the new vision head independent of the original training seeds.
+        with torch.random.fork_rng(devices=[]):
+            self.idle = mlp(3 * 24 * 32, 48, 2)
+            self.idle_history = nn.Linear(2, 1)
+            self.respond = mlp(11, 48, 5)
 
     def forward(self, command, top, history):
-        previous, skipped, retries, trace, ref, focus = history
+        previous, skipped, retries, trace, ref, focus, rest = history
         face = hard(self.instruction(command / 128))
         matches = self.board(top, face)
         x = self.view.fuse(top[:, None].expand(-1, 2, -1, -1, -1))
@@ -299,6 +304,13 @@ class Brain(nn.Module):
         obj = previous[:, :4]
         decision = hard(
             self.outcome(torch.cat([summary, retries, change, obj.sum(-1, True)], 1))
+        )
+        idle = self.idle(F.avg_pool2d(top, 10).flatten(1)).softmax(-1)[:, :1]
+        rest = self.idle_history(torch.cat([rest, idle], 1))
+        decision = hard(
+            self.respond(
+                torch.cat([decision, retries, summary[:, :1], summary[:, 2:3], rest], 1)
+            )
         )
         omit = self.omit(
             torch.cat(
@@ -332,7 +344,7 @@ class Brain(nn.Module):
         return (
             event,
             target,
-            (target, skipped, retries, keep * summary, ref, focus),
+            (target, skipped, retries, keep * summary, ref, focus, keep * rest),
             keep,
         )
 
@@ -345,6 +357,7 @@ def initial():
         torch.zeros(1, 3),
         torch.zeros(1, 3, 160, 160),
         torch.zeros(1, 1156),
+        torch.zeros(1, 1),
     )
     motor = (
         torch.zeros(1, 60),

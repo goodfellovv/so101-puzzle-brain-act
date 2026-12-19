@@ -14,6 +14,15 @@ do
     python -u -m "training.neural_$part" || exit 1
 done
 python -m training.neural_probe
+url=https://huggingface.co/datasets/goodfellovv/so101-puzzle-brain-act-data/resolve/neural-control/neural
+curl -fL "$url/dev-n13.zip" -o downloads/dev-n13.zip
+echo 'b61a4865a9488ae92ccc0410cf7368399538e6bc93f6c8bb225a4c63e9e917de  downloads/dev-n13.zip' | sha256sum --check
+python -m zipfile -e downloads/dev-n13.zip .
+for part in idle feedback refine bundle top
+do
+    python -u -m "training.neural_$part" || exit 1
+done
+cp checkpoints/neural/n17.pt checkpoints/neural/policy.pt
 python -m pytest -q tests/test_neural.py
 ```
 
@@ -29,3 +38,8 @@ python -m pytest -q tests/test_neural.py
 6. `neural_probe` изолирует исполнитель, цель в этой проверке задаётся снаружи. После измерения захвата независимо проверяется получившаяся ориентация. В полном протоколе цель всегда предсказывает мозг. Только `evaluate.py` на свежей десятке даёт приёмочный счёт.
 
 [Журнал экспериментов](README.md) и [исходные метрики](metrics/). В логах отфильтрованы повторяющиеся предупреждения NNPACK на CPU. Вариант `probe2` предшествует переобучению зрительного условия, `probe8` соответствует исправленному исполнителю.
+
+
+## Второй цикл обучения
+
+В N15 подмодуль `idle` учится отличать закончившееся движение от текущей работы по top. Для этого используется удачная **отладочная** вишня из N13 с дополнительными вариациями суставов. Метки возврата получены из симуляции только в обучении. Примеры яблока используются для контроля. `feedback` обучает интеграцию этого признака с текущей оценкой клетки и неудачными попытками. Для проверки есть `python -m training.neural_replay`. В N16 `refine` переобучает зрительное внимание кисти на обучающих изображениях с увеличенной долей примеров возле объекта. `bundle` сохраняет результат из двух сетей в `n16.pt`. В N17 `neural_top` дообучает зрительные признаки мозга на 640 новых изображениях сверху и наблюдении N13 на такте 949 отладочного яблока. Точность измеряется на 96 других сценах. Итоговый файл — `n17.pt`. Приёмочные эпизоды N14 и следующих серий в обучение не поступают. Для отладки сравниваются те же две сцены разработки.

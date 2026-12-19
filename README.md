@@ -37,7 +37,7 @@ export MUJOCO_GL=osmesa LP_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=
 mkdir -p checkpoints/neural outputs/neural
 url=https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/neural-control/neural
 curl -fL "$url/policy.pt" -o checkpoints/neural/policy.pt
-echo 'c40c6db7330b6c045f9d92cefc0bc7a2969296ecaa210be7324c5c3951398fa2  checkpoints/neural/policy.pt' | sha256sum --check
+echo '9fa01d69627482496db9d39fc8c1e4210b8de0e23c34572b98cd363d3894a297  checkpoints/neural/policy.pt' | sha256sum --check
 python -m pytest -q tests/test_neural.py tests/test_starter.py
 ```
 

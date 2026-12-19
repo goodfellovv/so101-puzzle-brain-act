@@ -1,0 +1,4 @@
+full [35, 99, 159] first [8, 21, 41] partial 114 [2, 13, 20] bad 415
+extra 192 simulated partial states [10, 24, 45]
+full [28, 57, 106] first [7, 14, 33] partial 114 [1, 6, 12] bad 0
+extra 192 simulated partial states [7, 18, 34]

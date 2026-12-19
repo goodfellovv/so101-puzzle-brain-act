@@ -1,0 +1,3 @@
+full [35, 99, 159] first [8, 21, 41] partial 114 [2, 13, 20] bad 372
+full [28, 54, 93] first [9, 16, 33] partial 114 [1, 7, 12] bad 111
+not selected

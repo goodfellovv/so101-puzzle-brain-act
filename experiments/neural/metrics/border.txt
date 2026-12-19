@@ -1,0 +1,16 @@
+render 456337 600
+render 456337 1200
+render 456337 1800
+render 456337 2400
+render 456337 3000
+render 456337 3600
+render 456337 4200
+render 456337 4800
+render 798223 600
+old, swaps, false negative, false positive 53 0 152 348
+old, swaps, false negative, false positive 47 0 298 192
+old, swaps, false negative, false positive 44 0 287 156
+old, swaps, false negative, false positive 38 0 223 182
+old, swaps, false negative, false positive 42 0 230 159
+old, swaps, false negative, false positive 45 0 269 114
+old, swaps, false negative, false positive 44 0 206 174

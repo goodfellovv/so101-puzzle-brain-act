@@ -1,0 +1,39 @@
+{
+  "seed": "286882814360200994804265475948644623251",
+  "fruits": [
+    "виноград",
+    "вишня",
+    "груша",
+    "груша",
+    "клубника",
+    "вишня",
+    "яблоко",
+    "банан",
+    "банан",
+    "клубника"
+  ],
+  "factory": "brain_act.neural:load",
+  "acceptance": true,
+  "ticks": 5000,
+  "scene": "f2cdb2baeb995c406449c2ce85baf10743ff1ed92dd1fa74f3901fa605a61768",
+  "weights": {
+    "policy.pt": "af21afdec63b11e02ec5750c3949726b91f4259b36161f68a3c5dba56bb2a7bf"
+  },
+  "light_render": true,
+  "distribution": "neural-v1",
+  "layout": "pixel-v1",
+  "layout_sha256": "11328e67d2e70ffe02372b3817d4529d65aef11aa6820cc2fdbd463a113e4393",
+  "render_sha256": "287bd922712f708360711f7773bc0081621aefea526b8794c2d691396025dce6",
+  "trial_sha256": "62b054a741662463d3ccc2f6aff8b0c4e4e16485ea5a0fb3e228da7ef358a9f7",
+  "sim_sha256": "35f5df97ed3d07440fc8b17ed753f97dbb43e72bda93be9e7b92fbe1d13bc5dd",
+  "network_sha256": "9969a646351462957f916e08068c3f78b720f0abb52cbf1d42144d12c4593ef7",
+  "evaluator_sha256": "3cf71da274ea81caff3b6d130607496184c09fec4de95239fd0f08211198d4fa",
+  "wrist_hz": 30,
+  "top_hz": 30,
+  "shape": [
+    240,
+    320,
+    3
+  ],
+  "required": 7
+}

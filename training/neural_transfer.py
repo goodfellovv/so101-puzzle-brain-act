@@ -6,9 +6,9 @@ import torch
 from brain_act.neural import ActionDecoder, Controller, RecurrentQuery
 from expert.expert import AssemblyExpert
 from task import Goal
-from training.domain_space import drop_targets
 from training.neural_actions import train
 from training.neural_core import history, transitions
+from training.neural_destinations import drop_targets
 from training.neural_options import labels as grasp
 from training.neural_park import labels
 from training.neural_readout import C

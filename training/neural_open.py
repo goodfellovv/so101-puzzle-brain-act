@@ -18,9 +18,12 @@ def examples(s):
 
 
 if __name__ == "__main__":
+    import sys
+
+    ordered = "--ordered" in sys.argv
     torch.manual_seed(34983)
     m = ActionDecoder()
     train(m, examples, "open.pt", guarded=True)
-    net = load(C + "relocate.pt")
+    net = load(C + ("ordered.pt" if ordered else "relocate.pt"))
     net.act.decoder = m
-    torch.save(net.state_dict(), C + "guarded.pt")
+    torch.save(net.state_dict(), C + ("reposition.pt" if ordered else "guarded.pt"))

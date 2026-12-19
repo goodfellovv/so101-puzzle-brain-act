@@ -6,8 +6,8 @@ from expert.expert import AssemblyExpert
 from pixel_layout import sample
 from sim import CUBES, Sim
 from task import Goal, top_face
-from training.domain_space import drop_targets, place
-from training.neural_blockage import SPOTS
+from training.domain_space import place
+from training.neural_destinations import SPOTS, drop_targets
 from training.neural_options import test
 from training.rollin import diagnostics, step
 

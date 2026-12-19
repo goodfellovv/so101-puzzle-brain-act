@@ -9,7 +9,7 @@ from pixel_layout import layout
 from pixel_render import PixelSim
 from sim import CUBES
 from task import COMMANDS, top_face
-from training.neural_blockage import SPOTS
+from training.neural_destinations import SPOTS
 from training.neural_park import scenes
 from training.neural_readout import C
 

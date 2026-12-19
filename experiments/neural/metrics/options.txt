@@ -1,0 +1,7 @@
+n 36
+n 72
+n 108
+n 144
+mode 0 n 42 valid 33 base 39 alternate 32 added 1
+mode 2 n 70 valid 70 base 51 alternate 54 added 7
+mode 3 n 32 valid 32 base 30 alternate 30 added 2

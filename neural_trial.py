@@ -39,6 +39,7 @@ def run_trial(sim, policy, fruit, path, ticks=5000, *, verbose=False):
     poses = [sim.data.qpos.copy()]
     actions, raw_log, goals, events, decisions, latent = [], [], [], [], [], []
     hashes, samples = [], {}
+    sites = []
     clipped = 0
     stopped = False
     calls = []
@@ -72,7 +73,14 @@ def run_trial(sim, policy, fruit, path, ticks=5000, *, verbose=False):
             ):
                 raise ValueError("Invalid RGB -> brain -> ACT -> action path")
             event_name = EVENTS[event.item()]
-            target = [int(k.argmax()) for k in goal.split([4, 6, 4, 8], -1)]
+            target = [int(k.argmax()) for k in goal[:, :22].split([4, 6, 4, 8], -1)]
+            if goal.shape[-1] == 24:
+                here = goal[0, 22:].numpy().copy()
+                if not np.isfinite(here).all() or (
+                    sites and not np.array_equal(here, sites[0])
+                ):
+                    raise ValueError("Brain changed the assembly site")
+                sites.append(here)
             if event_name in ("continue", "retry") and (
                 not goals or goals[-1] != target
             ):
@@ -124,8 +132,15 @@ def run_trial(sim, policy, fruit, path, ticks=5000, *, verbose=False):
         sha256=hashes,
         settle=SETTLE_TICKS,
         **samples,
+        **({"site": np.stack(sites)} if sites else {}),
     )
-    result = final_score(sim, fruit)
+    if sites:
+        from floating_scene import score_at
+
+        result = score_at(sim, fruit, sites[0])
+        result["site"] = sites[0].tolist()
+    else:
+        result = final_score(sim, fruit)
     result["success"] = bool(stopped and result["success"])
     return dict(
         command=command,

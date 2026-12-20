@@ -1,0 +1,16 @@
+queries 764 demonstrations 680
+identity 7.216449660063518e-16
+limits 9 5 [0.238 0.074]
+limits 10 1 [0.244 0.084]
+limits 12 7 [0.237 0.071]
+limits 13 1 [0.244 0.084]
+limits 14 2 [0.242 0.076]
+limits 15 5 [0.238 0.074]
+limits 16 1 [0.244 0.084]
+limits 17 2 [0.242 0.076]
+limits 27 1 [0.244 0.084]
+limits 29 2 [ 0.232 -0.079]
+limits 30 1 [0.244 0.084]
+limits 32 4 [ 0.231 -0.073]
+validation n 2880 p50,95,max [0.00023871 0.00240743 0.04660217] limit rate 0.011111111111111112
+projection residual 2.8137492336099967e-11

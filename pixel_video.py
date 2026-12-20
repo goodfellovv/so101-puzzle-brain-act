@@ -21,11 +21,18 @@ def render(trial, output, label, speed):
         action = f["action"]
         command = str(f["command"])
         goals = f["goal"]
+        site = f["site"][0] if "site" in f else None
     env = PixelSim()
     plan_path = trial.parent / "plan.json"
     plan = json.loads(plan_path.read_text()) if plan_path.is_file() else {}
+    if site is not None:
+        from floating_scene import remove_tape
+
+        remove_tape(env)
     if "conditions" in plan:
         Rig(env).apply(plan["conditions"][int(trial.stem)])
+    elif site is not None:
+        Rig(env).apply(json.loads(trial.with_suffix(".json").read_text())["conditions"])
 
     fonts = Path("/usr/share/fonts/truetype/dejavu")
     body = ImageFont.truetype(str(fonts / "DejaVuSans.ttf"), 19)
@@ -66,7 +73,7 @@ def render(trial, output, label, speed):
                 env.data.qpos[:] = joints[n]
                 mujoco.mj_forward(env.model, env.data)
                 obs = env.frames()
-                if n == 0 and "conditions" in plan:
+                if n == 0 and ("conditions" in plan or site is not None):
                     with np.load(trial) as f:
                         for name in ("top", "wrist"):
                             np.testing.assert_array_equal(obs[name], f[name + "0"])
@@ -80,6 +87,15 @@ def render(trial, output, label, speed):
                     fill="#b5ccdc",
                     anchor="ra",
                 )
+                if site is not None:
+                    x, y = site * 1000
+                    d.text(
+                        (1312, 62),
+                        f"Центр от мозга  ({x:.1f}, {y:+.1f}) мм",
+                        anchor="ra",
+                        font=body,
+                        fill="#fcfcfc",
+                    )
                 for i, (name, caption) in enumerate(
                     [("top", "Вид сверху"), ("wrist", "Камера кисти")]
                 ):

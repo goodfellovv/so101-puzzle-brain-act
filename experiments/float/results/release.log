@@ -1,0 +1,13 @@
+placed 24 17
+placed 48 36
+placed 72 52
+placed 96 67
+placed 120 84
+placed 144 100
+placed 168 115
+placed 192 132
+success 192 [132. 192. 132.] median/95 mm [ 1.29983449 22.66498338]
+cell 0 72 58.0 mean error [0.385 0.911]
+cell 1 54 28.0 mean error [5.833 0.893]
+cell 2 36 32.0 mean error [ 0.741 -0.7  ]
+cell 3 30 14.0 mean error [ 5.266 -1.495]

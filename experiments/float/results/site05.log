@@ -1,0 +1,5 @@
+centers mm [[188.   -86.  ]
+ [220.    86.  ]
+ [ 12.95  71.99]]
+sites distinct to mm 134
+free all/remaining vs fixed [108 150  28  52] of 192

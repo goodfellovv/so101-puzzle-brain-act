@@ -1,0 +1,2 @@
+step 200
+cells ready/offset/yaw/face/empty/swap [(1653, 1661), (62, 272), (13, 162), (0, 144), (0, 557), (3, 276)] true positive, false (gross), accuracy [0.99518 0.00614 0.97201]

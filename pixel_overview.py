@@ -19,7 +19,7 @@ def render(folder, output, speed):
     if (
         not report["complete"]
         or plan["distribution"]
-        not in ("pixel-v1", "neural-v1", "robust-v1", "robust-clean")
+        not in ("pixel-v1", "neural-v1", "robust-v1", "robust-clean", "floating-v1")
         or speed < 1
     ):
         raise ValueError("Expected a complete camera run and a positive speed")
@@ -40,6 +40,11 @@ def render(folder, output, speed):
     title_text = "SO-101    /    Сборка фруктов"
     if plan["distribution"] == "robust-v1":
         title_text = "SO-101    /    Разный свет и ракурс"
+    if plan["distribution"] == "floating-v1":
+        from floating_scene import remove_tape
+
+        remove_tape(env)
+        title_text = "SO-101    /    Сеть выбирает место сборки"
     args = [
         "ffmpeg",
         "-v",
@@ -110,6 +115,15 @@ def render(folder, output, speed):
                         font=text,
                         fill="#f3f8f8",
                     )
+                    if "site" in row:
+                        x, y = np.array(row["site"]) * 1000
+                        d.text(
+                            (left + 319, top + 2),
+                            f"{x:.0f}, {y:+.0f} мм",
+                            font=small,
+                            fill="#65debf",
+                            anchor="ra",
+                        )
                     frame.paste(rgb, (left, top + 30))
                     status = "Выполнение"
                     color = "#293b49"

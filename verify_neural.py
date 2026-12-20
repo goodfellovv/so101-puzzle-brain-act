@@ -54,6 +54,7 @@ def traced_tick(tick, sim, net, *args):
             "neural_trial",
             "brain_act.neural",
             "brain_act.adapted",
+            "brain_act.floating",
         } and not key.startswith("<"):
             calls.append(f"{module}.{code.co_qualname}")
         elif module.startswith("torch.nn.") and key == "forward":
@@ -72,8 +73,28 @@ def traced_tick(tick, sim, net, *args):
     finally:
         sys.setprofile(old)
     require("sim.Sim._is_success" not in calls, "on-tick score computation")
-    require(calls.count("brain_act.neural.NeuralACT.forward") == 1, "ACT calls")
-    require(calls.count("brain_act.neural.Brain.forward") == 1, "Brain calls")
+    require(
+        sum(
+            calls.count(n)
+            for n in (
+                "brain_act.neural.NeuralACT.forward",
+                "brain_act.floating.FreeACT.forward",
+            )
+        )
+        == 1,
+        "ACT calls",
+    )
+    require(
+        sum(
+            calls.count(n)
+            for n in (
+                "brain_act.neural.Brain.forward",
+                "brain_act.floating.FreeBrain.forward",
+            )
+        )
+        == 1,
+        "Brain calls",
+    )
     return record, calls
 
 
@@ -119,12 +140,15 @@ def repredict(folder, plan, weights, ticks, episode=0):
                     f"input {i}",
                 )
                 np.testing.assert_array_equal(raw[i], u[0].numpy())
+                if plan["distribution"] == "floating-v1":
+                    np.testing.assert_array_equal(log["site"][i], goal[0, 22:].numpy())
                 if i == len(actions):
                     require(EVENTS[events[i]] == "stop", "missing stop")
                     break
                 np.testing.assert_array_equal(action, actions[i])
                 np.testing.assert_array_equal(
-                    targets[i], [int(s.argmax()) for s in goal.split([4, 6, 4, 8], -1)]
+                    targets[i],
+                    [int(s.argmax()) for s in goal[:, :22].split([4, 6, 4, 8], -1)],
                 )
                 if i == 0:
                     first = wrist
@@ -138,6 +162,11 @@ def repredict(folder, plan, weights, ticks, episode=0):
                             "command": COMMANDS[fruit],
                             "event": EVENTS[event.item()],
                             "goal": targets[i].tolist(),
+                            **(
+                                {"site": goal[0, 22:].tolist()}
+                                if goal.shape[-1] == 24
+                                else {}
+                            ),
                             "top_sha256": hashes[i, 0],
                             "wrist_sha256": hashes[i, 1],
                             "q": q[0].tolist(),
@@ -220,7 +249,17 @@ def replay(sim, layout, seed, fruit, index, row, log):
         require(
             np.array_equal(q[k + 1], sim.data.qpos), f"trajectory mismatch {index}/{k}"
         )
-    check = final_score(sim, fruit)
+    if "site" in row:
+        from floating_scene import score_at
+
+        sites = log["site"]
+        require(
+            sites.shape == (m, 2) and np.all(sites == row["site"]),
+            "mutating assembly site",
+        )
+        check = score_at(sim, fruit, row["site"])
+    else:
+        check = final_score(sim, fruit)
     check["success"] = bool(row["stopped"] and check["success"])
     require(all(row[k] == v for k, v in check.items()), "score mismatch")
     print(index, fruit, n, check["success"], flush=True)
@@ -252,7 +291,18 @@ def verify(folder, checkpoint, prefix=341, partial=False, episode=0):
     sim = Sim(render=False)
     wins = 0
     try:
+        if plan["distribution"] == "floating-v1":
+            from floating_scene import coverage
+
+            require(
+                all(report[k] == v for k, v in coverage(report["trials"]).items()),
+                "invalid coverage",
+            )
         for i, row in enumerate(report["trials"]):
+            require(
+                ("site" in row) == (plan["distribution"] == "floating-v1"),
+                "site missing",
+            )
             with np.load(folder / f"{i:02}.npz") as log:
                 wins += replay(
                     sim, layout, int(plan["seed"]), plan["fruits"][i], i, row, log

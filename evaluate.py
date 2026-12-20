@@ -14,6 +14,7 @@ from sim import CUBES, JOINTS, SCENE_PATH, Sim
 from task import COMMANDS, GOALS, Goal, layout, score
 
 NEURAL_FACTORIES = {
+    "floating-v1": "brain_act.floating:load",
     "neural-v1": "brain_act.neural:load",
     "robust-v1": "brain_act.adapted:load",
     "robust-clean": "brain_act.adapted:load",
@@ -29,15 +30,19 @@ def neural_loader(plan):
 
 
 def lighting_plan(distribution, seed, n):
-    if distribution not in ("robust-v1", "robust-clean"):
+    if distribution not in ("robust-v1", "robust-clean", "floating-v1"):
         return {}
     from robust_scene import sample
 
-    mode = "both" if distribution == "robust-v1" else "clean"
+    mode = "clean" if distribution == "robust-clean" else "both"
     return {"conditions": [sample(seed, i, mode) for i in range(n)]}
 
 
 def apply_conditions(env, plan, index):
+    if plan.get("distribution") == "floating-v1":
+        from floating_scene import remove_tape
+
+        remove_tape(env)
     if "conditions" in plan:
         from robust_scene import Rig
 
@@ -159,6 +164,17 @@ def distribution_spec(name):
             "distribution": transfer_layout.NAME,
             "layout_sha256": checksum(Path(transfer_layout.__file__)),
         }
+    if name == "floating-v1":
+        arrange, meta = distribution_spec("robust-v1")
+        root = Path(__file__).parent
+        return arrange, {
+            **meta,
+            "distribution": name,
+            "marker": False,
+            "center": "brain-first-frame",
+            "floating_sha256": checksum(root / "brain_act" / "floating.py"),
+            "scoring_sha256": checksum(root / "floating_scene.py"),
+        }
     if name in ("robust-v1", "robust-clean"):
         arrange, meta = distribution_spec("neural-v1")
         root = Path(__file__).parent
@@ -255,9 +271,15 @@ def _neural_series(folder, checkpoint, workers):
             trials.append(row)
             wins = sum(r["success"] for r in trials)
             complete = len(trials) == 10
+            extra = {}
+            if plan["distribution"] == "floating-v1":
+                from floating_scene import coverage
+
+                extra = coverage(trials)
             write(
                 folder / "results.json",
                 {
+                    **extra,
                     "trials": trials,
                     "successes": wins,
                     "complete": complete,

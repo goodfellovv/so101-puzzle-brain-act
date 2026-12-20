@@ -34,7 +34,7 @@ def run_trial(sim, policy, fruit, path, ticks=5000, *, verbose=False):
 
     command = COMMANDS[fruit]
     cmd = text_input(command)
-    state = initial()
+    state = getattr(policy, "initial", initial)()
     bounds = sim.model.actuator_ctrlrange[sim._actuators].T
     poses = [sim.data.qpos.copy()]
     actions, raw_log, goals, events, decisions, latent = [], [], [], [], [], []

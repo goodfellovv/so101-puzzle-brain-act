@@ -10,10 +10,14 @@ import numpy as np
 
 from evaluate import (
     ACCEPTANCE_TICKS,
+    NEURAL_FACTORIES,
     SETTLE_TICKS,
+    apply_conditions,
     checksum,
     distribution_spec,
     final_score,
+    lighting_plan,
+    neural_loader,
 )
 from sim import SCENE_PATH, Sim
 from task import COMMANDS
@@ -45,9 +49,12 @@ def traced_tick(tick, sim, net, *args):
             return
         code = frame.f_code
         key = code.co_name
-        if module in {"sim", "neural_trial", "brain_act.neural"} and not key.startswith(
-            "<"
-        ):
+        if module in {
+            "sim",
+            "neural_trial",
+            "brain_act.neural",
+            "brain_act.adapted",
+        } and not key.startswith("<"):
             calls.append(f"{module}.{code.co_qualname}")
         elif module.startswith("torch.nn.") and key == "forward":
             layer = names.get(id(frame.f_locals.get("self")))
@@ -74,18 +81,19 @@ def repredict(folder, plan, weights, ticks, episode=0):
     """Repeat the real loop and substitute a prior RGB frame in a separate call."""
     import torch
 
-    from brain_act.neural import EVENTS, initial, load, text_input
+    from brain_act.neural import EVENTS, initial, text_input
     from neural_trial import control_tick
     from pixel_layout import layout
     from pixel_render import PixelSim
 
     torch.set_num_threads(1)
     torch.backends.nnpack.set_flags(False)
-    net = load(weights)
+    net = neural_loader(plan)(weights)
     fruit = plan["fruits"][episode]
     sim = PixelSim()
     layout(sim, int(plan["seed"]), episode, fruit)
-    state = initial()
+    apply_conditions(sim, plan, episode)
+    state = getattr(net, "initial", initial)()
     bounds = sim.model.actuator_ctrlrange[sim._actuators].T
     samples = []
     try:
@@ -223,8 +231,8 @@ def verify(folder, checkpoint, prefix=341, partial=False, episode=0):
     plan = json.loads((folder / "plan.json").read_text())
     report = json.loads((folder / "results.json").read_text())
     require(
-        plan["factory"] == "brain_act.neural:load"
-        and plan["distribution"] == "neural-v1",
+        plan["distribution"] in NEURAL_FACTORIES
+        and plan["factory"] == NEURAL_FACTORIES[plan["distribution"]],
         "policy",
     )
     require(plan["scene"] == checksum(SCENE_PATH), "scene changed")
@@ -232,7 +240,10 @@ def verify(folder, checkpoint, prefix=341, partial=False, episode=0):
     require(
         len(plan["fruits"]) == 10 and set(plan["fruits"]) == set(COMMANDS), "coverage"
     )
-    layout, meta = distribution_spec("neural-v1")
+    layout, meta = distribution_spec(plan["distribution"])
+    meta.update(
+        lighting_plan(plan["distribution"], int(plan["seed"]), len(plan["fruits"]))
+    )
     require(all(plan.get(k) == v for k, v in meta.items()), "distribution changed")
     if not partial:
         require(report["complete"] and len(report["trials"]) == 10, "incomplete")

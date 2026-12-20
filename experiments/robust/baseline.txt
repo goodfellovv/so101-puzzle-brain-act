@@ -1,0 +1,8 @@
+probes 16
+probes 32
+probes 48
+probes 64
+clean top / wrist ≤3 mm 253 254 medians 0.28 0.4 board 256 orientation 64 shift mm p50,p95 [0.144 0.567]
+light top / wrist ≤3 mm 225 230 medians 0.44 0.54 board 227 orientation 64 shift mm p50,p95 [0.422 1.221]
+camera top / wrist ≤3 mm 7 14 medians 12.88 12.72 board 73 orientation 63 shift mm p50,p95 [1.5   3.508]
+both top / wrist ≤3 mm 7 11 medians 13.02 13.32 board 73 orientation 63 shift mm p50,p95 [1.343 3.794]

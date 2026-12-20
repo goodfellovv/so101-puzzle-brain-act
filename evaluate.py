@@ -13,6 +13,37 @@ from brain_act.router import Observation
 from sim import CUBES, JOINTS, SCENE_PATH, Sim
 from task import COMMANDS, GOALS, Goal, layout, score
 
+NEURAL_FACTORIES = {
+    "neural-v1": "brain_act.neural:load",
+    "robust-v1": "brain_act.adapted:load",
+    "robust-clean": "brain_act.adapted:load",
+}
+
+
+def neural_loader(plan):
+    name = plan["distribution"]
+    if name not in NEURAL_FACTORIES or plan["factory"] != NEURAL_FACTORIES[name]:
+        raise ValueError("Invalid distribution and model pairing")
+    module, function = NEURAL_FACTORIES[name].split(":")
+    return getattr(importlib.import_module(module), function)
+
+
+def lighting_plan(distribution, seed, n):
+    if distribution not in ("robust-v1", "robust-clean"):
+        return {}
+    from robust_scene import sample
+
+    mode = "both" if distribution == "robust-v1" else "clean"
+    return {"conditions": [sample(seed, i, mode) for i in range(n)]}
+
+
+def apply_conditions(env, plan, index):
+    if "conditions" in plan:
+        from robust_scene import Rig
+
+        Rig(env).apply(plan["conditions"][index])
+
+
 ACCEPTANCE_TICKS = 5000
 SETTLE_TICKS = 30
 
@@ -128,6 +159,15 @@ def distribution_spec(name):
             "distribution": transfer_layout.NAME,
             "layout_sha256": checksum(Path(transfer_layout.__file__)),
         }
+    if name in ("robust-v1", "robust-clean"):
+        arrange, meta = distribution_spec("neural-v1")
+        root = Path(__file__).parent
+        return arrange, {
+            **meta,
+            "distribution": name,
+            "adapter_sha256": checksum(root / "brain_act" / "adapted.py"),
+            "rig_sha256": checksum(root / "robust_scene.py"),
+        }
     if name == "neural-v1":
         import pixel_layout
         import pixel_render
@@ -168,24 +208,27 @@ def distribution_spec(name):
 def _neural_trial(args):
     folder, checkpoint, index = args
     plan = json.loads((folder / "plan.json").read_text())
-    arrange, meta = distribution_spec("neural-v1")
+    arrange, meta = distribution_spec(plan["distribution"])
+    meta.update(
+        lighting_plan(plan["distribution"], int(plan["seed"]), len(plan["fruits"]))
+    )
     if any(plan[k] != v for k, v in meta.items()) or list(plan["weights"].values()) != [
         checksum(checkpoint)
     ]:
         raise ValueError("Frozen weights or protocol changed")
     import torch
 
-    from brain_act.neural import load
     from neural_trial import run_trial as neural_run
     from pixel_render import PixelSim
 
     torch.set_num_threads(1)
     torch.backends.nnpack.set_flags(False)
-    policy = load(checkpoint)
+    policy = neural_loader(plan)(checkpoint)
     env = PixelSim()
     try:
         fruit = plan["fruits"][index]
         key = arrange(env, int(plan["seed"]), index, fruit)
+        apply_conditions(env, plan, index)
         result = neural_run(
             env, policy, fruit, folder / f"{index:02}.npz", plan["ticks"]
         )
@@ -242,10 +285,10 @@ def evaluate(
         from pixel_trial import run_trial as pixel_run
 
         environment, trial = PixelSim, pixel_run
-    if distribution == "neural-v1":
-        if factory != "brain_act.neural:load" or not checkpoint.is_file():
+    if distribution in NEURAL_FACTORIES:
+        if factory != NEURAL_FACTORIES[distribution] or not checkpoint.is_file():
             raise ValueError(
-                "neural-v1 requires brain_act.neural:load with a single checkpoint"
+                f"{distribution} requires {NEURAL_FACTORIES[distribution]} with a single checkpoint"
             )
     else:
         module, function = factory.split(":")
@@ -270,12 +313,13 @@ def evaluate(
         ticks=ACCEPTANCE_TICKS,
         scene=checksum(SCENE_PATH),
         weights=weights,
-        light_render=distribution in ("pixel-v1", "neural-v1"),
+        light_render=distribution in ("pixel-v1", *NEURAL_FACTORIES),
+        **lighting_plan(distribution, seed, len(fruits)),
         **metadata,
     )
     write(folder / "plan.json", plan)
     print(folder, flush=True)
-    if distribution == "neural-v1":
+    if distribution in NEURAL_FACTORIES:
         return _neural_series(folder, checkpoint, workers)
     env = environment()
     trials = []
@@ -326,7 +370,7 @@ if __name__ == "__main__":
     parser.add_argument("--out", type=Path, default=Path("runs"))
     parser.add_argument(
         "--distribution",
-        choices=["scatter", "free-v1", "tabletop-v1", "pixel-v1", "neural-v1"],
+        choices=["scatter", "free-v1", "tabletop-v1", "pixel-v1", *NEURAL_FACTORIES],
         default="scatter",
     )
     evaluate(**vars(parser.parse_args()))

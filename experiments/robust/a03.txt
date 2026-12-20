@@ -1,0 +1,12 @@
+0 RGB validation MAE 8.006049156188965
+0 RGB validation MAE 3.0297493934631348
+0 RGB validation MAE 2.7247769832611084
+0 RGB validation MAE 2.507793426513672
+1 RGB validation MAE 6.740081787109375
+1 RGB validation MAE 3.597381591796875
+1 RGB validation MAE 3.374720335006714
+1 RGB validation MAE 3.320615291595459
+clean top / wrist ≤3 mm 253 254 medians 0.28 0.4 board 256 orientation 64 shift mm p50,p95 [0.143 0.566]
+light top / wrist ≤3 mm 248 254 medians 0.36 0.43 board 249 orientation 64 shift mm p50,p95 [0.188 0.678]
+camera top / wrist ≤3 mm 251 253 medians 0.32 0.4 board 249 orientation 64 shift mm p50,p95 [0.147 0.637]
+both top / wrist ≤3 mm 250 253 medians 0.38 0.45 board 240 orientation 64 shift mm p50,p95 [0.177 0.925]

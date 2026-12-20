@@ -1,0 +1,18 @@
+contrast [-14.522559 -14.713175 -14.585996] 8.870978355407715
+0 features torch.Size([4608, 1200]) color p1,p99 [[0.62745142 0.58039278 0.47450998]
+ [1.         0.92549086 0.79215693]]
+0 absolute axis error med,95 [[0.0075 0.0022 0.0175]
+ [0.0262 0.008  0.0658]]
+0 exact grid px med,95,99 [0.0004 0.0008 0.0011]
+0 estimated grid px med,95,99 [0.073  0.2632 0.466 ]
+contrast [-15.579687 -16.23677  -15.599753] 9.802691459655762
+1 features torch.Size([4608, 2400]) color p1,p99 [[0.60000002 0.55294102 0.45098016]
+ [1.         0.88235301 0.75686264]]
+1 absolute axis error med,95 [[0.0069 0.004  0.0108]
+ [0.0199 0.0132 0.0393]]
+1 exact grid px med,95,99 [0.0012 0.0042 0.0063]
+1 estimated grid px med,95,99 [0.0443 0.1263 0.185 ]
+clean top / wrist ≤3 mm 253 254 medians 0.28 0.4 board 256 orientation 64 shift mm p50,p95 [0.143 0.566]
+light top / wrist ≤3 mm 218 221 medians 0.45 0.56 board 184 orientation 64 shift mm p50,p95 [0.18  0.599]
+camera top / wrist ≤3 mm 251 253 medians 0.32 0.4 board 249 orientation 64 shift mm p50,p95 [0.146 0.641]
+both top / wrist ≤3 mm 216 222 medians 0.48 0.55 board 177 orientation 64 shift mm p50,p95 [0.189 0.634]

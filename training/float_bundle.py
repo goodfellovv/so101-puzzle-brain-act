@@ -8,7 +8,13 @@ from brain_act.floating import FreeController
 from training.float_data import BASE, OUT
 
 
-def bundle(path, quality=False, edges=False, shrink=False, varied=False):
+def bundle(path, quality=False, edges=False, shrink=False, varied=False, gap=False):
+    if gap:
+        net = torch.load(OUT / "f37.pt", weights_only=True, mmap=True)
+        for k, t in torch.load(OUT / "gap.pt", weights_only=True, mmap=True).items():
+            net["act.decoder." + k] = t
+        torch.save(net, path)
+        return
     state = torch.load(BASE, weights_only=True, mmap=True)
     with torch.device("meta"):
         m = FreeController()
@@ -35,4 +41,5 @@ if __name__ == "__main__":
         "--edges" in sys.argv,
         "--shrink" in sys.argv,
         "--varied" in sys.argv,
+        "--gap" in sys.argv,
     )

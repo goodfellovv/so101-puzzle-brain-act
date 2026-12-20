@@ -19,13 +19,15 @@ from training.train_brain import ALL
 
 
 @torch.no_grad()
-def collect(net, extended=False):
+def collect(net, extended=False, fine_test=False):
     s = PixelSim()
     remove_tape(s)
     rig = Rig(s)
     obs = []
     try:
         sets = [(0, 120)] if extended else [(0, 40), (8, 16)]
+        if fine_test:
+            sets = [(8, 16)]
         for i, k in sets:
             rng = np.random.default_rng(508173 if extended else 885415 + i)
             poses = np.load(f"data/D04{i}.npz")
@@ -69,7 +71,7 @@ def collect(net, extended=False):
                     contact = F.avg_pool2d(
                         x[:, :, 0:96, 40:120].mean(1, keepdim=True), 4
                     )
-                    if extended:
+                    if extended or fine_test:
                         gray = x[:, :, 0:96, 40:120].mean(1, keepdim=True)
                         extra.append(
                             (F.avg_pool2d(gray, 2) * 255).round().byte().flatten()
@@ -81,8 +83,11 @@ def collect(net, extended=False):
             obs.append((torch.stack(enc), torch.tensor(y, dtype=torch.float32)))
     finally:
         s.close()
-    if extended:
-        torch.save((*obs[0], torch.stack(extra)), DATA / "hand_aug.pt")
+    if extended or fine_test:
+        torch.save(
+            (*obs[0], torch.stack(extra)),
+            DATA / ("hand_test.pt" if fine_test else "hand_aug.pt"),
+        )
     else:
         torch.save(obs, DATA / "inhand.pt")
 

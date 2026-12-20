@@ -1,0 +1,124 @@
+{
+  "command": "Собери виноград.",
+  "steps": 5000,
+  "stopped": false,
+  "clipped_ticks": 2939,
+  "audit": {
+    "cameras": 5000,
+    "brain": 5000,
+    "act": 5000,
+    "written": 5000
+  },
+  "decisions": [
+    [
+      0,
+      "start",
+      [
+        0,
+        5,
+        0,
+        0
+      ]
+    ],
+    [
+      946,
+      "advance",
+      [
+        1,
+        5,
+        0,
+        1
+      ]
+    ],
+    [
+      2181,
+      "advance",
+      [
+        2,
+        5,
+        0,
+        2
+      ]
+    ],
+    [
+      3128,
+      "advance",
+      [
+        3,
+        5,
+        0,
+        3
+      ]
+    ],
+    [
+      4716,
+      "retry",
+      [
+        3,
+        5,
+        0,
+        3
+      ]
+    ]
+  ],
+  "cells": [
+    {
+      "success": true,
+      "face_up": 5,
+      "center_error_mm": 0.9843715852765875,
+      "yaw_error_deg": 0.1870792293604453,
+      "supported": true
+    },
+    {
+      "success": false,
+      "face_up": 5,
+      "center_error_mm": 5.553552386656211,
+      "yaw_error_deg": 4.490728303417203,
+      "supported": true
+    },
+    {
+      "success": false,
+      "face_up": 5,
+      "center_error_mm": 3.177789730265573,
+      "yaw_error_deg": 0.07875640655745582,
+      "supported": true
+    },
+    {
+      "success": false,
+      "face_up": 5,
+      "center_error_mm": 6.860339109290866,
+      "yaw_error_deg": 4.485892088410755,
+      "supported": true
+    }
+  ],
+  "sim_success": false,
+  "withdrawn": false,
+  "success": false,
+  "site": [
+    0.2199999988079071,
+    -0.06310611218214035
+  ],
+  "index": 7,
+  "seed": 4611686018427388445,
+  "conditions": {
+    "tilt": [
+      [
+        -0.5930828426488585,
+        0.5878229932208096,
+        -1.6165069494364328
+      ],
+      [
+        1.3764099825017273,
+        -0.21812116653840308,
+        1.9296813839053515
+      ]
+    ],
+    "brightness": 1.0384041085159603,
+    "tint": [
+      1.004717572978931,
+      1.0086796142400851,
+      0.995282427021069
+    ],
+    "azimuth": 27.550980201385386
+  }
+}

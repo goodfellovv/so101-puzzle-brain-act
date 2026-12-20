@@ -19,7 +19,16 @@ from training.rollin import diagnostics
 
 
 @torch.inference_mode()
-def run(adapt=False, heldout=False, edges=False, new=False, shrink=False, varied=False):
+def run(
+    adapt=False,
+    heldout=False,
+    edges=False,
+    new=False,
+    shrink=False,
+    varied=False,
+    fine=False,
+    gap=False,
+):
     torch.set_num_threads(1)
     torch.backends.nnpack.set_flags(False)
     m = load(BASE).act
@@ -27,10 +36,24 @@ def run(adapt=False, heldout=False, edges=False, new=False, shrink=False, varied
         m.contact.shift.load_state_dict(
             torch.load(OUT / ("varied.pt" if varied else "shift.pt"), weights_only=True)
         )
+    if fine:
+        from training.float_fine import network
+
+        vision = network().eval()
+        vision.load_state_dict(torch.load(OUT / "fine.pt", weights_only=True))
     dec = FreeDecoder().eval()
     dec.load_state_dict(
         torch.load(
-            OUT / ("shrink.pt" if shrink else "edges.pt" if edges else "decoder.pt"),
+            OUT
+            / (
+                "gap.pt"
+                if gap
+                else "shrink.pt"
+                if shrink
+                else "edges.pt"
+                if edges
+                else "decoder.pt"
+            ),
             weights_only=True,
         ),
         assign=True,
@@ -86,6 +109,10 @@ def run(adapt=False, heldout=False, edges=False, new=False, shrink=False, varied
                     raw = image(s.frames(["wrist"])["wrist"])
                     inp = m.adapt.correct(raw, ref)[:, :, ::2, ::2]
                     shift = m.contact.vision(inp)[1]
+                    if fine:
+                        gray = inp[:, :, 0:96, 40:120].mean(1, keepdim=True)
+                        crop = torch.nn.functional.avg_pool2d(gray, 2)
+                        shift = vision(((crop - 0.4) * 3).flatten(1))
                     visual = m.wrist(inp)
                     z = torch.zeros(1, 6)
                     z[0, 0] = shift
@@ -127,7 +154,11 @@ def run(adapt=False, heldout=False, edges=False, new=False, shrink=False, varied
     np.save(
         DATA
         / (
-            ("varied_new.npy" if new else "varied_old.npy")
+            ("gap_new.npy" if new else "gap_old.npy")
+            if gap
+            else ("fine_new.npy" if new else "fine_old.npy")
+            if fine
+            else ("varied_new.npy" if new else "varied_old.npy")
             if varied
             else ("shrink_new.npy" if new else "shrink_old.npy")
             if shrink
@@ -177,4 +208,6 @@ if __name__ == "__main__":
         "--new" in sys.argv,
         shrink,
         "--varied" in sys.argv,
+        "--fine" in sys.argv,
+        "--gap" in sys.argv,
     )

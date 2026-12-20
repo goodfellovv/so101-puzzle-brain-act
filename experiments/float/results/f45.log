@@ -1,0 +1,10 @@
+base risk/turns/max/within [0.02624718 1.91666667 3.         0.99985   ]
+cost 0.08 metrics [0.02625 1.91667 3.      0.99985] rate change 0.0 last [ 0  0  0  0 16 10  0 22  0]
+cost 0.06 metrics [0.02529 1.93229 3.      0.9998 ] rate change 0.037 last [ 0  0  0  0 17  8  0 23  0]
+cost 0.05 metrics [0.0244  1.94792 3.      0.99975] rate change 0.071 last [ 0  0  0  0 18  6  0 24  0]
+cost 0.04 metrics [0.02409 1.95312 3.      0.99975] rate change 0.082 last [ 0  0  0  0 18  6  0 24  0]
+cost 0.03 metrics [0.02302 1.98958 4.      0.99935] rate change 0.123 last [ 0  0  0  0 18  4  0 26  0]
+cost 0.025 metrics [0.02169 2.03125 4.      0.9986 ] rate change 0.174 last [ 0  0  0  0 22  0  0 26  0]
+fit [6] 384 steps 50
+fit [2] 384 steps 130
+changed alternative choices 28 of 192

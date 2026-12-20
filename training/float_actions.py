@@ -24,7 +24,11 @@ def basis(m):
 
 
 @torch.no_grad()
-def train(full=False, calibrate=False, neighbors=False, edges=False, shrink=False):
+def train(
+    full=False, calibrate=False, neighbors=False, edges=False, shrink=False, gap=False
+):
+    if gap:
+        shrink = True
     if shrink:
         edges = True
     if edges:
@@ -93,6 +97,8 @@ def train(full=False, calibrate=False, neighbors=False, edges=False, shrink=Fals
                     factor = (site[:, 1:2] / BOUNDS[1, 1]) ** 2
                     delta = delta * (0.08 + 0.92 * factor)
                 target_shift += delta
+            if gap:
+                target_shift += np.load(DATA / "gap.npy")[i]
             destination = site + target_shift / 1000
         target = solver.targets(y, destination)
         if i == 0:
@@ -138,7 +144,9 @@ def train(full=False, calibrate=False, neighbors=False, edges=False, shrink=Fals
     base[:, :90] = baseline.commands.weight.permute(0, 2, 1)
     base[:, ids, :] = torch.from_numpy(w.reshape(896, 96, 58).transpose(1, 2, 0))
     name = (
-        "shrink.pt"
+        "gap.pt"
+        if gap
+        else "shrink.pt"
         if shrink
         else "edges.pt"
         if edges
@@ -158,4 +166,5 @@ if __name__ == "__main__":
         "--neighbors" in sys.argv,
         "--edges" in sys.argv,
         "--shrink" in sys.argv,
+        "--gap" in sys.argv,
     )

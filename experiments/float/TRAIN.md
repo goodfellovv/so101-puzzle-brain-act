@@ -103,3 +103,94 @@ cp checkpoints/float/f26.pt checkpoints/float/policy.pt
 python -m training.float_trial checkpoints/float/f26.pt 6
 python -m training.float_trial checkpoints/float/f26.pt 7
 ~~~
+
+## Диагностика ошибок после F27
+
+Сравнения F28–F31 не меняют F26. Вариант F29 остановлен без сохранения замены. Вариант F30 с увеличенной детализацией не прошёл физический контроль F31. Для проверки и регенерации данных можно выполнить следующие команды после получения F26. Первые две выборки для команды float_diagnose создаются при запуске обеих проверок с параметром `--shrink`.
+
+~~~bash
+python -m training.float_diagnose
+python -m training.float_wrist
+python -m training.float_fine
+python -m training.float_usage
+python -m training.float_release --new --shrink --fine
+python -m training.float_release --shrink --fine
+~~~
+
+В F32–F35 проверяют цепочку из четырёх постановок. Начальные запросы и удержания задают из демонстраций, а положения всех ранее выпущенных деталей переходят между постановками с накопившимися погрешностями. Начальные грани, перенос и переворот в этом тесте не проверяются. Окончательная оценка полной сборки всегда требует отдельного запуска evaluate.py.
+
+~~~bash
+python -m training.float_chain 0
+python -m training.float_chain 1
+python -m training.float_chain --report
+python -m training.float_margin
+python -m training.float_survival
+python -m training.float_chain 0 --paired
+python -m training.float_chain 1 --paired
+~~~
+
+В `chains.npy` первая ось соответствует сетке 3×7, вторая — одному из 16 сочетаний состояний захвата, третья — номеру постановки. В последней оси записаны индекс сочетания, две координаты места, клетка, запрос, два значения смещения (метка и предсказание), две ошибки по координатам и одна по углу, а также четыре отметки о результате по клеткам. В `pair_sites.npy` хранятся предсказанные по новым RGB центры для парной проверки, в `paired0.npy` и `paired1.npy` — соответствующие исходы.
+
+## Обучение выбора захвата и перехвата F37
+
+В этом эксперименте используются исходы F25 и F32 при неизменной архитектуре исполнения. На обучении берём только допустимые завершения, известные сети F26. Для оценки риска нужны данные о правильности детали в конце цепочки и исходах изолированной постановки. Для каждой ориентации подбирается последовательность переориентаций с тем же или меньшим числом переворотов и с учётом этого риска. Полученными метками обучаются два классификатора внутри ACT. Слой contact.motor принимает клетку, ориентацию и память о предыдущем захвате. Слой strategy.effort отвечает за выбор варианта подхода к предмету. Выбор производится двумя нейронными слоями на основе RGB и цели. В графе исполнения нет поиска последовательности, расчёта стоимости или таблицы из экспериментов.
+
+Для воспроизведения F37 из опубликованной F26 можно сразу загрузить веса и дополнительные данные. Содержимое распаковывайте в отдельный клон. Нужен также архив training.zip из начала инструкции для испытаний в физике. Запускать в окружении с зависимостями и переменными выше.
+
+~~~bash
+mkdir -p downloads checkpoints/float
+model=https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/f0addbb20ae1d2fa1cbf7c7be5e75f1f26aaddab/floating
+data=https://huggingface.co/datasets/goodfellovv/so101-puzzle-brain-act-data/resolve/035ebd8f9ceef85be3efb696fcdbd7c35d45516b/floating
+curl -fL "$model/f26.pt" -o checkpoints/float/f26.pt
+curl -fL "$data/sequence.zip" -o downloads/sequence.zip
+echo 'e419c4c0912c5b69d15c473d780253974747c45c16c5eb243996c62ed6e482f5  checkpoints/float/f26.pt' | sha256sum --check
+echo 'a5a1a1e7af8844e8ead55231b5530b6afebbf53127cecac1f91b8dcd65c75ca3  downloads/sequence.zip' | sha256sum --check
+python -m zipfile -e downloads/sequence.zip .
+python -m training.float_route
+python -m training.float_decisions
+python -m training.float_decisions 26
+python -m training.float_decisions 37
+python -m training.float_trial checkpoints/float/f37.pt 6
+python -m training.float_trial checkpoints/float/f37.pt 7
+~~~
+
+Полученные данные на двух отладочных сценах и парные испытания терминальной постановки не смешиваются с независимой приёмкой. Для нового испытания запускайте evaluate.py с нужным файлом весов. Не подбирайте seed по результату и не переобучайте сеть на журнальных файлах приёмки.
+
+## Соседние детали и F40
+
+Дополнительные демонстрации для F40 получены на исходных состояниях D040 и D048 с предыдущими положениями деталей из парной проверки F37. В этом эксперименте итоговые отклонения F37 стали частью разметки F39, поэтому повторное сравнение на том же наборе F37 является диагностикой. Результат на новой десятке отделён от этой проверки. Для повторного получения проекции потребуются F37, данные F37 и исходный checkpoint A03. Запускайте по очереди из корня проекта.
+
+~~~bash
+python -m training.float_gap 0
+python -m training.float_gap 1
+python -m training.float_gap --report
+python -m training.float_actions --gap
+python -m training.float_bundle f40 --gap
+python -m training.float_decisions 40
+python -m training.float_release --new --shrink --gap
+python -m training.float_trial checkpoints/float/f40.pt 6
+python -m training.float_trial checkpoints/float/f40.pt 7
+~~~
+
+Варианты для обучения выбираются по физическим пробам в MuJoCo. При исполнении не подключаются ни оптимизатор, ни геометрия демонстраций, ни набор сдвигов. Новые веса заменяют только проекцию ACT, входы и выходы двух сетей не меняются.
+
+## Сравнение раскрытия пальцев и выбор перехвата F45
+
+Вариант F40 прошёл отдельные проверки, но не выполнил условие двух полных отладочных сборок. В опытах F42 и F43 проверяются ошибки поворота и влияние скорости раскрытия захвата на последнюю постановку. Команда `float_confirm` требует предварительного прохождения отладочной сцены 7 с весами F26, F37 и F40 на этой машине.
+
+~~~bash
+python -m training.float_confirm
+python -m training.float_open 0
+python -m training.float_open 1
+python -m training.float_open --report
+~~~
+
+Вариант F45 исходит непосредственно из F26. Для обучения достаточно файла f26.pt и sequence.zip из раздела об F37. Для проверок в физике также требуется training.zip. Изменения F40 и F43 в F45 не вошли. Два классификатора внутри ACT учатся на вариантах с учётом риска окончательной постановки и длительности последовательности. При большом риске предпочтительно сделать дополнительный переворот. Во время исполнения работают выученные веса. Зрительный энкодер, позы, проекция абсолютных углов и мозг остаются такими же, как в F26.
+
+~~~bash
+python -m training.float_trade
+python -m training.float_decisions --weighted
+python -m training.float_decisions 45
+python -m training.float_trial checkpoints/float/f45.pt 6
+python -m training.float_trial checkpoints/float/f45.pt 7
+~~~

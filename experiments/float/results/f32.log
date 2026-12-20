@@ -1,0 +1,9 @@
+complete 273 336 by cell [332 329 304 300]
+outcomes per location [[15 14 15]
+ [13  7 10]
+ [14 13 15]
+ [14 15 13]
+ [12 14  9]
+ [14 16 12]
+ [15 12 11]]
+initially OK [333 329 304 300] lost [1 0 0 0] chains with loss 1

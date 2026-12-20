@@ -1,0 +1,8 @@
+F 26 4077 success True withdrawn True pred [[0.9982 0.9966 0.9921 0.9878]]
+metrics [(True, 0.729, 0.36), (True, 1.856, 0.47), (True, 1.182, 0.34), (True, 1.659, 0.26)]
+F 37 4160 success False withdrawn True pred [[0.9982 0.9994 0.9849 0.4545]]
+metrics [(True, 0.722, 0.37), (True, 0.616, 2.16), (True, 1.867, 0.06), (False, 2.31, 5.21)]
+F 40 4160 success False withdrawn True pred [[0.9982 0.9994 0.9909 0.6221]]
+metrics [(True, 0.722, 0.37), (True, 0.615, 2.16), (True, 1.184, 0.34), (False, 1.577, 5.41)]
+F 40 4660 success False withdrawn True pred [[0.9982 0.9994 0.9909 0.6221]]
+metrics [(True, 0.722, 0.37), (True, 0.615, 2.16), (True, 1.184, 0.34), (False, 1.577, 5.41)]

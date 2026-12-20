@@ -1,0 +1,3 @@
+mode 20 outcomes [21 22 21 22 15 14 19 19 23] selected [ 0.32 -0.65] gain 2.0
+mode 30 outcomes [16 16 14  8 13 13 12  9 13] selected [0. 0.] gain 2.0
+mode 32 outcomes [17 17 19 17 17 11 19 12 19] selected [ 0.4  -0.48] gain 4.0

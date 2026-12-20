@@ -2,7 +2,9 @@
 
 **7 из 10 полных сборок, 30 из 40 клеток** в MuJoCo. В каждом эпизоде менялись освещение и направления обеих камер. Проверены все шесть команд. На реальном столе испытаний ещё не было.
 
-[Скачать интерактивный отчёт и сравнить камеры](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/neural-light-view/robust/report.html?download=true) · [Все 10 эпизодов](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/neural-light-view/robust/all.mp4?download=true) · [Одна сборка с обеих камер](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/neural-light-view/robust/00.mp4?download=true)
+Версия [`neural-light-view-a06`](https://github.com/goodfellovv/so101-puzzle-brain-act/tree/neural-light-view-a06) · [Протокол приёмки A06](experiments/robust/a06/results.json)
+
+[Скачать интерактивный отчёт и сравнить камеры](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/f9b9dc852363a2e7c056c8bf4a53bbc872c729c7/robust/report.html?download=true) · [Скачать видео всех 10 сборок на одном экране · MP4, 4,4 МБ](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/f9b9dc852363a2e7c056c8bf4a53bbc872c729c7/robust/all.mp4?download=true) · [Одна сборка с обеих камер](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/f9b9dc852363a2e7c056c8bf4a53bbc872c729c7/robust/00.mp4?download=true)
 
 [Веса обеих сетей](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/tree/neural-light-view/robust) · [Датасет](https://huggingface.co/datasets/goodfellovv/so101-puzzle-brain-act-data/tree/neural-light-view/robust) · [Дообучение](experiments/robust/TRAIN.md) · [Журнал](experiments/robust/README.md) · [Исходная версия N55](https://github.com/goodfellovv/so101-puzzle-brain-act/tree/feature/neural-control)
 

@@ -112,14 +112,14 @@ def render(folder, output, speed):
                     d.text(
                         (left, top),
                         f"{i:02}   {row['command']}",
-                        font=text,
+                        font=small if "site" in row else text,
                         fill="#f3f8f8",
                     )
                     if "site" in row:
-                        x, y = np.array(row["site"]) * 1000
+                        x, y = np.rint(np.array(row["site"]) * 1000).astype(int)
                         d.text(
-                            (left + 319, top + 2),
-                            f"{x:.0f}, {y:+.0f} мм",
+                            (left + 319, top),
+                            f"{x}, {y:+d} мм",
                             font=small,
                             fill="#65debf",
                             anchor="ra",

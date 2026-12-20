@@ -1,8 +1,8 @@
 # SO-101 собирает фрукт в месте, которое выбирает сеть
 
-Ветка **без разметки стола**. Приёмка F27 в MuJoCo — **6/10 полных сборок, 26/40 клеток**. Порог 7/10 пока не пройден. Старая [версия A06](https://github.com/goodfellovv/so101-puzzle-brain-act/tree/neural-light-view-a06) с фиксированной площадкой и результатом 7/10 сохранена отдельно.
+Ветка **без разметки стола**. Приёмка F47 в MuJoCo — **7/10 полных сборок, 31/40 клеток**. Порог 7/10 пройден. Старая [версия A06](https://github.com/goodfellovv/so101-puzzle-brain-act/tree/neural-light-view-a06) с фиксированной площадкой и результатом 7/10 сохранена отдельно.
 
-[Скачать все 10 попыток на одном экране](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/f0addbb20ae1d2fa1cbf7c7be5e75f1f26aaddab/floating/f27-all.mp4?download=true) · [Одна сборка с двух камер](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/f0addbb20ae1d2fa1cbf7c7be5e75f1f26aaddab/floating/f27-00.mp4?download=true) · [Отчёт с кадрами и командами](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/f0addbb20ae1d2fa1cbf7c7be5e75f1f26aaddab/floating/f27.html?download=true)
+[Скачать все 10 попыток на одном экране](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/c514dfc22ba63c156e5d8ab6eb1c4c55abede7ca/floating/f47-all.mp4?download=true) · [Одна сборка с двух камер](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/c514dfc22ba63c156e5d8ab6eb1c4c55abede7ca/floating/f47-00.mp4?download=true) · [Отчёт с кадрами и командами](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/c514dfc22ba63c156e5d8ab6eb1c4c55abede7ca/floating/f47.html?download=true)
 
 [Ход экспериментов](experiments/float/README.md) · [Обучение](experiments/float/TRAIN.md) · [Веса и записи](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/tree/neural-free-assembly/floating) · [Данные](https://huggingface.co/datasets/goodfellovv/so101-puzzle-brain-act-data/tree/neural-free-assembly/floating)
 
@@ -24,6 +24,7 @@
     ограничения приводов → SO-101 → новые наблюдения
 ~~~
 
+* При обучении выбор места учитывал занятость стола и результаты 810 пробных постановок в симуляции. В F45 заново обучены два классификатора ACT. Они выбирают захват и перехваты с учётом риска задеть соседние кубики и длительности движения. Во время исполнения стоимость вариантов не рассчитывается.
 * Мозг сверяет четыре фрагмента кадра вокруг собственного центра с ожидаемой картинкой. Проверка приёмки использует этот же начальный центр. Подогнать его под фактически сложившийся квадрат после попытки нельзя.
 * ACT заново вычисляет команды на каждом такте. Признаки кадра кисти, текущие углы и цель входят в нейронную проекцию, выдающую блок из 16×6 команд. Сеть выбирает текущую строку. [Цикл](neural_trial.py) передаёт обеим сетям RGB, ограничивает результат по пределам приводов и пишет журнал. При STOP команда в руку не уходит.
 * Координаты предметов из физики нужны только для генерации демонстраций и независимой оценки. В исполнителе нет вычисления контуров, обратной кинематики, программного переключателя фаз или чтения записи эксперта. [Базовая модель](brain_act/neural.py) и [адаптация камер](brain_act/adapted.py) обучены ранее.
@@ -37,18 +38,38 @@
 |---|---|---|---|
 | F15, веса F13 | 223325006849539824180769942048723597380 | 1/10, 15/40 | [План](experiments/float/f15/plan.json) · [Счёт](experiments/float/f15/results.json) · [Проверка](experiments/float/f15/verification.json) |
 | F27, веса F26 | 271698420326809428094546222228401131959 | 6/10, 26/40 | [План](experiments/float/f27/plan.json) · [Счёт](experiments/float/f27/results.json) · [Проверка](experiments/float/f27/verification.json) |
+| F47, веса F45 | 218306247220384355831608889857438532259 | 7/10, 31/40 | [План](experiments/float/f47/plan.json) · [Счёт](experiments/float/f47/results.json) · [Проверка](experiments/float/f47/verification.json) |
+
+### Все десять раскладок F47
+
+Координаты приведены в системе стола в миллиметрах, округление только для вывода. Нумерация совпадает с видео и записями. В эпизодах 01, 05 и 06 за 5000 команд сборка не завершилась. Виноград встречался один раз, остальные пять фруктов собраны хотя бы по разу.
+
+| Эпизод | Фрукт | Центр X | Центр Y | Клетки | Команды | Завершение |
+|---|---|---:|---:|---:|---:|---|
+| 00 | яблоко | 188,02 | 81,35 | 4/4 | 4464 | STOP |
+| 01 | клубника | 203,51 | −15,34 | 0/4 | 5000 | Лимит |
+| 02 | вишня | 190,19 | 80,35 | 4/4 | 4465 | STOP |
+| 03 | банан | 195,27 | 7,15 | 4/4 | 3791 | STOP |
+| 04 | клубника | 188,00 | 81,50 | 4/4 | 4173 | STOP |
+| 05 | банан | 191,88 | −85,93 | 2/4 | 5000 | Лимит |
+| 06 | виноград | 201,34 | −37,00 | 1/4 | 5000 | Лимит |
+| 07 | вишня | 196,00 | 76,83 | 4/4 | 3793 | STOP |
+| 08 | яблоко | 198,20 | 4,27 | 4/4 | 3220 | STOP |
+| 09 | груша | 219,83 | −0,43 | 4/4 | 4368 | STOP |
+
+При округлении до миллиметра среди семи успешных раскладок получилось шесть разных центров. Размах составил 31,82 мм по X и 81,93 мм по Y. В этой серии 43 274 команды приводам. Ограничение по диапазону сработало на 22 376 тактах только для захвата. Максимальная величина обрезки 0,000197 рад. Пять остальных углов переданы без изменений.
 
 ### Пример такта
 
-В F27 на такте 270 эпизода 00 подана команда «Собери клубнику». Решение мозга — continue, кубик 0, грань 0, поворот 0, клетка 0. Выбранный центр (188,00, -74,58) мм. Числа округлены до шести знаков.
+В эпизоде 00 серии F47 действует одна команда «Собери яблоко». Рассмотрим такт 270. Решение мозга — continue, кубик 2, грань 3, поворот 0, временная клетка 6. Центр выбран в точке X = 188,02 мм, Y = 81,35 мм. Числа округлены до шести знаков.
 
 ~~~text
-измерено   −1,469457  −0,272220   0,292064   1,551932  −1,185383   0,296868
-ACT        −1,471404  −0,264531   0,283413   1,551924  −1,270707  −0,174531
-приводы    −1,471404  −0,264531   0,283413   1,551924  −1,270707  −0,174530
+измерено    0,526487  −0,340132   0,355913   1,555747   0,046834   0,297087
+ACT         0,536229  −0,340468   0,355522   1,555742   0,046835  −0,174530
+приводы     0,536229  −0,340468   0,355522   1,555742   0,046835  −0,174530
 ~~~
 
-Сначала вызываются control_tick, observe, sim.frames и оба рендера. Затем Controller.forward вызывает FreeBrain.forward и FreeACT.forward. Внутри ACT работают зрительные слои, память, Transformer и FreeDecoder.forward. После numpy.clip вызывается sim.step. [Полная последовательность вызовов](experiments/float/f27/verification.json) записана в calls. При замене кадра кисти на начальный в контрольном повторе с теми же углами и памятью наибольшее изменение команд составило 0.674531 рад. Эта команда в симулятор не отправлялась.
+На этом такте команды ушли в приводы без обрезки. Вызов `neural_trial.control_tick` начинается с `observe`, `sim.frames` и рендеринга обеих камер. Далее `Controller.forward` вызывает `FreeBrain.forward` и `FreeACT.forward`. Внутри ACT работают зрительные слои, память, Transformer и `FreeDecoder.forward`. После `numpy.clip` вызывается `sim.step`. [Полная последовательность вызовов](experiments/float/f47/verification.json) записана в calls. При замене кадра кисти на начальный в контрольном повторе с теми же углами и памятью наибольшее изменение команд составило 0,674530 рад. Эта команда в симулятор не отправлялась.
 
 ## Условия и ограничения
 
@@ -64,18 +85,18 @@ source .venv/bin/activate
 python -m pip install -r requirements-neural.txt
 export MUJOCO_GL=osmesa LP_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
 mkdir -p checkpoints/float outputs/float
-base=https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/f0addbb20ae1d2fa1cbf7c7be5e75f1f26aaddab/floating
+base=https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/c514dfc22ba63c156e5d8ab6eb1c4c55abede7ca/floating
 curl -fL "$base/policy.pt" -o checkpoints/float/policy.pt
-echo 'e419c4c0912c5b69d15c473d780253974747c45c16c5eb243996c62ed6e482f5  checkpoints/float/policy.pt' | sha256sum --check
+echo 'ac39353cb7843c9ee803b2d95631bc2f0c68137472459541f348e7e0a2c02cf7  checkpoints/float/policy.pt' | sha256sum --check
 python -m pytest -q tests/test_floating.py
 python evaluate.py --distribution floating-v1 --factory brain_act.floating:load --checkpoint checkpoints/float/policy.pt --workers 2 --out runs/float
 ~~~
 
-Для повтора F27 без новой приёмки используйте [verify_neural.py](verify_neural.py). Он заново интегрирует все записанные команды на исходной модели и отдельно пересчитывает действия по RGB за первые 341 такт эпизода 00.
+Для повтора F47 без новой приёмки используйте [verify_neural.py](verify_neural.py). Он заново интегрирует все записанные команды на исходной модели и отдельно пересчитывает действия по RGB за первые 341 такт эпизода 00.
 
 ~~~bash
-curl -fL "$base/f27-trials.zip" -o outputs/float/f27.zip
-python -m zipfile -e outputs/float/f27.zip outputs/float/f27
-python verify_neural.py outputs/float/f27 checkpoints/float/policy.pt --episode 0 --output outputs/float/f27.json
-cmp outputs/float/f27.json experiments/float/f27/verification.json
+curl -fL "$base/f47-trials.zip" -o outputs/float/f47.zip
+python -m zipfile -e outputs/float/f47.zip outputs/float/f47
+python verify_neural.py outputs/float/f47 checkpoints/float/policy.pt --episode 0 --output outputs/float/f47.json
+cmp outputs/float/f47.json experiments/float/f47/verification.json
 ~~~

@@ -1,112 +1,122 @@
-# SO-101 собирает фрукт по двум RGB-камерам
+# SO-101 собирает фрукт при разном освещении и ракурсе
 
-**N55 · 8/10 полных сборок, 33/40 клеток.** Все шесть фруктов собраны хотя бы один раз. В эпизодах 06 и 08 истёк лимит команд.
+**7 из 10 полных сборок, 30 из 40 клеток** в MuJoCo. В каждом эпизоде менялись освещение и направления обеих камер. Проверены все шесть команд. На реальном столе испытаний ещё не было.
 
-[Все десять эпизодов](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/neural-control/neural/n55-all.mp4) · [Сборка винограда с двух камер](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/neural-control/neural/n55-00.mp4) · [Скачать отчёт с кадрами и вызовами](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/neural-control/neural/n55-report.html?download=true)
+[Скачать интерактивный отчёт и сравнить камеры](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/neural-light-view/robust/report.html?download=true) · [Все 10 эпизодов](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/neural-light-view/robust/all.mp4?download=true) · [Одна сборка с обеих камер](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/neural-light-view/robust/00.mp4?download=true)
 
-Ветка `feature/neural-control`. Обе сети обучены заново. Исходные веса S20, VLA3R и Pixel v7 не используются. Доступны [обе сети](brain_act/neural.py), [управление](neural_trial.py), [один такт с перечнем вызовов](experiments/neural/CONTROL.md), [обучение](experiments/neural/TRAIN.md) и [журнал экспериментов](experiments/neural/README.md).
+[Веса обеих сетей](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/tree/neural-light-view/robust) · [Датасет](https://huggingface.co/datasets/goodfellovv/so101-puzzle-brain-act-data/tree/neural-light-view/robust) · [Дообучение](experiments/robust/TRAIN.md) · [Журнал](experiments/robust/README.md) · [Исходная версия N55](https://github.com/goodfellovv/so101-puzzle-brain-act/tree/feature/neural-control)
+
+## Что дообучено
+
+Две сети получили [собственные зрительные слои](brain_act/adapted.py). Веса [базовых сетей](brain_act/neural.py) заморожены. Добавлено 80 766 обучаемых параметров в Brain и 84 366 в ACT. На 4096 стартовых парах кадров сети учились оценивать изменение ракурса и освещения. Затем обучались на соответствиях одинаковых пикселей при разном свете. Для подгонки доступны метки симулятора, при управлении они скрыты.
 
 ```text
-«Собери вишню.» + top  ───► Brain ───► решение и память попытки
-              ▲               │
-              │               ▼
-              │         кубик, грань, поворот, клетка
-              │               │
-              │               ▼
-        новые кадры          ACT ◄─── wrist и 6 текущих углов
-              │               │
-              │               ▼
-             SO-101 ◄── 6 абсолютных углов
+текст + текущий RGB сверху  →  Brain  →  решение, кубик, грань, поворот, клетка
+                                 ↑                        ↓
+                              история                  цель
+                                                          ↓
+текущий RGB кисти + 6 измеренных углов  ───────────────→  ACT
+                                                          ↓
+      новые кадры и углы  ←  SO-101  ←  пределы приводов  ←  6 команд
 ```
 
-Каждый такт включает обе камеры и обе сети. Мозг принимает решение о продолжении, переходе к следующей цели, повторе, пропуске или остановке. При повторе сохраняет цель и сбрасывает память движения ACT. Сеть запоминает, какой вариант захвата уже пробовала. Энкодеры кисти входят в выбор действия и в саму проекцию на команды суставов. Код получает шесть чисел из ACT, ограничивает диапазоном приводов и записывает. Нет очереди старых команд или программного переключателя движений.
+Первая оценка ракурса и света остаётся в памяти каждой сети в течение эпизода. На каждом такте сеть обрабатывает свежий кадр пространственным трансформером и обученным цветовым преобразованием. Затем мозг по текущему кадру и истории решает, продолжать ли, повторить попытку с той же целью, пропустить кубик, перейти к следующему или остановиться. ACT запрашивает одну строку из 16×6 предсказанных значений заново на каждом такте. При смене цели и повторе память движения сбрасывается сигналом мозга. Поддерживаются шесть конкретных команд. Целевой поворот всех шести рисунков равен нулю, в этой версии ACT не использует это поле.
 
-## Проверка
+[Цикл управления](neural_trial.py) получает кадры и суставы, вызывает сети, ограничивает и отправляет команду, записывает журнал. При STOP новая команда не отправляется. Положение кубиков не вычисляется до сети. Данные физики записываются для независимой проверки. [Генератор условий](robust_scene.py) применяется к виртуальным светильникам и камерам до начала управления. Сети не получают его параметры.
 
-Режим `neural-v1` в [evaluate.py](evaluate.py) сохраняет seed, порядок фруктов и контрольные суммы до первого такта. В каждой из десяти сцен независимый выбор четырёх верхних граней, непрерывные повороты и положения в [видимой передней зоне стола](pixel_layout.py). Расстояние от оси основания 96–280 мм, кубики в пределах стола, без взаимного пересечения при сбросе. Разрешено занятое место сборки. Физика и допуски проекта сохранены. Центр до 2 мм, поворот до 5°, наклон до 3°, все кубики на опоре, рука отведена. Нужен самостоятельный STOP и устойчивый результат через 30 тактов без новых команд. Лимит 5 000 команд. Порог 7 из 10.
+## Как выставить камеры
 
-Поддерживаются шесть команд на русском. Произвольные формулировки, изменение крепления, света, камер и перенос на реальную установку здесь не проверялись. Обучение использует синтетическую разметку и экспертные демонстрации. В прогоне модуль сетей зависит только от PyTorch. Все решения и цели предсказываются заново, но не любое изменение RGB меняет выбранный класс или команду.
+Кадры одной отладочной раскладки в начальной позе. В HTML-отчёте можно наложить свой снимок на эталон в браузере. Снимки остаются на устройстве.
 
-## Запуск
+| Камера | Исходный вид | Вариант освещения и ракурса |
+|---|---|---|
+| Сверху | ![Эталон сверху](experiments/robust/views/robust-clean-top.png) | ![Другой вид сверху](experiments/robust/views/robust-v1-top.png) |
+| На кисти | ![Эталон кисти](experiments/robust/views/robust-clean-wrist.png) | ![Другой вид кисти](experiments/robust/views/robust-v1-wrist.png) |
 
-Нужны системная OSMesa и Python 3.12. FFmpeg и шрифты DejaVu нужны только для видео.
+* Сохраните масштаб, соотношение сторон 4×3, расположение и поле зрения объективов. Входы 320×240 RGB, вертикальные углы поля зрения 30° сверху и 60° на кисти. [Верхняя камера](scene/scene.xml) в симуляции расположена на 620 мм над столом. [Крепление кистевой камеры](scene/assets/so101/arm.xml) задано в системе звена.
+* Сравните с образцом левый край с рукой и синюю рамку на верхнем виде. На кистевом виде важны положение пальцев и граница стола. Каждую сборку начинайте в той же исходной позе со сброшенной памятью сетей. При первом кадре используются фиксированные области с рукой и фоном.
+* В испытании компоненты локального вектора вращения вокруг двух поперечных осей менялись до ±1,5° сверху и ±2,5° на кисти, вокруг оптической оси до ±3°. Общий множитель интенсивности 0,75–1,20, изменение красного и синего до 6% в противоположные стороны, зелёного до 2%, азимут света до ±30°. Это диапазоны генератора. Десять раскладок не проверяют каждую комбинацию.
+* Основание, поза при запуске, центры объективов, фон и текстуры не менялись. Свет и крепления постоянны до конца эпизода. Реальные тени, блики, автоэкспозиция, смещение объектива, искажения, люфты и задержки не проверены. Упрощённый рендер MuJoCo работает без теней.
+
+## Приёмка A06
+
+Один запуск [evaluate.py](evaluate.py), код `2768888`, версия весов A03. Seed `284570016730788858814311823742227167492`. [План с параметрами каждого эпизода](experiments/robust/a06/plan.json) записан до начала серии. [Результаты](experiments/robust/a06/results.json) включают ошибки по каждой клетке и решения обеих сетей.
+
+Кубики располагаются случайно в передней зоне стола на расстоянии 96–280 мм от оси основания. Верхние грани выбираются независимо. Повороты непрерывны, пересечения исключены, место сборки может быть занято. Каждая клетка должна иметь нужную грань, ошибку центра до 2 мм, поворота до 5°, наклона до 3° и опору. Рука должна отойти, сеть должна выдать STOP, результат должен сохраниться через 30 тактов. Лимит 5000 команд. Порог 7 из 10.
+
+| Эпизод | Фрукт | Свет | Команды | Клетки | Исход |
+|---|---|---|---|---|---|
+| 00 | Виноград | ×1,005 | 4467 | 4 | STOP |
+| 01 | Яблоко | ×0,892 | 5000 | 0 | Лимит |
+| 02 | Вишня | ×1,055 | 4857 | 4 | STOP |
+| 03 | Вишня | ×1,063 | 3890 | 4 | STOP |
+| 04 | Клубника | ×0,781 | 4456 | 4 | STOP |
+| 05 | Яблоко | ×0,847 | 5000 | 2 | Лимит |
+| 06 | Клубника | ×0,987 | 5000 | 0 | Лимит |
+| 07 | Банан | ×0,860 | 4852 | 4 | STOP |
+| 08 | Груша | ×0,937 | 4560 | 4 | STOP |
+| 09 | Груша | ×1,176 | 3219 | 4 | STOP |
+
+Общее число вызовов каждой сети 45 308. В приводы отправлена 45 301 команда. В 21 204 случаях сработало ограничение захвата, максимальное изменение меньше 0,000285 рад. Другие пять выходов не изменялись. Ранее N55 собрала 8/10 при постоянном свете на других раскладках. Сравнение этих двух серий не показывает, сколько сборок добавило дообучение.
+
+На одинаковых диагностических сценах при совместном изменении света и ракурса результат [до](experiments/robust/baseline.txt) и [после](experiments/robust/a03.txt) сравнивается отдельно. Из 256 кубиков внимание попадало в пределы 3 мм от центра в 7 → 250 случаях сверху и в 11 → 253 случаях на кисти. Проверка готовности клетки улучшилась с 73 до 240 верных ответов из 256. При исходной установке числа остались 253, 254 и 256. Это диагностика отдельных кадров. На двух отладочных раскладках яблоко и виноград полностью собраны с обеими установками.
+
+## Один такт управления
+
+Эпизод 00, такт 270, «Собери виноград». Мозг выдал `continue` и цель `[2, 5, 0, 6]` в порядке кубик, грань, целевой поворот, клетка. Индексы с нуля. Клетки 0–3 входят в картинку, 4–7 используются для временного размещения.
+
+| Вход Brain | Вход ACT |
+|---|---|
+| ![Вход сверху](experiments/robust/a06/top270.png) | ![Вход с кисти](experiments/robust/a06/wrist270.png) |
+
+```text
+Измерено   0.526487  -0.340132  0.355913  1.555747  0.046834   0.296490
+ACT        0.536229  -0.340468  0.355522  1.555742  0.046835  -0.174530
+Приводы    0.536229  -0.340468  0.355522  1.555742  0.046835  -0.174530
+```
+
+В радианах, в порядке основание, плечо, локоть, наклон, вращение кисти, захват. [Запись такта и 339 вызовов](experiments/robust/a06/verification.json) содержит значения полной точности и имена функций проекта и слоёв в поле `calls`. Сокращённый порядок вызовов приведён ниже.
+
+1. `control_tick → observe → Sim.frames → Renderer.update_scene → Renderer.render` для двух RGB, затем `from_numpy` и `tensor` для изображений и углов.
+2. `Controller.forward → FlexibleBrain.forward → Appearance.forward → Brain.forward` обрабатывает команду, верхний кадр и память.
+3. `FlexibleACT.forward → Appearance.forward → NeuralACT.forward` получает кистевой кадр, углы, цель и память. Последний обученный слой проекции команд — `act.decoder.commands`.
+4. `numpy.clip → Sim.step → Sim.advance → mj_step → mj_forward` ограничивает команду и исполняет шаг симуляции. Аудит пишет журнал и проверяет соответствие выхода ACT и записи в приводы.
+
+При подмене только текущего кадра кисти на начальный кадр максимальная разница команд составила 0,674530 рад. В отдельной [проверке памяти](experiments/robust/a05/audit.json) подмена двух ранних кадров меняла через 40 тактов команды самой руки до 1,192 рад при тех же измеренных углах. Обе подмены выполнялись только при проверке.
+
+## Повторить запуск
+
+Для Linux нужны Python 3.12 и OSMesa. Для видео также нужны FFmpeg и шрифты DejaVu. Обе сети входят в один файл. Вторые, базовые веса требуются только для тестов исходной модели.
 
 ```bash
-git clone --branch feature/neural-control --single-branch https://github.com/goodfellovv/so101-puzzle-brain-act.git
+git clone --branch feature/neural-light-view --single-branch https://github.com/goodfellovv/so101-puzzle-brain-act.git
 cd so101-puzzle-brain-act
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements-neural.txt
 export MUJOCO_GL=osmesa LP_NUM_THREADS=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
-mkdir -p checkpoints/neural outputs/neural
-url=https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/neural-control/neural
-curl -fL "$url/policy.pt" -o checkpoints/neural/policy.pt
-echo 'd253ac4ecc8ca62a47a36eedc33207b7362e4f8dd1e22bcb9bc9885b1f1774b8  checkpoints/neural/policy.pt' | sha256sum --check
-python -m pytest -q tests/test_neural.py tests/test_starter.py
+mkdir -p checkpoints/robust checkpoints/neural outputs/robust
+url=https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/neural-light-view/robust
+curl -fL "$url/policy.pt" -o checkpoints/robust/policy.pt
+echo 'c32f3d6d4b620ce088d1ab628bf6b819c248a9723723a983ccc0d5c32ec24b98  checkpoints/robust/policy.pt' | sha256sum --check
+curl -fL https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/neural-control/neural/n55.pt -o checkpoints/neural/policy.pt
+python -m pytest -q tests/test_neural.py tests/test_starter.py tests/test_robust.py
 ```
 
-Проверка на фиксированной отладочной вишне с независимым вмешательством в зрение и экспортом графа.
+[Сохранённая серия](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/neural-light-view/robust/trials.zip?download=true) содержит все успехи и неудачи. Проверка повторяет физику десяти эпизодов по сохранённым командам. В эпизоде 00 дополнительно сравниваются кадры и предсказания первых 341 тактов. Для пересчёта всех тактов конкретного эпизода задайте его индекс и число тактов через `--episode` и `--prefix`.
 
 ```bash
-python neural_trial.py checkpoints/neural/policy.pt 0
-python audit_neural.py checkpoints/neural/policy.pt outputs/neural/dev0.npz outputs/neural/audit.json --export outputs/neural/net.pt
+curl -fL "$url/trials.zip" -o outputs/robust/trials.zip
+echo '66f2fcdde793875ebb5289ec30b5263630032b8370d278bba11e7e35ace71732  outputs/robust/trials.zip' | sha256sum --check
+python -m zipfile -e outputs/robust/trials.zip outputs/robust/trials
+python verify_neural.py outputs/robust/trials checkpoints/robust/policy.pt --episode 0 --output outputs/robust/verification.json
+python robust_report.py outputs/robust/trials outputs/robust/verification.json outputs/robust/report.html
+python pixel_overview.py outputs/robust/trials outputs/robust/all.mp4 --speed 10
+python pixel_video.py outputs/robust/trials/00.npz outputs/robust/00.mp4 --label "A06 · эпизод 00" --speed 5
 ```
 
-Новая приёмка генерирует случайный seed и создаёт отдельную папку в `runs`. Для последовательного исполнения задайте `--workers 1`.
+Для новой независимой десятки с другим случайным seed используется команда ниже. На двух CPU в исходном окружении серия заняла около 79 минут. С одним процессом задайте `--workers 1`.
 
 ```bash
-python evaluate.py --distribution neural-v1 --factory brain_act.neural:load --checkpoint checkpoints/neural/policy.pt --workers 2
+python evaluate.py --distribution robust-v1 --factory brain_act.adapted:load --checkpoint checkpoints/robust/policy.pt --workers 2
 ```
-
-## Результаты последовательных версий
-
-| Серия | Код Git | Полные сборки | Клетки | Seed | Файлы |
-|---|---|---|---|---|---|
-| [N14](experiments/neural/n14) | `08f039b` | [6/10](experiments/neural/n14/results.json) | 28/40 | `296950695165698230190534921408816235550` | [n14.pt](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/neural-control/neural/n14.pt) · [эпизоды](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/neural-control/neural/n14-trials.zip) |
-| [N18](experiments/neural/n18) | `61033cc` | [5/10](experiments/neural/n18/results.json) | 24/40 | `306283840913851886175440888663048522920` | [n18.pt](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/neural-control/neural/n18.pt) · [эпизоды](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/neural-control/neural/n18-trials.zip) |
-| [N23](experiments/neural/n23) | `eba43c4` | [3/10](experiments/neural/n23/results.json) | 20/40 | `313196407202798677996608506795139120441` | [n23.pt](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/neural-control/neural/n23.pt) · [эпизоды](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/neural-control/neural/n23-trials.zip) |
-| [N32](experiments/neural/n32) | `3eaeb25` | [6/10](experiments/neural/n32/results.json) | 28/40 | `325405238883595333577153289973475927888` | [n32.pt](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/neural-control/neural/n32.pt) · [эпизоды](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/neural-control/neural/n32-trials.zip) |
-| [N51](experiments/neural/n51) | `b84d364` | [6/10](experiments/neural/n51/results.json) | 32/40 | `286882814360200994804265475948644623251` | [n51.pt](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/neural-control/neural/n51.pt) · [эпизоды](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/neural-control/neural/n51-trials.zip) |
-| [N55](experiments/neural/n55) | `647cb93` | [8/10](experiments/neural/n55/results.json) | 33/40 | `317096694277647063246852845529070635839` | [n55.pt](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/neural-control/neural/n55.pt) · [эпизоды](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/neural-control/neural/n55-trials.zip) |
-
-Каждая строка — все десять эпизодов отдельной зафиксированной версии. У каждой свой случайный набор, это не парное сравнение. Для воспроизведения ранних версий нужен коммит из таблицы. [Датасет](https://huggingface.co/datasets/goodfellovv/so101-puzzle-brain-act-data/tree/neural-control/neural) и приёмочные журналы хранятся отдельно. В `policy.pt` сохранена N55. Контрольная сумма приведена в инструкции запуска.
-
-N55 дала **8/10**. Зафиксировано 43415 вызовов каждой сети и 43407 записей в приводы. На 19 438 тактах предел привода ограничил только захват. Максимальное изменение менее 0,0002 рад. Терминальный такт содержит выход ACT и решение STOP без записи в приводы. Повторены все десять эпизодов по сохранённым командам с исходной физикой, для эпизода 00 также пересчитаны кадры и предсказания за 341 такт.
-
-```bash
-url=https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/neural-control/neural
-curl -fL "$url/n55-trials.zip" -o outputs/neural/trials.zip
-python -m zipfile -e outputs/neural/trials.zip outputs/neural/trials
-python verify_neural.py outputs/neural/trials checkpoints/neural/policy.pt --episode 00 --output outputs/neural/verification.json
-```
-
-## От камеры к руке
-
-[Такт 270 эпизода 00](experiments/neural/n55/verification.json) с командой «Собери виноград». Решение `continue`, цель `[2, 5, 0, 5]` в порядке кубик, грань, целевой поворот, клетка. Индексы с нуля. Клетки 0–3 входят в рисунок. Мозг также может выбрать промежуточную позицию 4–7 при освобождении места до сборки. В данном эпизоде он вернулся к детали 2 на такте 2375, уже с конечной клеткой 2. Для всех рисунков итоговый поворот равен нулю. ACT получает это поле, но в этой версии не использует его.
-
-| Сверху | Кисть |
-|---|---|
-| ![Вход мозга](experiments/neural/n55/top270.png) | ![Вход ACT](experiments/neural/n55/wrist270.png) |
-
-```text
-Измерено   -0.895264  -0.340128  0.355910  1.555746  0.045760  0.296360
-ACT        -0.910843  -0.340466  0.355521  1.555742  0.045758  -0.174530
-Приводы    -0.910843  -0.340466  0.355521  1.555742  0.045758  -0.174530
-```
-
-Порядок в радианах — основание, плечо, локоть, наклон, вращение кисти, захват. При повторном вычислении с теми же углами и памятью подмена только текущего кадра кисти на кадр такта 0 изменила выход до 0.674530 рад. Эта подмена в руку не отправлялась. В поле `calls` сохранён порядок вызовов при повторе. [Описание слоёв](experiments/neural/CONTROL.md) и [проверка влияния предыдущих кадров](experiments/neural/metrics/audit54.json).
-
-Это специализированная иерархия с дискретной памятью и фиксированной калибровкой. На обучении есть геометрические метки, демонстрации, синтетические метки переходов и подбор линейных слоёв методом наименьших квадратов. ACT учится выбирать скрытый код и выдаёт 16×6 абсолютных команд в одной билинейной проекции. Отдельный запрос сети выбирает одну строку заново каждый такт. При исполнении обе сети видят RGB. Углы поступают напрямую из ACT. Положение и ориентация кубиков из симулятора доступны генератору данных и оценке. При прогоне полное состояние сохраняется в журнале для проверки физики.
-
-## Проверка свежего клона
-
-В новом виртуальном окружении прошли [14 тестов и повтор физики всей серии](experiments/neural/n55/clean-replay.txt). Из открытых весов повторно предсказаны все решения и выходы ACT в [успешном эпизоде 00](experiments/neural/n55/full-00.json) и [неудачном эпизоде 08](experiments/neural/n55/full-08.json). На 9 562 тактах двух эпизодов заново получены те же кадры обеих камер. Сверка выполнялась до STOP или исчерпания лимита. Для такого повтора после загрузки архива по инструкции выше используйте следующие команды. В каждом вызове также повторяется проверка физики всех десяти эпизодов.
-
-```bash
-for episode in 0 8
-do
-    python verify_neural.py outputs/neural/trials checkpoints/neural/policy.pt --episode "$episode" --prefix 5001 --output "outputs/neural/full-$episode.json"
-done
-```
-
-[Ревизия модели](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/tree/38390de62803e5a4bd521cb132075656d33c5121/neural) · [Ревизия датасета](https://huggingface.co/datasets/goodfellovv/so101-puzzle-brain-act-data/tree/d1a1ee8489ab1466ae479713fe3e9957e6492bb6/neural). Код и журналы в этой ветке, основная ветка проекта не менялась.

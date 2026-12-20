@@ -19,12 +19,14 @@ from training.rollin import diagnostics
 
 
 @torch.inference_mode()
-def run(adapt=False, heldout=False, edges=False, new=False, shrink=False):
+def run(adapt=False, heldout=False, edges=False, new=False, shrink=False, varied=False):
     torch.set_num_threads(1)
     torch.backends.nnpack.set_flags(False)
     m = load(BASE).act
     if adapt:
-        m.contact.shift.load_state_dict(torch.load(OUT / "shift.pt", weights_only=True))
+        m.contact.shift.load_state_dict(
+            torch.load(OUT / ("varied.pt" if varied else "shift.pt"), weights_only=True)
+        )
     dec = FreeDecoder().eval()
     dec.load_state_dict(
         torch.load(
@@ -125,7 +127,9 @@ def run(adapt=False, heldout=False, edges=False, new=False, shrink=False):
     np.save(
         DATA
         / (
-            ("shrink_new.npy" if new else "shrink_old.npy")
+            ("varied_new.npy" if new else "varied_old.npy")
+            if varied
+            else ("shrink_new.npy" if new else "shrink_old.npy")
             if shrink
             else "edge_test.npy"
             if edges
@@ -172,4 +176,5 @@ if __name__ == "__main__":
         "--edges" in sys.argv,
         "--new" in sys.argv,
         shrink,
+        "--varied" in sys.argv,
     )

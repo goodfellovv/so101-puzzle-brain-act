@@ -19,18 +19,20 @@ from training.train_brain import ALL
 
 
 @torch.no_grad()
-def collect(net):
+def collect(net, extended=False):
     s = PixelSim()
     remove_tape(s)
     rig = Rig(s)
     obs = []
     try:
-        for i, k in ((0, 40), (8, 16)):
-            rng = np.random.default_rng(885415 + i)
+        sets = [(0, 120)] if extended else [(0, 40), (8, 16)]
+        for i, k in sets:
+            rng = np.random.default_rng(508173 if extended else 885415 + i)
             poses = np.load(f"data/D04{i}.npz")
-            layout(s, 762139, i, "вишня")
+            layout(s, 566938 if extended else 762139, i, "вишня")
             home = s.data.qpos.copy()
             enc, y = [], []
+            extra = []
             for idx, ((key, g, h), state) in enumerate(
                 zip(poses["meta"], poses["states"], strict=True)
             ):
@@ -41,17 +43,24 @@ def collect(net):
                 base = cube.xmat.reshape(3, 3).copy() @ rot.T
                 pos = cube.xpos.copy()
                 for j, code in enumerate(rng.integers(24, size=k)):
-                    if j % 5 == 0:
+                    if j % (4 if extended else 5) == 0:
+                        if extended and j % 24 == 0:
+                            layout(s, 566938, idx * k + j, "вишня")
+                            home = s.data.qpos.copy()
                         s.data.qpos[:] = home
                         rig.apply(
                             sample(
-                                951231 + i, idx * k + j, "both" if j or i else "clean"
+                                4513651 if extended else 951231 + i,
+                                idx * k + j,
+                                "both" if j or i or extended else "clean",
                             )
                         )
                         ref = net.adapt.encode(image(s.frames(["wrist"])["wrist"]))
                         set_state(s, state)
                     joint = s.data.joint(CUBES[c] + "_free")
                     delta = rng.uniform(-2.8, 2.8)
+                    if extended and j % 2 == 0:
+                        delta *= 0.45
                     joint.qpos[:3] = pos + base[:, 1] * delta / 1000
                     mujoco.mju_mat2Quat(joint.qpos[3:], (base @ ALL[code]).ravel())
                     mujoco.mj_forward(s.model, s.data)
@@ -60,6 +69,11 @@ def collect(net):
                     contact = F.avg_pool2d(
                         x[:, :, 0:96, 40:120].mean(1, keepdim=True), 4
                     )
+                    if extended:
+                        gray = x[:, :, 0:96, 40:120].mean(1, keepdim=True)
+                        extra.append(
+                            (F.avg_pool2d(gray, 2) * 255).round().byte().flatten()
+                        )
                     enc.append((contact - 0.4).flatten())
                     y.append(d[1] + delta)
                 if idx % 8 == 7:
@@ -67,7 +81,10 @@ def collect(net):
             obs.append((torch.stack(enc), torch.tensor(y, dtype=torch.float32)))
     finally:
         s.close()
-    torch.save(obs, DATA / "inhand.pt")
+    if extended:
+        torch.save((*obs[0], torch.stack(extra)), DATA / "hand_aug.pt")
+    else:
+        torch.save(obs, DATA / "inhand.pt")
 
 
 def run():

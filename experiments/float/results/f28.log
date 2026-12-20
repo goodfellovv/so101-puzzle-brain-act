@@ -1,0 +1,4 @@
+success 0 n 14 shift p50/95 [0.4422375  1.87259293] errors over .7 5
+success 1 n 418 shift p50/95 [0.13771971 0.85438857] errors over .7 31
+initial 128 [0.49298525 1.8245802  2.7731297 ] over .7 48
+regrasp 768 [0.12830081 0.80808442 2.32398176] over .7 57

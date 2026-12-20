@@ -1,6 +1,8 @@
 # SO-101 собирает фрукт в месте, которое выбирает сеть
 
-Экспериментальная ветка **без разметки стола**. Первая приёмка F15 в MuJoCo — **1/10 полных сборок, 15/40 клеток**. Порог 7/10 пока не пройден. Старая [версия A06](https://github.com/goodfellovv/so101-puzzle-brain-act/tree/neural-light-view-a06) с фиксированной площадкой и результатом 7/10 сохранена отдельно.
+Ветка **без разметки стола**. Приёмка F27 в MuJoCo — **6/10 полных сборок, 26/40 клеток**. Порог 7/10 пока не пройден. Старая [версия A06](https://github.com/goodfellovv/so101-puzzle-brain-act/tree/neural-light-view-a06) с фиксированной площадкой и результатом 7/10 сохранена отдельно.
+
+[Скачать все 10 попыток на одном экране](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/f0addbb20ae1d2fa1cbf7c7be5e75f1f26aaddab/floating/f27-all.mp4?download=true) · [Одна сборка с двух камер](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/f0addbb20ae1d2fa1cbf7c7be5e75f1f26aaddab/floating/f27-00.mp4?download=true) · [Отчёт с кадрами и командами](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/f0addbb20ae1d2fa1cbf7c7be5e75f1f26aaddab/floating/f27.html?download=true)
 
 [Ход экспериментов](experiments/float/README.md) · [Обучение](experiments/float/TRAIN.md) · [Веса и записи](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/tree/neural-free-assembly/floating) · [Данные](https://huggingface.co/datasets/goodfellovv/so101-puzzle-brain-act-data/tree/neural-free-assembly/floating)
 
@@ -34,18 +36,19 @@
 | Серия | Seed | Результат | Подробности |
 |---|---|---|---|
 | F15, веса F13 | 223325006849539824180769942048723597380 | 1/10, 15/40 | [План](experiments/float/f15/plan.json) · [Счёт](experiments/float/f15/results.json) · [Проверка](experiments/float/f15/verification.json) |
+| F27, веса F26 | 271698420326809428094546222228401131959 | 6/10, 26/40 | [План](experiments/float/f27/plan.json) · [Счёт](experiments/float/f27/results.json) · [Проверка](experiments/float/f27/verification.json) |
 
 ### Пример такта
 
-В F15 на такте 270 эпизода 00 подана команда «Собери вишню». Решение мозга — continue, кубик 2, грань 1, поворот 0, временная клетка 5. Выбранный центр (206,75, −77,49) мм. Числа округлены до шести знаков.
+В F27 на такте 270 эпизода 00 подана команда «Собери клубнику». Решение мозга — continue, кубик 0, грань 0, поворот 0, клетка 0. Выбранный центр (188,00, -74,58) мм. Числа округлены до шести знаков.
 
 ~~~text
-измерено   −0,895264  −0,340128   0,355910   1,555746   0,045760   0,296853
-ACT        −0,910843  −0,340466   0,355521   1,555742   0,045758  −0,174530
-приводы    −0,910843  −0,340466   0,355521   1,555742   0,045758  −0,174530
+измерено   −1,469457  −0,272220   0,292064   1,551932  −1,185383   0,296868
+ACT        −1,471404  −0,264531   0,283413   1,551924  −1,270707  −0,174531
+приводы    −1,471404  −0,264531   0,283413   1,551924  −1,270707  −0,174530
 ~~~
 
-Сначала вызываются control_tick, observe, sim.frames и оба рендера. Затем Controller.forward вызывает FreeBrain.forward и FreeACT.forward. Внутри ACT работают зрительные слои, память, Transformer и FreeDecoder.forward. После numpy.clip вызывается sim.step. [Полная последовательность вызовов](experiments/float/f15/verification.json) записана в calls. При замене кадра кисти на начальный в контрольном повторе с теми же углами и памятью наибольшее изменение команд составило 0,67453 рад. Эта команда в симулятор не отправлялась.
+Сначала вызываются control_tick, observe, sim.frames и оба рендера. Затем Controller.forward вызывает FreeBrain.forward и FreeACT.forward. Внутри ACT работают зрительные слои, память, Transformer и FreeDecoder.forward. После numpy.clip вызывается sim.step. [Полная последовательность вызовов](experiments/float/f27/verification.json) записана в calls. При замене кадра кисти на начальный в контрольном повторе с теми же углами и памятью наибольшее изменение команд составило 0.674531 рад. Эта команда в симулятор не отправлялась.
 
 ## Условия и ограничения
 
@@ -61,18 +64,18 @@ source .venv/bin/activate
 python -m pip install -r requirements-neural.txt
 export MUJOCO_GL=osmesa LP_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
 mkdir -p checkpoints/float outputs/float
-base=https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/neural-free-assembly/floating
+base=https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/f0addbb20ae1d2fa1cbf7c7be5e75f1f26aaddab/floating
 curl -fL "$base/policy.pt" -o checkpoints/float/policy.pt
+echo 'e419c4c0912c5b69d15c473d780253974747c45c16c5eb243996c62ed6e482f5  checkpoints/float/policy.pt' | sha256sum --check
 python -m pytest -q tests/test_floating.py
 python evaluate.py --distribution floating-v1 --factory brain_act.floating:load --checkpoint checkpoints/float/policy.pt --workers 2 --out runs/float
 ~~~
 
-Для повтора F15 без новой приёмки используйте [verify_neural.py](verify_neural.py). Он заново интегрирует все записанные команды на исходной модели и отдельно пересчитывает действия по RGB за первые 341 такт эпизода 00.
+Для повтора F27 без новой приёмки используйте [verify_neural.py](verify_neural.py). Он заново интегрирует все записанные команды на исходной модели и отдельно пересчитывает действия по RGB за первые 341 такт эпизода 00.
 
 ~~~bash
-curl -fL "$base/f13.pt" -o checkpoints/float/f13.pt
-curl -fL "$base/f15-trials.zip" -o outputs/float/f15.zip
-python -m zipfile -e outputs/float/f15.zip outputs/float/f15
-python verify_neural.py outputs/float/f15 checkpoints/float/f13.pt --episode 0 --output outputs/float/f15.json
-cmp outputs/float/f15.json experiments/float/f15/verification.json
+curl -fL "$base/f27-trials.zip" -o outputs/float/f27.zip
+python -m zipfile -e outputs/float/f27.zip outputs/float/f27
+python verify_neural.py outputs/float/f27 checkpoints/float/policy.pt --episode 0 --output outputs/float/f27.json
+cmp outputs/float/f27.json experiments/float/f27/verification.json
 ~~~

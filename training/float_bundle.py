@@ -8,7 +8,7 @@ from brain_act.floating import FreeController
 from training.float_data import BASE, OUT
 
 
-def bundle(path, quality=False, edges=False, shrink=False):
+def bundle(path, quality=False, edges=False, shrink=False, varied=False):
     state = torch.load(BASE, weights_only=True, mmap=True)
     with torch.device("meta"):
         m = FreeController()
@@ -19,7 +19,7 @@ def bundle(path, quality=False, edges=False, shrink=False):
         ("brain.board", "board"),
         ("brain.site", "quality" if quality else "site"),
         ("act.decoder", "shrink" if shrink else "edges" if edges else "decoder"),
-        ("act.contact.shift", "shift"),
+        ("act.contact.shift", "varied" if varied else "shift"),
     ]:
         local = torch.load(OUT / (name + ".pt"), weights_only=True, mmap=True)
         for k, v in local.items():
@@ -34,4 +34,5 @@ if __name__ == "__main__":
         "--quality" in sys.argv,
         "--edges" in sys.argv,
         "--shrink" in sys.argv,
+        "--varied" in sys.argv,
     )

@@ -1,0 +1,119 @@
+{
+  "command": "Собери яблоко.",
+  "steps": 3798,
+  "stopped": true,
+  "clipped_ticks": 1855,
+  "audit": {
+    "cameras": 3799,
+    "brain": 3799,
+    "act": 3799,
+    "written": 3798
+  },
+  "decisions": [
+    [
+      0,
+      "start",
+      [
+        0,
+        3,
+        0,
+        0
+      ]
+    ],
+    [
+      950,
+      "advance",
+      [
+        1,
+        3,
+        0,
+        1
+      ]
+    ],
+    [
+      2188,
+      "advance",
+      [
+        2,
+        3,
+        0,
+        2
+      ]
+    ],
+    [
+      2848,
+      "advance",
+      [
+        3,
+        3,
+        0,
+        3
+      ]
+    ],
+    [
+      3798,
+      "stop",
+      null
+    ]
+  ],
+  "cells": [
+    {
+      "success": true,
+      "face_up": 3,
+      "center_error_mm": 0.6468590040266501,
+      "yaw_error_deg": 0.08986071816135345,
+      "supported": true
+    },
+    {
+      "success": true,
+      "face_up": 3,
+      "center_error_mm": 1.1210159836811042,
+      "yaw_error_deg": 0.2397368159384123,
+      "supported": true
+    },
+    {
+      "success": true,
+      "face_up": 3,
+      "center_error_mm": 0.41195930207066683,
+      "yaw_error_deg": 0.34666469520628423,
+      "supported": true
+    },
+    {
+      "success": true,
+      "face_up": 3,
+      "center_error_mm": 1.0623232984136832,
+      "yaw_error_deg": 0.9527743083467782,
+      "supported": true
+    }
+  ],
+  "sim_success": true,
+  "withdrawn": true,
+  "success": true,
+  "site": [
+    0.18799997866153717,
+    0.03224942833185196
+  ],
+  "index": 6,
+  "seed": 4611686018427388445,
+  "conditions": {
+    "tilt": [
+      [
+        0.9734137664004463,
+        -0.27511139145745434,
+        1.4943961150382523
+      ],
+      [
+        -1.6984829473711416,
+        -1.0139113302153568,
+        -0.16711358764104123
+      ]
+    ],
+    "brightness": 0.9533206395837357,
+    "tint": [
+      0.9475185124302585,
+      1.0013571396920342,
+      1.0524814875697415
+    ],
+    "azimuth": 10.139530763037278
+  }
+}

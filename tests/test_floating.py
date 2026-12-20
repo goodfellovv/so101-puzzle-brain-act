@@ -86,7 +86,7 @@ def test_floating_model_inputs():
     tree = ast.parse(inspect.getsource(floating))
     assert {
         node.module for node in ast.walk(tree) if isinstance(node, ast.ImportFrom)
-    } == {"torch", "brain_act.adapted", "brain_act.neural"}
+    } == {"torch", "torch.nn", "brain_act.adapted", "brain_act.neural"}
     assert {
         name.name
         for node in ast.walk(tree)

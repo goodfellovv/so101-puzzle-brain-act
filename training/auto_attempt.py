@@ -62,9 +62,10 @@ def movie(path):
 
 
 @torch.inference_mode()
-def run(release, record=False):
+def run(release, record=False, opening="u12"):
     setup()
-    model = load_attempt(OUT, release)
+    model = load_attempt(OUT, release, opening)
+    name = "u19" if opening == "u19" else "u17"
     folder = Path("outputs/autonomous")
     folder.mkdir(exist_ok=True, parents=True)
     env = PixelSim()
@@ -74,7 +75,7 @@ def run(release, record=False):
     fruit = "клубника"
     instruction = text_input(COMMANDS[fruit])
     start = time.monotonic()
-    process = movie(folder / "SO101-U17-attempt.mp4") if record else None
+    process = movie(folder / f"SO101-{name.upper()}-attempt.mp4") if record else None
     rows = []
     try:
         layout(env, seed, 0, fruit)
@@ -114,7 +115,7 @@ def run(release, record=False):
                 break
             step(env, action)
         log = np.stack(rows)
-        np.save(folder / "u17.npy", log)
+        np.save(folder / f"{name}.npy", log)
         assert np.all(log[:, 12:32] == log[0, 12:32])
         result = score_at(env, fruit, goal[-2:].numpy())
         cell = int(goal[14:18].argmax())
@@ -156,5 +157,6 @@ def run(release, record=False):
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("release", choices=("u14", "u16"))
+    p.add_argument("--opening", choices=("u12", "u19"), default="u12")
     p.add_argument("--record", action="store_true")
     run(**vars(p.parse_args()))

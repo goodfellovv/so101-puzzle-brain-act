@@ -1,0 +1,11 @@
+release u16 seed 318583 command Собери клубнику.
+goal [0.0, 0.0, 1.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.18799999356269836, 0.0860000029206276]
+tick 0 option [0, 0, 0, 0, 0, 0] release [0, 0, 0, 0, 0, 0] attention 0 26 18 joint output [ 1.39626e+00 -1.04704e+00  1.04767e+00  4.36450e-01  1.00000e-05
+  8.49990e-01]
+tick 150 option [0, 0, 0, 0, 0, 0] release [0, 0, 0, 0, 0, 0] attention 5 26 0 joint output [ 0.02852 -0.41046  0.69446  1.2844  -0.3139  -0.16507]
+tick 300 option [0, 1, 0, 0, 0, 0] release [0, 0, 0, 0, 0, 0] attention 7 12 0 joint output [-1.44204  0.296    1.01481 -1.31166 -1.52016 -0.16993]
+tick 450 option [0, 1, 0, 0, 0, 0] release [0, 0, 0, 0, 0, 0] attention 7 23 0 joint output [-1.38661  0.27705  0.00168  1.18694  0.06813 -0.17002]
+tick 600 option [0, 0, 0, 1, 0, 0] release [0, 1, 0, 1, 0, 0] attention 7 0 9 joint output [-0.53282 -0.4382   0.4472   1.51982 -2.05517  0.45916]
+tick 685 option [0, 0, 0, 1, 0, 0] release [0, 1, 0, 1, 0, 0] attention 7 0 18 joint output [ 1.39104 -1.04977  1.04967  0.43645 -0.00529  0.32001]
+cell 2 {'success': False, 'face_up': 3, 'center_error_mm': 67.59452905789198, 'yaw_error_deg': 144.78240703180728, 'supported': True} withdrawn True stop True
+first piece 0 / 1 ticks 686 seconds 173.6

@@ -19,9 +19,9 @@ from training.auto_reference import OUT, angles, setup, step
 
 
 @torch.inference_mode()
-def run(path):
+def run(path, opening="u12"):
     setup()
-    model = load_attempt(OUT, "u16")
+    model = load_attempt(OUT, "u16", opening)
     env = PixelSim()
     remove_tape(env)
     rig = Rig(env)
@@ -69,4 +69,5 @@ if __name__ == "__main__":
     p.add_argument(
         "path", nargs="?", type=Path, default=Path("outputs/autonomous/u17.npy")
     )
+    p.add_argument("--opening", choices=["u12", "u19"], default="u12")
     run(**vars(p.parse_args()))

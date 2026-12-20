@@ -84,16 +84,17 @@ def test_reward_model_does_not_cycle():
     assert assess(m, experience())
 
 
+@pytest.mark.parametrize("opening", ["u12", "u19"])
 @torch.inference_mode()
-def test_one_head_for_both_experts_and_goal_memory():
-    for name in ("u12", "u15", "u16"):
+def test_one_head_for_both_experts_and_goal_memory(opening):
+    for name in (opening, "u15", "u16"):
         checkpoint(name)
     from brain_act.neural import text_input
     from task import COMMANDS, GOALS
 
     torch.set_num_threads(1)
     torch.backends.nnpack.set_flags(False)
-    m = policy.load_attempt(ROOT)
+    m = policy.load_attempt(ROOT, opening=opening)
     projected = []
     m.act.orient.motor.commands.register_forward_hook(
         lambda _, args, out: projected.append(out)

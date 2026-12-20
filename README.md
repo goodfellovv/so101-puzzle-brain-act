@@ -2,7 +2,11 @@
 
 Экспериментальная ветка **feature/autonomous-vla**. Проверяем, какие решения робот может выучить по изображениям, демонстрациям и результатам собственных действий в MuJoCo. **Приёмки полной сборки в этой ветке пока нет.** Цель проекта — 8 из 10 новых раскладок с шестью фруктами. У предыдущей версии [F47](https://github.com/goodfellovv/so101-puzzle-brain-act/tree/neural-free-assembly-f47) отдельный результат 7/10, её [веса](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/tree/neural-free-assembly-f47) и [данные](https://huggingface.co/datasets/goodfellovv/so101-puzzle-brain-act-data/tree/neural-free-assembly-f47) сохранены под тем же тегом.
 
-[Журнал экспериментов, гипотезы и ограничения](experiments/autonomous/README.md) · [Скачать видео восьми захватов](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/7af87ff6b866ee929e6cc5cde493404d3858fe6f/autonomous/SO101-U06-grasp.mp4?download=true) · [Веса](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/tree/7af87ff6b866ee929e6cc5cde493404d3858fe6f/autonomous) · [Учебные данные](https://huggingface.co/datasets/goodfellovv/so101-puzzle-brain-act-data/tree/53b93280fdde1757935e4725ed60ff40146da226/autonomous)
+[Журнал экспериментов, гипотезы и ограничения](experiments/autonomous/README.md) · [Скачать видео восьми захватов](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/3be395f556b08ebd0202f74e5ab562684240f8a1/autonomous/SO101-U06-grasp.mp4?download=true) · [Веса](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/tree/3be395f556b08ebd0202f74e5ab562684240f8a1/autonomous) · [Учебные данные](https://huggingface.co/datasets/goodfellovv/so101-puzzle-brain-act-data/tree/d8dd0a5f6eebbd38105f5409617a167dcf7b0776/autonomous)
+
+**[Скачать полную запись U17 с двух камер, 2×](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/07a430022500fd88c284f63a30cd9241825d8744/autonomous/attempt/SO101-U17-attempt.mp4?download=true)** · [Скачать массив команд и наблюдений](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/07a430022500fd88c284f63a30cd9241825d8744/autonomous/attempt/u17.npy?download=true)
+
+В первом сквозном тесте U17 «Собери клубнику.» с seed 318583 результат по первой детали **0/1**. Мозг выбрал кубик 2, а ACT подняла кубик 3 и поставила его в клетку для кубика 2. [Все 686 наблюдений](experiments/autonomous/results/trace17.log) проверены повтором физики. [Первые 52 такта](experiments/autonomous/results/proof.log) проверены повторными вызовами сети в чистом клоне. Эту попытку не включали в обучение.
 
 ## Что сейчас можно запустить
 
@@ -33,6 +37,7 @@
 | [Одиночный перехват U10](experiments/autonomous/results/u10.log) | 8/8 | После захватов U06, проверены поворот и контакт двух губок |
 | [Стратегия U07](experiments/autonomous/results/u07.log) | 384/384 | Конечная учебная модель поворотов, без физики |
 | [Первое решение U12](experiments/autonomous/results/u12.log) | 64/64 верных целей, 63/64 свободных мест | Только верхний кадр и текст, без движения, seed 318582 |
+| [Цепочка U15](experiments/autonomous/results/u15.log) | 3/4 | От захвата до верной ориентации перед постановкой, seed 318581 |
 | [Отдельная постановка U16](experiments/autonomous/results/u16.log) | 4/7 | Без соседних кубиков, допуск 2 мм и 5°, остановка при третьей ошибке |
 
 В таблице разные эксперименты. Их оценки нельзя перемножать или считать результатом полной сборки. Обучение перенесло зрительные слои F47 и использовало демонстрации движений. При исполнении не загружаются траектории и не вызывается контроллер F47. Обучение и тесты в этой серии выполнены на локальном CPU, аренда $0.

@@ -366,14 +366,17 @@ class OpeningBrain(nn.Module):
             nn.Linear(100, 96), nn.GELU(), nn.Linear(96, 14)
         )
 
+    def utility(self, att, indices):
+        context = att @ self.support(indices)
+        return self.value(context.transpose(1, 2))
+
     def forward(self, command, top):
         from brain_act.neural import hard
 
         rgb = self.adapt.correct(top, self.adapt.encode(top))
         features = self.view.fuse(rgb[:, None].expand(-1, 2, -1, -1, -1))
         att, indices, _ = self.view.sparse((features - 0.55) * 3)
-        context = att @ self.support(indices)
-        scores = self.value(context.transpose(1, 2)).flatten(1)
+        scores = self.utility(att, indices).flatten(1)
         item, destination = self.action(hard(scores)).split((4, 2), 1)
         face, yaw, cell = self.instruction(torch.cat((command / 128, item), 1)).split(
             (6, 4, 4), 1
@@ -381,9 +384,33 @@ class OpeningBrain(nn.Module):
         return hard(item), hard(face), hard(yaw), hard(cell), destination
 
 
+class NeighborOpening(OpeningBrain):
+    """Learned pairwise attention values, trained from sampled opening costs."""
+
+    def __init__(self, proposals=33):
+        super().__init__(proposals)
+        self.pair = nn.Embedding(1156, 1156)
+        self.value = nn.Linear(8, 4)
+
+    def utility(self, att, indices):
+        location = att @ self.support(indices)
+        rows = self.pair(indices)
+        interaction = rows.gather(2, indices[:, None, :].expand(-1, rows.size(1), -1))
+        neighborhood = (att @ interaction @ att.transpose(1, 2)).sum(2)
+        features = torch.cat(
+            (
+                location.transpose(1, 2),
+                neighborhood[:, None, :].expand(-1, location.size(2), -1),
+            ),
+            2,
+        )
+        return self.value(features)
+
+
 def load_opening(path):
     weights = torch.load(path, map_location="cpu", weights_only=True)
-    model = OpeningBrain(weights["support.weight"].shape[1])
+    cls = NeighborOpening if "pair.weight" in weights else OpeningBrain
+    model = cls(weights["support.weight"].shape[1])
     model.load_state_dict(weights)
     return model.eval()
 
@@ -504,8 +531,8 @@ class FirstAttempt(nn.Module):
         return action, stop, (goal, torch.ones_like(ready), memory)
 
 
-def load_attempt(directory, release="u16"):
-    brain = load_opening(directory / "u12.pt")
+def load_attempt(directory, release="u16", opening="u12"):
+    brain = load_opening(directory / f"{opening}.pt")
     act = OneCubeACT(
         load_orient(directory / "u15.pt"), load_release(directory / f"{release}.pt")
     )

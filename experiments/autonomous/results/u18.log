@@ -1,0 +1,5 @@
+training seconds 21.1
+U15 validation
+correct 253 / 256 scenes 62 / 64 mean mm 2.348
+U18 validation
+correct 254 / 256 scenes 63 / 64 mean mm 2.039

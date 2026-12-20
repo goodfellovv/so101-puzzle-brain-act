@@ -9,9 +9,9 @@ from tempfile import TemporaryDirectory
 
 BASE = "https://huggingface.co/"
 NAME = "goodfellovv/so101-puzzle-brain-act"
-MODEL = BASE + NAME + "/resolve/7af87ff6b866ee929e6cc5cde493404d3858fe6f/autonomous"
+MODEL = BASE + NAME + "/resolve/3be395f556b08ebd0202f74e5ab562684240f8a1/autonomous"
 DATA = (
-    BASE + "datasets/" + NAME + "-data/resolve/53b93280fdde1757935e4725ed60ff40146da226"
+    BASE + "datasets/" + NAME + "-data/resolve/d8dd0a5f6eebbd38105f5409617a167dcf7b0776"
 )
 TEACHER = (
     BASE + NAME + "/resolve/c514dfc22ba63c156e5d8ab6eb1c4c55abede7ca/floating/policy.pt"
@@ -56,8 +56,8 @@ def install(training=False):
     folder = Path("checkpoints/autonomous")
     sums = get(
         MODEL + "/SHA256SUMS",
-        folder / "SHA256SUMS",
-        "1501af3e59500abe6faec8441a2db0529904e2f0c9eb59142504d98157afc630",
+        folder / "SHA256SUMS.3be395f5",
+        "3b9beba6a1936ce8968f50a5e0cfc64052723c57af872ac9b1cc52a6f84cb842",
     )
     for row in sums.read_text().splitlines():
         sha, name = row.split()
@@ -74,6 +74,11 @@ def install(training=False):
         DATA + "/autonomous/D040.npz",
         "data/D040.npz",
         "45c4476f7a535d443ff144fbc7b942e07809956b492b44b02f9ed7e07da4d5eb",
+    )
+    get(
+        DATA + "/autonomous/identity.pt",
+        "data/autonomous/identity.pt",
+        "5c0aeee14c656fc7f154737bba9dd03d5a1e531b0695993a215ea7fd0f7ab26c",
     )
     with TemporaryDirectory() as tmp:
         demos = get(

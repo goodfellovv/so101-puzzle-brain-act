@@ -4,9 +4,18 @@
 
 [Журнал экспериментов, гипотезы и ограничения](experiments/autonomous/README.md) · [Скачать видео восьми захватов](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/3be395f556b08ebd0202f74e5ab562684240f8a1/autonomous/SO101-U06-grasp.mp4?download=true) · [Веса](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/tree/3be395f556b08ebd0202f74e5ab562684240f8a1/autonomous) · [Учебные данные](https://huggingface.co/datasets/goodfellovv/so101-puzzle-brain-act-data/tree/d8dd0a5f6eebbd38105f5409617a167dcf7b0776/autonomous)
 
-**[Скачать полную запись U17 с двух камер, 2×](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/07a430022500fd88c284f63a30cd9241825d8744/autonomous/attempt/SO101-U17-attempt.mp4?download=true)** · [Скачать массив команд и наблюдений](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/07a430022500fd88c284f63a30cd9241825d8744/autonomous/attempt/u17.npy?download=true)
+## Результат по первому кубику
 
-В первом сквозном тесте U17 «Собери клубнику.» с seed 318583 результат по первой детали **0/1**. Мозг выбрал кубик 2, а ACT подняла кубик 3 и поставила его в клетку для кубика 2. [Все 686 наблюдений](experiments/autonomous/results/trace17.log) проверены повтором физики. [Первые 52 такта](experiments/autonomous/results/proof.log) проверены повторными вызовами сети в чистом клоне. Эту попытку не включали в обучение.
+[**Скачать сравнение двух стратегий с обеих камер**](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/2f83a1223f446cb9999d578414a1bcbb7d2084c3/autonomous/comparison/SO101-U17-U19.mp4?download=true) · [Видео успешной первой постановки](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/2f83a1223f446cb9999d578414a1bcbb7d2084c3/autonomous/comparison/SO101-U19-attempt.mp4?download=true) · [Массив команд и наблюдений](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/2f83a1223f446cb9999d578414a1bcbb7d2084c3/autonomous/comparison/u19.npy?download=true)
+
+Команда «Собери клубнику.», одна отладочная сцена с seed 318583, одинаковые веса ACT. Обе попытки начинаются с четырьмя предметами на столе и заканчиваются после работы с первым предметом.
+
+| Вариант мозга | Что произошло | Оценка первой детали |
+| --- | --- | --- |
+| [U17](experiments/autonomous/results/trace17.log) выбирает свободное место | Выбран кубик 2, ACT подняла кубик 3 и поставила его в клетку для кубика 2 | 0/1 |
+| [U19](experiments/autonomous/results/trace19.log) учитывает и доступ к предмету | Выбран кубик 1, после трёх переворотов он поставлен в клетку 1. Ошибка 1,37 мм и 0,43°. Рука отведена | 1/1 |
+
+Из чистого клона воспроизведены [первые 52 предсказания U19](experiments/autonomous/results/proof19.log) и все 1370 наблюдений в повторе физики. Успех на одном кубике не решает проблему путаницы соседних деталей и не даёт оценки полных сборок.
 
 ## Что сейчас можно запустить
 
@@ -38,13 +47,14 @@
 | [Стратегия U07](experiments/autonomous/results/u07.log) | 384/384 | Конечная учебная модель поворотов, без физики |
 | [Первое решение U12](experiments/autonomous/results/u12.log) | 64/64 верных целей, 63/64 свободных мест | Только верхний кадр и текст, без движения, seed 318582 |
 | [Цепочка U15](experiments/autonomous/results/u15.log) | 3/4 | От захвата до верной ориентации перед постановкой, seed 318581 |
+| [Совместный выбор U19](experiments/autonomous/results/u19open.log) | 62/64 против 57/64 у U12 | И зазор для захвата, и свободное место по геометрическому критерию, seed 318582 |
 | [Отдельная постановка U16](experiments/autonomous/results/u16.log) | 4/7 | Без соседних кубиков, допуск 2 мм и 5°, остановка при третьей ошибке |
 
 В таблице разные эксперименты. Их оценки нельзя перемножать или считать результатом полной сборки. Обучение перенесло зрительные слои F47 и использовало демонстрации движений. При исполнении не загружаются траектории и не вызывается контроллер F47. Обучение и тесты в этой серии выполнены на локальном CPU, аренда $0.
 
 ## Запуск в свежем клоне
 
-Linux, Python 3.12, OSMesa и curl. Для записи видео установите FFmpeg. Веса скачиваются с закреплённой ревизии и проверяются по SHA-256. Установка в каталог с отличающимися файлами прервётся без перезаписи.
+Linux, Python 3.12, OSMesa и curl. Для записи видео установите FFmpeg с libx264, для сравнения также нужны drawtext и шрифты DejaVu Sans. Веса скачиваются с закреплённой ревизии и проверяются по SHA-256. Установка в каталог с отличающимися файлами прервётся без перезаписи.
 
 ~~~bash
 git clone --branch feature/autonomous-vla --single-branch https://github.com/goodfellovv/so101-puzzle-brain-act.git
@@ -55,9 +65,11 @@ python -m pip install -r requirements-neural.txt
 export MUJOCO_GL=osmesa LP_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
 python -m training.auto_fetch
 python -m training.auto_attempt u16 --record
+python -m training.auto_attempt u16 --opening u19 --record
+python -m training.auto_compare
 ~~~
 
-Запись двух камер с двукратным ускорением сохраняется в `outputs/autonomous/SO101-U17-attempt.mp4`, журнал в `outputs/autonomous/u17.npy`. Для каждой строки столбцы 0–5 содержат наблюдение суставов, 6–11 выход модели, 12–31 цель, 32–37 решение о перевороте или постановке, 38–43 память отпускания и последний столбец сигнал окончания. На последнем наблюдении с сигналом завершения новая команда в руку не отправляется.
+Две попытки используют одну и ту же раскладку. В папке `outputs/autonomous` сохраняются два ролика с обеих камер при двукратном ускорении, их сравнение `SO101-U17-U19.mp4` и журналы `u17.npy`, `u19.npy`. Для каждой строки столбцы 0–5 содержат наблюдение суставов, 6–11 выход модели, 12–31 цель, 32–37 решение о перевороте или постановке, 38–43 память отпускания и последний столбец сигнал окончания. На последнем наблюдении с сигналом завершения новая команда в руку не отправляется.
 
 Для проверки с учебными данными и весами источника выполните следующие команды в том же окружении. [Полный порядок переобучения](experiments/autonomous/README.md) вынесен в журнал. Финальная приёмка через [evaluate.py](evaluate.py) требует политики, способной выполнить все четыре постановки. Здесь она не запускалась.
 

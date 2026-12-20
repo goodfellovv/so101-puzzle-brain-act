@@ -1,0 +1,17 @@
+release u16 seed 318583 command Собери клубнику.
+goal [0.0, 1.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.2199999988079071, 0.0860000029206276]
+tick 0 option [0, 0, 0, 0, 0, 0] release [0, 0, 0, 0, 0, 0] attention 0 26 18 joint output [ 1.39626e+00 -1.04704e+00  1.04767e+00  4.36450e-01  1.00000e-05
+  8.49990e-01]
+tick 150 option [0, 0, 0, 0, 0, 0] release [0, 0, 0, 0, 0, 0] attention 6 26 0 joint output [ 0.10164  0.10546 -0.18031  1.47487  0.26893 -0.16534]
+tick 300 option [1, 0, 0, 0, 0, 0] release [0, 0, 0, 0, 0, 0] attention 7 12 0 joint output [-1.44237  0.18226  1.04548 -1.17848 -1.52096 -0.16991]
+tick 450 option [1, 0, 0, 0, 0, 0] release [0, 0, 0, 0, 0, 0] attention 7 23 0 joint output [-1.43246  0.55816 -0.4445   1.45737 -1.5487  -0.16605]
+tick 600 option [0, 0, 1, 0, 0, 0] release [1, 0, 0, 0, 0, 0] attention 7 11 0 joint output [-1.44455 -0.30254  1.13797 -0.63151 -1.51852 -0.16984]
+tick 750 option [0, 0, 1, 0, 0, 0] release [1, 0, 0, 0, 0, 0] attention 7 21 0 joint output [-1.34376  0.44678 -0.57543  1.59876  1.60198  1.74534]
+tick 900 option [0, 1, 0, 0, 0, 0] release [0, 0, 1, 0, 0, 0] attention 7 4 0 joint output [-1.45872 -0.28134  0.30189  1.55251 -1.03087 -0.16977]
+tick 1050 option [0, 1, 0, 0, 0, 0] release [0, 0, 1, 0, 0, 0] attention 7 18 0 joint output [-1.44252 -0.04227  1.49333 -1.0715  -1.52077  1.74533]
+tick 1200 option [0, 1, 0, 0, 0, 0] release [0, 0, 1, 0, 0, 0] attention 7 26 0 joint output [-3.00000e-04 -3.40480e-01  3.55540e-01  1.55574e+00  6.81300e-02
+ -1.69900e-01]
+tick 1350 option [0, 0, 0, 0, 1, 0] release [0, 1, 0, 0, 1, 0] attention 7 0 15 joint output [ 1.21727 -0.98305  0.97603  0.48451 -0.12482  0.31999]
+tick 1369 option [0, 0, 0, 0, 1, 0] release [0, 1, 0, 0, 1, 0] attention 7 0 18 joint output [ 1.39258 -1.04657  1.04638  0.43654 -0.0037   0.32   ]
+cell 1 {'success': True, 'face_up': 0, 'center_error_mm': 1.367756477063489, 'yaw_error_deg': 0.42528749076672234, 'supported': True} withdrawn True stop True
+first piece 1 / 1 ticks 1370 seconds 315.1

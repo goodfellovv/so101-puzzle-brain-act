@@ -89,3 +89,17 @@ python -m training.float_trial checkpoints/float/f24.pt 7
 ~~~
 
 Параметр `--edges` у команды упаковки позволяет вместо этого собрать экспериментальный вариант с проекцией F23. В F24 она не включена.
+
+## Сборка F26
+
+После варианта F24 используйте те же данные. Оба опыта на постановку используют разные места и изображения, но исходные состояния удержания D040 и D048 остаются общими. Перед регрессией проекции с параметром `--shrink` вклад эмпирического смещения F22 в разметку демонстрации умножается на 0,08 + 0,92 × (Y / 86 мм)². Так влияние редких граничных промахов на обучение около середины стола становится меньше. На исполнении эта формула отсутствует.
+
+~~~bash
+python -m training.float_actions --shrink
+python -m training.float_release --new --shrink
+python -m training.float_release --shrink
+python -m training.float_bundle f26 --quality --shrink
+cp checkpoints/float/f26.pt checkpoints/float/policy.pt
+python -m training.float_trial checkpoints/float/f26.pt 6
+python -m training.float_trial checkpoints/float/f26.pt 7
+~~~

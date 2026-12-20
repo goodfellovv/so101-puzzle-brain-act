@@ -24,7 +24,9 @@ def basis(m):
 
 
 @torch.no_grad()
-def train(full=False, calibrate=False, neighbors=False, edges=False):
+def train(full=False, calibrate=False, neighbors=False, edges=False, shrink=False):
+    if shrink:
+        edges = True
     if edges:
         neighbors = True
     bounds = FULL if full else BOUNDS
@@ -84,7 +86,13 @@ def train(full=False, calibrate=False, neighbors=False, edges=False):
             if edges:
                 from training.float_workspace import edge_basis
 
-                target_shift += edge_basis(site) @ np.load(DATA / "edge_labels.npy")[i]
+                delta = edge_basis(site) @ np.load(DATA / "edge_labels.npy")[i]
+                if shrink:
+                    # Trust measured boundary effects at the boundary. The original
+                    # demonstrations remain strong near the horizontal centerline.
+                    factor = (site[:, 1:2] / BOUNDS[1, 1]) ** 2
+                    delta = delta * (0.08 + 0.92 * factor)
+                target_shift += delta
             destination = site + target_shift / 1000
         target = solver.targets(y, destination)
         if i == 0:
@@ -129,7 +137,15 @@ def train(full=False, calibrate=False, neighbors=False, edges=False):
     base = m.commands.weight.view(96, 146, 896)
     base[:, :90] = baseline.commands.weight.permute(0, 2, 1)
     base[:, ids, :] = torch.from_numpy(w.reshape(896, 96, 58).transpose(1, 2, 0))
-    name = "edges.pt" if edges else "f02.pt" if full else "decoder.pt"
+    name = (
+        "shrink.pt"
+        if shrink
+        else "edges.pt"
+        if edges
+        else "f02.pt"
+        if full
+        else "decoder.pt"
+    )
     torch.save(m.state_dict(), OUT / name)
 
 
@@ -141,4 +157,5 @@ if __name__ == "__main__":
         "--calibrate" in sys.argv,
         "--neighbors" in sys.argv,
         "--edges" in sys.argv,
+        "--shrink" in sys.argv,
     )

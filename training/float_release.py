@@ -19,7 +19,7 @@ from training.rollin import diagnostics
 
 
 @torch.inference_mode()
-def run(adapt=False, heldout=False, edges=False, new=False):
+def run(adapt=False, heldout=False, edges=False, new=False, shrink=False):
     torch.set_num_threads(1)
     torch.backends.nnpack.set_flags(False)
     m = load(BASE).act
@@ -27,7 +27,10 @@ def run(adapt=False, heldout=False, edges=False, new=False):
         m.contact.shift.load_state_dict(torch.load(OUT / "shift.pt", weights_only=True))
     dec = FreeDecoder().eval()
     dec.load_state_dict(
-        torch.load(OUT / ("edges.pt" if edges else "decoder.pt"), weights_only=True),
+        torch.load(
+            OUT / ("shrink.pt" if shrink else "edges.pt" if edges else "decoder.pt"),
+            weights_only=True,
+        ),
         assign=True,
     )
     s = PixelSim()
@@ -120,7 +123,16 @@ def run(adapt=False, heldout=False, edges=False, new=False):
         s.close()
     d = np.array(rows)
     np.save(
-        DATA / ("edge_test.npy" if edges else "control.npy" if new else "release.npy"),
+        DATA
+        / (
+            ("shrink_new.npy" if new else "shrink_old.npy")
+            if shrink
+            else "edge_test.npy"
+            if edges
+            else "control.npy"
+            if new
+            else "release.npy"
+        ),
         d,
     )
     print(
@@ -147,10 +159,17 @@ def run(adapt=False, heldout=False, edges=False, new=False):
 if __name__ == "__main__":
     import sys
 
-    heldout = "--heldout" in sys.argv or "--new" in sys.argv or "--edges" in sys.argv
+    shrink = "--shrink" in sys.argv
+    heldout = (
+        shrink
+        or "--heldout" in sys.argv
+        or "--new" in sys.argv
+        or "--edges" in sys.argv
+    )
     run(
         "--adapt" in sys.argv or heldout,
         heldout,
         "--edges" in sys.argv,
         "--new" in sys.argv,
+        shrink,
     )

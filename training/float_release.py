@@ -19,18 +19,23 @@ from training.rollin import diagnostics
 
 
 @torch.inference_mode()
-def run(adapt=False, heldout=False):
+def run(adapt=False, heldout=False, edges=False, new=False):
     torch.set_num_threads(1)
     torch.backends.nnpack.set_flags(False)
     m = load(BASE).act
     if adapt:
         m.contact.shift.load_state_dict(torch.load(OUT / "shift.pt", weights_only=True))
     dec = FreeDecoder().eval()
-    dec.load_state_dict(torch.load(OUT / "decoder.pt", weights_only=True), assign=True)
+    dec.load_state_dict(
+        torch.load(OUT / ("edges.pt" if edges else "decoder.pt"), weights_only=True),
+        assign=True,
+    )
     s = PixelSim()
     remove_tape(s)
     rig = Rig(s)
-    rng = np.random.default_rng(283123 if heldout else 847121 if adapt else 763439)
+    rng = np.random.default_rng(
+        9235483 if new else 283123 if heldout else 847121 if adapt else 763439
+    )
     rows = []
     try:
         for part in (0, 8):
@@ -56,7 +61,13 @@ def run(adapt=False, heldout=False):
                     layout(s, 760562, len(rows), "яблоко")
                     rig.apply(
                         sample(
-                            817893 if heldout else 813894 if adapt else 760562,
+                            8395413
+                            if new
+                            else 817893
+                            if heldout
+                            else 813894
+                            if adapt
+                            else 760562,
                             len(rows),
                         )
                     )
@@ -108,7 +119,10 @@ def run(adapt=False, heldout=False):
     finally:
         s.close()
     d = np.array(rows)
-    np.save(DATA / "release.npy", d)
+    np.save(
+        DATA / ("edge_test.npy" if edges else "control.npy" if new else "release.npy"),
+        d,
+    )
     print(
         "success",
         len(rows),
@@ -133,4 +147,10 @@ def run(adapt=False, heldout=False):
 if __name__ == "__main__":
     import sys
 
-    run("--adapt" in sys.argv or "--heldout" in sys.argv, "--heldout" in sys.argv)
+    heldout = "--heldout" in sys.argv or "--new" in sys.argv or "--edges" in sys.argv
+    run(
+        "--adapt" in sys.argv or heldout,
+        heldout,
+        "--edges" in sys.argv,
+        "--new" in sys.argv,
+    )

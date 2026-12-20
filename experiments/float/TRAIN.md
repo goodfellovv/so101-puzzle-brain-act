@@ -13,9 +13,9 @@ mkdir -p downloads data/float checkpoints/robust checkpoints/float outputs/float
 base=https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/f9b9dc852363a2e7c056c8bf4a53bbc872c729c7/robust
 curl -fL "$base/policy.pt" -o checkpoints/robust/policy.pt
 echo 'c32f3d6d4b620ce088d1ab628bf6b819c248a9723723a983ccc0d5c32ec24b98  checkpoints/robust/policy.pt' | sha256sum --check
-data_url=https://huggingface.co/datasets/goodfellovv/so101-puzzle-brain-act-data/resolve/neural-free-assembly/floating
+data_url=https://huggingface.co/datasets/goodfellovv/so101-puzzle-brain-act-data/resolve/1da26cb22f11de2826332998b41332dc95fb43b2/floating
 curl -fL "$data_url/training.zip" -o downloads/training.zip
-echo 'a0a3375cce957afe1da43115c5dacac4062231a8ebd7b02046c7db720ceee634  downloads/training.zip' | sha256sum --check
+echo '05bf393386940f5970a7f59a2e949dc53aa4b5bd94b16d0aa229584ca6b14bd8  downloads/training.zip' | sha256sum --check
 python -m zipfile -e downloads/training.zip .
 ```
 
@@ -57,3 +57,35 @@ python -m training.float_bundle f13
 ```
 
 Для воспроизведения F02 используйте `python -m training.float_actions --full`. Для F03 и F04 выполните `python -m training.float_actions` и `python -m training.float_release`, затем запустите `python -m training.float_dynamics` для F06, пока файл release.npy ещё содержит результаты F04. Для воспроизведения F07 и F09 используйте `python -m training.float_actions --calibrate` вместе с `python -m training.float_release --adapt`. Для каждого этапа сохраняйте свою копию decoder.pt перед следующим обучением. Подбор критериев и результаты находятся в [журнале](README.md).
+
+## Диагностика, приоритет места и обучение на границах
+
+После F13 можно воспроизвести парные контрольные опыты F19–F23. В файле workspace.npy находятся 810 учебных испытаний. Каждый из 30 вариантов удержания проверен в девяти местах с тремя наборами начальных условий. Поля каждой записи — индекс точки, код постановки, индекс удержания, две координаты места в метрах, зашумлённая и истинная оценки сдвига в захвате в мм, две компоненты конечного отклонения в мм. Зазоры соседей и ориентации при испытании отклоняются от точных. Места 188, 204, 220 мм по X и −86, 0, 86 мм по Y используются для разметки устойчивости. Реальные цели мозга непрерывны внутри этого диапазона.
+
+~~~bash
+# Два первых запуска можно пропустить при использовании опубликованного архива.
+python -m training.float_workspace
+python -m training.float_workspace --refit
+python -m training.float_quality
+python -m training.float_actions --edges
+python -m training.float_release --new
+python -m training.float_release --new --edges
+python -m training.float_release --edges
+~~~
+
+Первый опыт измеряет фактические отклонения по двум осям. При повторном запуске с параметром `--refit` сглаженная оценка систематической ошибки в области стола используется в учебном генераторе демонстраций. Зазоры в вариантах, где часты столкновения с соседом, отдельно ограничены по результатам F12 и F19. Контроль F22 на тех же состояниях показывает, насколько улучшены сами метки. Обучение общей проекции с этими метками идёт через `float_actions --edges`. В двух проверках с `--new` меняются ракурсы и цели относительно F13. Одинаковые для пары параметры позволяют сравнить исходную и новую проекции.
+
+В `float_quality` вероятность ошибки оценивается по исходным 810 падениям для всех узлов, затем интерполируется между ними для обучения начальных оценок внимания. Точность выборки расположения определяется отдельно на 192 стартовых кадрах. При выполнении задачи дополнительные файлы с координатами, демонстрациями и результатами экспериментов не загружаются.
+
+Опыты F16, F17, F18 и F20 используют отладочные записи, которые создаются при запуске `training.float_trial`. Команды для их разбора — `python -m training.float_trace`, `python -m training.float_bias`, `python -m training.float_edges`, `python -m training.float_station`. Первый скрипт также сравнивает с промежуточной F11. Чтобы создать её, после `training.float_actions --calibrate` запустите `python -m training.float_bundle f11`, затем пройдите оба отладочных эпизода с этим файлом. Перед сборкой F13 снова выполните `training.float_actions --neighbors`.
+
+Чтобы получить версию F24, оставьте decoder.pt из F13.
+
+~~~bash
+python -m training.float_bundle f24 --quality
+cp checkpoints/float/f24.pt checkpoints/float/policy.pt
+python -m training.float_trial checkpoints/float/f24.pt 6
+python -m training.float_trial checkpoints/float/f24.pt 7
+~~~
+
+Параметр `--edges` у команды упаковки позволяет вместо этого собрать экспериментальный вариант с проекцией F23. В F24 она не включена.

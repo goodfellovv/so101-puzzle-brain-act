@@ -1,0 +1,12 @@
+6 0 contact mm [ 85.48 243.06] distance mm 322.09
+6 1 contact mm [ 84.42 243.22] distance mm 322.91
+6 2 contact mm [ 84.88 245.47] distance mm 324.31
+6 3 contact mm [ 84.44 242.69] distance mm 322.49
+7 0 contact mm [ 85.46 243.06] distance mm 322.11
+7 1 contact mm [ 84.12 242.7 ] distance mm 322.7
+7 2 contact mm [ 85.26 243.09] distance mm 322.26
+7 3 contact mm [ 84.45 243.21] distance mm 322.88
+observed median mm [ 84.66475901 243.07658595]
+clearance 0.044 obstructed except 0 0 of 192
+clearance 0.05 obstructed except 0 0 of 192
+clearance 0.056 obstructed except 0 0 of 192

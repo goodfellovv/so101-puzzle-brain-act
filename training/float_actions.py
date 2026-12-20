@@ -24,7 +24,9 @@ def basis(m):
 
 
 @torch.no_grad()
-def train(full=False, calibrate=False, neighbors=False):
+def train(full=False, calibrate=False, neighbors=False, edges=False):
+    if edges:
+        neighbors = True
     bounds = FULL if full else BOUNDS
     torch.set_num_threads(1)
     torch.manual_seed(47816)
@@ -79,6 +81,10 @@ def train(full=False, calibrate=False, neighbors=False):
                 features(site, shift)
                 @ np.load(DATA / ("revised.npy" if neighbors else "calibration.npy"))[i]
             )
+            if edges:
+                from training.float_workspace import edge_basis
+
+                target_shift += edge_basis(site) @ np.load(DATA / "edge_labels.npy")[i]
             destination = site + target_shift / 1000
         target = solver.targets(y, destination)
         if i == 0:
@@ -123,10 +129,16 @@ def train(full=False, calibrate=False, neighbors=False):
     base = m.commands.weight.view(96, 146, 896)
     base[:, :90] = baseline.commands.weight.permute(0, 2, 1)
     base[:, ids, :] = torch.from_numpy(w.reshape(896, 96, 58).transpose(1, 2, 0))
-    torch.save(m.state_dict(), OUT / ("f02.pt" if full else "decoder.pt"))
+    name = "edges.pt" if edges else "f02.pt" if full else "decoder.pt"
+    torch.save(m.state_dict(), OUT / name)
 
 
 if __name__ == "__main__":
     import sys
 
-    train("--full" in sys.argv, "--calibrate" in sys.argv, "--neighbors" in sys.argv)
+    train(
+        "--full" in sys.argv,
+        "--calibrate" in sys.argv,
+        "--neighbors" in sys.argv,
+        "--edges" in sys.argv,
+    )

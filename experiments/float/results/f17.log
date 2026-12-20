@@ -1,0 +1,8 @@
+6 5 held [10.584 -0.861 -0.896] signal -0.9 error mm -0.039 fit residual rad 6e-07
+6 13 held [10.646  0.208 -0.914] signal 0.062 error mm -0.146 fit residual rad 1.1e-06
+6 24 held [ 9.58  -2.21  -0.409] signal -2.288 error mm -0.078 fit residual rad 9e-07
+6 34 held [ 9.265  0.596 -0.43 ] signal 0.006 error mm -0.59 fit residual rad 1.1e-06
+7 5 held [10.597 -0.842 -0.898] signal -0.026 error mm 0.817 fit residual rad 4e-07
+7 10 held [ 9.267 -1.014 -0.42 ] signal -0.972 error mm 0.042 fit residual rad 2e-07
+7 23 held [10.65  -0.639 -0.899] signal -0.67 error mm -0.03 fit residual rad 1e-07
+7 32 held [10.389  0.181 -0.908] signal -0.026 error mm -0.208 fit residual rad 4e-07

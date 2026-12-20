@@ -1,0 +1,20 @@
+policy.pt: OK
+trials.zip: OK
+all.mp4: OK
+00.mp4: OK
+report.html: OK
+checkpoints/neural/policy.pt: OK
+..................                                                       [100%]
+18 passed in 71.49s (0:01:11)
+0 виноград 4467 True
+1 яблоко 5000 False
+2 вишня 4857 True
+3 вишня 3890 True
+4 клубника 4456 True
+5 яблоко 5000 False
+6 клубника 5000 False
+7 банан 4852 True
+8 груша 4560 True
+9 груша 3219 True
+Verified 7 / 10
+Verification and report match

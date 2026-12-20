@@ -1,4 +1,4 @@
-"""Synchronize the ten recorded top views from a pixel-v1 or neural-v1 evaluation."""
+"""Synchronize the ten recorded top views from a recorded evaluation."""
 
 import argparse
 import json
@@ -10,6 +10,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 from pixel_render import PixelSim
+from robust_scene import Rig
 
 
 def render(folder, output, speed):
@@ -17,22 +18,28 @@ def render(folder, output, speed):
     report = json.loads((folder / "results.json").read_text())
     if (
         not report["complete"]
-        or plan["distribution"] not in ("pixel-v1", "neural-v1")
+        or plan["distribution"]
+        not in ("pixel-v1", "neural-v1", "robust-v1", "robust-clean")
         or speed < 1
     ):
-        raise ValueError(
-            "Expected complete pixel-v1 or neural-v1 run and a positive speed"
-        )
+        raise ValueError("Expected a complete camera run and a positive speed")
     poses = []
+    first = []
     for i in range(10):
         with np.load(folder / f"{i:02}.npz") as record:
             poses.append(record["qpos"])
+            if "conditions" in plan:
+                first.append(record["top0"])
     end = max(map(len, poses)) - 1
     fonts = Path("/usr/share/fonts/truetype/dejavu")
     title = ImageFont.truetype(str(fonts / "DejaVuSans-Bold.ttf"), 30)
     text = ImageFont.truetype(str(fonts / "DejaVuSans.ttf"), 19)
     small = ImageFont.truetype(str(fonts / "DejaVuSans.ttf"), 17)
     env = PixelSim()
+    rig = Rig(env)
+    title_text = "SO-101    /    Сборка фруктов"
+    if plan["distribution"] == "robust-v1":
+        title_text = "SO-101    /    Разный свет и ракурс"
     args = [
         "ffmpeg",
         "-v",
@@ -70,7 +77,7 @@ def render(folder, output, speed):
                 d = ImageDraw.Draw(frame)
                 d.text(
                     (24, 16),
-                    "SO-101    /    Сборка фруктов",
+                    title_text,
                     font=title,
                     fill="#ecf8fa",
                 )
@@ -85,8 +92,14 @@ def render(folder, output, speed):
                     left, top = 24 + (i % 5) * 328, 70 + (i // 5) * 308
                     if i not in frozen:
                         env.data.qpos[:] = poses[i][min(n, len(poses[i]) - 1)]
-                        mujoco.mj_forward(env.model, env.data)
-                        rgb = Image.fromarray(env.frames(["top"])["top"])
+                        if "conditions" in plan:
+                            rig.apply(plan["conditions"][i])
+                        else:
+                            mujoco.mj_forward(env.model, env.data)
+                        top_rgb = env.frames(["top"])["top"]
+                        if n == 0 and first:
+                            np.testing.assert_array_equal(top_rgb, first[i])
+                        rgb = Image.fromarray(top_rgb)
                         if n >= len(poses[i]) - 1:
                             frozen[i] = rgb
                     else:

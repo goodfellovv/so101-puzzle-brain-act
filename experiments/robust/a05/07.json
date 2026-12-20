@@ -1,0 +1,133 @@
+{
+  "command": "Собери виноград.",
+  "steps": 4461,
+  "stopped": true,
+  "clipped_ticks": 2319,
+  "audit": {
+    "cameras": 4462,
+    "brain": 4462,
+    "act": 4462,
+    "written": 4461
+  },
+  "decisions": [
+    [
+      0,
+      "start",
+      [
+        3,
+        5,
+        0,
+        6
+      ]
+    ],
+    [
+      383,
+      "advance",
+      [
+        0,
+        5,
+        0,
+        0
+      ]
+    ],
+    [
+      1330,
+      "advance",
+      [
+        1,
+        5,
+        0,
+        1
+      ]
+    ],
+    [
+      2567,
+      "advance",
+      [
+        2,
+        5,
+        0,
+        2
+      ]
+    ],
+    [
+      3514,
+      "advance",
+      [
+        3,
+        5,
+        0,
+        3
+      ]
+    ],
+    [
+      4461,
+      "stop",
+      null
+    ]
+  ],
+  "cells": [
+    {
+      "success": true,
+      "face_up": 5,
+      "center_error_mm": 0.5096969073024341,
+      "yaw_error_deg": 0.200779405591682,
+      "tilt_deg": 0.0,
+      "supported": true,
+      "home_error_rad": 0.31999651038679405
+    },
+    {
+      "success": true,
+      "face_up": 5,
+      "center_error_mm": 0.9318168452999441,
+      "yaw_error_deg": 0.028411465748580857,
+      "tilt_deg": 0.0,
+      "supported": true,
+      "home_error_rad": 0.31999651038679405
+    },
+    {
+      "success": true,
+      "face_up": 5,
+      "center_error_mm": 1.172020231178539,
+      "yaw_error_deg": 1.389935397481747,
+      "tilt_deg": 3.078324659199975e-06,
+      "supported": true,
+      "home_error_rad": 0.31999651038679405
+    },
+    {
+      "success": true,
+      "face_up": 5,
+      "center_error_mm": 0.9969401939228758,
+      "yaw_error_deg": 0.7629104261723204,
+      "tilt_deg": 0.0,
+      "supported": true,
+      "home_error_rad": 0.31999651038679405
+    }
+  ],
+  "sim_success": true,
+  "withdrawn": true,
+  "success": true,
+  "index": 7,
+  "seed": 4611686018427388445,
+  "conditions": {
+    "tilt": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "brightness": 1.0,
+    "tint": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "azimuth": 0.0
+  }
+}

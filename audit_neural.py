@@ -14,8 +14,15 @@ from pixel_render import PixelSim
 
 
 @torch.inference_mode()
-def audit(weight, log, export=None):
-    net = load(weight)
+def audit(weight, log, export=None, adapted=False):
+    if adapted:
+        from brain_act.adapted import load as adapted_load
+
+        net = adapted_load(weight)
+        initialize = net.initial
+    else:
+        net = load(weight)
+        initialize = initial
     torch.set_num_threads(1)
     torch.backends.nnpack.set_flags(False)
     env = PixelSim()
@@ -24,6 +31,17 @@ def audit(weight, log, export=None):
         # Only the synthetic comparison frames use the second table.
         layout(other, 916531, 0, "яблоко")
         env.reset("scatter_0")
+        if adapted:
+            from robust_scene import Rig
+
+            plan_file = log.parent / "plan.json"
+            if plan_file.exists():
+                spec = json.loads(plan_file.read_text())["conditions"][int(log.stem)]
+            else:
+                spec = json.loads(log.with_suffix(".json").read_text())["conditions"]
+            for table in (env, other):
+                Rig(table).apply(spec)
+
         with np.load(log) as z:
             cmd = text_input(str(z["command"]))
             qpos = z["qpos"]
@@ -31,7 +49,7 @@ def audit(weight, log, export=None):
             wrist = torch.from_numpy(z["wrist0"])
             u = z["raw"]
         q = torch.tensor(qpos[0, :6], dtype=torch.float32)[None]
-        inputs = (cmd, top, wrist, q, initial())
+        inputs = (cmd, top, wrist, q, initialize())
         model = torch.jit.freeze(torch.jit.trace(net, inputs, check_trace=False))
         if export:
             model.save(str(export))
@@ -49,9 +67,10 @@ def audit(weight, log, export=None):
             "aten::tan",
         }
         assert not forbidden.intersection(operators), forbidden.intersection(operators)
-        baseline = initial()
-        alternative = initial()
+        baseline = initialize()
+        alternative = initialize()
         trace = []
+        reference = None
         for i in range(121):
             env.data.qpos[:] = qpos[i]
             mujoco.mj_forward(env.model, env.data)
@@ -67,6 +86,13 @@ def audit(weight, log, export=None):
             ee, gg, b, alternative = net(cmd, t, walt, q, alternative)
             np.testing.assert_array_equal(a[0].numpy(), u[i])
             assert torch.equal(e, ee) and torch.equal(g, gg)
+            if adapted:
+                if reference is None:
+                    reference = (baseline[0][-1], baseline[1][-1])
+                assert all(
+                    torch.equal(base, part[-1])
+                    for base, part in zip(reference, baseline, strict=True)
+                )
             if i in (40, 80, 100, 120):
                 trace.append(
                     {
@@ -77,7 +103,7 @@ def audit(weight, log, export=None):
                     }
                 )
         print("arm difference", trace[-1]["max_arm_rad"], flush=True)
-        brain = initial()[0]
+        brain = initialize()[0]
         events = []
         rgb = top.permute(2, 0, 1)[None].float() / 255
         for i in range(900):
@@ -101,6 +127,7 @@ if __name__ == "__main__":
     p.add_argument("log", type=Path)
     p.add_argument("out", type=Path)
     p.add_argument("--export", type=Path)
+    p.add_argument("--adapted", action="store_true")
     a = p.parse_args()
-    report = audit(a.weight, a.log, a.export)
+    report = audit(a.weight, a.log, a.export, a.adapted)
     a.out.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n")

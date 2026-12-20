@@ -1,0 +1,6 @@
+1 RGB validation MAE 3.320615291595459
+249 tensors total 38 adaptation tensors
+[]
+211 original tensors unchanged
+brain 80766 new coefficients
+act 84366 new coefficients

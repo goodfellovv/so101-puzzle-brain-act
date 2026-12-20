@@ -1,0 +1,133 @@
+{
+  "command": "Собери виноград.",
+  "steps": 4461,
+  "stopped": true,
+  "clipped_ticks": 2319,
+  "audit": {
+    "cameras": 4462,
+    "brain": 4462,
+    "act": 4462,
+    "written": 4461
+  },
+  "decisions": [
+    [
+      0,
+      "start",
+      [
+        3,
+        5,
+        0,
+        6
+      ]
+    ],
+    [
+      383,
+      "advance",
+      [
+        0,
+        5,
+        0,
+        0
+      ]
+    ],
+    [
+      1330,
+      "advance",
+      [
+        1,
+        5,
+        0,
+        1
+      ]
+    ],
+    [
+      2567,
+      "advance",
+      [
+        2,
+        5,
+        0,
+        2
+      ]
+    ],
+    [
+      3514,
+      "advance",
+      [
+        3,
+        5,
+        0,
+        3
+      ]
+    ],
+    [
+      4461,
+      "stop",
+      null
+    ]
+  ],
+  "cells": [
+    {
+      "success": true,
+      "face_up": 5,
+      "center_error_mm": 0.5551107511587199,
+      "yaw_error_deg": 0.20200411028374618,
+      "tilt_deg": 2.091309789151873e-06,
+      "supported": true,
+      "home_error_rad": 0.31999651038657995
+    },
+    {
+      "success": true,
+      "face_up": 5,
+      "center_error_mm": 0.9725682740675745,
+      "yaw_error_deg": 0.06508956529727078,
+      "tilt_deg": 1.9090959104164224e-06,
+      "supported": true,
+      "home_error_rad": 0.31999651038657995
+    },
+    {
+      "success": true,
+      "face_up": 5,
+      "center_error_mm": 1.2827271007492655,
+      "yaw_error_deg": 1.38527324365388,
+      "tilt_deg": 1.9090959104164224e-06,
+      "supported": true,
+      "home_error_rad": 0.31999651038657995
+    },
+    {
+      "success": true,
+      "face_up": 5,
+      "center_error_mm": 0.9598396631499873,
+      "yaw_error_deg": 0.8146335772178217,
+      "tilt_deg": 0.0,
+      "supported": true,
+      "home_error_rad": 0.31999651038657995
+    }
+  ],
+  "sim_success": true,
+  "withdrawn": true,
+  "success": true,
+  "index": 7,
+  "seed": 4611686018427388445,
+  "conditions": {
+    "tilt": [
+      [
+        -0.5930828426488585,
+        0.5878229932208096,
+        -1.6165069494364328
+      ],
+      [
+        1.3764099825017273,
+        -0.21812116653840308,
+        1.9296813839053515
+      ]
+    ],
+    "brightness": 1.0384041085159603,
+    "tint": [
+      1.004717572978931,
+      1.0086796142400851,
+      0.995282427021069
+    ],
+    "azimuth": 27.550980201385386
+  }
+}

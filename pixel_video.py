@@ -1,6 +1,7 @@
 """Render two simulation cameras and the recorded network commands. No policy calls."""
 
 import argparse
+import json
 import subprocess
 from pathlib import Path
 
@@ -9,6 +10,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 from pixel_render import PixelSim
+from robust_scene import Rig
 
 
 def render(trial, output, label, speed):
@@ -20,6 +22,11 @@ def render(trial, output, label, speed):
         command = str(f["command"])
         goals = f["goal"]
     env = PixelSim()
+    plan_path = trial.parent / "plan.json"
+    plan = json.loads(plan_path.read_text()) if plan_path.is_file() else {}
+    if "conditions" in plan:
+        Rig(env).apply(plan["conditions"][int(trial.stem)])
+
     fonts = Path("/usr/share/fonts/truetype/dejavu")
     body = ImageFont.truetype(str(fonts / "DejaVuSans.ttf"), 19)
     title = ImageFont.truetype(str(fonts / "DejaVuSans-Bold.ttf"), 29)
@@ -59,6 +66,10 @@ def render(trial, output, label, speed):
                 env.data.qpos[:] = joints[n]
                 mujoco.mj_forward(env.model, env.data)
                 obs = env.frames()
+                if n == 0 and "conditions" in plan:
+                    with np.load(trial) as f:
+                        for name in ("top", "wrist"):
+                            np.testing.assert_array_equal(obs[name], f[name + "0"])
                 frame = Image.new("RGB", (1328, 700), "#101922")
                 d = ImageDraw.Draw(frame)
                 d.text((16, 12), command, font=title, fill="#fcfcfc")

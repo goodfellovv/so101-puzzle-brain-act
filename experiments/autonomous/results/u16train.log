@@ -1,0 +1,15 @@
+training holds 8 opening query 9
+rate 0.99 under 2 mm 0 mean mm 4.456
+rate 0.1111 under 2 mm 2 mean mm 2.436
+rate 0.04 under 2 mm 3 mean mm 2.096
+rate 0.06 under 2 mm 3 mean mm 1.907
+rate 0.08 under 2 mm 2 mean mm 2.445
+rate 0.14 under 2 mm 5 mean mm 1.674
+rate 0.18 under 2 mm 0 mean mm 5.318
+rate 0.25 under 2 mm 0 mean mm 4.501
+rate 0.36 under 2 mm 0 mean mm 4.455
+relative opening [1.   1.   1.   1.   1.   1.   1.   1.   1.   0.14 1.   1.   1.   1.
+ 1.   1.   1.   1.   1.  ]
+predicted fraction [0.99   0.9901 0.99   0.9901 0.9901 0.9901 0.9899 0.9901 0.99   0.14
+ 0.99   0.9901 0.99   0.99   0.9899 0.9899 0.99   0.9899 0.9898]
+selected 0.14 elapsed 12.31

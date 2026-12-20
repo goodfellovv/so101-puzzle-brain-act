@@ -1,0 +1,4 @@
+trial 0 success False site [0.188 0.086] errors mm deg [-0.407 -4.395  0.466] stop True focus 18 ticks 195 s 13.7
+trial 1 success False site [0.188 0.086] errors mm deg [5.363 1.311 0.442] stop True focus 18 ticks 145 s 24.2
+trial 2 success False site [0.188 0.086] errors mm deg [-1.162  2.499  0.731] stop True focus 18 ticks 173 s 36.0
+passed 0 / 3

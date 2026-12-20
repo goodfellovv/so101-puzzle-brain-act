@@ -1,0 +1,28 @@
+U11 1145 wrist [[0.0979 0.0509 0.8512]] attention [[9.9999e-01 1.0000e-05]] jaw target/action 1.74533 1.74532
+U11 1151 wrist [[0.083  0.6229 0.2941]] attention [[1. 0.]] jaw target/action 1.74533 1.74533
+U11 1155 wrist [[0.4557 0.2818 0.2625]] attention [[2.2000e-04 9.9978e-01]] jaw target/action 1.74533 0.8502
+U11 1160 wrist [[0.448  0.2996 0.2524]] attention [[3.7000e-04 9.9963e-01]] jaw target/action 1.74533 0.85033
+U11 1200 wrist [[0.4011 0.3992 0.1997]] attention [[0.00758 0.99242]] jaw target/action 1.74533 0.85672
+U11 1550 wrist [[0.3943 0.0829 0.5228]] attention [[0.00445 0.99555]] jaw target/action 1.74533 0.85394
+U11 2250 wrist [[0.392  0.1623 0.4457]] attention [[0.00641 0.99359]] jaw target/action 1.74533 0.85568
+U13 0 103 focus 8 score False errors [-0.725  0.151  0.187]
+U13 0 104 focus 9 score False errors [-0.724  0.147  0.185]
+U13 0 110 focus 10 score False errors [-0.415 -4.414  0.466]
+U13 0 123 focus 11 score False errors [-0.407 -4.395  0.466]
+U13 0 124 focus 12 score False errors [-0.407 -4.395  0.466]
+U13 0 139 focus 13 score False errors [-0.407 -4.395  0.466]
+U13 0 157 focus 14 score False errors [-0.407 -4.395  0.466]
+U13 1 56 focus 8 score False errors [0.126 0.801 0.184]
+U13 1 57 focus 9 score False errors [0.134 0.802 0.179]
+U13 1 63 focus 10 score False errors [5.384 1.296 0.442]
+U13 1 76 focus 11 score False errors [5.363 1.311 0.442]
+U13 1 77 focus 12 score False errors [5.363 1.311 0.442]
+U13 1 92 focus 13 score False errors [5.363 1.311 0.442]
+U13 1 110 focus 14 score False errors [5.363 1.311 0.442]
+U13 2 86 focus 8 score False errors [-2.277 -1.798  0.079]
+U13 2 87 focus 9 score False errors [-2.271 -1.799  0.082]
+U13 2 93 focus 10 score False errors [-1.16   2.5    0.731]
+U13 2 106 focus 11 score False errors [-1.162  2.499  0.731]
+U13 2 107 focus 12 score False errors [-1.162  2.499  0.731]
+U13 2 122 focus 13 score False errors [-1.162  2.499  0.731]
+U13 2 137 focus 14 score False errors [-1.162  2.499  0.731]

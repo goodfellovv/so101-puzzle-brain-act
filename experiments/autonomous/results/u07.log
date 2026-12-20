@@ -1,0 +1,7 @@
+valid 1 / 384 initial 0 / 96 turns 4.26 max 8 estimated end success 0.0 cycles 176
+training updates 400
+valid 384 / 384 initial 96 / 96 turns 2.833 max 6 estimated end success 0.953 cycles 0
+training updates 800
+valid 383 / 384 initial 96 / 96 turns 2.656 max 6 estimated end success 0.963 cycles 0
+training updates 960
+valid 384 / 384 initial 96 / 96 turns 2.562 max 5 estimated end success 0.959 cycles 0

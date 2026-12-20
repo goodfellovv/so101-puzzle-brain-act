@@ -1,0 +1,65 @@
+0 клубника item 2 face 0 cell 2 site [0.188 0.086] correct True free True baseline False
+1 яблоко item 2 face 3 cell 2 site [ 0.188 -0.086] correct True free True baseline False
+2 вишня item 0 face 1 cell 0 site [ 0.188  -0.0688] correct True free True baseline True
+3 банан item 3 face 2 cell 3 site [0.188  0.0688] correct True free True baseline True
+4 груша item 2 face 4 cell 2 site [ 0.188 -0.086] correct True free True baseline False
+5 виноград item 1 face 5 cell 1 site [ 0.204 -0.086] correct True free True baseline False
+6 клубника item 3 face 0 cell 3 site [0.188 0.086] correct True free True baseline True
+7 яблоко item 1 face 3 cell 1 site [0.188  0.0172] correct True free True baseline True
+8 вишня item 1 face 1 cell 1 site [ 0.188 -0.086] correct True free True baseline False
+9 банан item 0 face 2 cell 0 site [0.188 0.086] correct True free True baseline False
+10 груша item 1 face 4 cell 1 site [0.188 0.086] correct True free True baseline False
+11 виноград item 2 face 5 cell 2 site [0.188  0.0344] correct True free True baseline False
+12 клубника item 3 face 0 cell 3 site [ 0.204 -0.086] correct True free True baseline False
+13 яблоко item 0 face 3 cell 0 site [ 0.22  -0.086] correct True free True baseline True
+14 вишня item 0 face 1 cell 0 site [ 0.188 -0.086] correct True free True baseline False
+15 банан item 0 face 2 cell 0 site [ 0.188 -0.086] correct True free True baseline False
+16 груша item 3 face 4 cell 3 site [0.204 0.086] correct True free True baseline False
+17 виноград item 1 face 5 cell 1 site [0.188  0.0688] correct True free True baseline False
+18 клубника item 0 face 0 cell 0 site [0.188 0.086] correct True free True baseline False
+19 яблоко item 3 face 3 cell 3 site [0.22   0.0172] correct True free True baseline False
+20 вишня item 2 face 1 cell 2 site [0.22  0.086] correct True free True baseline False
+21 банан item 1 face 2 cell 1 site [0.188 0.086] correct True free True baseline False
+22 груша item 3 face 4 cell 3 site [0.22  0.086] correct True free True baseline False
+23 виноград item 3 face 5 cell 3 site [0.22  0.086] correct True free True baseline False
+24 клубника item 0 face 0 cell 0 site [0.188 0.086] correct True free True baseline False
+25 яблоко item 0 face 3 cell 0 site [0.204  0.0516] correct True free True baseline True
+26 вишня item 0 face 1 cell 0 site [ 0.188 -0.086] correct True free True baseline True
+27 банан item 2 face 2 cell 2 site [ 0.188 -0.086] correct True free True baseline False
+28 груша item 0 face 4 cell 0 site [ 0.188 -0.086] correct True free True baseline False
+29 виноград item 3 face 5 cell 3 site [0.22  0.086] correct True free True baseline True
+30 клубника item 2 face 0 cell 2 site [0.188 0.086] correct True free True baseline False
+31 яблоко item 1 face 3 cell 1 site [0.22  0.086] correct True free True baseline False
+32 вишня item 1 face 1 cell 1 site [0.188  0.0688] correct True free True baseline True
+33 банан item 3 face 2 cell 3 site [ 0.188 -0.086] correct True free True baseline False
+34 груша item 0 face 4 cell 0 site [ 0.22  -0.086] correct True free True baseline False
+35 виноград item 2 face 5 cell 2 site [0.188  0.0344] correct True free True baseline False
+36 клубника item 2 face 0 cell 2 site [0.188 0.086] correct True free True baseline False
+37 яблоко item 0 face 3 cell 0 site [0.188  0.0688] correct True free True baseline True
+38 вишня item 3 face 1 cell 3 site [ 0.188 -0.086] correct True free True baseline False
+39 банан item 2 face 2 cell 2 site [ 0.188 -0.086] correct True free True baseline False
+40 груша item 0 face 4 cell 0 site [ 0.188 -0.086] correct True free True baseline False
+41 виноград item 2 face 5 cell 2 site [0.22   0.0688] correct True free True baseline True
+42 клубника item 1 face 0 cell 1 site [0.188 0.086] correct True free True baseline False
+43 яблоко item 3 face 3 cell 3 site [ 0.22  -0.086] correct True free True baseline False
+44 вишня item 1 face 1 cell 1 site [ 0.188 -0.086] correct True free True baseline False
+45 банан item 1 face 2 cell 1 site [0.188 0.086] correct True free True baseline False
+46 груша item 1 face 4 cell 1 site [ 0.188 -0.086] correct True free True baseline True
+47 виноград item 2 face 5 cell 2 site [0.22  0.086] correct True free True baseline False
+48 клубника item 0 face 0 cell 0 site [ 0.22  -0.086] correct True free True baseline False
+49 яблоко item 2 face 3 cell 2 site [ 0.22  -0.086] correct True free True baseline False
+50 вишня item 1 face 1 cell 1 site [0.22  0.086] correct True free True baseline False
+51 банан item 2 face 2 cell 2 site [ 0.188 -0.086] correct True free True baseline False
+52 груша item 2 face 4 cell 2 site [0.188 0.086] correct True free True baseline False
+53 виноград item 2 face 5 cell 2 site [0.188 0.086] correct True free True baseline True
+54 клубника item 1 face 0 cell 1 site [0.204 0.086] correct True free False baseline False
+55 яблоко item 0 face 3 cell 0 site [0.188  0.0516] correct True free True baseline True
+56 вишня item 2 face 1 cell 2 site [ 0.22  -0.086] correct True free True baseline False
+57 банан item 0 face 2 cell 0 site [ 0.22  -0.086] correct True free True baseline False
+58 груша item 1 face 4 cell 1 site [ 0.22  -0.086] correct True free True baseline False
+59 виноград item 0 face 5 cell 0 site [ 0.188 -0.086] correct True free True baseline False
+60 клубника item 2 face 0 cell 2 site [0.188 0.086] correct True free True baseline False
+61 яблоко item 3 face 3 cell 3 site [0.188 0.   ] correct True free True baseline True
+62 вишня item 3 face 1 cell 3 site [0.22   0.0516] correct True free True baseline False
+63 банан item 3 face 2 cell 3 site [ 0.188 -0.086] correct True free True baseline True
+seed 318582 correct/free/fixed [64 63 16] out of 64 openers [17 15 18 14] places 17 seconds 6.0

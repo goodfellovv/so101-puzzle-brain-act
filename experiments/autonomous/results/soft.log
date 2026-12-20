@@ -1,0 +1,21 @@
+available releases 30 of 36
+motion tokens [10, 16, 22, 33, 54, 59, 64, 91, 92, 101, 102, 121, 122, 135, 141, 144, 146, 147, 155]
+maximum error 1.621246337890625e-05
+jaw [0.299  0.299  0.299  0.299  0.299  0.299  0.299  0.299  0.285  0.483
+ 1.7453 1.7453 0.32   0.32   0.32   0.32   0.32   0.32   0.32  ]
+relative opening [1.     1.     1.     1.     1.     1.     1.     1.     1.     0.1111
+ 1.     1.     1.     1.     1.     1.     1.     1.     1.    ]
+predicted fraction [0.99   0.9901 0.99   0.9901 0.9901 0.9901 0.9899 0.9901 0.99   0.1111
+ 0.99   0.9902 0.99   0.99   0.9899 0.9899 0.99   0.9899 0.9898]
+examples correct 511 /512 after 300 updates
+class confidence 0.0 prediction [[1. 0.]]
+class confidence 0.1 prediction [[1. 0.]]
+class confidence 0.2 prediction [[1. 0.]]
+class confidence 0.3 prediction [[1. 0.]]
+class confidence 0.4 prediction [[1. 0.]]
+class confidence 0.5 prediction [[9.99997e-01 3.00000e-06]]
+class confidence 0.6 prediction [[9.9969e-01 3.1000e-04]]
+class confidence 0.7 prediction [[0.965443 0.034557]]
+class confidence 0.8 prediction [[0.195045 0.804955]]
+class confidence 0.9 prediction [[0.002097 0.997903]]
+class confidence 1.0 prediction [[1.80000e-05 9.99982e-01]]

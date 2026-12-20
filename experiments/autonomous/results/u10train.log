@@ -1,0 +1,4 @@
+open transport query 21
+variant 0 mean displacement plus timeout [0.12 0.   0.   0.   0.  ] selected -0.055
+variant 1 mean displacement plus timeout [0. 0. 0. 0. 0.] selected 0.0
+variant 2 mean displacement plus timeout [16.128  0.912  0.     0.     0.   ] selected -0.105

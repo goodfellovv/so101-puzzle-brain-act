@@ -1,0 +1,9 @@
+0 visual 22 physical 22 decisions [2, 1, 1, 0, 0, 2] matches 6
+1 visual 11 physical 11 decisions [1, 1, 2, 2, 2, 0] matches 6
+2 visual 18 physical 18 decisions [1, 1, 0, 1, 2, 0] matches 6
+3 visual 18 physical 18 decisions [1, 2, 2, 1, 2, 0] matches 6
+4 visual 23 physical 23 decisions [2, 0, 2, 0, 0, 2] matches 6
+5 visual 8 physical 8 decisions [0, 2, 2, 0, 2, 1] matches 6
+6 visual 3 physical 3 decisions [2, 2, 1, 1, 2, 1] matches 6
+7 visual 13 physical 13 decisions [1, 2, 0, 1, 0, 1] matches 6
+orientation 8 /8 action agreement 48 /48

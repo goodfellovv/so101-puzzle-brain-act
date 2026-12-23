@@ -183,25 +183,25 @@ class SensorACT(nn.Module):
             torch.zeros(1, 3),
         )
 
-    def choose(self, option, q, rgb, face, item):
+    def choose(self, option, q, rgb, face, piece):
         used = option.sum(1, True)
         scores = hard(self.select(torch.cat([q, used], 1)))
         eye, shift = self.contact.vision(rgb)
         relative = hard(self.contact.intent(torch.cat([face, hard(eye)], 1)))
         turns = option[:, 2:5]
         memory = torch.cat([turns, 1 - turns.sum(1, True)], 1)
-        values = hard(self.policy(relative, item, memory))
+        values = hard(self.policy(relative, piece, memory))
         return torch.cat(
             [scores[:, :2], scores[:, 2:3] * values, scores[:, 3:]], 1
         ), shift
 
-    def pickup(self, pair, item, face, history):
+    def pickup(self, pair, piece, face, history):
         att, indices, visual, identity = self.attention(pair)
-        mode, z, codes = self.readout(att, indices, visual, item)
-        forecast = self.strategy.predict(item, att, identity, z)
+        mode, z, codes = self.readout(att, indices, visual, piece)
+        forecast = self.strategy.predict(piece, att, identity, z)
         intent = hard(self.contact.intent(torch.cat([face, forecast], 1)))
         z, style = self.strategy(
-            item, torch.zeros_like(item), history, mode, z, codes, intent, item
+            piece, torch.zeros_like(piece), history, mode, z, codes, intent, piece
         )
         return mode, z, style
 
@@ -228,13 +228,13 @@ class SensorACT(nn.Module):
         return self.decoder.factor(new)
 
     def forward(self, wrist, q, goal, hidden):
-        item, face, _, cells, site = goal.split([4, 6, 4, 8, 2], 1)
+        piece, face, _, cells, site = goal.split([4, 6, 4, 8, 2], 1)
         old, state, target, previous, latent, memory, history, optics, prev = hidden
         grid, white, optics = self.adapt.grid(wrist, optics)
         rgb = self.adapt.sample(wrist, grid[:, ::2, ::2], white)
         evidence = self.wrist(rgb)
         follow, refresh, write = self.servo(state, target, previous, q)
-        candidate, shift = self.choose(old, q, rgb, face, item)
+        candidate, shift = self.choose(old, q, rgb, face, piece)
         option = (1 - refresh) * old + refresh * candidate
         state, pose = self.servo.select(follow, refresh, option)
         # Sparse visual memory. Only the learned read/write gates allocate full
@@ -246,11 +246,11 @@ class SensorACT(nn.Module):
         pair = torch.stack([memory, frame], 1)
         memory = memory + write[:, :, None, None] * (frame - memory)
         ids = read.nonzero()[:, 0]
-        mode, z, style = self.pickup(pair[ids], item[ids], face[ids], history[ids])
+        mode, z, style = self.pickup(pair[ids], piece[ids], face[ids], history[ids])
         history = history.index_copy(0, ids, style)
         # Mode and latent are written by visual attention. The other proposals
         # need the previous grasp mode when selecting a regrasp.
-        mode = torch.zeros_like(item[:, :3]).index_copy(0, ids, mode)
+        mode = torch.zeros_like(piece[:, :3]).index_copy(0, ids, mode)
         z = torch.zeros_like(mode).index_copy(0, ids, z)
         mode = read * mode + (1 - read) * prev
         proposal = self.condition(option, old, q, mode, z, shift, site, cells[:, :4])
@@ -283,7 +283,7 @@ def load_motor(path):
 
 
 class SceneValue(nn.Module):
-    """Joint utility of an initial item and an unmarked destination."""
+    """Joint utility of an initial piece and an unmarked destination."""
 
     def __init__(self):
         super().__init__()
@@ -388,10 +388,10 @@ class AssemblyBrain(nn.Module):
         scores = self.value(
             torch.cat([matches, avoided, (1 - active) * where[:, 2:]], 1)
         )
-        item = hard(scores)
-        fields = self.goal(torch.cat([command / 128, item], 1)).split([6, 4, 4], 1)
+        piece = hard(scores)
+        fields = self.goal(torch.cat([command / 128, piece], 1)).split([6, 4, 4], 1)
         side, yaw, cell = [hard(t) for t in fields]
-        candidate = torch.cat([item, side, yaw, F.pad(cell, (0, 4))], 1)
+        candidate = torch.cat([piece, side, yaw, F.pad(cell, (0, 4))], 1)
         target = (hard(lock)[:, None] @ torch.stack([candidate, old], 1)).squeeze(1)
         memory = (target, avoided, attempts, matches, keep * h, optics, where)
         return decision.argmax(-1), torch.cat([target, where[:, :2]], 1), memory, keep

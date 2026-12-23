@@ -122,6 +122,9 @@ def repredict(folder, plan, weights, ticks, episode=0):
     state = getattr(net, "initial", initial)()
     bounds = sim.model.actuator_ctrlrange[sim._actuators].T
     samples = []
+    closed = hasattr(net.act, "servo")
+    alternative = None
+    effects = []
     try:
         with np.load(folder / f"{episode:02d}.npz") as log, torch.inference_mode():
             command = text_input(COMMANDS[fruit])
@@ -132,7 +135,7 @@ def repredict(folder, plan, weights, ticks, episode=0):
             count = min(ticks, len(events))
             for i in range(count):
                 old = state
-                if i == 270:
+                if i == 270 or (i == 54 and closed):
                     (state, record), calls = traced_tick(
                         control_tick, sim, net, command, state, bounds
                     )
@@ -157,9 +160,18 @@ def repredict(folder, plan, weights, ticks, episode=0):
                 )
                 if i == 0:
                     first = wrist
-                if i in (0, 40, 80, 120, 225, 270, 340, 500):
+                if alternative is not None and 54 < i <= 84:
+                    # Audit only. A single substituted frame, then the original
+                    # readings and frames. No counterfactual action reaches MuJoCo.
+                    other_step = net(command, top, wrist, q, alternative)
+                    alternative = other_step[3]
+                    require(torch.equal(other_step[1], goal), "changed goal in audit")
+                    effects.append([i, float((other_step[2] - u).abs().max())])
+                if i in (0, 40, 80, 120, 225, 270, 340, 500) or (i == 54 and closed):
                     intervention = net(command, top, first, q, old)
                     require(torch.equal(intervention[1], goal), "wrist changed brain")
+                    if closed and i == 54:
+                        alternative = intervention[3]
                     other = intervention[2][0].numpy()
                     samples.append(
                         {
@@ -179,10 +191,16 @@ def repredict(folder, plan, weights, ticks, episode=0):
                             "sent": action.tolist(),
                             "swap_wrist_with_tick_0": other.tolist(),
                             "max_difference_rad": float(np.abs(other - raw[i]).max()),
-                            **({"calls": calls} if i == 270 else {}),
+                            **({"calls": calls} if i in (54, 270) else {}),
                         }
                     )
-        return {"episode": episode, "predictions": count, "examples": samples}
+        details = {"wrist_54_follow_up": effects} if effects else {}
+        return {
+            "episode": episode,
+            "predictions": count,
+            "examples": samples,
+            **details,
+        }
     finally:
         sim.close()
 

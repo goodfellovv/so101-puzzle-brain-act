@@ -1,6 +1,7 @@
 """Offline gallery for an unmarked evaluation. Render final states, never call the policy."""
 
 import argparse
+import hashlib
 import json
 from html import escape
 from pathlib import Path
@@ -32,6 +33,14 @@ def main(folder, verification, output):
     result = json.loads((folder / "results.json").read_text())
     audit = json.loads(verification.read_text())
     rows = result["trials"]
+    current = "wrist_54_follow_up" in audit
+    code_branch = "autonomous-vla" if current else "neural-free-assembly"
+    focus = 54 if current else 270
+    sample = next(v for v in audit["examples"] if v["tick"] == focus)
+    note = ""
+    if current:
+        effect = max(d for _, d in audit["wrist_54_follow_up"])
+        note = f"<p>При замене только кадра 54 и дальнейшем предъявлении тех же кадров и углов в течение 30 тактов максимальное расхождение команд достигло {effect:.4f} рад. Это сравнение двух нейросетевых выходов с одинаковыми наблюдениями после вмешательства. Вторая последовательность не передавалась приводам.</p>"
     assert (
         plan["distribution"] == "floating-v1" and result["complete"] and len(rows) == 10
     )
@@ -55,8 +64,16 @@ def main(folder, verification, output):
                 rig.apply(plan["conditions"][i])
                 end = frame(s.frames(["top"])["top"], "Итог после 30 тактов покоя")
                 if i == audit["episode"]:
-                    top = frame(z["top270"], "Вход мозга")
-                    wrist = frame(z["wrist270"], "Вход ACT")
+                    s.data.qpos[:] = q[focus]
+                    rig.apply(plan["conditions"][i])
+                    images = s.frames(["top", "wrist"])
+                    for name, rgb in images.items():
+                        assert (
+                            hashlib.sha256(rgb.tobytes()).hexdigest()
+                            == sample[name + "_sha256"]
+                        )
+                    top = frame(images["top"], "Вход мозга")
+                    wrist = frame(images["wrist"], "Вход ACT")
             x, y = np.array(row["site"]) * 1000
             status, css = (
                 ("Собрано", "good")
@@ -79,7 +96,6 @@ def main(folder, verification, output):
             <tbody>{"".join(cells)}</tbody></table></details></article>""")
     finally:
         s.close()
-    sample = next(v for v in audit["examples"] if v["tick"] == 270)
     calls = escape("\n".join(sample["calls"]))
     span = result["successful_span_mm"]
     page = f"""<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -92,15 +108,15 @@ def main(folder, verification, output):
     <p>Допуски для каждой детали — 2 мм по положению, 5° по повороту и 3° по наклону. Нужны правильная грань, опора, отвод руки, самостоятельный STOP и устойчивость через 30 тактов. Лимит 5000 команд. Ракурсы и освещение меняются между эпизодами. Проверена только симуляция.</p>
     <nav>{"".join(nav)}</nav></section>{"".join(frames)}
     <section><h2>Один такт управления</h2>
-    <p>Эпизод {audit["episode"]:02}, такт 270. «{escape(sample["command"])}» Мозг выдал <code>{escape(sample["event"])}</code>. Кубик, грань, поворот и клетка — <code>{sample["goal"]}</code>.</p>
+    <p>Эпизод {audit["episode"]:02}, такт {focus}. «{escape(sample["command"])}» Мозг выдал <code>{escape(sample["event"])}</code>. Кубик, грань, поворот и клетка — <code>{sample["goal"]}</code>.</p>
     <div class="pair"><figure>{top}<figcaption>Кадр мозга</figcaption></figure><figure>{wrist}<figcaption>Кадр ACT</figcaption></figure></div>
     <pre>Измерено   {numbers(sample["q"])}
 ACT        {numbers(sample["network"])}
 Приводы    {numbers(sample["sent"])}</pre>
     <p>В радианах. При контрольной замене одного кадра кисти на начальный без изменения измеренных углов и памяти максимальное отличие команд составило {sample["max_difference_rad"]:.6f} рад. Изменённый выход в руку не отправлялся.</p>
-    <details><summary>Вызовы проекта и нейронных слоёв на этом такте</summary><pre>{calls}</pre></details>
+    {note}<details><summary>Вызовы проекта и нейронных слоёв на этом такте</summary><pre>{calls}</pre></details>
     <p>Проверено {audit["commands"]} команд в повторе физики. Пересчитаны кадры и выходы за {audit["predictions"]} тактов в эпизоде {audit["episode"]:02}.</p>
-    <a href="https://github.com/goodfellovv/so101-puzzle-brain-act/tree/feature/neural-free-assembly">Код, методика и результаты</a></section></main></html>"""
+    <a href="https://github.com/goodfellovv/so101-puzzle-brain-act/tree/feature/{code_branch}">Код, методика и результаты</a></section></main></html>"""
     output.write_text(page, encoding="utf-8")
 
 

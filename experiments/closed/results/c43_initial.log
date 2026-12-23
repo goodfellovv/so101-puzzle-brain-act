@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/root/so101-puzzle-brain-act/training/closed_motion.py", line 102, in <module>
+    run(**vars(p.parse_args()))
+  File "/root/so101-puzzle-brain-act/training/closed_motion.py", line 93, in run
+    collect()
+  File "/root/so101-puzzle-brain-act/.venv/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/root/so101-puzzle-brain-act/training/closed_motion.py", line 23, in collect
+    assert len(clips) == 46
+           ^^^^^^^^^^^^^^^^
+AssertionError
+real 7.09
+user 4.66
+sys 0.85

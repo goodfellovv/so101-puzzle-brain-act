@@ -1,0 +1,14 @@
+8 clips 1788 observations
+16 clips 3877 observations
+24 clips 5225 observations
+32 clips 6371 observations
+40 clips 7405 observations
+blocked signalled 2 of 2 [[0, 54, 295], [1, 42, 307]]
+pickup signalled 0 of 8 []
+flip signalled 3 of 8 [[13, 218, 11], [14, 219, 23], [16, 222, 24]]
+release signalled 0 of 10 []
+late jam signalled 1 of 1 [[28, 218, 8]]
+recovery signalled 0 of 16 []
+real 131.03
+user 115.54
+sys 2.90

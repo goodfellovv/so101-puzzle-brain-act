@@ -1,0 +1,12 @@
+long 256 short 0 duplicate 0 visible stalls 2 false on real motions [13, 14, 16]
+update 25 long 256 short 0 duplicate 0 visible stalls 2 false on real motions [13, 14, 16]
+update 50 long 254 short 0 duplicate 0 visible stalls 2 false on real motions [16]
+update 75 long 256 short 0 duplicate 0 visible stalls 2 false on real motions [16]
+update 100 long 256 short 0 duplicate 0 visible stalls 2 false on real motions [16, 26]
+update 125 long 256 short 0 duplicate 0 visible stalls 2 false on real motions [16]
+update 150 long 256 short 0 duplicate 0 visible stalls 2 false on real motions [16, 26]
+update 175 long 256 short 0 duplicate 0 visible stalls 2 false on real motions [16, 26]
+passed False errors 16
+real 59.48
+user 33.12
+sys 2.17

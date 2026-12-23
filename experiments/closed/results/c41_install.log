@@ -1,0 +1,23 @@
+real 2.56
+user 0.86
+sys 0.46
+b11fa4342061f750bc7dede850ac5d8fe490ff0d
+real 157.50
+user 77.59
+sys 11.46
+verified checkpoints/closed/focus.pt
+verified checkpoints/closed/combined.pt
+verified checkpoints/closed/reliable.pt
+verified checkpoints/closed/compare.pt
+verified checkpoints/closed/recurrent.pt
+verified downloads/closed-training-c37.zip
+verified checkpoints/float/policy.pt
+real 16.21
+user 3.84
+sys 2.04
+573861183046eabc4d9546cf693d563cfcd5412154858931849a8686bb30690f  checkpoints/closed/focus.pt
+03d9cde9776f899fe9c4a171d6310e7d0263b9b908b89f686acc139875685590  checkpoints/closed/combined.pt
+008b0654e196bb7427249228b5939f9154478f001131e0579d611a4cfe7dd5c9  downloads/closed-training-c37.zip
+a54150a840de12376b48343e7b58b0069d9e397d1edc8db87346573d0d248a85  evaluate.py
+c8f2823c9dca8e1c09379d3673341329fbe5f52662841220a8cb1d2f2eb9b249  neural_trial.py
+7ab9f45fd9abeb04251ffce9c198d0f2d1cfd933f096d0322c7214ae5248824f  brain_act/closed.py

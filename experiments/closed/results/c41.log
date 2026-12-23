@@ -1,0 +1,15 @@
+....................sssss....sss....s........ss                          [100%]
+=========================== short test summary info ============================
+SKIPPED [2] tests/test_autonomous.py:19: Install checkpoints/autonomous/u11.pt from the autonomous-vla branch
+SKIPPED [1] tests/test_autonomous.py:19: Install checkpoints/autonomous/u07.pt from the autonomous-vla branch
+SKIPPED [1] tests/test_autonomous.py:19: Install checkpoints/autonomous/u12.pt from the autonomous-vla branch
+SKIPPED [1] tests/test_autonomous.py:19: Install checkpoints/autonomous/u19.pt from the autonomous-vla branch
+SKIPPED [1] tests/test_neural.py:100: Download the neural weights first
+SKIPPED [1] tests/test_neural.py:149: Download the neural weights first
+SKIPPED [1] tests/test_neural.py:174: Download the neural weights first
+SKIPPED [1] tests/test_robust.py:90: Install the adapted checkpoint
+SKIPPED [2] tests/test_pixel.py:110: Optional pixel checkpoint
+36 passed, 11 skipped in 77.50s (0:01:17)
+real 80.82
+user 65.90
+sys 5.31

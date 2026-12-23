@@ -1,0 +1,25 @@
+compare 384 wins 362.0 own 362.0 p50/90/95 mm [0.781 1.527 2.223]
+mode 2 wins 32 median [-0.43   0.565] p90 1.095
+mode 3 wins 27 median [-0.279  0.554] p90 2.435
+mode 5 wins 30 median [-0.477  0.508] p90 1.225
+mode 8 wins 30 median [-0.468  0.567] p90 1.571
+mode 14 wins 32 median [0.511 0.412] p90 1.357
+mode 16 wins 29 median [0.495 0.544] p90 1.854
+mode 17 wins 32 median [0.233 0.573] p90 1.102
+mode 18 wins 32 median [-0.649 -0.594] p90 1.144
+mode 21 wins 27 median [-0.452 -0.556] p90 3.162
+mode 24 wins 31 median [-0.369 -0.534] p90 1.179
+mode 31 wins 31 median [ 0.562 -0.794] p90 1.436
+mode 34 wins 29 median [ 0.597 -0.599] p90 1.663
+code 2 mean label change mm [-0.034 -0.065] max latent error 0.000868
+code 3 mean label change mm [-0.096  0.083] max latent error 0.00097
+code 5 mean label change mm [ 0.021 -0.111] max latent error 0.000417
+code 8 mean label change mm [-0.048 -0.057] max latent error 0.0007
+code 14 mean label change mm [-0.007  0.018] max latent error 0.001659
+code 16 mean label change mm [-0.038 -0.125] max latent error 0.00073
+code 17 mean label change mm [ 0.213 -0.028] max latent error 0.000592
+code 18 mean label change mm [0.071 0.091] max latent error 0.00049
+code 21 mean label change mm [0.079 0.174] max latent error 0.001587
+code 24 mean label change mm [-0.05   0.032] max latent error 0.000601
+code 31 mean label change mm [-0.044  0.248] max latent error 0.000536
+code 34 mean label change mm [-0.06   0.144] max latent error 0.000489

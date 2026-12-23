@@ -19,7 +19,7 @@ from pixel_render import PixelSim
 from task import COMMANDS
 
 
-@pytest.fixture(scope="module", params=["compare", "recurrent"])
+@pytest.fixture(scope="module", params=["reliable", "compare", "recurrent"])
 def network(request):
     torch.set_num_threads(1)
     torch.backends.nnpack.set_flags(False)

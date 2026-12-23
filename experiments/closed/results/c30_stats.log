@@ -1,0 +1,26 @@
+compare 192 wins 178.0 own 178.0 p50/90/95 mm [0.836 1.642 2.438]
+mode 2 wins 16 median [-0.371  0.574] p90 1.313
+mode 3 wins 12 median [-0.095  0.672] p90 3.618
+mode 5 wins 15 median [-0.395  0.516] p90 1.059
+mode 8 wins 14 median [-0.689  0.515] p90 2.759
+mode 14 wins 15 median [0.604 0.479] p90 1.339
+mode 16 wins 15 median [0.639 0.512] p90 1.61
+mode 17 wins 16 median [0.219 0.538] p90 1.507
+mode 18 wins 15 median [-0.505 -0.669] p90 1.29
+mode 21 wins 13 median [-0.173 -0.558] p90 3.152
+mode 24 wins 15 median [-0.421 -0.682] p90 1.389
+mode 31 wins 16 median [ 0.541 -0.77 ] p90 1.432
+mode 34 wins 16 median [ 0.581 -0.157] p90 1.165
+calibrated 192 wins 179.0 own 179.0 p50/90/95 mm [0.759 1.508 2.549]
+mode 2 wins 16 median [-0.242  0.501] p90 1.215
+mode 3 wins 12 median [-0.25   0.627] p90 3.879
+mode 5 wins 15 median [-0.46   0.463] p90 0.983
+mode 8 wins 14 median [-0.61   0.482] p90 2.454
+mode 14 wins 15 median [0.569 0.488] p90 1.306
+mode 16 wins 15 median [0.608 0.369] p90 1.456
+mode 17 wins 16 median [0.47 0.52] p90 1.495
+mode 18 wins 16 median [-0.357 -0.572] p90 1.174
+mode 21 wins 13 median [-0.243 -0.368] p90 2.769
+mode 24 wins 15 median [-0.456 -0.627] p90 1.31
+mode 31 wins 16 median [ 0.479 -0.51 ] p90 1.207
+mode 34 wins 16 median [ 0.54 -0.16] p90 1.09

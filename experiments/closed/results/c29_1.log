@@ -1,0 +1,15 @@
+worker 1 n 16 hits [15.] elapsed 7.2
+worker 1 n 32 hits [30.] elapsed 13.5
+worker 1 n 48 hits [45.] elapsed 20.2
+worker 1 n 64 hits [60.] elapsed 26.5
+worker 1 n 80 hits [76.] elapsed 32.9
+worker 1 n 96 hits [90.] elapsed 39.5
+worker 1 n 112 hits [105.] elapsed 46.1
+worker 1 n 128 hits [120.] elapsed 53.0
+worker 1 n 144 hits [135.] elapsed 59.1
+worker 1 n 160 hits [150.] elapsed 65.1
+worker 1 n 176 hits [165.] elapsed 70.8
+worker 1 n 192 hits [178.] elapsed 76.7
+real 92.88
+user 79.99
+sys 2.30

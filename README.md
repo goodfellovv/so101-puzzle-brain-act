@@ -2,9 +2,13 @@
 
 Ветка **feature/autonomous-vla**. Контроллер C21 управляет SO-101 в MuJoCo со скоростью 30 команд на секунду моделируемого времени. Четыре кубика разбросаны на столе без разметки. Команда задаёт фрукт. Место сборки сеть выбирает по первому верхнему кадру. Публичный ориентир этой ветки — минимум 8 полных сборок с самостоятельной остановкой из 10.
 
-[Протоколы обучения и проверок](experiments/closed/README.md) · [Веса C21](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/254b19d8990203e14415c4d12377095697e16aa9/closed/compare.pt?download=true) · [Учебные данные](https://huggingface.co/datasets/goodfellovv/so101-puzzle-brain-act-data/resolve/96b93749f2ddbc2790538a2101e65702df740717/closed/training-c21.zip?download=true)
+[Протоколы обучения и проверок](experiments/closed/README.md) · [Веса C21](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/254b19d8990203e14415c4d12377095697e16aa9/closed/compare.pt?download=true) · [Учебные данные](https://huggingface.co/datasets/goodfellovv/so101-puzzle-brain-act-data/resolve/fd0170a4dffbd46a9bdc5c6f73c25b510ae06832/closed/training-c31.zip?download=true)
 
 Первая независимая серия C17 с весами C14 дала **5/10**. Строгий аудит обнаружил четыре ошибки сообщения о пропуске в эпизоде 07. [Исходный результат](experiments/closed/c17/results.json) · [скачать видео всех попыток C17](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/254b19d8990203e14415c4d12377095697e16aa9/closed/c17/SO101-C17.mp4?download=true). В C21 обучены распознавание возврата по парным кадрам, повтор при потере захвата и согласование события со сменой цели.
+
+**Независимая серия C26 с весами C21 — 7/10, 31/40 деталей.** Каждая из шести команд хотя бы раз привела к полной сборке. Пройден строгий повтор всех состояний и команд. До цели ветки не хватает одной полной сборки.
+
+[Скачать видео всех десяти эпизодов](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/209117cc8576003edeb84fd24c2d1bc39f78cd43/closed/c26/SO101-C26.mp4?download=true) · [скачать HTML с кадрами и вызовами](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/209117cc8576003edeb84fd24c2d1bc39f78cd43/closed/c26/SO101-C26.html?download=true) · [скачать журналы](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/209117cc8576003edeb84fd24c2d1bc39f78cd43/closed/c26/SO101-C26.zip?download=true) · [отчёт об управлении](experiments/closed/c26/REPORT.md)
 
 ## Как принимаются решения
 

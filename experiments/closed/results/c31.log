@@ -1,0 +1,10 @@
+training turns 2.1458333333333335 by cell (np.int64(96), np.int64(104), np.int64(100), np.int64(112))
+training cost 0.054459720761726484 0.04959097503184243
+fit [6] 384 steps 20
+fit [2] 384 steps 90
+verified states 384/384, turns mean/max 2.1458333333333335 4
+before weighted miss risk 0.04785 frequencies [ 0  0 19  6  0  6  0  0 17  0  0  0  0  0 26  0  5 17 31  0  0  2  0  0
+ 15  0  0  0  0  0  0 26  0  0 22  0]
+after weighted miss risk 0.04036 frequencies [ 0  0 24  0  0  6  0  0 18  0  0  0  0  0 26  0  4 18 28  0  0  2  0  0
+ 18  0  0  0  0  0  0 30  0  0 18  0]
+relative benefit 0.15646 passed True

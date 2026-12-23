@@ -55,6 +55,9 @@ def traced_tick(tick, sim, net, *args):
             "brain_act.neural",
             "brain_act.adapted",
             "brain_act.floating",
+            "brain_act.closed",
+            "brain_act.autonomous",
+            "pixel_render",
         } and not key.startswith("<"):
             calls.append(f"{module}.{code.co_qualname}")
         elif module.startswith("torch.nn.") and key == "forward":
@@ -79,6 +82,7 @@ def traced_tick(tick, sim, net, *args):
             for n in (
                 "brain_act.neural.NeuralACT.forward",
                 "brain_act.floating.FreeACT.forward",
+                "brain_act.closed.SensorACT.forward",
             )
         )
         == 1,
@@ -90,6 +94,7 @@ def traced_tick(tick, sim, net, *args):
             for n in (
                 "brain_act.neural.Brain.forward",
                 "brain_act.floating.FreeBrain.forward",
+                "brain_act.closed.AssemblyBrain.forward",
             )
         )
         == 1,

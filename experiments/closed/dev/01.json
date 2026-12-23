@@ -1,0 +1,119 @@
+{
+  "command": "Собери яблоко.",
+  "steps": 3476,
+  "stopped": true,
+  "clipped_ticks": 1470,
+  "audit": {
+    "cameras": 3477,
+    "brain": 3477,
+    "act": 3477,
+    "written": 3476
+  },
+  "decisions": [
+    [
+      0,
+      "start",
+      [
+        1,
+        3,
+        0,
+        1
+      ]
+    ],
+    [
+      587,
+      "advance",
+      [
+        3,
+        3,
+        0,
+        3
+      ]
+    ],
+    [
+      1734,
+      "advance",
+      [
+        0,
+        3,
+        0,
+        0
+      ]
+    ],
+    [
+      2606,
+      "advance",
+      [
+        2,
+        3,
+        0,
+        2
+      ]
+    ],
+    [
+      3476,
+      "stop",
+      null
+    ]
+  ],
+  "cells": [
+    {
+      "success": true,
+      "face_up": 3,
+      "center_error_mm": 1.7199937051483962,
+      "yaw_error_deg": 1.2109236473704286,
+      "supported": true
+    },
+    {
+      "success": true,
+      "face_up": 3,
+      "center_error_mm": 1.6486609209917762,
+      "yaw_error_deg": 0.6065430260781428,
+      "supported": true
+    },
+    {
+      "success": true,
+      "face_up": 3,
+      "center_error_mm": 0.9096834725633257,
+      "yaw_error_deg": 0.15701194734576443,
+      "supported": true
+    },
+    {
+      "success": true,
+      "face_up": 3,
+      "center_error_mm": 0.5165166308614482,
+      "yaw_error_deg": 0.4882787990400147,
+      "supported": true
+    }
+  ],
+  "sim_success": true,
+  "withdrawn": true,
+  "success": true,
+  "site": [
+    0.18802496790885925,
+    0.07979968190193176
+  ],
+  "index": 1,
+  "seed": 4611686018427388445,
+  "conditions": {
+    "tilt": [
+      [
+        0.7163143326132096,
+        0.7450087483324547,
+        -2.175977028371018
+      ],
+      [
+        0.7193016106205474,
+        0.7440254573437499,
+        1.759610524601916
+      ]
+    ],
+    "brightness": 0.8529542581035151,
+    "tint": [
+      1.0397800490509606,
+      1.019799589618709,
+      0.9602199509490394
+    ],
+    "azimuth": -11.53959771529863
+  }
+}

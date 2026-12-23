@@ -14,6 +14,7 @@ class ServoAttention(nn.Module):
 
     def __init__(self, count, multiscale=True):
         super().__init__()
+        self.width = count
         self.next = nn.Linear(count, count, bias=False)
         self.start = nn.Linear(10, count, bias=False)
         self.tags = nn.Linear(count, 3, bias=False)
@@ -51,7 +52,55 @@ class ServoAttention(nn.Module):
         return follow, fresh + move * last, move * mark
 
     def select(self, follow, refresh, option):
-        return (1 - refresh) * follow + refresh * hard(self.start(option))
+        a = (1 - refresh) * follow + refresh * hard(self.start(option))
+        return a, a
+
+
+class RecurrentAttention(nn.Module):
+    """Small recurrent query embedding. Re-estimate focus from the live sensors."""
+
+    def __init__(self, count):
+        super().__init__()
+        self.width = 48
+        self.scales = nn.Linear(6, 12)
+        self.observe = nn.Linear(12, 32)
+        self.attend = nn.TransformerEncoderLayer(16, 2, 32, dropout=0, batch_first=True)
+        self.progress = nn.Linear(32, 2)
+        self.summary = mlp(self.width, 48, 2)
+        self.report = mlp(self.width + 2, 64, 4)
+        self.gru = nn.GRUCell(2, self.width)
+        self.init = nn.Linear(10, self.width)
+        self.score = nn.Linear(self.width, count)
+        self.values = nn.Linear(count, self.width, bias=False)
+
+    def motion(self, signals):
+        sensors = self.observe(self.scales(signals).tanh()).reshape(-1, 2, 16)
+        return self.progress(self.attend(sensors).flatten(1))
+
+    def forward(self, history, target, previous, q):
+        e = (q - target).abs()
+        v = (q - previous).abs()
+        context = hard(self.summary(history))[:, 1:]
+        signals = torch.cat(
+            [
+                context,
+                e[:, :5].amax(1, True),
+                v[:, :5].amax(1, True),
+                v[:, 5:],
+                q[:, 5:],
+                target[:, 5:],
+            ],
+            1,
+        )
+        feedback = hard(self.motion(signals))
+        events = self.report(torch.cat([history, feedback], 1))
+        reset, write = events.split(2, 1)
+        return self.gru(feedback, history), hard(reset)[:, 1:], hard(write)[:, 1:]
+
+    def select(self, follow, refresh, option):
+        read = (1 - refresh) * follow + refresh * self.init(option)
+        attention = self.score(read).softmax(1)
+        return self.values(attention), attention
 
 
 class ChunkReadout(nn.Module):
@@ -122,7 +171,7 @@ class SensorACT(nn.Module):
             torch.zeros(1, n)
             for n in (
                 10,
-                self.servo.next.in_features,
+                self.servo.width,
                 6,
                 6,
                 self.decoder.factor.out_features,
@@ -187,7 +236,7 @@ class SensorACT(nn.Module):
         follow, refresh, write = self.servo(state, target, previous, q)
         candidate, shift = self.choose(old, q, rgb, face, item)
         option = (1 - refresh) * old + refresh * candidate
-        state = self.servo.select(follow, refresh, option)
+        state, pose = self.servo.select(follow, refresh, option)
         # Sparse visual memory. Only the learned read/write gates allocate full
         # resolution tokens. All frames feed the live wrist and contact encoders.
         read = candidate[:, 1:2] * refresh
@@ -206,7 +255,7 @@ class SensorACT(nn.Module):
         mode = read * mode + (1 - read) * prev
         proposal = self.condition(option, old, q, mode, z, shift, site, cells[:, :4])
         latent = (1 - refresh) * latent + refresh * proposal
-        command, target = self.decoder(state, latent, q, evidence)
+        command, target = self.decoder(pose, latent, q, evidence)
         return command, (
             option,
             state,
@@ -223,10 +272,12 @@ class SensorACT(nn.Module):
 def load_motor(path):
     w = torch.load(path, weights_only=True, map_location="cpu")
     m = SensorACT(
-        w["servo.next.weight"].shape[0],
+        w["decoder.queries.weight"].shape[0] // 6,
         w["decoder.factor.weight"].shape[0],
         "servo.scales.weight" in w,
     )
+    if "servo.values.weight" in w:
+        m.servo = RecurrentAttention(w["servo.values.weight"].size(1))
     m.load_state_dict(w, assign=True)
     return m.eval()
 
@@ -371,8 +422,11 @@ class ClosedController(nn.Module):
 def from_weights(w):
     with torch.device("meta"):
         act = SensorACT(
-            w["act.servo.next.weight"].size(0), w["act.decoder.factor.weight"].size(0)
+            w["act.decoder.queries.weight"].size(0) // 6,
+            w["act.decoder.factor.weight"].size(0),
         )
+        if "act.servo.values.weight" in w:
+            act.servo = RecurrentAttention(w["act.servo.values.weight"].size(1))
         m = ClosedController(act)
     m.load_state_dict(w, assign=True)
     return m.eval()

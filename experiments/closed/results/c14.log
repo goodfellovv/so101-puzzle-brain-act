@@ -1,0 +1,4 @@
+updates 50 errors [0, 0, 0, 3, 0] min margin 0.5323
+updates 60 errors [0, 0, 0, 0, 0] min margin 2.1927
+checked 8054 observations, mistakes 0 maximum action error 0
+parameters 328218 71488 history 564 48

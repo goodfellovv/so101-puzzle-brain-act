@@ -220,7 +220,7 @@ class FreeController(Controller):
 
 def load(path):
     w = torch.load(path, weights_only=True, map_location="cpu", mmap=True)
-    if "act.servo.next.weight" in w:
+    if "act.servo.progress.weight" in w:
         from brain_act.closed import from_weights
 
         return from_weights(w)

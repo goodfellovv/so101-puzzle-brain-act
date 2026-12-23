@@ -84,9 +84,26 @@ def test_floating_model_inputs():
     from brain_act import floating
 
     tree = ast.parse(inspect.getsource(floating))
+    # The only format switch runs when reading a checkpoint, before control.
+    loader = next(
+        n for n in tree.body if isinstance(n, ast.FunctionDef) and n.name == "load"
+    )
+    assert [n.module for n in ast.walk(loader) if isinstance(n, ast.ImportFrom)] == [
+        "brain_act.closed"
+    ]
+    assert [ast.unparse(n.test) for n in ast.walk(loader) if isinstance(n, ast.If)] == [
+        "'act.servo.progress.weight' in w"
+    ]
+    variation = next(n for n in ast.walk(loader) if isinstance(n, ast.If))
     assert {
         node.module for node in ast.walk(tree) if isinstance(node, ast.ImportFrom)
-    } == {"torch", "torch.nn", "brain_act.adapted", "brain_act.neural"}
+    } == {
+        "torch",
+        "torch.nn",
+        "brain_act.adapted",
+        "brain_act.neural",
+        "brain_act.closed",
+    }
     assert {
         name.name
         for node in ast.walk(tree)
@@ -94,7 +111,8 @@ def test_floating_model_inputs():
         for name in node.names
     } == {"torch"}
     assert not any(
-        isinstance(n, (ast.If, ast.IfExp, ast.While, ast.Mod, ast.Pow, ast.Match))
+        n is not variation
+        and isinstance(n, (ast.If, ast.IfExp, ast.While, ast.Mod, ast.Pow, ast.Match))
         for n in ast.walk(tree)
     )
     assert not any(

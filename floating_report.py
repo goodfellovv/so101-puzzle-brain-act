@@ -37,6 +37,13 @@ def main(folder, verification, output):
     code_branch = "autonomous-vla" if current else "neural-free-assembly"
     focus = 54 if current else 270
     sample = next(v for v in audit["examples"] if v["tick"] == focus)
+    violations = audit.get("violations", [])
+    warning = ""
+    if violations:
+        cases = ", ".join(
+            f"{v['index']:02} / {v['tick']} ({escape(v['detail'])})" for v in violations
+        )
+        warning = f'<p class="bad"><b>Строгая проверка журнала не пройдена.</b> Приведён физический счёт. Мозг сообщил о пропуске, сохранив прежнюю деталь. Эпизод и такт — {cases}.</p>'
     note = ""
     if current:
         effect = max(d for _, d in audit["wrist_54_follow_up"])
@@ -106,7 +113,7 @@ def main(folder, verification, output):
     Seed <code>{plan["seed"]}</code></header>
     <section><h2>Как читать результат</h2><p>Мозг выбирает центр картинки по первому верхнему кадру. На столе нет рамки. ACT получает цель вместе с этим центром, кадр кисти и углы суставов. При проверке центр остаётся тем же, даже если весь фрукт сдвинут.</p>
     <p>Допуски для каждой детали — 2 мм по положению, 5° по повороту и 3° по наклону. Нужны правильная грань, опора, отвод руки, самостоятельный STOP и устойчивость через 30 тактов. Лимит 5000 команд. Ракурсы и освещение меняются между эпизодами. Проверена только симуляция.</p>
-    <nav>{"".join(nav)}</nav></section>{"".join(frames)}
+    {warning}<nav>{"".join(nav)}</nav></section>{"".join(frames)}
     <section><h2>Один такт управления</h2>
     <p>Эпизод {audit["episode"]:02}, такт {focus}. «{escape(sample["command"])}» Мозг выдал <code>{escape(sample["event"])}</code>. Кубик, грань, поворот и клетка — <code>{sample["goal"]}</code>.</p>
     <div class="pair"><figure>{top}<figcaption>Кадр мозга</figcaption></figure><figure>{wrist}<figcaption>Кадр ACT</figcaption></figure></div>

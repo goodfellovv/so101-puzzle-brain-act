@@ -2,7 +2,6 @@
 
 from pathlib import Path
 
-import mujoco
 import numpy as np
 import torch
 
@@ -10,8 +9,8 @@ from brain_act.floating import load
 from floating_scene import remove_tape
 from pixel_layout import layout
 from pixel_render import PixelSim
-from robust_scene import Rig, sample
 from training.auto_reference import SOURCE, setup
+from training.closed_mount import RandomMount
 from training.robust_data import scatter
 from training.robust_fit import labels, linear
 
@@ -23,32 +22,6 @@ def prepare():
     setup()
     for path in (DATA, OUT):
         path.mkdir(parents=True, exist_ok=True)
-
-
-class RandomMount(Rig):
-    def __init__(self, env):
-        super().__init__(env)
-        self.pose = env.model.cam_pos[self.ids].copy()
-        self.axes = np.zeros((2, 3, 3))
-        for mat, quat in zip(self.axes, self.base, strict=True):
-            mujoco.mju_quat2Mat(mat.ravel(), quat)
-
-    def vary(self, seed, i, shifted=True, train=False):
-        rng = np.random.default_rng([seed, i, 192637])
-        delta = rng.uniform(-1, 1, (2, 3)) * np.array(
-            [[0.002, 0.002, 0.001], [0.0006, 0.0006, 0.0003]]
-        )
-        if not shifted:
-            delta.fill(0)
-        self.env.model.cam_pos[self.ids] = (
-            self.pose + (self.axes @ delta[..., None])[..., 0]
-        )
-        spec = sample(seed, i, scale=1.05 if train else 1.0)
-        if train and i % 4 == 2:
-            spec["brightness"] = rng.uniform(0.7, 1.25)
-            spec["azimuth"] = rng.uniform(-40, 40)
-        self.apply(spec)
-        return spec, delta
 
 
 @torch.no_grad()

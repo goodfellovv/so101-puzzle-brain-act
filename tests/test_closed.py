@@ -19,11 +19,11 @@ from pixel_render import PixelSim
 from task import COMMANDS
 
 
-@pytest.fixture(scope="module")
-def network():
+@pytest.fixture(scope="module", params=["compare", "recurrent"])
+def network(request):
     torch.set_num_threads(1)
     torch.backends.nnpack.set_flags(False)
-    weights = Path("checkpoints/closed/recurrent.pt")
+    weights = Path("checkpoints/closed") / (request.param + ".pt")
     if not weights.exists():
         pytest.skip("Install weights with python -m training.closed_fetch")
     return load(weights)
@@ -47,6 +47,10 @@ def test_interface_and_no_external_phase_logic():
         closed.ClosedController,
         closed.RecurrentAttention,
         closed.AssemblyBrain,
+        closed.ComparisonBrain,
+        closed.PairedRest,
+        closed.EventReadout,
+        closed.MissedGrasp,
         closed.SceneValue,
         closed.SceneMemory,
         closed.SensorACT,
@@ -180,3 +184,14 @@ def test_actual_io_and_rgb_causality(network):
         s.close()
         for handle in handles:
             handle.remove()
+
+
+@torch.inference_mode()
+def test_skip_requires_another_cube(network):
+    if isinstance(network.brain, closed.ComparisonBrain):
+        names = [EVENTS.index("skip"), EVENTS.index("skip")]
+        x = torch.eye(6)[names]
+        old = torch.eye(4)[[0, 1]]
+        dst = torch.eye(4)[[0, 2]]
+        out = network.brain.event(x, old, dst)
+        assert [EVENTS[k] for k in out.argmax(1)] == ["retry", "skip"]

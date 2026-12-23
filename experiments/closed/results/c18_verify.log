@@ -1,0 +1,19 @@
+0 виноград 4319 True
+1 клубника 5000 False
+2 груша 3158 True
+3 банан 4318 True
+4 вишня 3158 True
+5 вишня 5000 False
+6 яблоко 4037 True
+Traceback (most recent call last):
+  File "/tmp/so101-closed.etQlLBQR/verify_neural.py", line 360, in <module>
+    data = verify(**options)
+           ^^^^^^^^^^^^^^^^^
+  File "/tmp/so101-closed.etQlLBQR/verify_neural.py", line 330, in verify
+    wins += replay(
+            ^^^^^^^
+  File "/tmp/so101-closed.etQlLBQR/verify_neural.py", line 264, in replay
+    require(prev[0] != target[0], "skip reused cube")
+  File "/tmp/so101-closed.etQlLBQR/verify_neural.py", line 28, in require
+    raise ValueError(detail)
+ValueError: skip reused cube

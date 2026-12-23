@@ -1,0 +1,24 @@
+trial 0 0 start option 0 jaw -0.0
+trial 0 54 continue option 1 jaw 0.32
+trial 0 107 continue option 8 jaw 0.0591
+trial 0 148 continue option 9 jaw 0.32
+trial 0 151 retry option 0 jaw 0.32
+recovery True 1 of 1
+trial 1 0 start option 0 jaw -0.0
+trial 1 54 continue option 1 jaw 0.32
+trial 1 107 continue option 8 jaw 0.0591
+trial 1 148 continue option 9 jaw 0.32
+trial 1 150 retry option 0 jaw 0.32
+recovery True 2 of 2
+trial 2 0 start option 0 jaw -0.0
+trial 2 54 continue option 1 jaw 0.32
+trial 2 107 continue option 8 jaw 0.0591
+trial 2 148 continue option 9 jaw 0.32
+trial 2 151 retry option 0 jaw 0.32
+recovery True 3 of 3
+trial 3 0 start option 0 jaw -0.0
+trial 3 54 continue option 1 jaw 0.32
+trial 3 107 continue option 8 jaw 0.0591
+trial 3 148 continue option 9 jaw 0.32
+trial 3 151 retry option 0 jaw 0.32
+recovery True 4 of 4

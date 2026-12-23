@@ -1,0 +1,20 @@
+return 25 matched 253 false 0 of 256 each
+return 50 matched 256 false 0 of 256 each
+fit [6] 12 steps 30
+missed object 200 0.9829999804496765 incorrect returns on holds 0
+missed object 400 0.9860000014305115 incorrect returns on holds 0
+missed object 600 0.9869999885559082 incorrect returns on holds 0
+missed object 800 0.9810000061988831 incorrect returns on holds 0
+missed object 1000 0.9884999990463257 incorrect returns on holds 0
+missed object 1200 0.9869999885559082 incorrect returns on holds 0
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/root/so101-puzzle-brain-act/training/closed_monitor.py", line 123, in <module>
+    train()
+  File "/root/so101-puzzle-brain-act/training/closed_monitor.py", line 117, in train
+    recovery(net.act.observer)
+  File "/root/so101-puzzle-brain-act/training/closed_monitor.py", line 90, in recovery
+    assert rate > 0.99 and not false
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

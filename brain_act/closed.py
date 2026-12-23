@@ -125,26 +125,66 @@ class ChunkReadout(nn.Module):
 class Camera(Appearance):
     """Spatial transformer. Lighting and view are episode latents from RGB."""
 
+    @staticmethod
+    def initial():
+        return torch.zeros(1, 240 * 320 * 2 + 39 + 1)
+
     def grid(self, x, history):
-        z = self.encode(x)
-        old, ready = history.split([6, 1], 1)
-        code = ready * old + (1 - ready) * z
-        pose, white = code.split(3, 1)
+        # Cache the spatial transformer and palette weights, never the RGB input.
+        old, ready = history.split([240 * 320 * 2 + 39, 1], 1)
+        new = (1 - ready).nonzero()[:, 0]
+        pose, white = self.encode(x[new]).split(3, 1)
         flow = self.flow(pose).reshape(-1, 2, 24, 32)
         grid = self.base + self.resize(flow).permute(0, 2, 3, 1)
-        return grid, white, torch.cat([code, torch.ones_like(ready)], 1)
+        code = (white - 1) * 5
+        kernel = self.palette.ink(code) - self.palette.ink(torch.zeros_like(code))
+        value = torch.cat([grid.flatten(1), white, kernel], 1)
+        cache = old.index_copy(0, new, value)
+        grid, color = cache.split([240 * 320 * 2, 39], 1)
+        return (
+            grid.view(-1, 240, 320, 2),
+            color,
+            torch.cat([cache, torch.ones_like(ready)], 1),
+        )
 
-    def sample(self, x, grid, white):
+    def sample(self, x, grid, color):
         view = F.grid_sample(
             x, grid, mode="bicubic", padding_mode="border", align_corners=False
         )
         pixels = view.flatten(2).transpose(1, 2)
-        rgb = self.palette(pixels, white)
+        white, kernel = color.split([3, 36], 1)
+        base = pixels * white[:, None, :]
+        residual = self.palette.basis((base - 0.5) * 5) @ kernel.reshape(-1, 12, 3)
+        rgb = (base + 0.1 * residual).clamp(0, 1)
         return rgb.transpose(1, 2).reshape_as(view)
 
 
 def outer(a, b):
     return (a[:, :, None] * b[:, None, :]).flatten(1)
+
+
+class TrustPrediction(nn.Module):
+    def forward(self, candidate, refresh, q, previous, target, evidence):
+        return candidate, refresh
+
+
+class MissedGrasp(nn.Module):
+    """Classify a failed closure from the live wrist image and joint feedback."""
+
+    def __init__(self):
+        super().__init__()
+        self.confidence = nn.Sequential(
+            nn.Linear(6, 48), nn.Tanh(), nn.Linear(48, 32), nn.SiLU(), nn.Linear(32, 2)
+        )
+        self.revision = nn.Linear(12, 12)
+
+    def forward(self, candidate, refresh, q, previous, target, evidence):
+        x = torch.cat(
+            [q[:, 5:], previous[:, 5:], target[:, 5:], evidence.softmax(1)], 1
+        )
+        missed = hard(self.confidence(x))[:, 1:]
+        correction = self.revision(torch.cat([candidate, refresh, missed], 1))
+        return hard(correction[:, :10]), hard(correction[:, 10:])[:, 1:]
 
 
 class SensorACT(nn.Module):
@@ -164,6 +204,7 @@ class SensorACT(nn.Module):
         self.location = nn.Sequential(nn.Linear(3, 56), nn.Tanh())
         self.select = mlp(7, 64, 5)
         self.servo = ServoAttention(count, multiscale)
+        self.observer = TrustPrediction()
         self.decoder = ChunkReadout(count, rank)
 
     def initial(self):
@@ -179,7 +220,7 @@ class SensorACT(nn.Module):
         ) + (
             torch.zeros(1, 3, 240, 320),
             torch.zeros(1, 6),
-            torch.zeros(1, 7),
+            self.adapt.initial(),
             torch.zeros(1, 3),
         )
 
@@ -235,6 +276,9 @@ class SensorACT(nn.Module):
         evidence = self.wrist(rgb)
         follow, refresh, write = self.servo(state, target, previous, q)
         candidate, shift = self.choose(old, q, rgb, face, piece)
+        candidate, refresh = self.observer(
+            candidate, refresh, q, previous, target, evidence
+        )
         option = (1 - refresh) * old + refresh * candidate
         state, pose = self.servo.select(follow, refresh, option)
         # Sparse visual memory. Only the learned read/write gates allocate full
@@ -253,8 +297,18 @@ class SensorACT(nn.Module):
         mode = torch.zeros_like(piece[:, :3]).index_copy(0, ids, mode)
         z = torch.zeros_like(mode).index_copy(0, ids, z)
         mode = read * mode + (1 - read) * prev
-        proposal = self.condition(option, old, q, mode, z, shift, site, cells[:, :4])
-        latent = (1 - refresh) * latent + refresh * proposal
+        update = refresh.nonzero()[:, 0]
+        proposal = self.condition(
+            option[update],
+            old[update],
+            q[update],
+            mode[update],
+            z[update],
+            shift[update],
+            site[update],
+            cells[update, :4],
+        )
+        latent = latent.index_copy(0, update, proposal)
         command, target = self.decoder(pose, latent, q, evidence)
         return command, (
             option,
@@ -278,6 +332,8 @@ def load_motor(path):
     )
     if "servo.values.weight" in w:
         m.servo = RecurrentAttention(w["servo.values.weight"].size(1))
+    if "observer.revision.weight" in w:
+        m.observer = MissedGrasp()
     m.load_state_dict(w, assign=True)
     return m.eval()
 
@@ -315,6 +371,33 @@ class SceneMemory(nn.Module):
         return self.verdict(states), h[0]
 
 
+class PairedRest(nn.Module):
+    """Verify return to the initial arm configuration in the overhead stream."""
+
+    def __init__(self):
+        super().__init__()
+        self.classify = mlp(60 * 24, 48, 2)
+
+    def forward(self, rgb, ref):
+        change = (rgb - ref).abs().mean(1)
+        return self.classify(change.flatten(1))
+
+
+class EventIdentity(nn.Module):
+    def forward(self, decision, old, target):
+        return decision
+
+
+class EventReadout(nn.Module):
+    def __init__(self):
+        super().__init__()
+        self.output = mlp(7, 24, 6)
+
+    def forward(self, decision, old, target):
+        overlap = (old[:, :4] * target[:, :4]).sum(1, True)
+        return self.output(torch.cat([decision, overlap], 1))
+
+
 class AssemblyBrain(nn.Module):
     def __init__(self):
         super().__init__()
@@ -330,15 +413,20 @@ class AssemblyBrain(nn.Module):
         self.goal = mlp(100, 96, 14)
         self.trace = SceneMemory()
         self.judge = mlp(8, 64, 6)
+        self.event = EventIdentity()
         self.recurrent = nn.Linear(6, 4)
         self.history = mlp(9, 24, 3)
         self.penalty = mlp(8, 24, 1)
         self.value = mlp(12, 96, 4)
 
     def initial(self):
-        return tuple(torch.zeros(1, n) for n in (22, 4, 3, 4, 12, 7, 6))
+        return tuple(torch.zeros(1, n) for n in (22, 4, 3, 4, 12)) + (
+            self.adapt.initial(),
+            torch.zeros(1, 6),
+            torch.zeros(1, 3, 60, 24),
+        )
 
-    def observe(self, top, optics, where, ready, face):
+    def observe(self, top, optics, where, ready, face, ref):
         grid, white, optics = self.adapt.grid(top, optics)
         first = (1 - ready).nonzero()[:, 0]
         frame = self.adapt.sample(top[first], grid[first], white[first])
@@ -355,16 +443,22 @@ class AssemblyBrain(nn.Module):
         )
         pair = torch.stack([cells, prototype], 2).flatten(0, 1)
         confidence = self.board.compare(pair).sigmoid().reshape(-1, 4)
+        idle, ref = self.rest(top, first, ref, grid, white)
+        return confidence, idle, optics, where, ref
+
+    def rest(self, top, first, ref, grid, white):
         overview = self.adapt.sample(top, grid[:, 1::3, 1::3], white)
         features = F.adaptive_avg_pool2d(overview, (24, 32)).flatten(1)
         idle = self.idle(features).softmax(-1)[:, :1]
-        return confidence, idle, optics, where
+        return idle, ref
 
     def forward(self, command, top, memory):
-        old, avoided, attempts, _, h, optics, where = memory
+        old, avoided, attempts, _, h, optics, where, ref = memory
         face = hard(self.instruction(command / 128))
         active = old[:, :4].sum(1, True)
-        matches, idle, optics, where = self.observe(top, optics, where, active, face)
+        matches, idle, optics, where, ref = self.observe(
+            top, optics, where, active, face, ref
+        )
         y, h = self.trace(idle[:, None], h)
         rest = hard(y[:, 0])[:, 1:]
         hit = (matches * old[:, :4]).sum(1, True)
@@ -393,8 +487,21 @@ class AssemblyBrain(nn.Module):
         side, yaw, cell = [hard(t) for t in fields]
         candidate = torch.cat([piece, side, yaw, F.pad(cell, (0, 4))], 1)
         target = (hard(lock)[:, None] @ torch.stack([candidate, old], 1)).squeeze(1)
-        memory = (target, avoided, attempts, matches, keep * h, optics, where)
-        return decision.argmax(-1), torch.cat([target, where[:, :2]], 1), memory, keep
+        memory = (target, avoided, attempts, matches, keep * h, optics, where, ref)
+        event = self.event(decision, old, target)
+        return event.argmax(-1), torch.cat([target, where[:, :2]], 1), memory, keep
+
+
+class ComparisonBrain(AssemblyBrain):
+    def __init__(self):
+        super().__init__()
+        self.idle = PairedRest()
+        self.event = EventReadout()
+
+    def rest(self, top, first, ref, grid, white):
+        current = top[:, :, 1::4, 1:97:4]
+        ref = ref.index_copy(0, first, current[first])
+        return self.idle(current, ref).softmax(1)[:, :1], ref
 
 
 class ClosedController(nn.Module):
@@ -428,5 +535,9 @@ def from_weights(w):
         if "act.servo.values.weight" in w:
             act.servo = RecurrentAttention(w["act.servo.values.weight"].size(1))
         m = ClosedController(act)
+        if "brain.idle.classify.0.weight" in w:
+            m.brain = ComparisonBrain()
+        if "act.observer.revision.weight" in w:
+            m.act.observer = MissedGrasp()
     m.load_state_dict(w, assign=True)
     return m.eval()

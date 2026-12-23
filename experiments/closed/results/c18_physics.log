@@ -1,0 +1,11 @@
+physics 0 True
+physics 1 False
+physics 2 True
+physics 3 True
+physics 4 True
+physics 5 False
+physics 6 True
+physics 7 False
+physics 8 False
+physics 9 False
+commands 43990 wins 5 protocol violations [{'index': 7, 'tick': 4207, 'detail': 'skip reused cube'}, {'index': 7, 'tick': 4465, 'detail': 'skip reused cube'}, {'index': 7, 'tick': 4723, 'detail': 'skip reused cube'}, {'index': 7, 'tick': 4981, 'detail': 'skip reused cube'}]

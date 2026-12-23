@@ -1,0 +1,6 @@
+step 19 bitwise match. ms baseline,v2 [64.60438578 55.97492736]
+step 59 bitwise match. ms baseline,v2 [62.74667874 56.274251  ]
+step 99 bitwise match. ms baseline,v2 [63.44372367 56.87418265]
+step 139 bitwise match. ms baseline,v2 [62.54524611 55.87951597]
+step 179 bitwise match. ms baseline,v2 [63.37106954 56.19815234]
+180 matched. relative savings 0.11318914538271352

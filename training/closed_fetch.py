@@ -19,32 +19,23 @@ COMPARE = "996f88f2d25d396b7ba630a752a6665187277bace75713ea92954f3426d2f2a4"
 ARCHIVE = "008b0654e196bb7427249228b5939f9154478f001131e0579d611a4cfe7dd5c9"
 
 
-def install(training=False):
-    get(
-        f"{BASE}{NAME}/resolve/{FOCUS}/closed/focus.pt",
-        "checkpoints/closed/focus.pt",
-        IDENTITY,
-    )
-    get(
-        f"{BASE}{NAME}/resolve/{INTEGRATED}/closed/combined.pt",
-        "checkpoints/closed/combined.pt",
-        COMBINED,
-    )
-    get(
-        f"{BASE}{NAME}/resolve/{RISK}/closed/reliable.pt",
-        "checkpoints/closed/reliable.pt",
-        RELIABLE,
-    )
-    get(
-        f"{BASE}{NAME}/resolve/{FEEDBACK}/closed/compare.pt",
-        "checkpoints/closed/compare.pt",
-        COMPARE,
-    )
-    get(
-        f"{BASE}{NAME}/resolve/{MODEL}/closed/recurrent.pt",
-        "checkpoints/closed/recurrent.pt",
-        CHECKPOINT,
-    )
+MODELS = {
+    "focus": (FOCUS, IDENTITY),
+    "combined": (INTEGRATED, COMBINED),
+    "reliable": (RISK, RELIABLE),
+    "compare": (FEEDBACK, COMPARE),
+    "recurrent": (MODEL, CHECKPOINT),
+}
+
+
+def install(training=False, only=None):
+    for name in [only] if only else MODELS:
+        revision, digest = MODELS[name]
+        get(
+            f"{BASE}{NAME}/resolve/{revision}/closed/{name}.pt",
+            f"checkpoints/closed/{name}.pt",
+            digest,
+        )
     if training:
         path = get(
             f"{BASE}datasets/{NAME}-data/resolve/{DATA}/closed/training-c37.zip",
@@ -85,4 +76,7 @@ def install(training=False):
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--training", action="store_true")
+    p.add_argument(
+        "--only", choices=MODELS, help="Download one controller for inference"
+    )
     install(**vars(p.parse_args()))

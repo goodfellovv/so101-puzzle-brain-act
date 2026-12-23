@@ -1,0 +1,32 @@
+d3f743704d782b6f3c0e051596310ece4bda7653
+autonomous-vla-c46
+Python 3.12.3
+verified checkpoints/closed/focus.pt
+evaluate.py: OK
+neural_trial.py: OK
+verify_neural.py: OK
+brain_act/neural.py: OK
+brain_act/closed.py: OK
+brain_act/adapted.py: OK
+brain_act/floating.py: OK
+brain_act/autonomous.py: OK
+checkpoints/closed/focus.pt: OK
+....                                                                     [100%]
+4 passed, 12 deselected in 32.32s
+training-c37.zip: OK
+SO101-C46.zip: OK
+SO101-C46.html: OK
+SO101-C46.mp4: OK
+SO101-C46.png: OK
+focus.pt: OK
+SO101-C46.zip 25 entries checked
+training-c37.zip 25 entries checked
+codec_name=h264
+width=1728
+height=828
+duration=41.200000
+nb_frames=824
+public tag and downloads verified
+real 48.47
+user 39.64
+sys 4.87

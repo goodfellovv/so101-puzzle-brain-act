@@ -1,0 +1,12 @@
+frame 0 / 4429 verified 10
+frame 600 / 4429 verified 1010
+frame 1200 / 4429 verified 2010
+frame 1800 / 4429 verified 3010
+frame 2400 / 4429 verified 4010
+frame 3000 / 4429 verified 5010
+frame 3600 / 4429 verified 5961
+frame 4200 / 4429 verified 6592
+/root/so101-puzzle-brain-act/outputs/closed/SO101-C46.mp4 verified top RGB frames 6704
+real 155.61
+user 155.15
+sys 10.05

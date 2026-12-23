@@ -1,0 +1,8 @@
+09 880 advance for previous cube 1 maximum heights mm [19.94, 123.87, 19.94, 19.94] face wanted/found 5 5 mm/deg 0.888 0.058 accepted cells [1]
+09 1753 retry for previous cube 3 maximum heights mm [19.94, 19.94, 19.94, 120.91] face wanted/found 5 5 mm/deg 3.127 1.496 accepted cells [1]
+09 2637 advance for previous cube 3 maximum heights mm [19.94, 19.94, 19.94, 118.08] face wanted/found 5 5 mm/deg 1.035 0.055 accepted cells [1, 3]
+09 3516 advance for previous cube 0 maximum heights mm [116.01, 19.94, 19.94, 19.94] face wanted/found 5 5 mm/deg 0.717 0.346 accepted cells [0, 1, 3]
+09 4395 stop for previous cube 2 maximum heights mm [19.94, 19.94, 124.11, 19.94] face wanted/found 5 5 mm/deg 0.646 0.138 accepted cells [0, 1, 2, 3]
+real 6.89
+user 2.23
+sys 1.19

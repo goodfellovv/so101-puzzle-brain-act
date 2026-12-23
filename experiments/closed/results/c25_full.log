@@ -1,0 +1,27 @@
+
+==================================== ERRORS ====================================
+________________ ERROR collecting training/domain_clear_test.py ________________
+ImportError while importing test module '/tmp/so101-closed.etQlLBQR/training/domain_clear_test.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+training/domain_clear_test.py:9: in <module>
+    from brain_act.transfer import load
+brain_act/transfer.py:8: in <module>
+    from .free_vla import FreeVLA
+brain_act/free_vla.py:8: in <module>
+    from .vla import VLA
+brain_act/vla.py:9: in <module>
+    from .language import Language
+brain_act/language.py:6: in <module>
+    from tokenizers import Tokenizer
+E   ModuleNotFoundError: No module named 'tokenizers'
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 8.02s
+Traceback (most recent call last):
+  File "<stdin>", line 5, in <module>
+  File "/usr/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/tmp/so101-closed.etQlLBQR/.venv/bin/python', '-m', 'pytest', '-q', '-rs']' returned non-zero exit status 2.

@@ -1,0 +1,33 @@
+....sssss..................ss.sssss...sss....ss..sss...s............s... [ 88%]
+s...sssss                                                                [100%]
+=========================== short test summary info ============================
+SKIPPED [2] tests/test_autonomous.py:19: Install checkpoints/autonomous/u11.pt from the autonomous-vla branch
+SKIPPED [1] tests/test_autonomous.py:19: Install checkpoints/autonomous/u07.pt from the autonomous-vla branch
+SKIPPED [1] tests/test_autonomous.py:19: Install checkpoints/autonomous/u12.pt from the autonomous-vla branch
+SKIPPED [1] tests/test_autonomous.py:19: Install checkpoints/autonomous/u19.pt from the autonomous-vla branch
+SKIPPED [1] tests/test_free_vla.py:64: Fetch VLA3R.pt first
+SKIPPED [1] tests/test_free_vla.py:84: Fetch VLA3R.pt first
+SKIPPED [1] tests/test_hierarchy.py:41: Download H15.pt for hierarchy tests
+SKIPPED [1] tests/test_hierarchy.py:55: Download H15.pt for hierarchy tests
+SKIPPED [1] tests/test_hierarchy.py:70: Download H15.pt for hierarchy tests
+SKIPPED [1] tests/test_hierarchy.py:90: Download H15.pt for hierarchy tests
+SKIPPED [1] tests/test_hierarchy.py:109: Download H15.pt for hierarchy tests
+SKIPPED [1] tests/test_neural.py:100: Download the neural weights first
+SKIPPED [1] tests/test_neural.py:149: Download the neural weights first
+SKIPPED [1] tests/test_neural.py:174: Download the neural weights first
+SKIPPED [2] tests/test_pixel.py:110: Optional pixel checkpoint
+SKIPPED [1] tests/test_policy.py:46: Fetch the T10 checkpoint for integration tests
+SKIPPED [1] tests/test_policy.py:57: Fetch the T10 checkpoint for integration tests
+SKIPPED [1] tests/test_policy.py:84: Fetch the T10 checkpoint for integration tests
+SKIPPED [1] tests/test_robust.py:90: Install the adapted checkpoint
+SKIPPED [1] tests/test_transfer.py:92: S07.pt is required for the physical policy test
+SKIPPED [1] tests/test_transfer.py:166: Need checkpoints/S11.pt for the teacher/student test
+SKIPPED [1] tests/test_vla.py:42: Fetch VLA2.pt
+SKIPPED [1] tests/test_vla.py:54: Fetch VLA2.pt
+SKIPPED [1] tests/test_vla.py:72: Fetch VLA2.pt
+SKIPPED [1] tests/test_vla.py:84: Fetch VLA2.pt
+SKIPPED [1] tests/test_vla.py:99: Fetch VLA2.pt
+53 passed, 28 skipped in 100.43s (0:01:40)
+real 104.31
+user 80.21
+sys 14.32

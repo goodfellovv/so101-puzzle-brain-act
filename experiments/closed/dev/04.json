@@ -1,0 +1,119 @@
+{
+  "command": "Собери банан.",
+  "steps": 4326,
+  "stopped": true,
+  "clipped_ticks": 1967,
+  "audit": {
+    "cameras": 4327,
+    "brain": 4327,
+    "act": 4327,
+    "written": 4326
+  },
+  "decisions": [
+    [
+      0,
+      "start",
+      [
+        1,
+        2,
+        0,
+        1
+      ]
+    ],
+    [
+      1156,
+      "advance",
+      [
+        3,
+        2,
+        0,
+        3
+      ]
+    ],
+    [
+      2313,
+      "advance",
+      [
+        0,
+        2,
+        0,
+        0
+      ]
+    ],
+    [
+      3180,
+      "advance",
+      [
+        2,
+        2,
+        0,
+        2
+      ]
+    ],
+    [
+      4326,
+      "stop",
+      null
+    ]
+  ],
+  "cells": [
+    {
+      "success": true,
+      "face_up": 2,
+      "center_error_mm": 1.0691150550455746,
+      "yaw_error_deg": 0.06757413693383456,
+      "supported": true
+    },
+    {
+      "success": true,
+      "face_up": 2,
+      "center_error_mm": 0.6328119069240866,
+      "yaw_error_deg": 0.3921649689428647,
+      "supported": true
+    },
+    {
+      "success": true,
+      "face_up": 2,
+      "center_error_mm": 0.8029379241418753,
+      "yaw_error_deg": 0.10000430319471022,
+      "supported": true
+    },
+    {
+      "success": true,
+      "face_up": 2,
+      "center_error_mm": 0.4169410589001387,
+      "yaw_error_deg": 0.6449411008844176,
+      "supported": true
+    }
+  ],
+  "sim_success": true,
+  "withdrawn": true,
+  "success": true,
+  "site": [
+    0.2050914764404297,
+    -0.01494268886744976
+  ],
+  "index": 4,
+  "seed": 4611686018427388445,
+  "conditions": {
+    "tilt": [
+      [
+        0.08813546477591461,
+        0.7899785007692556,
+        -1.6857114303600114
+      ],
+      [
+        1.037698089012817,
+        0.5133795159186888,
+        -2.866077941889105
+      ]
+    ],
+    "brightness": 0.9418944109619961,
+    "tint": [
+      1.0552809025422216,
+      1.0175953658698698,
+      0.9447190974577785
+    ],
+    "azimuth": -22.30203641691206
+  }
+}

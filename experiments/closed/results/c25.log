@@ -1,0 +1,22 @@
+1fd28ac6fcd9aff67d7fc70d517abeb778878364
+Python 3.12.3
+a54150a840de12376b48343e7b58b0069d9e397d1edc8db87346573d0d248a85  evaluate.py
+c8f2823c9dca8e1c09379d3673341329fbe5f52662841220a8cb1d2f2eb9b249  neural_trial.py
+443b7bdd3ebe02a55cd3a923897dd1ef9574ff053724410601f9fd0a831aa4d1  brain_act/closed.py
+996f88f2d25d396b7ba630a752a6665187277bace75713ea92954f3426d2f2a4  checkpoints/closed/compare.pt
+c6efa235981a0ef3fe6d9bfae211bead8e1476f9233a178ad266ff60d4d4c4ed  downloads/closed-training-c21.zip
+....sssss....sss....s...............ss                                   [100%]
+=========================== short test summary info ============================
+SKIPPED [2] tests/test_autonomous.py:19: Install checkpoints/autonomous/u11.pt from the autonomous-vla branch
+SKIPPED [1] tests/test_autonomous.py:19: Install checkpoints/autonomous/u07.pt from the autonomous-vla branch
+SKIPPED [1] tests/test_autonomous.py:19: Install checkpoints/autonomous/u12.pt from the autonomous-vla branch
+SKIPPED [1] tests/test_autonomous.py:19: Install checkpoints/autonomous/u19.pt from the autonomous-vla branch
+SKIPPED [1] tests/test_neural.py:100: Download the neural weights first
+SKIPPED [1] tests/test_neural.py:149: Download the neural weights first
+SKIPPED [1] tests/test_neural.py:174: Download the neural weights first
+SKIPPED [1] tests/test_robust.py:90: Install the adapted checkpoint
+SKIPPED [2] tests/test_pixel.py:110: Optional pixel checkpoint
+27 passed, 11 skipped in 38.55s
+real 40.64
+user 32.09
+sys 4.40

@@ -1,0 +1,54 @@
+1fd28ac6fcd9aff67d7fc70d517abeb778878364
+Python 3.12.3
+a54150a840de12376b48343e7b58b0069d9e397d1edc8db87346573d0d248a85  evaluate.py
+c8f2823c9dca8e1c09379d3673341329fbe5f52662841220a8cb1d2f2eb9b249  neural_trial.py
+443b7bdd3ebe02a55cd3a923897dd1ef9574ff053724410601f9fd0a831aa4d1  brain_act/closed.py
+996f88f2d25d396b7ba630a752a6665187277bace75713ea92954f3426d2f2a4  checkpoints/closed/compare.pt
+c6efa235981a0ef3fe6d9bfae211bead8e1476f9233a178ad266ff60d4d4c4ed  downloads/closed-training-c21.zip
+
+==================================== ERRORS ====================================
+____________________ ERROR collecting tests/test_policy.py _____________________
+ImportError while importing test module '/tmp/so101-closed.etQlLBQR/tests/test_policy.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_policy.py:12: in <module>
+    from brain_act.policy import classify, load, onehot
+brain_act/policy.py:6: in <module>
+    from .vision import observe, patch, wrist_features
+brain_act/vision.py:3: in <module>
+    import cv2
+E   ModuleNotFoundError: No module named 'cv2'
+___________________ ERROR collecting tests/test_transfer.py ____________________
+ImportError while importing test module '/tmp/so101-closed.etQlLBQR/tests/test_transfer.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_transfer.py:10: in <module>
+    from brain_act.mount import balance, correct, features, rectify, transform
+brain_act/mount.py:3: in <module>
+    import cv2
+E   ModuleNotFoundError: No module named 'cv2'
+________________ ERROR collecting training/domain_clear_test.py ________________
+ImportError while importing test module '/tmp/so101-closed.etQlLBQR/training/domain_clear_test.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+training/domain_clear_test.py:9: in <module>
+    from brain_act.transfer import load
+brain_act/transfer.py:7: in <module>
+    from .free_vision import detect
+brain_act/free_vision.py:3: in <module>
+    import cv2
+E   ModuleNotFoundError: No module named 'cv2'
+!!!!!!!!!!!!!!!!!!! Interrupted: 3 errors during collection !!!!!!!!!!!!!!!!!!!!
+3 errors in 8.51s
+real 10.85
+user 6.80
+sys 1.33

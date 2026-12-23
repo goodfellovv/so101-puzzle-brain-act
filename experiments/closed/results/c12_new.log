@@ -1,0 +1,32 @@
+code 3 action 5 next 9 errors mm/deg [-0.286  0.673  0.141] neighbors True
+trial 0 ticks 130 success True total 1 of 1 s 6.6
+code 14 action 7 next 9 errors mm/deg [-0.454  0.7    1.077] neighbors True
+trial 1 ticks 130 success True total 2 of 2 s 13.2
+code 24 action 5 next 9 errors mm/deg [-0.109 -0.683  0.273] neighbors True
+trial 2 ticks 130 success True total 3 of 3 s 20.4
+code 31 action 6 next 9 errors mm/deg [ 0.859 -1.478  1.262] neighbors True
+trial 3 ticks 129 success True total 4 of 4 s 28.0
+code 2 action 7 next 9 errors mm/deg [-0.86   0.782  0.008] neighbors True
+trial 4 ticks 130 success True total 5 of 5 s 34.4
+code 17 action 7 next 9 errors mm/deg [0.05  0.453 0.152] neighbors True
+trial 5 ticks 129 success True total 6 of 6 s 41.4
+code 18 action 5 next 9 errors mm/deg [-0.077 -0.562  0.24 ] neighbors True
+trial 6 ticks 129 success True total 7 of 7 s 48.5
+code 31 action 6 next 9 errors mm/deg [ 0.603 -1.611  0.436] neighbors True
+trial 7 ticks 129 success True total 8 of 8 s 56.1
+code 2 action 7 next 9 errors mm/deg [-0.459  0.667  0.025] neighbors True
+trial 8 ticks 130 success True total 9 of 9 s 63.1
+code 17 action 7 next 9 errors mm/deg [1.184 0.516 0.061] neighbors True
+trial 9 ticks 129 success True total 10 of 10 s 71.6
+code 18 action 5 next 9 errors mm/deg [-0.617 -0.466  0.051] neighbors True
+trial 10 ticks 129 success True total 11 of 11 s 79.6
+code 34 action 6 next 9 errors mm/deg [ 0.418 -0.771  0.191] neighbors True
+trial 11 ticks 130 success True total 12 of 12 s 88.5
+code 8 action 7 next 9 errors mm/deg [-0.492  0.356  0.084] neighbors True
+trial 12 ticks 129 success True total 13 of 13 s 96.9
+code 16 action 6 next 9 errors mm/deg [0.58  1.529 0.499] neighbors True
+trial 13 ticks 130 success True total 14 of 14 s 104.7
+code 24 action 5 next 9 errors mm/deg [-0.492 -0.459  0.282] neighbors True
+trial 14 ticks 130 success True total 15 of 15 s 112.7
+code 34 action 6 next 9 errors mm/deg [ 0.53  -0.597  0.309] neighbors True
+trial 15 ticks 130 success True total 16 of 16 s 120.9

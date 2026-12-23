@@ -1,0 +1,4 @@
+fit [6] 384 steps 100
+fit [2] 384 steps 190
+valid policies 384/384, turns mean/max 2.0520833333333335 4 estimated release risk 0.020891855146999327
+turn counts [ 0 47 90 53  2] end coverage [ 2  5  7  8 12 13 14 18 23 24 31 34]

@@ -219,9 +219,12 @@ class FreeController(Controller):
 
 
 def load(path):
+    w = torch.load(path, weights_only=True, map_location="cpu", mmap=True)
+    if "act.servo.next.weight" in w:
+        from brain_act.closed import from_weights
+
+        return from_weights(w)
     with torch.device("meta"):
         m = FreeController()
-    m.load_state_dict(
-        torch.load(path, weights_only=True, map_location="cpu", mmap=True), assign=True
-    )
+    m.load_state_dict(w, assign=True)
     return m.eval()

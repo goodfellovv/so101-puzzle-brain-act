@@ -1,0 +1,14 @@
+pairs 512
+pairs 1024
+pairs 1536
+pairs 2048
+pairs 2560
+pairs 3072
+pairs 3584
+top shifted/standard p95 px, color mae [0.556143 0.32593  0.001793]
+top shifted/standard p95 px, color mae [0.404332 0.351757 0.001845]
+retain original color top
+wrist shifted/standard p95 px, color mae [1.571583 0.134234 0.002817]
+wrist shifted/standard p95 px, color mae [0.592938 0.317082 0.002868]
+retain original pose wrist
+retain original color wrist

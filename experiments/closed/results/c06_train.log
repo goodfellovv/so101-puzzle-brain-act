@@ -1,0 +1,14 @@
+proposals 0 observations 52 dwell [25, 51] rank 6 max err 3e-07
+proposals 1 observations 116 dwell [47, 48, 115] rank 69 max err 4.7e-06
+proposals 10 observations 240 dwell [21, 47, 80, 101, 123, 124, 140, 177, 178, 239] rank 305 max err 3.1e-06
+proposals 22 observations 115 dwell [33, 69, 80] rank 277 max err 3.63e-05
+proposals 58 observations 40 dwell [39] rank 6 max err 4e-07
+proposals 59 observations 1 dwell [0] rank 1 max err 1e-07
+fit [5] 6800 steps 110
+motion classification 200 0.9789999723434448
+motion classification 400 0.9727500081062317
+motion classification 600 0.9792500138282776
+motion classification 800 0.9779999852180481
+motion classification 1000 0.9739999771118164
+motion classification 1200 0.9777500033378601
+motor saved 564 664

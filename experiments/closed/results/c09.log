@@ -1,0 +1,16 @@
+action 3 held True next 2 focus 436 jaw 0.3006950616836548
+trial 0 ticks 282 success True total 1 of 1 s 14.4
+action 3 held True next 3 focus 436 jaw 0.29988476634025574
+trial 1 ticks 284 success True total 2 of 2 s 29.7
+action 4 held True next 3 focus 436 jaw 0.2986406683921814
+trial 2 ticks 289 success True total 3 of 3 s 44.3
+action 3 held True next 3 focus 436 jaw 0.29984891414642334
+trial 3 ticks 285 success True total 4 of 4 s 59.3
+action 2 held True next 2 focus 436 jaw 0.29889431595802307
+trial 4 ticks 284 success True total 5 of 5 s 73.5
+action 3 held True next 3 focus 436 jaw 0.29995501041412354
+trial 5 ticks 282 success True total 6 of 6 s 87.3
+action 4 held True next 2 focus 436 jaw 0.298793762922287
+trial 6 ticks 288 success True total 7 of 7 s 101.4
+action 3 held True next 2 focus 436 jaw 0.2999122738838196
+trial 7 ticks 282 success True total 8 of 8 s 115.7

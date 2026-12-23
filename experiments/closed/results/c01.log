@@ -1,0 +1,5 @@
+GPU b'llvmpipe (LLVM 20.1.2, 256 bits)'
+top wrist model physics [ 11.545  12.029 252.834   2.113] ms
+total 278.52
+geometry 19 31157
+actual q tensor([[ 0.8193, -0.7647, -0.4175,  1.5520, -0.7066,  0.3200]])

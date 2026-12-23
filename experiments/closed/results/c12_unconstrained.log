@@ -1,0 +1,19 @@
+withdrawal errors 140
+100 correct 9772 false stops 0
+fit [6] 384 steps 90
+fit [2] 384 steps 240
+valid policies 384/384, turns mean/max 2.21875 4 estimated release risk 0.023048160099356906
+turn counts [ 0 40 78 66  8] end coverage [ 2  3  5  8 14 17 18 21 24 31 34]
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/root/so101-puzzle-brain-act/training/closed_recovery.py", line 62, in <module>
+    revise()
+  File "/root/so101-puzzle-brain-act/training/closed_recovery.py", line 21, in revise
+    fit(net,logits)
+  File "/root/so101-puzzle-brain-act/training/closed_recovery.py", line 54, in fit
+    train(np.load(DATA/'order.npy'))
+  File "/root/so101-puzzle-brain-act/training/closed_value.py", line 59, in train
+    assert n.mean()<=2.15 and n.max()<=4
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

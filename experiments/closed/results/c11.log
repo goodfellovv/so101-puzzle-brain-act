@@ -1,0 +1,8 @@
+command assignments 24 of 24 after 30
+first action returns [-0.21875    -0.21875    -0.38541667 -0.30208333]
+fit [4] 1344 steps 120
+fit [6] 468 steps 20
+fit [2, 2] 6 steps 10
+fit [3] 24 steps 50
+sequence 25 150 / 256
+sequence 50 256 / 256

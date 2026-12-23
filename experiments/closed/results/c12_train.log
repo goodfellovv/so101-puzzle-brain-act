@@ -1,0 +1,6 @@
+withdrawal errors 140
+100 correct 9772 false stops 0
+fit [6] 384 steps 90
+fit [2] 384 steps 210
+valid policies 384/384, turns mean/max 2.1145833333333335 4 estimated release risk 0.024865294895215106
+turn counts [ 0 45 83 61  3] end coverage [ 2  3  5  8 14 16 17 18 21 24 31 34]

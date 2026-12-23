@@ -345,3 +345,5 @@ python verify_neural.py runs/closed-c46/acceptance-* checkpoints/closed/focus.pt
 python -m training.closed_video runs/closed-c46/acceptance-* SO101-C46.mp4
 python floating_report.py runs/closed-c46/acceptance-* verification.json SO101-C46.html
 ~~~
+
+C46. Запуск из 346467b114e46db6778ae0c43b23545bf6776ce7 в 23:07 UTC 23 декабря. Опубликованы [план до первого результата](c46/plan.json) и [версии](c46/versions.txt). Seed 285107882183459188806670724624898231259. SHA-256 плана aac6880a8553ce629a5caeae686975230a5a64c2a8a58583266aa7cdaa1ddc4e.

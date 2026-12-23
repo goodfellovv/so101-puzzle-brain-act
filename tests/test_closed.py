@@ -19,7 +19,9 @@ from pixel_render import PixelSim
 from task import COMMANDS
 
 
-@pytest.fixture(scope="module", params=["reliable", "compare", "recurrent"])
+@pytest.fixture(
+    scope="module", params=["focus", "combined", "reliable", "compare", "recurrent"]
+)
 def network(request):
     torch.set_num_threads(1)
     torch.backends.nnpack.set_flags(False)
@@ -48,6 +50,8 @@ def test_interface_and_no_external_phase_logic():
         closed.RecurrentAttention,
         closed.AssemblyBrain,
         closed.ComparisonBrain,
+        closed.WatchingBrain,
+        closed.ActivityMemory,
         closed.PairedRest,
         closed.EventReadout,
         closed.MissedGrasp,
@@ -177,6 +181,19 @@ def test_actual_io_and_rgb_causality(network):
                 assert torch.equal(goal, swap[1])
                 assert (raw - swap[2]).abs().max() > 1.0e-5
                 assert (state[1][4] - swap[3][1][4]).abs().max() > 0.1
+                if isinstance(network.brain, closed.WatchingBrain):
+                    # Preserve the last image, never feed actuator readings to
+                    # the brain. One interruption should be acknowledged once.
+                    memory = state[0]
+                    fixed = top.permute(2, 0, 1)[None].float() / 255
+                    interruptions = []
+                    for j in range(65):
+                        decision, current, memory, _ = network.brain(cmd, fixed, memory)
+                        assert torch.equal(current, goal)
+                        if EVENTS[decision.item()] != "continue":
+                            interruptions.append((j, EVENTS[decision.item()]))
+                    assert len(interruptions) == 1
+                    assert interruptions[0][0] >= 15 and interruptions[0][1] == "retry"
                 break
         else:
             pytest.fail("No wrist read from the learned goal-conditioned attention")

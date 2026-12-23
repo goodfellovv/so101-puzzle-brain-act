@@ -1,0 +1,27 @@
+64 scenes 160 unfinished pieces
+128 scenes 320 unfinished pieces
+192 scenes 480 unfinished pieces
+256 scenes 640 unfinished pieces
+320 scenes 800 unfinished pieces
+384 scenes 960 unfinished pieces
+448 scenes 1120 unfinished pieces
+512 scenes 1280 unfinished pieces
+reliable
+finished 0 outside 10mm 4 of 512 percentiles 50/95/99 [0.646 1.918 2.424]
+finished 1 outside 10mm 7 of 384 percentiles 50/95/99 [ 0.704  1.878 26.664]
+finished 2 outside 10mm 4 of 256 percentiles 50/95/99 [ 0.712  1.856 13.372]
+finished 3 outside 10mm 9 of 128 percentiles 50/95/99 [  0.875  82.82  172.174]
+finished None outside 10mm 24 of 1280 percentiles 50/95/99 [ 0.695  2.009 88.901]
+translated False outside 10mm 19 of 640
+translated True outside 10mm 5 of 640
+focus
+finished 0 outside 10mm 6 of 512 percentiles 50/95/99 [ 0.654  1.977 12.242]
+finished 1 outside 10mm 4 of 384 percentiles 50/95/99 [ 0.7    1.846 13.44 ]
+finished 2 outside 10mm 0 of 256 percentiles 50/95/99 [0.666 1.696 2.077]
+finished 3 outside 10mm 2 of 128 percentiles 50/95/99 [ 0.651  2.254 58.554]
+finished None outside 10mm 12 of 1280 percentiles 50/95/99 [0.671 1.9   7.774]
+translated False outside 10mm 5 of 640
+translated True outside 10mm 7 of 640
+real 127.28
+user 113.72
+sys 2.46

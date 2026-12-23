@@ -504,6 +504,55 @@ class ComparisonBrain(AssemblyBrain):
         return self.idle(current, ref).softmax(1)[:, :1], ref
 
 
+class ActivityMemory(nn.Module):
+    """Trainable temporal evidence of a stalled attempt from overhead video."""
+
+    def __init__(self, signals):
+        super().__init__()
+        self.encoder = nn.Sequential(nn.Linear(signals, 8), nn.Tanh())
+        self.gru = nn.GRU(8, 12, batch_first=True)
+        self.head = nn.Linear(12, 2)
+
+    def forward(self, change, h):
+        x = self.encoder(change)
+        y, state = self.gru(x, h[None])
+        return self.head(y), state[0]
+
+
+class WatchingBrain(ComparisonBrain):
+    def __init__(self, signals=1):
+        super().__init__()
+        self.activity = ActivityMemory(signals)
+        self.signals = signals
+
+    def initial(self):
+        history = super().initial()
+        return (
+            *history[:-1],
+            (
+                history[-1],
+                torch.zeros(1, 3, 80, 106),
+                torch.zeros(1, 12),
+                torch.ones(1, 1),
+            ),
+        )
+
+    def rest(self, top, first, ref, grid, white):
+        image, last, h, keep = ref
+        ready, image = super().rest(top, first, image, grid, white)
+        current = top[:, :, 1::3, 2::3]
+        change = F.avg_pool2d((current - last).abs(), 6, 3).amax((1, 2, 3))
+        inputs = torch.cat([change[:, None], keep], 1)
+        logits, h = self.activity(inputs[:, None, : self.signals], h)
+        blocked = logits[:, 0].softmax(1)[:, 1:]
+        return torch.maximum(ready, blocked), (image, current, h, keep)
+
+    def forward(self, command, top, memory):
+        event, goal, state, keep = super().forward(command, top, memory)
+        evidence = (*state[-1][:-1], keep)
+        return event, goal, (*state[:-1], evidence), keep
+
+
 class ClosedController(nn.Module):
     def __init__(self, act):
         super().__init__()
@@ -535,7 +584,9 @@ def from_weights(w):
         if "act.servo.values.weight" in w:
             act.servo = RecurrentAttention(w["act.servo.values.weight"].size(1))
         m = ClosedController(act)
-        if "brain.idle.classify.0.weight" in w:
+        if "brain.activity.head.weight" in w:
+            m.brain = WatchingBrain(w["brain.activity.encoder.0.weight"].size(1))
+        elif "brain.idle.classify.0.weight" in w:
             m.brain = ComparisonBrain()
         if "act.observer.revision.weight" in w:
             m.act.observer = MissedGrasp()

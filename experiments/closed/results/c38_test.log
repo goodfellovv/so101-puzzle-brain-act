@@ -1,0 +1,23 @@
+test 0 0 start action 0 offline False
+test 0 54 continue action 1 offline False
+test 0 190 continue action 2 offline False
+outage 15 held True interruptions [] success True total 1 of 1
+test 1 0 start action 0 offline False
+test 1 54 continue action 1 offline False
+test 1 192 continue action 3 offline False
+outage 15 held True interruptions [] success True total 2 of 2
+test 2 0 start action 0 offline False
+test 2 54 continue action 1 offline False
+test 2 100 retry action 0 offline True
+test 2 182 continue action 1 offline False
+test 2 304 continue action 4 offline False
+outage 67 held True interruptions [(100, 'retry', True)] success True total 3 of 3
+test 3 0 start action 0 offline False
+test 3 54 continue action 1 offline False
+test 3 107 retry action 0 offline True
+test 3 191 continue action 1 offline False
+test 3 314 continue action 2 offline False
+outage 67 held True interruptions [(107, 'retry', True)] success True total 4 of 4
+real 111.36
+user 97.99
+sys 2.44

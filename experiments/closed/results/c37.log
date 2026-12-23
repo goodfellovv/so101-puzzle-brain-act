@@ -1,0 +1,12 @@
+training cases 1536 difficult 93 no proposal 0
+before full precision
+misses 32 of 1280 median/p95 mm [0.672 2.22 ]
+before compact crops
+misses 32 of 1280 median/p95 mm [0.673 2.22 ]
+step 50 misses 29 of 1280 median/p95 mm [0.68 2.24]
+step 100 misses 23 of 1280 median/p95 mm [0.671 2.068]
+step 150 misses 14 of 1280 median/p95 mm [0.654 1.928]
+qualified for uncompressed visual check
+real 30.23
+user 25.14
+sys 2.53

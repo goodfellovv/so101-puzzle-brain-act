@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/root/so101-puzzle-brain-act/training/closed_partial.py", line 84, in <module>
+    run()
+  File "/root/so101-puzzle-brain-act/.venv/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/root/so101-puzzle-brain-act/training/closed_partial.py", line 50, in run
+    p, ids = setup(s, mount, 842619, i)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/so101-puzzle-brain-act/training/closed_partial.py", line 28, in setup
+    p[done] = site + CELL_CENTERS[done] + rng.normal(0, 0.00048, (k, 2))
+                     ~~~~~~~~~~~~^^^^^^
+TypeError: only integer scalar arrays can be converted to a scalar index
+real 16.09
+user 9.74
+sys 2.97

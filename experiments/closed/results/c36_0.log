@@ -1,0 +1,13 @@
+worker 0 scenes 128 s 24.9
+worker 0 scenes 256 s 48.5
+worker 0 scenes 384 s 73.6
+worker 0 scenes 512 s 98.4
+worker 0 scenes 640 s 123.6
+worker 0 scenes 768 s 147.6
+worker 0 scenes 896 s 171.5
+worker 0 scenes 1024 s 195.1
+train targets 1920 missed 56 no proposal 0
+check targets 640 missed 24 no proposal 0
+real 208.22
+user 193.97
+sys 3.08

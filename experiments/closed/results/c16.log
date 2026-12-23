@@ -1,0 +1,13 @@
+93ee15cd84f086ab336e7ec3b480baf11a2472b7
+Python 3.12.3
+a54150a840de12376b48343e7b58b0069d9e397d1edc8db87346573d0d248a85  evaluate.py
+c8f2823c9dca8e1c09379d3673341329fbe5f52662841220a8cb1d2f2eb9b249  neural_trial.py
+002d87591d20d8649ce4922f452ca9f03b4018e7a53297f95e3a4284e7dbfd92  checkpoints/closed/recurrent.pt
+b970e608f4d4af04c9608ccc067ede81f385cfbe6a985bfda7d28f8cca3aa39b  downloads/closed-training.zip
+......sss.........s.......                                               [100%]
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_neural.py:100: Download the neural weights first
+SKIPPED [1] tests/test_neural.py:149: Download the neural weights first
+SKIPPED [1] tests/test_neural.py:174: Download the neural weights first
+SKIPPED [1] tests/test_robust.py:90: Install the adapted checkpoint
+22 passed, 4 skipped in 42.29s

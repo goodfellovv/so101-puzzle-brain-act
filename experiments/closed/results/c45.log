@@ -1,0 +1,15 @@
+real 2.31
+user 0.83
+sys 0.46
+496afdec56166c721da6b5e1204b2060e81d0b1a
+Python 3.12.3
+verified checkpoints/closed/focus.pt
+real 1.54
+user 0.51
+sys 0.18
+573861183046eabc4d9546cf693d563cfcd5412154858931849a8686bb30690f  checkpoints/closed/focus.pt
+....                                                                     [100%]
+4 passed, 12 deselected in 33.84s
+real 36.38
+user 28.95
+sys 3.51

@@ -1,0 +1,132 @@
+{
+  "command": "Собери банан.",
+  "steps": 3212,
+  "stopped": true,
+  "clipped_ticks": 1284,
+  "audit": {
+    "cameras": 3213,
+    "brain": 3213,
+    "act": 3213,
+    "written": 3212
+  },
+  "decisions": [
+    [
+      0,
+      "start",
+      [
+        0,
+        2,
+        0,
+        0
+      ]
+    ],
+    [
+      587,
+      "advance",
+      [
+        1,
+        2,
+        0,
+        1
+      ]
+    ],
+    [
+      1462,
+      "advance",
+      [
+        3,
+        2,
+        0,
+        3
+      ]
+    ],
+    [
+      2333,
+      "advance",
+      [
+        2,
+        2,
+        0,
+        2
+      ]
+    ],
+    [
+      3212,
+      "stop",
+      null
+    ]
+  ],
+  "cells": [
+    {
+      "success": true,
+      "face_up": 2,
+      "center_error_mm": 1.3241174789435177,
+      "yaw_error_deg": 0.807250644802154,
+      "supported": true
+    },
+    {
+      "success": true,
+      "face_up": 2,
+      "center_error_mm": 0.9621430685848598,
+      "yaw_error_deg": 0.19675015755912167,
+      "supported": true
+    },
+    {
+      "success": true,
+      "face_up": 2,
+      "center_error_mm": 0.5199537014205624,
+      "yaw_error_deg": 0.04759983316237733,
+      "supported": true
+    },
+    {
+      "success": true,
+      "face_up": 2,
+      "center_error_mm": 1.3796532875987677,
+      "yaw_error_deg": 0.12184088955109998,
+      "supported": true
+    }
+  ],
+  "sim_success": true,
+  "withdrawn": true,
+  "success": true,
+  "site": [
+    0.2199999988079071,
+    -0.016862254589796066
+  ],
+  "index": 8,
+  "seed": 4611686018427388445,
+  "key": "pixel-v1",
+  "conditions": {
+    "tilt": [
+      [
+        -0.3457222395040339,
+        0.9183067184847383,
+        2.4139501380930355
+      ],
+      [
+        -1.3848998300741373,
+        -2.203392297250763,
+        -1.9833282463973338
+      ]
+    ],
+    "brightness": 0.9088299282586615,
+    "tint": [
+      1.004750459000515,
+      0.9914791514046296,
+      0.995249540999485
+    ],
+    "azimuth": -6.420837199773924
+  },
+  "displacement": [
+    [
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0
+    ]
+  ]
+}

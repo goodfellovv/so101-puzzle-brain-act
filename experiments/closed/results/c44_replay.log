@@ -1,0 +1,11 @@
+blocked signalled 2 of 2 [[0, 54, 295], [1, 47, 302]]
+pickup signalled 0 of 8 []
+flip signalled 1 of 8 [[16, 241, 5]]
+release signalled 0 of 10 []
+late jam signalled 0 of 1 []
+recovery signalled 0 of 16 []
+8 overhead frames 3213 predicted interruptions [491, 1006, 1367]
+9 overhead frames 4664 predicted interruptions [1934, 3969]
+real 9.93
+user 8.61
+sys 1.20

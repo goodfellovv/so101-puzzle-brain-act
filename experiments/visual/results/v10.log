@@ -1,0 +1,22 @@
+Git f43626390bb1d77e61ddd2cce8c3bad5702a7828
+HF 25a6340470b1e983791375fbd75f8e818554a2a6
+Fresh clone, existing Python 3.12 environment
+python -m training.visual_replay
+verified checkpoints/closed/visual.pt
+verified checkpoints/visual/turns.pt
+verified checkpoints/visual/contrast.pt
+verified downloads/SO101-Visual-V03.mp4
+verified downloads/SO101-Visual-V03.zip
+0 вишня 4633 True
+1 яблоко 3261 True
+recomputed 121 controller ticks outputs/visual/replay.json
+real 65.85
+user 52.71
+sys 3.29
+python -m pytest -q tests/test_visual.py tests/test_closed.py -k 'visual or interface'
+...........                                                              [100%]
+11 passed, 15 deselected in 19.48s
+Development workspace
+python -m pytest -q tests/test_visual.py tests/test_closed.py tests/test_floating.py
+...............................                                          [100%]
+31 passed in 60.09s (0:01:00)

@@ -1,0 +1,701 @@
+{
+  "verified_physics": 2,
+  "predicted_again": {
+    "episode": 0,
+    "predictions": 121,
+    "examples": [
+      {
+        "tick": 0,
+        "command": "Собери вишню.",
+        "event": "start",
+        "goal": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "site": [
+          0.18802517652511597,
+          0.08027344942092896
+        ],
+        "top_sha256": "a016e94229ceae4e9ee92df6cba9f223f89ea457299701161ae2c964c6a6101d",
+        "wrist_sha256": "2dfa7004cf5398bb75b0adc7e45dee133055ce8a106978082c45f7a1a8601a20",
+        "q": [
+          1.3962633609771729,
+          -1.0470412969589233,
+          1.047670602798462,
+          0.43645134568214417,
+          6.157380994409323e-06,
+          -3.1254865007213084e-06
+        ],
+        "network": [
+          1.3962633609771729,
+          -1.0470412969589233,
+          1.047670602798462,
+          0.43645134568214417,
+          6.150322860776214e-06,
+          0.8500000238418579
+        ],
+        "sent": [
+          1.3962633609771729,
+          -1.0470412969589233,
+          1.047670602798462,
+          0.43645134568214417,
+          6.150322860776214e-06,
+          0.8500000238418579
+        ],
+        "swap_wrist_with_tick_0": [
+          1.3962633609771729,
+          -1.0470412969589233,
+          1.047670602798462,
+          0.43645134568214417,
+          6.150322860776214e-06,
+          0.8500000238418579
+        ],
+        "max_difference_rad": 0.0
+      },
+      {
+        "tick": 40,
+        "command": "Собери вишню.",
+        "event": "continue",
+        "goal": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "site": [
+          0.18802517652511597,
+          0.08027344942092896
+        ],
+        "top_sha256": "af893341d26d358d1bc52cc5d64761b9cb2f2e84f05d998bf3cbd8b3a198572f",
+        "wrist_sha256": "cf43fcbb0b19075148f2ab4e8ee6b2bbe60ad2c35e044670784b8943373c5801",
+        "q": [
+          0.7374608516693115,
+          -0.7930932641029358,
+          -0.395507276058197,
+          1.5692747831344604,
+          -0.7048295736312866,
+          0.3200104236602783
+        ],
+        "network": [
+          0.6868273019790649,
+          -0.8089082837104797,
+          -0.3843747079372406,
+          1.5759663581848145,
+          -0.7040494680404663,
+          0.32001009583473206
+        ],
+        "sent": [
+          0.6868273019790649,
+          -0.8089082837104797,
+          -0.3843747079372406,
+          1.5759663581848145,
+          -0.7040494680404663,
+          0.32001009583473206
+        ],
+        "swap_wrist_with_tick_0": [
+          0.6868273019790649,
+          -0.8089082837104797,
+          -0.3843747079372406,
+          1.5759663581848145,
+          -0.7040494680404663,
+          0.32001009583473206
+        ],
+        "max_difference_rad": 0.0
+      },
+      {
+        "tick": 54,
+        "command": "Собери вишню.",
+        "event": "continue",
+        "goal": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "site": [
+          0.18802517652511597,
+          0.08027344942092896
+        ],
+        "top_sha256": "191096043a0bf15b733408803a0ba023e0711876b91341ecb350ce1f3fcdd973",
+        "wrist_sha256": "65d62a077fa593589c876d76eab43e28701abe7edb4b8e94adfd741d09adc1a1",
+        "q": [
+          0.19987724721431732,
+          -0.9745439291000366,
+          -0.25921371579170227,
+          1.6298354864120483,
+          -0.6979517936706543,
+          0.31999829411506653
+        ],
+        "network": [
+          0.19660109281539917,
+          -0.9731729626655579,
+          -0.2567126154899597,
+          1.629375696182251,
+          -0.7009165287017822,
+          0.4900122582912445
+        ],
+        "sent": [
+          0.19660109281539917,
+          -0.9731729626655579,
+          -0.2567126154899597,
+          1.629375696182251,
+          -0.7009165287017822,
+          0.4900122582912445
+        ],
+        "swap_wrist_with_tick_0": [
+          0.19932781159877777,
+          -0.9742158055305481,
+          -0.2559939920902252,
+          1.6297041177749634,
+          -0.7027406692504883,
+          0.4900122880935669
+        ],
+        "max_difference_rad": 0.002726718783378601,
+        "calls": [
+          "neural_trial.control_tick",
+          "neural_trial.observe",
+          "sim.Sim.frames",
+          "Renderer.update_scene",
+          "Renderer.render",
+          "Renderer.update_scene",
+          "Renderer.render",
+          "from_numpy",
+          "from_numpy",
+          "tensor",
+          "brain_act.closed.ClosedController.forward",
+          "brain_act.closed.VisualBrain.forward",
+          "brain.instruction (Sequential.forward)",
+          "brain.instruction.0 (Linear.forward)",
+          "brain.instruction.1 (GELU.forward)",
+          "brain.instruction.2 (Linear.forward)",
+          "brain_act.neural.hard",
+          "brain_act.closed.AssemblyBrain.observe",
+          "brain_act.closed.Camera.grid",
+          "brain_act.adapted.Appearance.encode",
+          "brain_act.adapted.Appearance.features",
+          "brain.adapt.contrast (Sequential.forward)",
+          "brain.adapt.contrast.0 (Conv2d.forward)",
+          "brain.adapt.contrast.1 (Sigmoid.forward)",
+          "brain.adapt.contrast.2 (AvgPool2d.forward)",
+          "brain.adapt.contrast.3 (Flatten.forward)",
+          "brain.adapt.pose (Linear.forward)",
+          "brain.adapt.white (Sequential.forward)",
+          "brain.adapt.white.0 (Linear.forward)",
+          "brain.adapt.white.1 (Tanh.forward)",
+          "brain.adapt.white.2 (Linear.forward)",
+          "brain.adapt.flow (Sequential.forward)",
+          "brain.adapt.flow.0 (Linear.forward)",
+          "brain.adapt.flow.1 (Tanh.forward)",
+          "brain.adapt.flow.2 (Linear.forward)",
+          "brain.adapt.resize (Upsample.forward)",
+          "brain.adapt.palette.ink (Sequential.forward)",
+          "brain.adapt.palette.ink.0 (Linear.forward)",
+          "brain.adapt.palette.ink.1 (GELU.forward)",
+          "brain.adapt.palette.ink.2 (Linear.forward)",
+          "brain.adapt.palette.ink (Sequential.forward)",
+          "brain.adapt.palette.ink.0 (Linear.forward)",
+          "brain.adapt.palette.ink.1 (GELU.forward)",
+          "brain.adapt.palette.ink.2 (Linear.forward)",
+          "brain_act.closed.Camera.sample",
+          "brain.adapt.palette.basis (Sequential.forward)",
+          "brain.adapt.palette.basis.0 (Linear.forward)",
+          "brain.adapt.palette.basis.1 (SiLU.forward)",
+          "brain_act.neural.SceneTokens.forward",
+          "brain_act.neural.SceneTokens.fuse",
+          "brain_act.neural.SceneTokens.candidates",
+          "brain.view.propose (Sequential.forward)",
+          "brain.view.propose.0 (Conv2d.forward)",
+          "brain.view.propose.1 (SiLU.forward)",
+          "brain.view.propose.2 (Conv2d.forward)",
+          "brain.view.propose.3 (SiLU.forward)",
+          "brain.view.propose.4 (Conv2d.forward)",
+          "brain.view.propose.5 (SiLU.forward)",
+          "brain.view.propose.6 (Conv2d.forward)",
+          "brain.view.propose.7 (SiLU.forward)",
+          "brain.view.propose.8 (Conv2d.forward)",
+          "brain.view.identify (Sequential.forward)",
+          "brain.view.identify.0 (Linear.forward)",
+          "brain.view.identify.1 (GELU.forward)",
+          "brain.view.identify.2 (Linear.forward)",
+          "brain.view.identify.3 (GELU.forward)",
+          "brain.view.identify.4 (Linear.forward)",
+          "brain_act.closed.SceneValue.forward",
+          "brain.site.support (Embedding.forward)",
+          "brain.site.score (Linear.forward)",
+          "brain_act.neural.hard",
+          "brain_act.neural.hard",
+          "brain.site.refine (Linear.forward)",
+          "brain.site.location (Linear.forward)",
+          "brain.board.window (Linear.forward)",
+          "brain_act.closed.Camera.sample",
+          "brain.adapt.palette.basis (Sequential.forward)",
+          "brain.adapt.palette.basis.0 (Linear.forward)",
+          "brain.adapt.palette.basis.1 (SiLU.forward)",
+          "brain_act.neural.LocalBoard.compare",
+          "brain.board.verify (Sequential.forward)",
+          "brain.board.verify.0 (Conv2d.forward)",
+          "brain.board.verify.1 (SiLU.forward)",
+          "brain.board.verify.2 (Conv2d.forward)",
+          "brain.board.verify.3 (SiLU.forward)",
+          "brain.board.verify.4 (Conv2d.forward)",
+          "brain.board.verify.5 (SiLU.forward)",
+          "brain.board.verify.6 (Flatten.forward)",
+          "brain.board.verify.7 (Sequential.forward)",
+          "brain.board.verify.7.0 (Linear.forward)",
+          "brain.board.verify.7.1 (GELU.forward)",
+          "brain.board.verify.7.2 (Linear.forward)",
+          "brain_act.closed.ComparisonBrain.rest",
+          "brain_act.closed.PairedRest.forward",
+          "brain.idle.classify (Sequential.forward)",
+          "brain.idle.classify.0 (Linear.forward)",
+          "brain.idle.classify.1 (GELU.forward)",
+          "brain.idle.classify.2 (Linear.forward)",
+          "brain_act.closed.Opportunity.forward",
+          "brain.opportunity.gru (GRU.forward)",
+          "brain.opportunity.head (Sequential.forward)",
+          "brain.opportunity.head.0 (Linear.forward)",
+          "brain.opportunity.head.1 (GELU.forward)",
+          "brain.opportunity.head.2 (Linear.forward)",
+          "brain_act.neural.hard",
+          "brain_act.closed.Outcome.forward",
+          "brain.outcome.cell (GRU.forward)",
+          "brain.outcome.gain (Sequential.forward)",
+          "brain.outcome.gain.0 (Linear.forward)",
+          "brain.outcome.gain.1 (GELU.forward)",
+          "brain.outcome.gain.2 (Linear.forward)",
+          "brain.outcome.finish (Sequential.forward)",
+          "brain.outcome.finish.0 (Linear.forward)",
+          "brain.outcome.finish.1 (GELU.forward)",
+          "brain.outcome.finish.2 (Linear.forward)",
+          "brain_act.neural.hard",
+          "brain.goal (Sequential.forward)",
+          "brain.goal.0 (Linear.forward)",
+          "brain.goal.1 (GELU.forward)",
+          "brain.goal.2 (Linear.forward)",
+          "brain_act.neural.hard",
+          "brain_act.neural.hard",
+          "brain_act.neural.hard",
+          "brain_act.closed.VisualBrain.audit",
+          "brain_act.closed.SensorACT.forward",
+          "brain_act.closed.Camera.grid",
+          "brain_act.adapted.Appearance.encode",
+          "brain_act.adapted.Appearance.features",
+          "act.adapt.contrast (Sequential.forward)",
+          "act.adapt.contrast.0 (Conv2d.forward)",
+          "act.adapt.contrast.1 (Sigmoid.forward)",
+          "act.adapt.contrast.2 (AvgPool2d.forward)",
+          "act.adapt.contrast.3 (Flatten.forward)",
+          "act.adapt.pose (Linear.forward)",
+          "act.adapt.white (Sequential.forward)",
+          "act.adapt.white.0 (Linear.forward)",
+          "act.adapt.white.1 (Tanh.forward)",
+          "act.adapt.white.2 (Linear.forward)",
+          "act.adapt.flow (Sequential.forward)",
+          "act.adapt.flow.0 (Linear.forward)",
+          "act.adapt.flow.1 (Tanh.forward)",
+          "act.adapt.flow.2 (Linear.forward)",
+          "act.adapt.resize (Upsample.forward)",
+          "act.adapt.palette.ink (Sequential.forward)",
+          "act.adapt.palette.ink.0 (Linear.forward)",
+          "act.adapt.palette.ink.1 (GELU.forward)",
+          "act.adapt.palette.ink.2 (Linear.forward)",
+          "act.adapt.palette.ink (Sequential.forward)",
+          "act.adapt.palette.ink.0 (Linear.forward)",
+          "act.adapt.palette.ink.1 (GELU.forward)",
+          "act.adapt.palette.ink.2 (Linear.forward)",
+          "brain_act.closed.Camera.sample",
+          "act.adapt.palette.basis (Sequential.forward)",
+          "act.adapt.palette.basis.0 (Linear.forward)",
+          "act.adapt.palette.basis.1 (SiLU.forward)",
+          "brain_act.neural.Wrist.forward",
+          "brain_act.neural.Wrist.encode",
+          "act.wrist.net (Sequential.forward)",
+          "act.wrist.net.0 (Flatten.forward)",
+          "act.wrist.net.1 (Linear.forward)",
+          "act.wrist.net.2 (GELU.forward)",
+          "act.wrist.net.3 (Linear.forward)",
+          "act.wrist.net.4 (GELU.forward)",
+          "act.wrist.net.5 (Linear.forward)",
+          "brain_act.closed.RecurrentAttention.forward",
+          "act.servo.summary (Sequential.forward)",
+          "act.servo.summary.0 (Linear.forward)",
+          "act.servo.summary.1 (GELU.forward)",
+          "act.servo.summary.2 (Linear.forward)",
+          "brain_act.neural.hard",
+          "brain_act.closed.RecurrentAttention.motion",
+          "act.servo.scales (Linear.forward)",
+          "act.servo.observe (Linear.forward)",
+          "act.servo.attend (TransformerEncoderLayer.forward)",
+          "act.servo.progress (Linear.forward)",
+          "brain_act.neural.hard",
+          "act.servo.report (Sequential.forward)",
+          "act.servo.report.0 (Linear.forward)",
+          "act.servo.report.1 (GELU.forward)",
+          "act.servo.report.2 (Linear.forward)",
+          "act.servo.gru (GRUCell.forward)",
+          "brain_act.neural.hard",
+          "brain_act.neural.hard",
+          "brain_act.closed.SensorACT.choose",
+          "act.select (Sequential.forward)",
+          "act.select.0 (Linear.forward)",
+          "act.select.1 (GELU.forward)",
+          "act.select.2 (Linear.forward)",
+          "brain_act.neural.hard",
+          "brain_act.neural.Contact.vision",
+          "act.contact.read (Sequential.forward)",
+          "act.contact.read.0 (Linear.forward)",
+          "act.contact.read.1 (GELU.forward)",
+          "act.contact.read.2 (Linear.forward)",
+          "act.contact.shift (Sequential.forward)",
+          "act.contact.shift.0 (Linear.forward)",
+          "act.contact.shift.1 (GELU.forward)",
+          "act.contact.shift.2 (Linear.forward)",
+          "brain_act.neural.hard",
+          "act.contact.intent (Sequential.forward)",
+          "act.contact.intent.0 (Linear.forward)",
+          "act.contact.intent.1 (GELU.forward)",
+          "act.contact.intent.2 (Linear.forward)",
+          "brain_act.neural.hard",
+          "brain_act.autonomous.InHandPolicy.forward",
+          "act.policy.values (Sequential.forward)",
+          "act.policy.values.0 (Linear.forward)",
+          "act.policy.values.1 (SiLU.forward)",
+          "act.policy.values.2 (Linear.forward)",
+          "act.policy.values.3 (SiLU.forward)",
+          "act.policy.values.4 (Linear.forward)",
+          "brain_act.neural.hard",
+          "brain_act.closed.MissedGrasp.forward",
+          "act.observer.confidence (Sequential.forward)",
+          "act.observer.confidence.0 (Linear.forward)",
+          "act.observer.confidence.1 (Tanh.forward)",
+          "act.observer.confidence.2 (Linear.forward)",
+          "act.observer.confidence.3 (SiLU.forward)",
+          "act.observer.confidence.4 (Linear.forward)",
+          "brain_act.neural.hard",
+          "act.observer.revision (Linear.forward)",
+          "brain_act.neural.hard",
+          "brain_act.neural.hard",
+          "brain_act.closed.RecurrentAttention.select",
+          "act.servo.init (Linear.forward)",
+          "act.servo.score (Linear.forward)",
+          "act.servo.values (Linear.forward)",
+          "brain_act.closed.Camera.sample",
+          "act.adapt.palette.basis (Sequential.forward)",
+          "act.adapt.palette.basis.0 (Linear.forward)",
+          "act.adapt.palette.basis.1 (SiLU.forward)",
+          "brain_act.closed.SensorACT.pickup",
+          "brain_act.neural.SceneTokens.forward",
+          "brain_act.neural.SceneTokens.fuse",
+          "brain_act.neural.SceneTokens.candidates",
+          "act.attention.propose (Sequential.forward)",
+          "act.attention.propose.0 (Conv2d.forward)",
+          "act.attention.propose.1 (SiLU.forward)",
+          "act.attention.propose.2 (Conv2d.forward)",
+          "act.attention.propose.3 (SiLU.forward)",
+          "act.attention.propose.4 (Conv2d.forward)",
+          "act.attention.propose.5 (SiLU.forward)",
+          "act.attention.propose.6 (Conv2d.forward)",
+          "act.attention.propose.7 (SiLU.forward)",
+          "act.attention.propose.8 (Conv2d.forward)",
+          "act.attention.identify (Sequential.forward)",
+          "act.attention.identify.0 (Linear.forward)",
+          "act.attention.identify.1 (GELU.forward)",
+          "act.attention.identify.2 (Linear.forward)",
+          "act.attention.identify.3 (GELU.forward)",
+          "act.attention.identify.4 (Linear.forward)",
+          "brain_act.neural.Readout.forward",
+          "act.readout.encode (Sequential.forward)",
+          "act.readout.encode.0 (Linear.forward)",
+          "act.readout.encode.1 (Tanh.forward)",
+          "act.readout.keys (Embedding.forward)",
+          "brain_act.neural.hard",
+          "act.readout.bank.0 (Linear.forward)",
+          "act.readout.bank.1 (Softmax.forward)",
+          "act.readout.bank.2 (Linear.forward)",
+          "brain_act.neural.Strategy.predict",
+          "brain_act.neural.hard",
+          "act.strategy.forecast (Sequential.forward)",
+          "act.strategy.forecast.0 (Linear.forward)",
+          "act.strategy.forecast.1 (GELU.forward)",
+          "act.strategy.forecast.2 (Linear.forward)",
+          "brain_act.neural.hard",
+          "act.contact.intent (Sequential.forward)",
+          "act.contact.intent.0 (Linear.forward)",
+          "act.contact.intent.1 (GELU.forward)",
+          "act.contact.intent.2 (Linear.forward)",
+          "brain_act.neural.hard",
+          "brain_act.neural.Strategy.forward",
+          "act.strategy.preference (Sequential.forward)",
+          "act.strategy.preference.0 (Linear.forward)",
+          "act.strategy.preference.1 (GELU.forward)",
+          "act.strategy.preference.2 (Linear.forward)",
+          "brain_act.neural.hard",
+          "act.strategy.direction (Linear.forward)",
+          "brain_act.neural.hard",
+          "act.strategy.effort (Sequential.forward)",
+          "act.strategy.effort.0 (Linear.forward)",
+          "act.strategy.effort.1 (GELU.forward)",
+          "act.strategy.effort.2 (Linear.forward)",
+          "brain_act.neural.hard",
+          "act.strategy.route (Sequential.forward)",
+          "act.strategy.route.0 (Linear.forward)",
+          "act.strategy.route.1 (GELU.forward)",
+          "act.strategy.route.2 (Linear.forward)",
+          "brain_act.neural.hard",
+          "act.strategy.variants (Linear.forward)",
+          "brain_act.closed.SensorACT.condition",
+          "act.encode (Sequential.forward)",
+          "act.encode.0 (Linear.forward)",
+          "act.encode.1 (Tanh.forward)",
+          "act.encode (Sequential.forward)",
+          "act.encode.0 (Linear.forward)",
+          "act.encode.1 (Tanh.forward)",
+          "act.location (Sequential.forward)",
+          "act.location.0 (Linear.forward)",
+          "act.location.1 (Tanh.forward)",
+          "brain_act.closed.outer",
+          "brain_act.closed.outer",
+          "brain_act.closed.outer",
+          "brain_act.closed.outer",
+          "brain_act.closed.outer",
+          "brain_act.closed.outer",
+          "act.decoder.factor (Linear.forward)",
+          "brain_act.closed.ChunkReadout.forward",
+          "act.decoder.queries (Linear.forward)",
+          "act.decoder.appearance (Linear.forward)",
+          "act.decoder.joints (Bilinear.forward)",
+          "numpy.clip",
+          "sim.Sim.step",
+          "sim.Sim.advance",
+          "mj_step",
+          "mj_step",
+          "mj_forward"
+        ]
+      },
+      {
+        "tick": 80,
+        "command": "Собери вишню.",
+        "event": "continue",
+        "goal": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "site": [
+          0.18802517652511597,
+          0.08027344942092896
+        ],
+        "top_sha256": "8107626b05022f0c1814e3d4bfdcb166b80b0ab4bcb902c7c1cb1b50666320ce",
+        "wrist_sha256": "0b42468b2f08c28c6a1ed5bac2a7106305ec9e55985a6e3899d5281402bd85bc",
+        "q": [
+          -0.8514581322669983,
+          -0.4875890016555786,
+          0.5689362287521362,
+          1.4415960311889648,
+          -1.567211627960205,
+          0.48999112844467163
+        ],
+        "network": [
+          -0.8672424554824829,
+          -0.4787956476211548,
+          0.579538881778717,
+          1.4371416568756104,
+          -1.581218957901001,
+          0.4899941682815552
+        ],
+        "sent": [
+          -0.8672424554824829,
+          -0.4787956476211548,
+          0.579538881778717,
+          1.4371416568756104,
+          -1.581218957901001,
+          0.4899941682815552
+        ],
+        "swap_wrist_with_tick_0": [
+          -0.8672424554824829,
+          -0.4787956476211548,
+          0.579538881778717,
+          1.4371416568756104,
+          -1.581218957901001,
+          0.4899941682815552
+        ],
+        "max_difference_rad": 0.0
+      },
+      {
+        "tick": 120,
+        "command": "Собери вишню.",
+        "event": "continue",
+        "goal": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "site": [
+          0.18802517652511597,
+          0.08027344942092896
+        ],
+        "top_sha256": "18e09ef4b75f52454ac895235d6c8093d216c3af2accfe91eb1fb4a33f7ba53d",
+        "wrist_sha256": "775ad72a51258c86fc21215e0f794d0c0aa6e25ac80740195cebf69259634a55",
+        "q": [
+          -0.8977928757667542,
+          -0.43568527698516846,
+          0.6882272362709045,
+          1.3187659978866577,
+          -1.6065431833267212,
+          0.29660531878471375
+        ],
+        "network": [
+          -0.8980752825737,
+          -0.43965989351272583,
+          0.6783229112625122,
+          1.3321119546890259,
+          -1.6066867113113403,
+          -0.17451775074005127
+        ],
+        "sent": [
+          -0.8980752825737,
+          -0.43965989351272583,
+          0.6783229112625122,
+          1.3321119546890259,
+          -1.6066867113113403,
+          -0.17451775074005127
+        ],
+        "swap_wrist_with_tick_0": [
+          -0.8980752825737,
+          -0.43965989351272583,
+          0.6783229112625122,
+          1.3321119546890259,
+          -1.6066865921020508,
+          -0.1745174080133438
+        ],
+        "max_difference_rad": 3.427267074584961e-07
+      }
+    ],
+    "wrist_54_follow_up": [
+      [
+        55,
+        0.010735571384429932
+      ],
+      [
+        56,
+        0.02362401783466339
+      ],
+      [
+        57,
+        0.041016772389411926
+      ],
+      [
+        58,
+        0.06253840029239655
+      ],
+      [
+        59,
+        0.08781350404024124
+      ],
+      [
+        60,
+        0.1164667010307312
+      ],
+      [
+        61,
+        0.15765008330345154
+      ],
+      [
+        62,
+        0.20224888622760773
+      ],
+      [
+        63,
+        0.24977406859397888
+      ],
+      [
+        64,
+        0.29973697662353516
+      ],
+      [
+        65,
+        0.35164889693260193
+      ],
+      [
+        66,
+        0.4050213098526001
+      ],
+      [
+        67,
+        0.4593646228313446
+      ],
+      [
+        68,
+        0.5141934752464294
+      ],
+      [
+        69,
+        0.5690226554870605
+      ],
+      [
+        70,
+        0.6232708692550659
+      ],
+      [
+        71,
+        0.6766273975372314
+      ],
+      [
+        72,
+        0.7285175323486328
+      ],
+      [
+        73,
+        0.7784532308578491
+      ],
+      [
+        74,
+        0.825946569442749
+      ],
+      [
+        75,
+        0.8705096244812012
+      ],
+      [
+        76,
+        0.911655068397522
+      ],
+      [
+        77,
+        0.9488952159881592
+      ],
+      [
+        78,
+        0.9817428588867188
+      ],
+      [
+        79,
+        1.0097109079360962
+      ],
+      [
+        80,
+        1.032312035560608
+      ],
+      [
+        81,
+        1.0490590333938599
+      ],
+      [
+        82,
+        1.0594640970230103
+      ],
+      [
+        83,
+        1.0630414485931396
+      ],
+      [
+        84,
+        1.063043236732483
+      ]
+    ]
+  }
+}

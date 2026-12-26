@@ -1,0 +1,15 @@
+seed 714986 contrast True
+coarse 50 {'n': 128, 'distinct': 128, 'within_3px': 87, 'median_px': 1.706, 'pieces': 234, 'full': 16}
+coarse 100 {'n': 128, 'distinct': 128, 'within_3px': 85, 'median_px': 1.723, 'pieces': 219, 'full': 20}
+coarse 150 {'n': 128, 'distinct': 128, 'within_3px': 97, 'median_px': 1.662, 'pieces': 257, 'full': 24}
+coarse 200 {'n': 128, 'distinct': 128, 'within_3px': 79, 'median_px': 1.558, 'pieces': 207, 'full': 19}
+coarse 250 {'n': 128, 'distinct': 128, 'within_3px': 95, 'median_px': 1.589, 'pieces': 260, 'full': 30}
+refine 50 {'n': 128, 'distinct': 128, 'within_3px': 92, 'median_px': 1.585, 'pieces': 258, 'full': 33}
+refine 100 {'n': 128, 'distinct': 128, 'within_3px': 98, 'median_px': 1.515, 'pieces': 276, 'full': 34}
+refine 150 {'n': 128, 'distinct': 128, 'within_3px': 103, 'median_px': 1.418, 'pieces': 301, 'full': 39}
+refine 200 {'n': 128, 'distinct': 128, 'within_3px': 122, 'median_px': 1.192, 'pieces': 361, 'full': 42}
+refine 250 {'n': 128, 'distinct': 128, 'within_3px': 128, 'median_px': 0.763, 'pieces': 441, 'full': 76}
+refine 300 {'n': 128, 'distinct': 128, 'within_3px': 128, 'median_px': 0.786, 'pieces': 454, 'full': 85}
+real 70.37
+user 63.81
+sys 5.15

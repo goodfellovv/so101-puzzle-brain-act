@@ -1,0 +1,9 @@
+seed 255013 610241 images {'fe77b78169bf28653b33f376ba37461ae3b8d0efe786d64fcd0ab7841165dc73': 'fruit/0', 'e3cd6489b9f44987134219d6a3ff148aaf763831cdfdc96d114d004f1b1ca3de': 'fruit/1', '97cead3245585d72555fdcc88f66e7fb85b897a332d82ba6370302b20e5f50b7': 'fruit/2', 'be7a3637482493dad58167a14b8b09ffa95a490b30e64dcb2fab8946ab16c22c': 'fruit/3', '4d81e948a1323668e1ed5b667b578a254ef905f5d0545274677b8276f5896455': 'fruit/4'}
+update 50 teacher 0.75 {'pieces': 1005, 'full': 238, 'n': 256}
+update 100 teacher 0.5 {'pieces': 1006, 'full': 238, 'n': 256}
+update 150 teacher 0.25 {'pieces': 1003, 'full': 236, 'n': 256}
+update 200 teacher 0.0 {'pieces': 922, 'full': 163, 'n': 256}
+best full 238 control {'pieces': 174, 'full': 0, 'n': 256}
+real 25.14
+user 21.27
+sys 2.01

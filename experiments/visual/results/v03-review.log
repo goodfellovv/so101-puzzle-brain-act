@@ -1,0 +1,8 @@
+00 1156 advance for previous cube 1 maximum heights mm [19.94, 120.68, 22.82, 19.94] face wanted/found 1 1 mm/deg 0.351 0.251 accepted cells [1]
+00 2037 advance for previous cube 0 maximum heights mm [121.62, 19.94, 20.59, 19.94] face wanted/found 1 1 mm/deg 1.207 0.026 accepted cells [0, 1]
+00 3476 advance for previous cube 2 maximum heights mm [19.94, 19.94, 123.03, 19.94] face wanted/found 1 1 mm/deg 0.763 0.204 accepted cells [0, 1, 2]
+00 4633 stop for previous cube 3 maximum heights mm [19.94, 19.94, 19.94, 124.38] face wanted/found 1 1 mm/deg 1.045 0.132 accepted cells [0, 1, 2, 3]
+01 601 advance for previous cube 1 maximum heights mm [19.94, 119.77, 19.94, 19.94] face wanted/found 3 3 mm/deg 0.731 1.058 accepted cells [1]
+01 1498 advance for previous cube 0 maximum heights mm [117.05, 19.94, 19.94, 20.2] face wanted/found 3 3 mm/deg 0.566 0.011 accepted cells [0, 1]
+01 2377 advance for previous cube 2 maximum heights mm [19.94, 19.94, 124.25, 19.94] face wanted/found 3 3 mm/deg 0.75 0.607 accepted cells [0, 1, 2]
+01 3261 stop for previous cube 3 maximum heights mm [19.94, 19.94, 19.94, 123.86] face wanted/found 3 3 mm/deg 0.738 0.454 accepted cells [0, 1, 2, 3]

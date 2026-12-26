@@ -1,0 +1,25 @@
+seed 381172 610241 images {'fe77b78169bf28653b33f376ba37461ae3b8d0efe786d64fcd0ab7841165dc73': 'fruit/0', 'e3cd6489b9f44987134219d6a3ff148aaf763831cdfdc96d114d004f1b1ca3de': 'fruit/1', '97cead3245585d72555fdcc88f66e7fb85b897a332d82ba6370302b20e5f50b7': 'fruit/2', 'be7a3637482493dad58167a14b8b09ffa95a490b30e64dcb2fab8946ab16c22c': 'fruit/3', '4d81e948a1323668e1ed5b667b578a254ef905f5d0545274677b8276f5896455': 'fruit/4'}
+update 25 {'pieces': 907, 'full': 139, 'n': 256}
+update 50 {'pieces': 460, 'full': 0, 'n': 256}
+update 75 {'pieces': 271, 'full': 0, 'n': 256}
+update 100 {'pieces': 357, 'full': 0, 'n': 256}
+update 125 {'pieces': 359, 'full': 0, 'n': 256}
+update 150 {'pieces': 343, 'full': 0, 'n': 256}
+update 175 {'pieces': 349, 'full': 0, 'n': 256}
+update 200 {'pieces': 324, 'full': 0, 'n': 256}
+update 225 {'pieces': 342, 'full': 0, 'n': 256}
+update 250 {'pieces': 342, 'full': 0, 'n': 256}
+update 275 {'pieces': 343, 'full': 0, 'n': 256}
+update 300 {'pieces': 341, 'full': 0, 'n': 256}
+best full 139 control {'pieces': 256, 'full': 0, 'n': 256}
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/root/so101-puzzle-brain-act/training/visual_tiles.py", line 105, in <module>
+    train(p.parse_args().sets)
+  File "/root/so101-puzzle-brain-act/training/visual_tiles.py", line 98, in train
+    raise RuntimeError("upright pilot did not reach criterion")
+RuntimeError: upright pilot did not reach criterion
+real 17.90
+user 14.07
+sys 1.86

@@ -1,0 +1,7 @@
+C07 empirical probabilities [0.9200000166893005, 0.8999999761581421, 0.699999988079071, 0.9800000190734863]
+update 25 valid 0.97477 stop 0.9994 start 0.99412 history 1.0
+update 50 valid 1.0 stop 1.0 start 0.99412 history 1.0
+parameters 836662 brain 5685908 ACT
+real 11.81
+user 10.34
+sys 1.24

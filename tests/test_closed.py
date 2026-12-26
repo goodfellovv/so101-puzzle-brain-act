@@ -20,14 +20,16 @@ from task import COMMANDS
 
 
 @pytest.fixture(
-    scope="module", params=["focus", "combined", "reliable", "compare", "recurrent"]
+    scope="module",
+    params=["focus", "combined", "reliable", "compare", "recurrent", "visual"],
 )
 def network(request):
     torch.set_num_threads(1)
     torch.backends.nnpack.set_flags(False)
     weights = Path("checkpoints/closed") / (request.param + ".pt")
     if not weights.exists():
-        pytest.skip("Install weights with python -m training.closed_fetch")
+        loader = "visual_fetch" if request.param == "visual" else "closed_fetch"
+        pytest.skip(f"Install weights with python -m training.{loader}")
     return load(weights)
 
 
@@ -50,6 +52,9 @@ def test_interface_and_no_external_phase_logic():
         closed.RecurrentAttention,
         closed.AssemblyBrain,
         closed.ComparisonBrain,
+        closed.VisualBrain,
+        closed.Opportunity,
+        closed.Outcome,
         closed.WatchingBrain,
         closed.ActivityMemory,
         closed.PairedRest,
@@ -205,7 +210,22 @@ def test_actual_io_and_rgb_causality(network):
 
 @torch.inference_mode()
 def test_skip_requires_another_cube(network):
-    if isinstance(network.brain, closed.ComparisonBrain):
+    if isinstance(network.brain, closed.VisualBrain):
+        assert not hasattr(network.brain, "event")
+        assert not hasattr(network.brain, "history")
+        assert not hasattr(network.brain, "judge")
+        actions = torch.eye(6)
+        old = torch.eye(4)[[0]].expand(6, -1)
+        events = network.brain.audit(actions, old).tolist()
+        assert [EVENTS[i] for i in events] == [
+            "continue",
+            "retry",
+            "advance",
+            "advance",
+            "advance",
+            "stop",
+        ]
+    elif isinstance(network.brain, closed.ComparisonBrain):
         names = [EVENTS.index("skip"), EVENTS.index("skip")]
         x = torch.eye(6)[names]
         old = torch.eye(4)[[0, 1]]

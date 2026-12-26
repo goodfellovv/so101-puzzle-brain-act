@@ -1,0 +1,24 @@
+seed 673110 train 640 validation 128
+update 50 {'n': 128, 'distinct': 128, 'within_3px': 104, 'median_px': 1.586, 'pieces': 152, 'full': 1}
+update 100 {'n': 128, 'distinct': 128, 'within_3px': 107, 'median_px': 1.639, 'pieces': 153, 'full': 1}
+update 150 {'n': 128, 'distinct': 128, 'within_3px': 98, 'median_px': 1.685, 'pieces': 136, 'full': 2}
+update 200 {'n': 128, 'distinct': 128, 'within_3px': 87, 'median_px': 1.682, 'pieces': 118, 'full': 1}
+update 250 {'n': 128, 'distinct': 128, 'within_3px': 105, 'median_px': 1.611, 'pieces': 162, 'full': 3}
+update 300 {'n': 128, 'distinct': 128, 'within_3px': 94, 'median_px': 1.603, 'pieces': 144, 'full': 2}
+update 350 {'n': 128, 'distinct': 128, 'within_3px': 93, 'median_px': 1.578, 'pieces': 146, 'full': 2}
+update 400 {'n': 128, 'distinct': 128, 'within_3px': 83, 'median_px': 1.628, 'pieces': 123, 'full': 2}
+update 450 {'n': 128, 'distinct': 128, 'within_3px': 95, 'median_px': 1.558, 'pieces': 144, 'full': 2}
+update 500 {'n': 128, 'distinct': 128, 'within_3px': 85, 'median_px': 1.601, 'pieces': 129, 'full': 3}
+update 550 {'n': 128, 'distinct': 128, 'within_3px': 75, 'median_px': 1.608, 'pieces': 111, 'full': 0}
+update 600 {'n': 128, 'distinct': 128, 'within_3px': 70, 'median_px': 1.677, 'pieces': 109, 'full': 1}
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/root/so101-puzzle-brain-act/training/visual_camera.py", line 94, in <module>
+    train()
+  File "/root/so101-puzzle-brain-act/training/visual_camera.py", line 90, in train
+    raise RuntimeError("full-frame criterion not reached")
+RuntimeError: full-frame criterion not reached
+real 68.90
+user 67.41
+sys 1.13

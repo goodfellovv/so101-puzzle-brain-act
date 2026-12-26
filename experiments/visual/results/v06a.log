@@ -1,0 +1,6 @@
+live attention {'n': 128, 'distinct': 128, 'within_3px': 105, 'median_px': 1.611, 'pieces': 162, 'full': 3}
+diagnostic only trim 0 pieces 344 full 29
+diagnostic only trim 2 pieces 337 full 26
+real 7.57
+user 5.98
+sys 1.16

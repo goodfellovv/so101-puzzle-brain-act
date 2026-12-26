@@ -1,0 +1,6 @@
+update 25 first 0 of 512 false 0 returns 0 of 384
+update 50 first 512 of 512 false 0 returns 0 of 384
+update 75 first 512 of 512 false 0 returns 384 of 384
+real 15.89
+user 13.57
+sys 1.31

@@ -1,0 +1,14 @@
+seed 714986 V06 on standard {'n': 128, 'distinct': 9, 'within_3px': 0, 'median_px': 97.327, 'pieces': 0, 'full': 0}
+coarse 50 {'n': 128, 'distinct': 5, 'within_3px': 0, 'median_px': 95.272, 'pieces': 0, 'full': 0}
+coarse 100 {'n': 128, 'distinct': 26, 'within_3px': 0, 'median_px': 23.334, 'pieces': 0, 'full': 0}
+coarse 150 {'n': 128, 'distinct': 50, 'within_3px': 0, 'median_px': 16.607, 'pieces': 0, 'full': 0}
+coarse 200 {'n': 128, 'distinct': 94, 'within_3px': 0, 'median_px': 15.168, 'pieces': 0, 'full': 0}
+coarse 250 {'n': 128, 'distinct': 112, 'within_3px': 0, 'median_px': 13.91, 'pieces': 0, 'full': 0}
+refine 50 {'n': 128, 'distinct': 112, 'within_3px': 0, 'median_px': 15.273, 'pieces': 0, 'full': 0}
+refine 100 {'n': 128, 'distinct': 112, 'within_3px': 0, 'median_px': 16.83, 'pieces': 0, 'full': 0}
+refine 150 {'n': 128, 'distinct': 112, 'within_3px': 0, 'median_px': 17.499, 'pieces': 0, 'full': 0}
+refine 200 {'n': 128, 'distinct': 112, 'within_3px': 0, 'median_px': 17.073, 'pieces': 0, 'full': 0}
+Terminated
+real 48.66
+user 46.99
+sys 1.31

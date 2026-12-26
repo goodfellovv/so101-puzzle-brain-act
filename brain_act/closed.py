@@ -553,6 +553,117 @@ class WatchingBrain(ComparisonBrain):
         return event, goal, (*state[:-1], evidence), keep
 
 
+class Opportunity(nn.Module):
+    """Learn a write gate from the stream of visual return likelihoods."""
+
+    def __init__(self):
+        super().__init__()
+        self.gru = nn.GRU(2, 16, batch_first=True)
+        self.head = mlp(16, 24, 2)
+
+    def forward(self, sequence, hidden):
+        features, state = self.gru(sequence, hidden[None])
+        return self.head(features), state[0]
+
+
+class Outcome(nn.Module):
+    """Each candidate has the same predictor and its own continuous memory."""
+
+    def __init__(self):
+        super().__init__()
+        self.cell = nn.GRU(3, 12, batch_first=True)
+        self.gain = mlp(12, 24, 1)
+        self.finish = mlp(24, 32, 1)
+
+    def forward(self, observations, hidden):
+        b, n, k, d = observations.shape
+        z = observations.transpose(1, 2).reshape(b * k, n, d)
+        y, h = self.cell(z, hidden.reshape(1, b * k, -1))
+        tokens = y.reshape(b, k, n, -1).transpose(1, 2)
+        stats = torch.cat([tokens.mean(2), tokens.amax(2)], -1)
+        return torch.cat(
+            [self.gain(tokens).squeeze(-1), self.finish(stats)], -1
+        ), h.reshape(b, k, -1)
+
+
+class VisualBrain(ComparisonBrain):
+    """The C37 front end remains a fruit specialist in this pilot."""
+
+    def __init__(self):
+        super().__init__()
+        for key in (
+            "trace",
+            "judge",
+            "recurrent",
+            "history",
+            "penalty",
+            "value",
+            "event",
+        ):
+            delattr(self, key)
+        self.opportunity = Opportunity()
+        self.outcome = Outcome()
+
+    def initial(self):
+        return (
+            torch.zeros(1, 22),
+            torch.zeros(1, 16),
+            torch.zeros(1, 4, 12),
+            torch.zeros(1, 4),
+            self.adapt.initial(),
+            torch.zeros(1, 6),
+            torch.zeros(1, 3, 60, 24),
+        )
+
+    @staticmethod
+    def audit(action, old):
+        # The six legacy log names describe the chosen output. They are never
+        # input to either recurrent layer. Switching targets is logged as advance.
+        same = (action[:, 1:5] * old[:, :4]).sum(1, True)
+        any_old = old[:, :4].sum(1, True)
+        requested = action[:, 1:5].sum(1, True)
+        labels = torch.cat(
+            [
+                action[:, :1],
+                requested * any_old - same,
+                same,
+                torch.zeros_like(same),
+                requested * (1 - any_old),
+                action[:, 5:],
+            ],
+            1,
+        )
+        return labels.argmax(-1)
+
+    def forward(self, command, top, memory):
+        old, fast, slow, _, optics, where, ref = memory
+        face = hard(self.instruction(command / 128))
+        prev = old[:, :4]
+        active = prev.sum(1, True)
+        matches, idle, optics, where, ref = self.observe(
+            top, optics, where, active, face, ref
+        )
+        logits, fast = self.opportunity(torch.cat([idle, active], 1)[:, None], fast)
+        write = hard(logits[:, 0])
+        inputs = torch.stack([matches, prev, where[:, 2:] * (1 - active)], -1)
+        scores, proposal = self.outcome(inputs[:, None], slow)
+        action = torch.cat([write[:, :1], write[:, 1:] * hard(scores[:, 0])], 1)
+        keep = action[:, :1] + action[:, -1:]
+        piece = action[:, 1:5]
+        fields = self.goal(torch.cat([command / 128, piece], 1)).split([6, 4, 4], 1)
+        side, yaw, cell = [hard(t) for t in fields]
+        target = torch.cat([piece, side, yaw, F.pad(cell, (0, 4))], 1)
+        target = keep * old + (1 - keep) * target
+        slow = keep[:, :, None] * slow + (1 - keep[:, :, None]) * proposal
+        context = (target, fast * keep, slow, matches, optics, where, ref)
+        return (
+            self.audit(action, old),
+            torch.cat([target, where[:, :2]], 1),
+            context,
+            keep,
+        )
+
+
 class ClosedController(nn.Module):
     def __init__(self, act):
         super().__init__()
@@ -584,7 +695,9 @@ def from_weights(w):
         if "act.servo.values.weight" in w:
             act.servo = RecurrentAttention(w["act.servo.values.weight"].size(1))
         m = ClosedController(act)
-        if "brain.activity.head.weight" in w:
+        if "brain.opportunity.gru.weight_ih_l0" in w:
+            m.brain = VisualBrain()
+        elif "brain.activity.head.weight" in w:
             m.brain = WatchingBrain(w["brain.activity.encoder.0.weight"].size(1))
         elif "brain.idle.classify.0.weight" in w:
             m.brain = ComparisonBrain()

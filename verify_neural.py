@@ -95,6 +95,7 @@ def traced_tick(tick, sim, net, *args):
                 "brain_act.neural.Brain.forward",
                 "brain_act.floating.FreeBrain.forward",
                 "brain_act.closed.AssemblyBrain.forward",
+                "brain_act.closed.VisualBrain.forward",
             )
         )
         == 1,

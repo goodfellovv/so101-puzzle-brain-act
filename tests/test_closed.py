@@ -17,6 +17,7 @@ from neural_trial import control_tick
 from pixel_layout import layout
 from pixel_render import PixelSim
 from task import COMMANDS
+from verify_neural import traced_tick
 
 
 @pytest.fixture(
@@ -162,7 +163,14 @@ def test_actual_io_and_rgb_causality(network):
         for tick in range(70):
             seen.clear()
             last = state
-            state, record = control_tick(s, network, cmd, state, bounds)
+            if tick == 0 and isinstance(network.brain, closed.VisualBrain):
+                (state, record), calls = traced_tick(
+                    control_tick, s, network, cmd, state, bounds
+                )
+                assert calls.count("brain_act.closed.VisualBrain.forward") == 1
+                assert calls.count("brain_act.closed.SensorACT.forward") == 1
+            else:
+                state, record = control_tick(s, network, cmd, state, bounds)
             top, wrist, q, event, goal, raw, sent = record
             if tick == 0:
                 first = wrist

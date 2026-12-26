@@ -1,0 +1,7 @@
+tiles fa92ec452e692b212aee18eecfdb4ac664efce93b6f1cc5b7d076b53c68766d2 camera ed4176e805f953ea677eb0a4cdefcaaf87305d63195765b2099cc01ea4f95001
+tiles 308010 {'pieces': 706, 'full': 39, 'n': 256} passed False
+809172 128 frames
+camera 809172 {'n': 128, 'distinct': 128, 'within_3px': 128, 'median_px': 1.209, 'pieces': 298, 'full': 14} passed False
+real 12.96
+user 10.05
+sys 1.73

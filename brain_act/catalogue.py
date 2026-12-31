@@ -10,10 +10,10 @@ from brain_act.neural import SceneTokens
 class PictureAttention(nn.Module):
     """Match a receptive field to learned keys with shared quarter-turn pooling."""
 
-    def __init__(self):
+    def __init__(self, kits=2):
         super().__init__()
         self.register_buffer("windows", torch.zeros(4, 5, 81, 2))
-        self.keys = nn.Parameter(torch.zeros(48, 243))
+        self.keys = nn.Parameter(torch.zeros(kits * 24, 243))
         self.temp = nn.Parameter(torch.tensor(70.0))
 
     @staticmethod
@@ -30,7 +30,12 @@ class PictureAttention(nn.Module):
 
     def classify(self, query):
         raw = F.linear(query, F.normalize(self.keys, dim=-1)) * self.temp
-        return raw.amax(-2).transpose(-1, -2).unflatten(-2, (8, 6)).flatten(-2)
+        return (
+            raw.amax(-2)
+            .transpose(-1, -2)
+            .unflatten(-2, (self.keys.shape[0] // 6, 6))
+            .flatten(-2)
+        )
 
     def forward(self, frame, attention):
         return self.classify(self.query(frame, attention))
@@ -39,10 +44,10 @@ class PictureAttention(nn.Module):
 class CatalogueView(SceneTokens):
     """A shared visual vocabulary for both cameras. The first four peaks are unordered."""
 
-    def __init__(self):
+    def __init__(self, kits=2):
         super().__init__()
         del self.identify
-        self.appearance = PictureAttention()
+        self.appearance = PictureAttention(kits)
         self.register_buffer("positions", torch.zeros(1156, 2))
         self.local = nn.MaxPool2d(5, stride=1, padding=2)
 
@@ -64,11 +69,19 @@ class CatalogueView(SceneTokens):
         attention = self.positions[index] + 4 * features[:, :, 1:3]
         identity = self.appearance(frame, attention)
         evidence = (
-            identity.flatten(-2).log_softmax(-1).unflatten(-1, (8, 24)).logsumexp(-1)
+            identity.flatten(-2)
+            .log_softmax(-1)
+            .unflatten(-1, (identity.shape[2], 24))
+            .logsumexp(-1)
         )
         weights = (features[:, :, :1] + 3 * evidence).transpose(1, 2)
+        attention = (weights * 8).softmax(-1)
+        if hasattr(self, "evidence"):
+            attention = self.evidence.combine(
+                attention, Inventory.signals(features, identity)
+            )
         return (
-            (weights * 8).softmax(-1),
+            attention,
             index,
             features,
             identity,
@@ -112,7 +125,9 @@ class Inventory(nn.Module):
     def decode(self, signals):
         tokens = self.vote(signals)
         summary = torch.cat([tokens.amax(1), tokens.mean(1)], -1)
-        logit = self.presence(summary).squeeze(-1).unflatten(-1, (2, 4))
+        logit = (
+            self.presence(summary).squeeze(-1).unflatten(-1, (signals.shape[2] // 4, 4))
+        )
         number = self.count(logit.sigmoid().sort(-1).values)
         return logit, number
 
@@ -134,21 +149,25 @@ class ContextInventory(Inventory):
         query, key, value = self.attend(summary).chunk(3, -1)
         context = ((query @ key.transpose(-2, -1)) * 0.25).softmax(-1) @ value
         peers = (
-            summary.unflatten(1, (2, 4))
+            summary.unflatten(1, (signals.shape[2] // 4, 4))
             .mean(2, True)
             .expand(-1, -1, 4, -1)
             .flatten(1, 2)
         )
         detail = self.consensus(torch.cat([summary, context, peers], -1))
-        logits = (self.presence(summary) + detail).squeeze(-1).unflatten(-1, (2, 4))
+        logits = (
+            (self.presence(summary) + detail)
+            .squeeze(-1)
+            .unflatten(-1, (signals.shape[2] // 4, 4))
+        )
         return logits, self.count(logits.sigmoid().sort(-1).values)
 
 
 class VisibleAttention(PictureAttention):
     """Learn which pixels support the similarity between a glimpse and a template."""
 
-    def __init__(self):
-        super().__init__()
+    def __init__(self, kits=2):
+        super().__init__(kits)
         self.visible = nn.Sequential(nn.Linear(3, 12), nn.SiLU(), nn.Linear(12, 1))
 
     def encode(self, raw):
@@ -165,4 +184,23 @@ class VisibleAttention(PictureAttention):
         norm = (pixels.square() * weights).sum(-1, True)
         energy = F.linear(weights, memory.square())
         raw = self.temp * corr * torch.rsqrt((norm * energy).clamp_min(0.1))
-        return raw.amax(-2).transpose(-1, -2).unflatten(-2, (8, 6)).flatten(-2)
+        return (
+            raw.amax(-2)
+            .transpose(-1, -2)
+            .unflatten(-2, (self.keys.shape[0] // 6, 6))
+            .flatten(-2)
+        )
+
+
+class Evidence(nn.Sequential):
+    def __init__(self):
+        super().__init__(
+            nn.Linear(6, 24), nn.SiLU(), nn.Linear(24, 16), nn.SiLU(), nn.Linear(16, 1)
+        )
+
+    def forward(self, signals):
+        return super().forward(signals).squeeze(-1).transpose(1, 2)
+
+    def combine(self, attention, signals):
+        prior = attention.clamp_min(1e-32).log()
+        return (prior + 4 * F.logsigmoid(self(signals))).softmax(-1)

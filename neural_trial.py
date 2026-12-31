@@ -76,7 +76,7 @@ def run_trial(
                 raise ValueError("Invalid RGB -> brain -> ACT -> action path")
             event_name = EVENTS[event.item()]
             target = [int(k.argmax()) for k in goal[:, :22].split([4, 6, 4, 8], -1)]
-            if goal.shape[-1] in (24, 26):
+            if goal.shape[-1] >= 24:
                 here = goal[0, 22:24].numpy().copy()
                 if not np.isfinite(here).all() or (
                     sites and not np.array_equal(here, sites[0])

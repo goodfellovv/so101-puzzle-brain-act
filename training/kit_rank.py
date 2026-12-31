@@ -3,28 +3,13 @@
 from copy import deepcopy
 
 import torch
-from torch import nn
 from torch.nn import functional as F
 
-from brain_act.catalogue import Inventory
+from brain_act.catalogue import Evidence, Inventory
 from brain_act.kit import load
 from training.kit_data import OUT, dataset, prepare
 from training.kit_foreign_hand import DATA, capture, errors
 from training.neural_priority import SITES
-
-
-class Evidence(nn.Sequential):
-    def __init__(self):
-        super().__init__(
-            nn.Linear(6, 24), nn.SiLU(), nn.Linear(24, 16), nn.SiLU(), nn.Linear(16, 1)
-        )
-
-    def forward(self, signals):
-        return super().forward(signals).squeeze(-1).transpose(1, 2)
-
-    def combine(self, attention, signals):
-        prior = attention.clamp_min(1e-32).log()
-        return (prior + 4 * F.logsigmoid(self(signals))).softmax(-1)
 
 
 @torch.no_grad()

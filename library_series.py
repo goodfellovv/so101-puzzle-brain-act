@@ -4,20 +4,22 @@ import argparse
 import json
 import secrets
 from concurrent.futures import ProcessPoolExecutor
-from multiprocessing import get_context
+from multiprocessing import get_all_start_methods, get_context, set_forkserver_preload
 from pathlib import Path
 
 import numpy as np
 
 from evaluate import checksum, write
 
+TRIO_DISTRIBUTIONS = ("library-dogs-v1", "library-trio-mixed-v1")
 DISTRIBUTIONS = (
+    *TRIO_DISTRIBUTIONS,
     "library-full-v1",
     "library-mixed-v1",
     "library-open-v1",
     "library-fruits-v1",
 )
-FULL = ("library-full-v1", "library-fruits-v1")
+FULL = ("library-full-v1", "library-fruits-v1", "library-dogs-v1")
 WEIGHTS = "brain_act.kit:load"
 CATALOGUE = Path("data/library/tales.zip")
 SCENE = Path("data/library/sim/scene.xml")
@@ -32,6 +34,12 @@ def cases(seed, distribution):
         if distribution == "library-fruits-v1"
         else np.r_[np.arange(6, 12), rng.choice(6, 4, replace=False)]
     )
+    if distribution in TRIO_DISTRIBUTIONS:
+        labels = np.r_[
+            np.arange(12, 18),
+            rng.choice(6, 2, replace=False),
+            6 + rng.choice(6, 2, replace=False),
+        ]
     rng.shuffle(labels)
     counts = (
         np.full(10, 4)
@@ -41,10 +49,23 @@ def cases(seed, distribution):
     return [[int(a), int(b)] for a, b in zip(labels, counts, strict=True)]
 
 
-def frozen(checkpoint):
+def frozen(checkpoint, distribution=None):
     files = [checkpoint, CATALOGUE, SCENE, *sorted(SCENE.parent.glob("textures/*.png"))]
     if len(files) != 51:
         raise ValueError("Prepare both kits with python -m library_scene")
+    if distribution in TRIO_DISTRIBUTIONS:
+        folder = Path("data/library/trio")
+        textures = sorted(folder.glob("textures/*.png"))
+        if len(textures) != 72:
+            raise ValueError("Run python -m trio_scene before evaluation")
+        files.extend(
+            [
+                Path("trio_scene.py"),
+                Path("data/library/dogs.zip"),
+                folder / "scene.xml",
+                *textures,
+            ]
+        )
     files.extend(sorted(Path("brain_act").glob("*.py")))
     files.extend(
         Path(name)
@@ -76,7 +97,7 @@ def run(args):
     seed = int(plan["seed"])
     jobs = cases(seed, plan["distribution"])
     if (
-        plan["frozen"] != frozen(checkpoint)
+        plan["frozen"] != frozen(checkpoint, plan["distribution"])
         or jobs != plan["cases"]
         or plan["factory"] != WEIGHTS
     ):
@@ -102,6 +123,7 @@ def run(args):
         *jobs[i],
         verbose=False,
         foreign=plan["distribution"] == "library-open-v1",
+        trio=plan["distribution"] in TRIO_DISTRIBUTIONS,
     )
     return result
 
@@ -119,7 +141,7 @@ def evaluate_kits(factory, checkpoint, development, out, distribution, workers):
         "factory": factory,
         "acceptance": not development,
         "cases": jobs,
-        "frozen": frozen(checkpoint),
+        "frozen": frozen(checkpoint, distribution),
         "ticks": 5000,
         "settle": 30,
         "required": 8,
@@ -142,8 +164,14 @@ def finish(folder, checkpoint, workers):
         raise ValueError("Invalid plan")
     development = not plan["acceptance"]
     trials = []
+    # Share read-only Python imports on low-memory hosts. The server never
+    # builds a GL context, simulator or policy. Every trial runs in a new child.
+    method = "spawn"
+    if workers > 1 and "forkserver" in get_all_start_methods():
+        set_forkserver_preload(["library_trial"])
+        method = "forkserver"
     with ProcessPoolExecutor(
-        workers, mp_context=get_context("spawn"), max_tasks_per_child=1
+        workers, mp_context=get_context(method), max_tasks_per_child=1
     ) as pool:
         for result in pool.map(
             run, [(folder, checkpoint, i) for i in range(len(jobs))]

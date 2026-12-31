@@ -1,0 +1,4 @@
+outputs/library/dog-data.sh: line 3: 1459467 Killed                  timeout "$seconds" python -um "$@"
+real 53.17
+user 13.35
+sys 3.97

@@ -8,20 +8,22 @@ import numpy as np
 import torch
 
 from brain_act.kit import load
-from library_scene import COMMANDS, LibrarySim, configure_foreign, inventory
+from library_scene import LibrarySim, configure_foreign, inventory
 from neural_trial import run_trial
 from pixel_layout import layout
 from sim import CELL_CENTERS, CUBES, POSITION_TOLERANCE, YAW_TOLERANCE
 from task import face_yaw, on_table, top_face, upright, yaw_error
 from training.closed_mount import RandomMount
 from training.kit_data import OUT, prepare
+from trio_scene import ALL, TrioSim, mix
 
+DOG_PILOTS = [(12, 4), (17, 2), (14, 3), (15, 0)]
 PILOTS = [(8, 2), (7, 3), (10, 4), (9, 0)]
 
 
 class KitTask:
     def __init__(self, label, ids):
-        self.command = COMMANDS[label]
+        self.command = ALL[label]
         self.kit, self.face = divmod(label, 6)
         self.ids = ids
 
@@ -100,7 +102,7 @@ class KitTask:
 
 def arrange(s, seed, index, label, count):
     rng = np.random.default_rng([seed, index, 6513])
-    ids = inventory(rng, label // 6, count)
+    ids = (mix if isinstance(s, TrioSim) else inventory)(rng, label // 6, count)
     s.bind(ids)
     layout(s, seed, index, None)
     rig = RandomMount(s)
@@ -109,11 +111,13 @@ def arrange(s, seed, index, label, count):
 
 
 @torch.inference_mode()
-def episode(weights, folder, seed, index, label, count, verbose=True, foreign=False):
+def episode(
+    weights, folder, seed, index, label, count, verbose=True, foreign=False, trio=False
+):
     prepare()
     folder.mkdir(exist_ok=True, parents=True)
     policy = load(weights)
-    env = LibrarySim()
+    env = TrioSim() if trio else LibrarySim()
     try:
         artwork = configure_foreign(env, seed, index, label) if foreign else None
         task, spec, shift = arrange(env, seed, index, label, count)
@@ -158,6 +162,7 @@ def episode(weights, folder, seed, index, label, count, verbose=True, foreign=Fa
             count=count,
             conditions=spec,
             displacement=shift,
+            collections=3 if trio else 2,
         )
         if artwork:
             row["foreign_art"] = artwork
@@ -187,11 +192,13 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("index", type=int)
     p.add_argument("--model", default="k07")
+    p.add_argument("--trio", action="store_true")
     a = p.parse_args()
     episode(
         OUT / (a.model + ".pt"),
         Path("outputs/library") / a.model,
-        493816,
+        841610 if a.trio else 493816,
         a.index,
-        *PILOTS[a.index],
+        *(DOG_PILOTS if a.trio else PILOTS)[a.index],
+        trio=a.trio,
     )

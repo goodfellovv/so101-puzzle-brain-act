@@ -11,6 +11,7 @@ from PIL import Image, ImageDraw
 from library_scene import LibrarySim, configure_foreign
 from training.closed_mount import RandomMount
 from training.closed_video import PAPER, RED, TEAL, TEXT, digest, encode, font, read
+from trio_scene import TrioSim
 
 
 def foreign_frames(sim, rig, rows, traces, stride, cache):
@@ -47,6 +48,8 @@ def _render(files, output, pilots, stride, recovery, cache):
     p = ImageDraw.Draw(bg)
     p.rectangle((0, 0, size[0], 92), fill=TEXT)
     title = "SO-101    /    Сборка рисунка на столе"
+    if rows[0].get("collections") == 3:
+        title = "SO-101    /    Фрукты, сказки и собаки"
     if recovery:
         title = "SO-101    /    K22    /    Повторная сборка после смещения детали"
     if novel:
@@ -72,7 +75,7 @@ def _render(files, output, pilots, stride, recovery, cache):
         foot = "На такте 940 в двух нижних сценах первую деталь вернули на стол. Обе сети узнают об этом только из новых кадров."
     p.text((25, size[1] - 38), foot, font=font(18), fill=TEXT)
     head, small = font(20 if pilots else 16, True), font(17 if pilots else 15)
-    sim = LibrarySim()
+    sim = TrioSim() if rows[0].get("collections") == 3 else LibrarySim()
     rig = RandomMount(sim)
     process = encode(output, *size)
     checked = 0

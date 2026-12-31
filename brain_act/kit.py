@@ -7,6 +7,7 @@ from torch.nn import functional as F
 from brain_act.catalogue import (
     CatalogueView,
     ContextInventory,
+    Evidence,
     Inventory,
     VisibleAttention,
 )
@@ -39,7 +40,10 @@ class Destination(SceneValue):
 
     def forward(self, belief, ix, collection, available):
         occupancy = self.support(ix[:, :4])
-        membership = belief.unflatten(-1, (2, 4)).sum(-1) @ collection[:, :, None]
+        membership = (
+            belief.unflatten(-1, (collection.shape[-1], 4)).sum(-1)
+            @ collection[:, :, None]
+        )
         features = torch.stack(
             [
                 occupancy,
@@ -67,14 +71,14 @@ class Destination(SceneValue):
 
 
 class KitBrain(VisualBrain):
-    def __init__(self):
+    def __init__(self, kits=2):
         super().__init__()
-        self.instruction = mlp(96, 96, 12)
-        self.goal = mlp(16, 80, 14)
-        self.view = CatalogueView()
+        self.instruction = mlp(96, 96, kits * 6)
+        self.goal = mlp(kits * 6 + 4, 80, 14)
+        self.view = CatalogueView(kits)
         self.inventory = Inventory()
         self.outcome = PartialValue()
-        self.board.prototype = nn.Parameter(torch.zeros(4, 12, 3, 24, 24))
+        self.board.prototype = nn.Parameter(torch.zeros(4, kits * 6, 3, 24, 24))
         self.register_buffer("slots", torch.eye(4, 28))
 
     def initial(self):
@@ -91,7 +95,9 @@ class KitBrain(VisualBrain):
             site = self.site(self.slots[None].expand(len(rgb), -1, -1), ix)
         counts = collection[:, None] @ number
         selection = site[:, None, 2:] @ belief
-        preference = collection[:, None] @ selection.reshape(len(rgb), 2, 4)
+        preference = collection[:, None] @ selection.reshape(
+            len(rgb), collection.shape[-1], 4
+        )
         return torch.cat(
             [site[:, :2], preference[:, 0], available[:, 0], counts[:, 0]], 1
         )
@@ -100,7 +106,7 @@ class KitBrain(VisualBrain):
         grid, white, optics = self.adapt.grid(top, optics)
         first = (1 - active).nonzero()[:, 0]
         rgb = self.adapt.sample(top[first], grid[first], white[first])
-        collection = face.unflatten(1, (2, 6)).sum(-1)
+        collection = face.unflatten(1, (face.shape[1] // 6, 6)).sum(-1)
         where = where.index_copy(0, first, self.scan(rgb, collection[first]))
         window = self.board.window(where[:, :2]).unflatten(1, (96, 24, 2))
         points = F.grid_sample(grid.permute(0, 3, 1, 2), window, align_corners=False)
@@ -142,20 +148,23 @@ class KitBrain(VisualBrain):
 
 
 class KitACT(SensorACT):
-    def __init__(self, count, rank):
+    def __init__(self, count, rank, kits=2):
         super().__init__(count, rank)
-        self.attention = CatalogueView()
+        self.attention = CatalogueView(kits)
         self.servo = RecurrentAttention(count)
         self.observer = MissedGrasp()
 
     def pickup(self, pair, piece, face, history, collection):
         attention, ix, features, identity, _ = self.attention(pair)
-        att = (collection[:, None] @ attention.unflatten(1, (2, 4)).flatten(2)).reshape(
-            len(pair), 4, 28
-        )
+        att = (
+            collection[:, None]
+            @ attention.unflatten(1, (collection.shape[-1], 4)).flatten(2)
+        ).reshape(len(pair), 4, 28)
         appearance = (
             collection[:, None]
-            @ identity.unflatten(2, (2, 4)).transpose(1, 2).flatten(2)
+            @ identity.unflatten(2, (collection.shape[-1], 4))
+            .transpose(1, 2)
+            .flatten(2)
         ).reshape(len(pair), 28, 96)
         mode, z, codes = self.readout(att, ix, features, piece)
         forecast = self.strategy.predict(piece, att, appearance, z)
@@ -168,16 +177,20 @@ class KitACT(SensorACT):
 
 def build(weights):
     with torch.device("meta"):
+        kits = weights["brain.board.prototype"].size(1) // 6
         act = KitACT(
             weights["act.decoder.queries.weight"].shape[0] // 6,
             weights["act.decoder.factor.weight"].shape[0],
+            kits,
         )
         model = ClosedController(act)
-        model.brain = KitBrain()
+        model.brain = KitBrain(kits)
         if "brain.view.appearance.visible.0.weight" in weights:
-            model.brain.view.appearance = VisibleAttention()
+            model.brain.view.appearance = VisibleAttention(kits)
         if "act.attention.appearance.visible.0.weight" in weights:
-            model.act.attention.appearance = VisibleAttention()
+            model.act.attention.appearance = VisibleAttention(kits)
+        if "act.attention.evidence.0.weight" in weights:
+            model.act.attention.evidence = Evidence()
         if "brain.inventory.consensus.0.weight" in weights:
             model.brain.inventory = ContextInventory()
         if weights["brain.site.score.weight"].size(0) == 1:

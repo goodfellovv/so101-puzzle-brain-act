@@ -121,10 +121,12 @@ def repredict(folder, plan, weights, ticks, episode=0):
     if plan["distribution"].startswith("library-"):
         from brain_act.kit import load
         from library_scene import LibrarySim, configure_foreign
+        from library_series import TRIO_DISTRIBUTIONS
         from library_trial import arrange
+        from trio_scene import TrioSim
 
         net = load(weights)
-        sim = LibrarySim()
+        sim = TrioSim() if plan["distribution"] in TRIO_DISTRIBUTIONS else LibrarySim()
         if plan["distribution"] == "library-open-v1":
             configure_foreign(
                 sim, int(plan["seed"]), episode, plan["cases"][episode][0]
@@ -167,7 +169,7 @@ def repredict(folder, plan, weights, ticks, episode=0):
                     f"input {i}",
                 )
                 np.testing.assert_array_equal(raw[i], u[0].numpy())
-                if goal.shape[-1] in (24, 26):
+                if goal.shape[-1] >= 24:
                     np.testing.assert_array_equal(
                         log["site"][i], goal[0, 22:24].numpy()
                     )
@@ -202,7 +204,7 @@ def repredict(folder, plan, weights, ticks, episode=0):
                             "goal": targets[i].tolist(),
                             **(
                                 {"site": goal[0, 22:24].tolist()}
-                                if goal.shape[-1] in (24, 26)
+                                if goal.shape[-1] >= 24
                                 else {}
                             ),
                             "top_sha256": hashes[i, 0],

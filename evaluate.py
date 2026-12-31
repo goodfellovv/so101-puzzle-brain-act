@@ -309,6 +309,8 @@ def evaluate(
         "library-mixed-v1",
         "library-open-v1",
         "library-fruits-v1",
+        "library-dogs-v1",
+        "library-trio-mixed-v1",
     ):
         from library_series import evaluate_kits
 
@@ -417,6 +419,8 @@ if __name__ == "__main__":
             "library-mixed-v1",
             "library-open-v1",
             "library-fruits-v1",
+            "library-dogs-v1",
+            "library-trio-mixed-v1",
             *NEURAL_FACTORIES,
         ],
         default="scatter",

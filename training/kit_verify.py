@@ -8,10 +8,11 @@ import numpy as np
 
 from evaluate import checksum, write
 from library_scene import inventory
-from library_series import WEIGHTS, cases, frozen
+from library_series import TRIO_DISTRIBUTIONS, WEIGHTS, cases, frozen
 from library_trial import KitTask
 from pixel_layout import NAME, layout
 from sim import Sim
+from trio_scene import mix
 from verify_neural import replay, require
 
 
@@ -21,7 +22,8 @@ def verify(folder, weights):
     seed = int(plan["seed"])
     jobs = cases(seed, plan["distribution"])
     require(
-        plan["factory"] == WEIGHTS and plan["frozen"] == frozen(weights),
+        plan["factory"] == WEIGHTS
+        and plan["frozen"] == frozen(weights, plan["distribution"]),
         "implementation or data changed",
     )
     require(
@@ -64,7 +66,9 @@ def verify(folder, weights):
             else:
                 require("foreign_art" not in row, "unexpected alternate artwork")
             rng = np.random.default_rng([seed, i, 6513])
-            task = KitTask(label, inventory(rng, label // 6, count))
+            trio = plan["distribution"] in TRIO_DISTRIBUTIONS
+            require(row.get("collections", 2) == (3 if trio else 2), "collection count")
+            task = KitTask(label, (mix if trio else inventory)(rng, label // 6, count))
             with np.load(path) as log:
                 hit = replay(
                     env, layout, seed, None, i, dict(row, key=NAME), log, kit_task=task

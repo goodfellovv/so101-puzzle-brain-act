@@ -13,6 +13,7 @@ from floating_report import STYLE
 from library_scene import LibrarySim, configure_foreign
 from robust_report import frame
 from training.closed_mount import RandomMount
+from trio_scene import TrioSim
 
 EXPTS = Path("experiments/library/results")
 EXTRA = """
@@ -142,15 +143,33 @@ def detail(env, rig, row, trace, name):
 
 def build(full, mixed, audit, out):
     novel = read(mixed / "plan.json")["distribution"] == "library-open-v1"
-    model = "K30" if novel else "K22"
+    trio = read(mixed / "plan.json")["distribution"] == "library-trio-mixed-v1"
+    weights = [k for k in read(full / "plan.json")["frozen"] if k.endswith(".pt")]
+    model = escape(Path(weights[0]).stem.upper())
     title_note = (
         "У всех посторонних деталей новые абстрактные узоры. "
         if novel
         else "Посторонние детали взяты из второго знакомого комплекта. "
     )
+    if trio:
+        title_note = "Посторонние детали из двух других комплектов. "
     held = (
-        series(full, "library-fruits-v1" if novel else "library-full-v1"),
-        series(mixed, "library-open-v1" if novel else "library-mixed-v1"),
+        series(
+            full,
+            "library-dogs-v1"
+            if trio
+            else "library-fruits-v1"
+            if novel
+            else "library-full-v1",
+        ),
+        series(
+            mixed,
+            "library-trio-mixed-v1"
+            if trio
+            else "library-open-v1"
+            if novel
+            else "library-mixed-v1",
+        ),
     )
     if held[0][0]["frozen"] != held[1][0]["frozen"]:
         raise ValueError("Different policies or assets")
@@ -166,9 +185,9 @@ def build(full, mixed, audit, out):
     <nav><a href="#full">Полные наборы</a><a href="#mixed">Подмены</a><a href="#control">Кадр и шесть команд</a></nav></header>
     <section><h2>Как читать результат</h2><p>KitBrain получает команду и верхний RGB, выбирает место сборки и одну деталь. KitACT получает цель, RGB кисти и углы суставов. Обе сети хранят память. В скобках указаны такты выбора. Номера частей идут слева направо, начиная с нуля в верхнем ряду.</p>
     <p>В зачёт идут только правильные грани при ошибке центра до 2 мм, поворота до 5° и наклона до 3°. Нужны верная оценка комплекта, правильные запросы, отвод руки и самостоятельная остановка. Чужой кубик нельзя поднять на 5 мм или сместить более чем на 2 мм. При 0/0 требуется распознать отсутствие частей и остановиться.</p>
-    <aside>Обучены два комплекта и 12 команд. Состав и место выбираются по первому наблюдению. Качество установки проверяется по следующим кадрам. На новых рисунках, с другим расположением скрытых граней или на физической руке этот результат не проверен.</aside></section>"""
+    <aside>Обучены {"три комплекта и 18 команд" if trio else "два комплекта и 12 команд"}. Состав и место выбираются по первому наблюдению. Качество установки проверяется по следующим кадрам. На новых рисунках, с другим расположением скрытых граней или на физической руке этот результат не проверен.</aside></section>"""
     ]
-    env = LibrarySim()
+    env = TrioSim() if trio else LibrarySim()
     rig = RandomMount(env)
     original = env.model.tex_data.copy() if novel else None
     try:

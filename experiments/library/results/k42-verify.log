@@ -1,0 +1,14 @@
+0 None 2345 True
+1 None 1492 True
+2 None 2946 True
+3 None 891 True
+4 None 2050 True
+5 None 2063 True
+6 None 2947 False
+7 None 5000 False
+8 None 0 True
+9 None 2938 True
+{'seed': '187335782002708512539817036094169306356', 'distribution': 'library-trio-mixed-v1', 'replayed': 10, 'successes': 8, 'full': 0, 'inventory': 10, 'commands': 22672, 'clipped': 10200, 'max_clip_rad': [0.0, 0.0, 0.0, 0.0, 0.0, 0.00023660652160639728], 'stopped': 9, 'network_pairs': 22681}
+real 67.04
+user 61.35
+sys 2.93

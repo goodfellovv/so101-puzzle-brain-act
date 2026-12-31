@@ -122,11 +122,11 @@ def fit():
 
 
 @torch.no_grad()
-def evaluate(digest):
-    if digest != checksum(OUT / "k48.pt"):
+def evaluate(digest, key="k48"):
+    if digest != checksum(OUT / (key + ".pt")):
         raise ValueError("Membership model changed")
     m = load(OUT / "k34.pt").brain
-    m.inventory.load_state_dict(read("k48"))
+    m.inventory.load_state_dict(read(key))
     view = m.view.appearance
     view.keys = torch.nn.Parameter(torch.cat([view.keys, memory(prints(2))]))
     x, y = dataset("trio-dev")

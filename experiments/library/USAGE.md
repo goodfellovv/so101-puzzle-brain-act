@@ -114,3 +114,27 @@ python -m training.kit_curriculum
 python -m training.kit_occluded_fit
 python -m training.kit_joint
 ~~~
+
+## Проверка K22 и просмотр записей
+
+При наличии архива с полными журналами K22 распакуйте его в корень проекта и запустите следующие команды после `python -m library_scene`. На свежем клоне для загрузки весов файлы архива с кодом и весами кладутся по путям, указанным выше. Сверка физики использует записанные действия и полную модель MuJoCo, сверка такта отдельно пересчитывает действия по RGB. Нужен тот же относительный путь к весам, что при запуске. Каждый запуск evaluate.py создаёт новую случайную серию. Если рядом есть и другие результаты, укажите нужные два каталога явно.
+
+~~~bash
+full=$(head -n1 experiments/library/results/k24.log | cut -d' ' -f1)
+mixed=$(head -n1 experiments/library/results/k25.log | cut -d' ' -f1)
+for folder in "$full" "$mixed"; do
+  python -m training.kit_verify "$folder" --weights checkpoints/library/k22.pt
+  python -m training.kit_video --series "$folder" "$folder/gallery.mp4"
+done
+python -m training.kit_audit "$full" checkpoints/library/k22.pt outputs/k22/audit.json
+python -m training.kit_report "$full" "$mixed" outputs/k22/report.html --audit outputs/k22/audit.json
+~~~
+
+Для K26 нужна исходная пара json и npz в outputs/library/k22/00 из запуска `python -m library_trial 0 --model k22`. Изменение вносится только в диагностический симулятор на такте 940. Голове управления об этом не сообщают. Ролик для сравнения использует также первый эпизод K24. В K27 проверяется состав, количество и первичное решение с незнакомой помехой, без перемещения руки.
+
+~~~bash
+python -m training.kit_repair --model k22
+python -m training.kit_repair --model k22 --separate
+python -m training.kit_video --recovery "$full" outputs/k22/recovery.mp4
+python -m training.kit_unseen k22 outputs/k22/unseen.json
+~~~

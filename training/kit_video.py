@@ -11,7 +11,7 @@ from training.closed_mount import RandomMount
 from training.closed_video import PAPER, RED, TEAL, TEXT, digest, encode, font, read
 
 
-def video(files, output, pilots=False, stride=9):
+def video(files, output, pilots=False, stride=9, recovery=False):
     rows = [json.loads(p.read_text()) for p in files]
     traces = [read(p.with_suffix(".npz")) for p in files]
     last = max(len(q) - 1 for q, _ in traces)
@@ -20,6 +20,8 @@ def video(files, output, pilots=False, stride=9):
     p = ImageDraw.Draw(bg)
     p.rectangle((0, 0, size[0], 92), fill=TEXT)
     title = "SO-101    /    Сборка рисунка на столе"
+    if recovery:
+        title = "SO-101    /    K22    /    Повторная сборка после смещения детали"
     p.text((25, 12), title, font=font(31, True), fill="white")
     sub = (
         "Опыты с двумя камерами    •    слева вид сверху, справа вид с кисти"
@@ -37,6 +39,8 @@ def video(files, output, pilots=False, stride=9):
         if pilots
         else f"Seed {rows[0]['seed']}     •     Успех требует правильной остановки и точности каждой доступной детали до 2 мм и 5°."
     )
+    if recovery:
+        foot = "На такте 940 в двух нижних сценах первую деталь вернули на стол. Обе сети узнают об этом только из новых кадров."
     p.text((25, size[1] - 38), foot, font=font(18), fill=TEXT)
     head, small = font(20 if pilots else 16, True), font(17 if pilots else 15)
     sim = LibrarySim()
@@ -78,6 +82,13 @@ def video(files, output, pilots=False, stride=9):
                         if row["external"].get("separate")
                         else "Перекрытие поля"
                     )
+                if recovery:
+                    mode = (
+                        "Без вмешательства",
+                        "Полный комплект",
+                        "На исходное место",
+                        "На другое место",
+                    )[i]
                 header = (mode + "   ·   " if pilots else f"{i + 1:02}   ") + row[
                     "command"
                 ]
@@ -118,13 +129,25 @@ def video(files, output, pilots=False, stride=9):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("output", type=Path)
-    parser.add_argument("--series", type=Path)
+    option = parser.add_mutually_exclusive_group()
+    option.add_argument("--series", type=Path)
+    option.add_argument(
+        "--recovery", type=Path, help="K24 series folder for a full kit comparison"
+    )
     args = parser.parse_args()
     if args.series:
         files = [args.series / f"{i:02}.json" for i in range(10)]
+    elif args.recovery:
+        root = Path("outputs/library")
+        files = [
+            root / "k22/00.json",
+            args.recovery / "00.json",
+            root / "k26/00.json",
+            root / "k26b/00.json",
+        ]
     else:
         files = [
             Path("outputs/library") / f"{key}.json"
             for key in ("k10/00", "k07/02", "k12/01", "k12b/01")
         ]
-    video(files, args.output, not args.series)
+    video(files, args.output, not args.series, recovery=bool(args.recovery))

@@ -19,7 +19,6 @@ from training.kit_data import OUT, prepare
 AT = 940
 BODY = 3
 SEED = 493816
-INDEX = 1
 
 
 class Disturbance(LibrarySim):
@@ -44,34 +43,41 @@ class Disturbance(LibrarySim):
 
 
 @torch.inference_mode()
-def main(separate):
+def main(separate, model="k07"):
     prepare()
-    folder = Path("outputs/library") / ("k12b" if separate else "k12")
+    index, part, run = {"k07": (1, 3, "k12"), "k22": (0, 0, "k26")}[model]
+    root = Path("outputs/library")
+    folder = root / (run + ("b" if separate else ""))
     folder.mkdir(exist_ok=True, parents=True)
-    label, count = PILOTS[INDEX]
-    policy = load(OUT / "k07.pt")
+    label, count = PILOTS[index]
+    policy = load(OUT / (model + ".pt"))
+    reference = root / model / f"{index:02}.npz"
+    control = json.loads(reference.with_suffix(".json").read_text())
+    if not control["success"] or (
+        "trace_sha256" in control and control["trace_sha256"] != checksum(reference)
+    ):
+        raise ValueError("Missing or invalid successful baseline")
     env = Disturbance()
-    path = folder / "01.npz"
+    path = folder / f"{index:02}.npz"
     try:
-        task, spec, shift = arrange(env, SEED, INDEX, label, count)
-        assert task.ids[BODY] == 7
+        task, spec, shift = arrange(env, SEED, index, label, count)
+        assert task.ids[BODY] == part + 4
         env.arm_intervention(separate)
         row = run_trial(env, policy, None, path, kit_task=task, verbose=True)
         row.update(
             seed=SEED,
-            index=INDEX,
+            index=index,
             label=label,
             count=count,
             conditions=spec,
             displacement=shift,
             trace_sha256=checksum(path),
         )
-        reference = Path("outputs/library/k07/01.npz")
         with np.load(reference) as baseline, np.load(path) as test:
             for name in ("sha256", "raw", "qpos", "action"):
                 np.testing.assert_array_equal(baseline[name][:AT], test[name][:AT])
             assert test["sha256"][AT, 0] != baseline["sha256"][AT, 0]
-        repeated = [t for t, _, g in row["decisions"] if t >= AT and g and g[0] == 3]
+        repeated = [t for t, _, g in row["decisions"] if t >= AT and g and g[0] == part]
         row.update(
             external={
                 "at": AT,
@@ -82,7 +88,7 @@ def main(separate):
                 "requested_again": repeated,
             }
         )
-        write(folder / "01.json", row)
+        write(path.with_suffix(".json"), row)
         print(
             json.dumps(row["external"]),
             "success",
@@ -97,4 +103,6 @@ def main(separate):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--separate", action="store_true")
-    main(parser.parse_args().separate)
+    parser.add_argument("--model", default="k07", choices=("k07", "k22"))
+    args = parser.parse_args()
+    main(args.separate, args.model)

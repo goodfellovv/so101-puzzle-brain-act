@@ -1,0 +1,6640 @@
+{
+  "model": "28a0ac884f6dd9c264e6bb921cb95a4bd1e7f596ef260ca0971e873145714d82",
+  "seed": 8135792,
+  "art": 697054,
+  "generator": "spots",
+  "summary": {
+    "known": {
+      "success": 159,
+      "choice": 160,
+      "extra": 1,
+      "missing": 0,
+      "false_full": 0,
+      "by_count": [
+        40,
+        40,
+        39,
+        40
+      ],
+      "gate": true
+    },
+    "novel": {
+      "success": 160,
+      "choice": 160,
+      "extra": 0,
+      "missing": 0,
+      "false_full": 0,
+      "by_count": [
+        40,
+        40,
+        40,
+        40
+      ],
+      "gate": true
+    },
+    "changed": 160
+  },
+  "rows": [
+    {
+      "index": 0,
+      "label": 1,
+      "truth": [],
+      "known": {
+        "rgb_sha256": "1273da92ae319a3924f1b5cc2c9f3edb2ba092445e05ee7e2c068b3f4aefdb71",
+        "predicted": [],
+        "number": 0,
+        "request": null,
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "22d9139061a63a7929273826e176e01959ab12d385f51e721ba3c892c8871cdb",
+        "predicted": [],
+        "number": 0,
+        "request": null,
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 1,
+      "label": 8,
+      "truth": [],
+      "known": {
+        "rgb_sha256": "ee99622e5f88f128ec79a9159f124080412a1c195388ca44602fafe664f301f9",
+        "predicted": [],
+        "number": 0,
+        "request": null,
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "8283819cc59a73ac600bd1652b5e671760becf05a73847e93a444383c6f918fc",
+        "predicted": [],
+        "number": 0,
+        "request": null,
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 2,
+      "label": 5,
+      "truth": [
+        0
+      ],
+      "known": {
+        "rgb_sha256": "6720efa9a4758f9c4bf596d9c05dd6b1ce1ed2a60252ff49fbde5ba80299b3b9",
+        "predicted": [
+          0
+        ],
+        "number": 1,
+        "request": [
+          0,
+          5,
+          0,
+          0
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "cb8d885c0f9a2421597ce1b76cd9014b06598ea2bfb01f0fb7aa74e85c96799a",
+        "predicted": [
+          0
+        ],
+        "number": 1,
+        "request": [
+          0,
+          5,
+          0,
+          0
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 3,
+      "label": 8,
+      "truth": [
+        0
+      ],
+      "known": {
+        "rgb_sha256": "488a32571e4e6751e0fc130c79bff9317359c071cf3d37deefed50500a23b396",
+        "predicted": [
+          0
+        ],
+        "number": 1,
+        "request": [
+          0,
+          2,
+          0,
+          0
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "8da85abd873f41af8f851b99903fef497c5296f4cfe900ed68cc9c9946d76c9b",
+        "predicted": [
+          0
+        ],
+        "number": 1,
+        "request": [
+          0,
+          2,
+          0,
+          0
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 4,
+      "label": 4,
+      "truth": [
+        0,
+        3
+      ],
+      "known": {
+        "rgb_sha256": "b7546e75dd2945e531e38bea12e9e5214c581b2276ca527aed0c29df297a207b",
+        "predicted": [
+          0,
+          3
+        ],
+        "number": 2,
+        "request": [
+          0,
+          4,
+          0,
+          0
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "2777603b7da4d3a84f38e04c24da66120079d7b263d50267d475af410d121397",
+        "predicted": [
+          0,
+          3
+        ],
+        "number": 2,
+        "request": [
+          0,
+          4,
+          0,
+          0
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 5,
+      "label": 6,
+      "truth": [
+        1,
+        2
+      ],
+      "known": {
+        "rgb_sha256": "d329f4b65465ae630dfa17f808274d766c4a6e5dc1abacf8d767198f023f7bb4",
+        "predicted": [
+          1,
+          2
+        ],
+        "number": 2,
+        "request": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "e4d554d15247f9469b7e1d20f84a93a603fc128ad4e0da1b4c7669f958715945",
+        "predicted": [
+          1,
+          2
+        ],
+        "number": 2,
+        "request": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 6,
+      "label": 0,
+      "truth": [
+        1,
+        2,
+        3
+      ],
+      "known": {
+        "rgb_sha256": "65859c38fd05a4124262480d38aa771777c0e13716760a205af7fca8e5d7a713",
+        "predicted": [
+          1,
+          2,
+          3
+        ],
+        "number": 3,
+        "request": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "a53de049b7a57058ecf646e4c2fb6c06d15d56ec4ccbfd779f2f1c28100b9879",
+        "predicted": [
+          1,
+          2,
+          3
+        ],
+        "number": 3,
+        "request": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 7,
+      "label": 7,
+      "truth": [
+        0,
+        1,
+        2
+      ],
+      "known": {
+        "rgb_sha256": "57e1c846612ab9429ced2a5507e443c5ae2ec828b7ea5a76472267867d35b0e9",
+        "predicted": [
+          0,
+          1,
+          2
+        ],
+        "number": 3,
+        "request": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "8b92c646996e260165e726be08ff9448157fc27a09b043a196cd438c812264ef",
+        "predicted": [
+          0,
+          1,
+          2
+        ],
+        "number": 3,
+        "request": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 8,
+      "label": 4,
+      "truth": [],
+      "known": {
+        "rgb_sha256": "729dfdcfa3f0abd238e4b3366e3228bc5964b3d9a9afc0699b15eee9b1fe7324",
+        "predicted": [],
+        "number": 0,
+        "request": null,
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "5f2749054cdf76b2e11f3bf1b7fd5761b104e1e1aed8145a3117a5f90f5dc664",
+        "predicted": [],
+        "number": 0,
+        "request": null,
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 9,
+      "label": 10,
+      "truth": [],
+      "known": {
+        "rgb_sha256": "9a1c66313e6e3dea62cea0fb38a4e6746b306795c7d8860a5ed75a79a4832c76",
+        "predicted": [],
+        "number": 0,
+        "request": null,
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "362f82fad496ef70321d00c35992bae7cde3a1012e2c42984a32f3085236d690",
+        "predicted": [],
+        "number": 0,
+        "request": null,
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 10,
+      "label": 4,
+      "truth": [
+        0
+      ],
+      "known": {
+        "rgb_sha256": "b0cba7110fcb3ccdaad9625f5171d4fd90a3e12032b26a18c2dc46bc0f16f565",
+        "predicted": [
+          0
+        ],
+        "number": 1,
+        "request": [
+          0,
+          4,
+          0,
+          0
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "1e52131ee1e12f293fecdde3b305b15d8d81b294c9468f22d8a8148fdc3792ba",
+        "predicted": [
+          0
+        ],
+        "number": 1,
+        "request": [
+          0,
+          4,
+          0,
+          0
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 11,
+      "label": 7,
+      "truth": [
+        1
+      ],
+      "known": {
+        "rgb_sha256": "cf1688036fd1332354ed62be51f04a031d3f432909d540e7e83aac461226e913",
+        "predicted": [
+          1
+        ],
+        "number": 1,
+        "request": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "cea1760bf48dc89667b07c492cb237e4de4a92a0fa95644a9740bca3576bc2be",
+        "predicted": [
+          1
+        ],
+        "number": 1,
+        "request": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 12,
+      "label": 5,
+      "truth": [
+        0,
+        1
+      ],
+      "known": {
+        "rgb_sha256": "1e17e05ff6f6fa274bc2a553dcb28a0be80de859f76111b36783d8d705a23af5",
+        "predicted": [
+          0,
+          1
+        ],
+        "number": 2,
+        "request": [
+          0,
+          5,
+          0,
+          0
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "5300ad62c579c3d0f975060bdb19cd2c649ab295eb47da0b5968ed62332d6797",
+        "predicted": [
+          0,
+          1
+        ],
+        "number": 2,
+        "request": [
+          0,
+          5,
+          0,
+          0
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 13,
+      "label": 8,
+      "truth": [
+        1,
+        2
+      ],
+      "known": {
+        "rgb_sha256": "19c92660988ed8a9ce0b2b060dff9edabe74e8bd383d9250c8d0b4710a6de3fd",
+        "predicted": [
+          1,
+          2
+        ],
+        "number": 2,
+        "request": [
+          2,
+          2,
+          0,
+          2
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "58fe7554630b3f4bf59046677d3b9fb528acb7ecaa43d5f7ac26a3e6f0f7eb13",
+        "predicted": [
+          1,
+          2
+        ],
+        "number": 2,
+        "request": [
+          2,
+          2,
+          0,
+          2
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 14,
+      "label": 2,
+      "truth": [
+        0,
+        2,
+        3
+      ],
+      "known": {
+        "rgb_sha256": "1bb268b4ffd7d1d93133d7ffa707605484ed760e9527074f754236c60d65dfdf",
+        "predicted": [
+          0,
+          2,
+          3
+        ],
+        "number": 3,
+        "request": [
+          3,
+          2,
+          0,
+          3
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "838f480b2f89780b41a9311c59ac398f1841f2092f585eb0e38b1d93ca9238f8",
+        "predicted": [
+          0,
+          2,
+          3
+        ],
+        "number": 3,
+        "request": [
+          3,
+          2,
+          0,
+          3
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 15,
+      "label": 10,
+      "truth": [
+        1,
+        2,
+        3
+      ],
+      "known": {
+        "rgb_sha256": "67c8339b0f140ccc58cb56eb2808ec6cd800526db49db92584bd240d4c16f500",
+        "predicted": [
+          1,
+          2,
+          3
+        ],
+        "number": 3,
+        "request": [
+          3,
+          4,
+          0,
+          3
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "bf47a47d5fb7e4b3a1fdd0672ca5107c30d470f0d5804f24e594ef208cd0b66e",
+        "predicted": [
+          1,
+          2,
+          3
+        ],
+        "number": 3,
+        "request": [
+          3,
+          4,
+          0,
+          3
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 16,
+      "label": 4,
+      "truth": [],
+      "known": {
+        "rgb_sha256": "e28ac8521eb482aaf0e618989d2d86fdccfe01690ea1fb5416e97f0ead1a2b32",
+        "predicted": [],
+        "number": 0,
+        "request": null,
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "21236accddb1393eb5d00744bc39af71451367cd90c26c338b00d6bbe062675f",
+        "predicted": [],
+        "number": 0,
+        "request": null,
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 17,
+      "label": 10,
+      "truth": [],
+      "known": {
+        "rgb_sha256": "5bacba9584fcede3283ebe54ae023ab1471540c3feefbaea03e77ff29ef5c64a",
+        "predicted": [],
+        "number": 0,
+        "request": null,
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "813b35c7abaa1c2e6c604a42dac77809638d557ef54674db25898fdd624adada",
+        "predicted": [],
+        "number": 0,
+        "request": null,
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 18,
+      "label": 5,
+      "truth": [
+        0
+      ],
+      "known": {
+        "rgb_sha256": "9ea2f12aa5af9db6f13edfd88b83828715a40a6ad834b264fd7aa28bb7b9197a",
+        "predicted": [
+          0
+        ],
+        "number": 1,
+        "request": [
+          0,
+          5,
+          0,
+          0
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "554c0e103bf6901fe1b10b2be7771800a0d991d5bb893ba9345a9ce0f40ac313",
+        "predicted": [
+          0
+        ],
+        "number": 1,
+        "request": [
+          0,
+          5,
+          0,
+          0
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 19,
+      "label": 9,
+      "truth": [
+        3
+      ],
+      "known": {
+        "rgb_sha256": "0293fba8ae692c0a9e409a4b937caa17cb09a7ffc2a28d438a9a2eb6188b5bfe",
+        "predicted": [
+          3
+        ],
+        "number": 1,
+        "request": [
+          3,
+          3,
+          0,
+          3
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "c5f2d14c89f86f9674eb226a17877b15ee4298a3353d5706898fb4e0f7524a77",
+        "predicted": [
+          3
+        ],
+        "number": 1,
+        "request": [
+          3,
+          3,
+          0,
+          3
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 20,
+      "label": 5,
+      "truth": [
+        1,
+        2
+      ],
+      "known": {
+        "rgb_sha256": "38073740b5da32259faef26fc95254ced403125bfdc7084230dd2030e23cb833",
+        "predicted": [
+          1,
+          2
+        ],
+        "number": 2,
+        "request": [
+          1,
+          5,
+          0,
+          1
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "c3e4576e6861f064f105c6ac5d2271bac7168f52907a9aa39bf20d78a47ef44c",
+        "predicted": [
+          1,
+          2
+        ],
+        "number": 2,
+        "request": [
+          1,
+          5,
+          0,
+          1
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 21,
+      "label": 11,
+      "truth": [
+        2,
+        3
+      ],
+      "known": {
+        "rgb_sha256": "5c484ecb85d593864f90ea85f71f3c0ba42418cf82a0f804f1ae52e5a3d6f862",
+        "predicted": [
+          2,
+          3
+        ],
+        "number": 2,
+        "request": [
+          3,
+          5,
+          0,
+          3
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "39cd45b37eff820ac284e4de485a0a7f0691c4f5342a7420ded2ec251f1077ce",
+        "predicted": [
+          2,
+          3
+        ],
+        "number": 2,
+        "request": [
+          3,
+          5,
+          0,
+          3
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 22,
+      "label": 0,
+      "truth": [
+        1,
+        2,
+        3
+      ],
+      "known": {
+        "rgb_sha256": "697a9595e0c985974894963e372e586aed7c5decc2fa77ef80219f3e1942d135",
+        "predicted": [
+          1,
+          2,
+          3
+        ],
+        "number": 3,
+        "request": [
+          3,
+          0,
+          0,
+          3
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "37e0dbbaa87f33cb1bc1fae5524090c6d0949e662996baf75f7fe0d5c8c8f2e8",
+        "predicted": [
+          1,
+          2,
+          3
+        ],
+        "number": 3,
+        "request": [
+          3,
+          0,
+          0,
+          3
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 23,
+      "label": 10,
+      "truth": [
+        0,
+        2,
+        3
+      ],
+      "known": {
+        "rgb_sha256": "bd24216877ca35f0c4566bead03ac4cec7eb31762909b3357bb6c91550e3f4f2",
+        "predicted": [
+          0,
+          2,
+          3
+        ],
+        "number": 3,
+        "request": [
+          0,
+          4,
+          0,
+          0
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "2c6c0e53b0db6c3ad8b68c938f8bf4d33be4d042d13e7bdef0f9053308f03610",
+        "predicted": [
+          0,
+          2,
+          3
+        ],
+        "number": 3,
+        "request": [
+          0,
+          4,
+          0,
+          0
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 24,
+      "label": 5,
+      "truth": [],
+      "known": {
+        "rgb_sha256": "7386535609e38e1f85649a94ea90e803db31086822be71616cf262dc7b70523d",
+        "predicted": [],
+        "number": 0,
+        "request": null,
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "1fb068bb222c49cf5b337cbbaae1d29397bcb6da3b0f3776c7b74db90dd1a16f",
+        "predicted": [],
+        "number": 0,
+        "request": null,
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 25,
+      "label": 6,
+      "truth": [],
+      "known": {
+        "rgb_sha256": "84d3d1de33561a04b412220ed64c81981b0e03c344dbf1cca527cbaa4f4d5126",
+        "predicted": [],
+        "number": 0,
+        "request": null,
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "343e1661160dce6e2efd040452c67c6be04b866f3b1a152ec7def1692b6d8643",
+        "predicted": [],
+        "number": 0,
+        "request": null,
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 26,
+      "label": 0,
+      "truth": [
+        1
+      ],
+      "known": {
+        "rgb_sha256": "9b1c56f2d24daf42972edb2090222c23ee8109c47cb234eb1274f727ce58ed81",
+        "predicted": [
+          1
+        ],
+        "number": 1,
+        "request": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "dec10bc8084214dd09f0dd4220834b1973925c2a3ac4141d046c155ad55714d1",
+        "predicted": [
+          1
+        ],
+        "number": 1,
+        "request": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 27,
+      "label": 10,
+      "truth": [
+        3
+      ],
+      "known": {
+        "rgb_sha256": "46f2bd49224e6eb9be6217b83e8d7a71b5914acb6bf093d6208c5027059ccd17",
+        "predicted": [
+          3
+        ],
+        "number": 1,
+        "request": [
+          3,
+          4,
+          0,
+          3
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "697fd52a0945cd6a078d5349129992c3f2282c51b4ac31c29f700ba47af07d27",
+        "predicted": [
+          3
+        ],
+        "number": 1,
+        "request": [
+          3,
+          4,
+          0,
+          3
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 28,
+      "label": 0,
+      "truth": [
+        1,
+        2
+      ],
+      "known": {
+        "rgb_sha256": "2059133224107fce27c6a4c14880a525882f4b16ddb022ad17f659a3e29d365a",
+        "predicted": [
+          1,
+          2
+        ],
+        "number": 2,
+        "request": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "12b8683f5f2ce4a411206c1e93e7b89a9581e097c0ff9d0662e2f4057235540b",
+        "predicted": [
+          1,
+          2
+        ],
+        "number": 2,
+        "request": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 29,
+      "label": 10,
+      "truth": [
+        0,
+        2
+      ],
+      "known": {
+        "rgb_sha256": "f21e5c70f298af862c4e9586476067149d4e1378aae7972597707cbe39763820",
+        "predicted": [
+          0,
+          2
+        ],
+        "number": 2,
+        "request": [
+          2,
+          4,
+          0,
+          2
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "463d4364da63bb74e315d52ede518c63eccdc97b8ecd5303d8350bc682ee8cea",
+        "predicted": [
+          0,
+          2
+        ],
+        "number": 2,
+        "request": [
+          2,
+          4,
+          0,
+          2
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 30,
+      "label": 3,
+      "truth": [
+        1,
+        2,
+        3
+      ],
+      "known": {
+        "rgb_sha256": "57d33e72ddee9c3055e7de50f48b95cf40393b25498d24542995c594d222b04c",
+        "predicted": [
+          1,
+          2,
+          3
+        ],
+        "number": 3,
+        "request": [
+          2,
+          3,
+          0,
+          2
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "5b6a2f8b1275c394ab2448f7c0e782281ae71186648fb0301be33a4a41902391",
+        "predicted": [
+          1,
+          2,
+          3
+        ],
+        "number": 3,
+        "request": [
+          2,
+          3,
+          0,
+          2
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 31,
+      "label": 7,
+      "truth": [
+        0,
+        2,
+        3
+      ],
+      "known": {
+        "rgb_sha256": "6cec375d68f2714c637c0ceaa781ef2f29b5afc1c29795efbc109dc9681721b3",
+        "predicted": [
+          0,
+          2,
+          3
+        ],
+        "number": 3,
+        "request": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "4cdc15c1962ceaf3f5c4949a7fb261a830da4307c4e26a0b69900d068e276953",
+        "predicted": [
+          0,
+          2,
+          3
+        ],
+        "number": 3,
+        "request": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 32,
+      "label": 5,
+      "truth": [],
+      "known": {
+        "rgb_sha256": "f5b4d1db0649a5d9c9f15f12e30fc9f11210e6a13d3f48474efebd8f0034aed2",
+        "predicted": [],
+        "number": 0,
+        "request": null,
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "53f6091201c1d9824f9ba37ced81fb1f596929d3fb15e934a869e7e57192b04f",
+        "predicted": [],
+        "number": 0,
+        "request": null,
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 33,
+      "label": 7,
+      "truth": [],
+      "known": {
+        "rgb_sha256": "c29c24c1707cb302b9a761eedd4db8a5888262441d16a7da6fca40308bfabd54",
+        "predicted": [],
+        "number": 0,
+        "request": null,
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "b93113e3ba35965e511ce6825a11ad84c4f631d59c705c885a0af3045395eaba",
+        "predicted": [],
+        "number": 0,
+        "request": null,
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 34,
+      "label": 2,
+      "truth": [
+        3
+      ],
+      "known": {
+        "rgb_sha256": "38372d12f8de15323694300bdd6068ffde64a75569bfcea0cfdaa8cc3315db2f",
+        "predicted": [
+          3
+        ],
+        "number": 1,
+        "request": [
+          3,
+          2,
+          0,
+          3
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "1a6961773106675b5b1d0e4461ddfd96902b4e124df027c079b78d8d6230a05e",
+        "predicted": [
+          3
+        ],
+        "number": 1,
+        "request": [
+          3,
+          2,
+          0,
+          3
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 35,
+      "label": 11,
+      "truth": [
+        2
+      ],
+      "known": {
+        "rgb_sha256": "e2fb3c893606ea413f4eb96be8da122c46c59ffca5e33cf93c0b0b4f4d5c1f05",
+        "predicted": [
+          2
+        ],
+        "number": 1,
+        "request": [
+          2,
+          5,
+          0,
+          2
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "b6e3d1ef74fda4b2c0ca66cf0694d559fcfe297aa4aa2634a227ef578e9bc4d3",
+        "predicted": [
+          2
+        ],
+        "number": 1,
+        "request": [
+          2,
+          5,
+          0,
+          2
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 36,
+      "label": 1,
+      "truth": [
+        0,
+        1
+      ],
+      "known": {
+        "rgb_sha256": "ef28367598d6e031f92038a3726b8e2a2c627393de8acd57f24e7bfd49ad1d9e",
+        "predicted": [
+          0,
+          1
+        ],
+        "number": 2,
+        "request": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "60e0f8094ab0db76e9ddbee1bfa7a253fc534ba14e9f634f434cee0490f335c5",
+        "predicted": [
+          0,
+          1
+        ],
+        "number": 2,
+        "request": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 37,
+      "label": 7,
+      "truth": [
+        0,
+        3
+      ],
+      "known": {
+        "rgb_sha256": "b89df242d29497b2addc59fbb5f1520f51429cd00bd7c0bdfe051e677dae874b",
+        "predicted": [
+          0,
+          3
+        ],
+        "number": 2,
+        "request": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "ab1714f366acacd21a059ab2528d428da8aaf58656d113117dc7d284c4425fc1",
+        "predicted": [
+          0,
+          3
+        ],
+        "number": 2,
+        "request": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 38,
+      "label": 1,
+      "truth": [
+        0,
+        2,
+        3
+      ],
+      "known": {
+        "rgb_sha256": "5f87c8355e0177b405344605610eb38436abf41f7d710c5ecf6cbe3bf09fcbc4",
+        "predicted": [
+          0,
+          2,
+          3
+        ],
+        "number": 3,
+        "request": [
+          3,
+          1,
+          0,
+          3
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "aef45320fb4185556d4d1cd3bf7c0514cde7ab93f8f6a916f7a43260e4811d08",
+        "predicted": [
+          0,
+          2,
+          3
+        ],
+        "number": 3,
+        "request": [
+          3,
+          1,
+          0,
+          3
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 39,
+      "label": 7,
+      "truth": [
+        0,
+        1,
+        2
+      ],
+      "known": {
+        "rgb_sha256": "2d452e124142fc0231fd6e9b13573449dd500f5e9400336c6b64bfa439cb6374",
+        "predicted": [
+          0,
+          1,
+          2
+        ],
+        "number": 3,
+        "request": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "cde468c666460236161549084757226575ab907df35e6142df24e22651ba3b6e",
+        "predicted": [
+          0,
+          1,
+          2
+        ],
+        "number": 3,
+        "request": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 40,
+      "label": 1,
+      "truth": [],
+      "known": {
+        "rgb_sha256": "687bb66edfe90efc05dd11bf7639cb1621d58aa16cc81559f494366589373e42",
+        "predicted": [],
+        "number": 0,
+        "request": null,
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "6d83386b0b65c279fe130a6993e8d7587dcc21a7d7557fbfee6690e42220a494",
+        "predicted": [],
+        "number": 0,
+        "request": null,
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 41,
+      "label": 8,
+      "truth": [],
+      "known": {
+        "rgb_sha256": "b7a0b11e50d5d81928c58bf1392e3284106fdf570de76600d4a1ae4e60eef69a",
+        "predicted": [],
+        "number": 0,
+        "request": null,
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "c48cdb90a46ef94cae36413cc85da461eaf1151c0d080d862fd6763b3fbfe00a",
+        "predicted": [],
+        "number": 0,
+        "request": null,
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 42,
+      "label": 0,
+      "truth": [
+        0
+      ],
+      "known": {
+        "rgb_sha256": "619f5053635d8fbff7b9ccf3a518ed0008cff7dcad7641073313881924385bfe",
+        "predicted": [
+          0
+        ],
+        "number": 1,
+        "request": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "a2a9873df5fe9826f994546878268d89f2953c6fa59ff99b1df8d534958e9b1f",
+        "predicted": [
+          0
+        ],
+        "number": 1,
+        "request": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 43,
+      "label": 11,
+      "truth": [
+        1
+      ],
+      "known": {
+        "rgb_sha256": "5c8b44fcd6fee532656b4dcb12242302eac9db859069949824bd65150970d2dd",
+        "predicted": [
+          1
+        ],
+        "number": 1,
+        "request": [
+          1,
+          5,
+          0,
+          1
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "ea6734b5064959b16a0317bdad79c8e4853ca406ce786c9ac92448b08155ae41",
+        "predicted": [
+          1
+        ],
+        "number": 1,
+        "request": [
+          1,
+          5,
+          0,
+          1
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 44,
+      "label": 2,
+      "truth": [
+        1,
+        3
+      ],
+      "known": {
+        "rgb_sha256": "335b0e219c12228e4cfc5b4e4aae2f8db13dbdf5ab0f7429c7784e2f9364172f",
+        "predicted": [
+          1,
+          3
+        ],
+        "number": 2,
+        "request": [
+          1,
+          2,
+          0,
+          1
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "b03bf07d985288a09619c2ccbc0cf2f27f2645fb993b983e48cb5a1a9145482f",
+        "predicted": [
+          1,
+          3
+        ],
+        "number": 2,
+        "request": [
+          1,
+          2,
+          0,
+          1
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 45,
+      "label": 7,
+      "truth": [
+        1,
+        2
+      ],
+      "known": {
+        "rgb_sha256": "cad062c27743b2e31a7aa895152de26d05af239aae45564b690ae33dac63b2e0",
+        "predicted": [
+          1,
+          2
+        ],
+        "number": 2,
+        "request": [
+          2,
+          1,
+          0,
+          2
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "2c62576be63e46fd99ea8b41adfac20da26bc0115685deb0de5ff4718d89039d",
+        "predicted": [
+          1,
+          2
+        ],
+        "number": 2,
+        "request": [
+          2,
+          1,
+          0,
+          2
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 46,
+      "label": 3,
+      "truth": [
+        0,
+        2,
+        3
+      ],
+      "known": {
+        "rgb_sha256": "6ef48106462bbc8969775b5d34163dee1bb5ab2312c283165098197d57696627",
+        "predicted": [
+          0,
+          2,
+          3
+        ],
+        "number": 3,
+        "request": [
+          3,
+          3,
+          0,
+          3
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "fe02ff60e8b4f32cb752cce90a87932cb00985d101e3241c9146f577cf79888c",
+        "predicted": [
+          0,
+          2,
+          3
+        ],
+        "number": 3,
+        "request": [
+          3,
+          3,
+          0,
+          3
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 47,
+      "label": 8,
+      "truth": [
+        0,
+        2,
+        3
+      ],
+      "known": {
+        "rgb_sha256": "62e8d82d7238fdb0615edae381e19a495880b17d6ea276871a22c8e915ecae19",
+        "predicted": [
+          0,
+          2,
+          3
+        ],
+        "number": 3,
+        "request": [
+          2,
+          2,
+          0,
+          2
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "1aae35cfee4e546795f9229f3d539e2978556131993028473b2e2401fedd597f",
+        "predicted": [
+          0,
+          2,
+          3
+        ],
+        "number": 3,
+        "request": [
+          2,
+          2,
+          0,
+          2
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 48,
+      "label": 3,
+      "truth": [],
+      "known": {
+        "rgb_sha256": "423ea8796be48441376ea655e788dd8aa691918a2886f18bc69aa70e0fee563b",
+        "predicted": [],
+        "number": 0,
+        "request": null,
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "4bde2e63c0aa26f12844259271dbb5f8498888da0cf289c92fc2d111f556d4fb",
+        "predicted": [],
+        "number": 0,
+        "request": null,
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 49,
+      "label": 9,
+      "truth": [],
+      "known": {
+        "rgb_sha256": "99c3d21136e1573df1073bb77331e33c72b76296502ec1bf43868ec706c0ab82",
+        "predicted": [],
+        "number": 0,
+        "request": null,
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "e9b606bde5b24d2f4ee95eed31b4ffe582cefa30d9ed03309c474e0192a4639c",
+        "predicted": [],
+        "number": 0,
+        "request": null,
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 50,
+      "label": 3,
+      "truth": [
+        3
+      ],
+      "known": {
+        "rgb_sha256": "5165d27a942f1cb76fc78336153bba35e65df208eadb655e62b0646020cfe63c",
+        "predicted": [
+          3
+        ],
+        "number": 1,
+        "request": [
+          3,
+          3,
+          0,
+          3
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "857b844e3399acf7df1f5b2c9ea275b6a6ad4ca5ae3045ff1e36626047fc8c42",
+        "predicted": [
+          3
+        ],
+        "number": 1,
+        "request": [
+          3,
+          3,
+          0,
+          3
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 51,
+      "label": 7,
+      "truth": [
+        3
+      ],
+      "known": {
+        "rgb_sha256": "3af272a7a3032d7f51c212a72eac62781a40f02c0b9b90fba0695ce5f3190e08",
+        "predicted": [
+          3
+        ],
+        "number": 1,
+        "request": [
+          3,
+          1,
+          0,
+          3
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "0926a6f0853330f93087fb88fc1984e8b0ce245f97164f780b1957f2a5471eb2",
+        "predicted": [
+          3
+        ],
+        "number": 1,
+        "request": [
+          3,
+          1,
+          0,
+          3
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 52,
+      "label": 2,
+      "truth": [
+        0,
+        1
+      ],
+      "known": {
+        "rgb_sha256": "8755799fd0f9446a4d8a567b5607fc408424916c730c14d206b2114b9702fc71",
+        "predicted": [
+          0,
+          1
+        ],
+        "number": 2,
+        "request": [
+          0,
+          2,
+          0,
+          0
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "000dffb30c2a5bb862441055c4c8610c23f1449cc0dfb33bdbafdee4bac1a5b7",
+        "predicted": [
+          0,
+          1
+        ],
+        "number": 2,
+        "request": [
+          0,
+          2,
+          0,
+          0
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 53,
+      "label": 9,
+      "truth": [
+        1,
+        3
+      ],
+      "known": {
+        "rgb_sha256": "b2364ebdd9789d8d6936b99c94eb8548e6a0172438e4382ed5046dc669108c4e",
+        "predicted": [
+          1,
+          3
+        ],
+        "number": 2,
+        "request": [
+          1,
+          3,
+          0,
+          1
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "694f899881d3fe2366f25ba8ee9bc8dce9825e43f065c11f16255ef72706974c",
+        "predicted": [
+          1,
+          3
+        ],
+        "number": 2,
+        "request": [
+          3,
+          3,
+          0,
+          3
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 54,
+      "label": 3,
+      "truth": [
+        0,
+        1,
+        3
+      ],
+      "known": {
+        "rgb_sha256": "50d430ed173e8a75379b584d2c4a1d981c20a9a47df6dfed73d4432df0a16e40",
+        "predicted": [
+          0,
+          1,
+          3
+        ],
+        "number": 3,
+        "request": [
+          1,
+          3,
+          0,
+          1
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "99e6d1b5bed036a0d3fb83e13f5e82793c79fdb51c4e6de8da7ec5312b681e73",
+        "predicted": [
+          0,
+          1,
+          3
+        ],
+        "number": 3,
+        "request": [
+          1,
+          3,
+          0,
+          1
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 55,
+      "label": 6,
+      "truth": [
+        1,
+        2,
+        3
+      ],
+      "known": {
+        "rgb_sha256": "377bb38b418eaa45536543f39b2d4c8d64423d99cf5007f7190a6ae44e5d38b9",
+        "predicted": [
+          1,
+          2,
+          3
+        ],
+        "number": 3,
+        "request": [
+          2,
+          0,
+          0,
+          2
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "0f381e9e8a65f8bcc578b897881b168f58bca831f2114be468a40d155ff06d9d",
+        "predicted": [
+          1,
+          2,
+          3
+        ],
+        "number": 3,
+        "request": [
+          2,
+          0,
+          0,
+          2
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 56,
+      "label": 4,
+      "truth": [],
+      "known": {
+        "rgb_sha256": "7e3f56a7f846bd0e7308aa9fa4a9e6054d6000f6c6dbdb8f67eb783d10b95790",
+        "predicted": [],
+        "number": 0,
+        "request": null,
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "0af7af446f857349d2eb01cc2a83a83200cf394208325380a9a8819b417d2c4e",
+        "predicted": [],
+        "number": 0,
+        "request": null,
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 57,
+      "label": 7,
+      "truth": [],
+      "known": {
+        "rgb_sha256": "6e5bc29a2b1fbcf9c3456da38f3ad34cc0344d1452c1d62bdb2b6d6808f3a307",
+        "predicted": [],
+        "number": 0,
+        "request": null,
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "68b8ec1af6734a900f9354532f6182ea9f7f6bacfa9b3f795eb3d60778497e02",
+        "predicted": [],
+        "number": 0,
+        "request": null,
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 58,
+      "label": 5,
+      "truth": [
+        3
+      ],
+      "known": {
+        "rgb_sha256": "40f20c41c8bf1371fc63e4bbdf914376883dd3c94d007f0c5c40b7576f0bce0f",
+        "predicted": [
+          3
+        ],
+        "number": 1,
+        "request": [
+          3,
+          5,
+          0,
+          3
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "52e627fa994a39cbfdde8c44b9791d00ec8fde2f464e9732cb8df33d0549b103",
+        "predicted": [
+          3
+        ],
+        "number": 1,
+        "request": [
+          3,
+          5,
+          0,
+          3
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 59,
+      "label": 9,
+      "truth": [
+        3
+      ],
+      "known": {
+        "rgb_sha256": "cf40dd90b6d6b3370c02b7088fb4d9489d14efca4b5ffa33bb003ffd56de8cd5",
+        "predicted": [
+          3
+        ],
+        "number": 1,
+        "request": [
+          3,
+          3,
+          0,
+          3
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "31aa2e4e9a6c5bb796e7983577a07f3f54b52c3e547ffa402f24bebc336a9a6f",
+        "predicted": [
+          3
+        ],
+        "number": 1,
+        "request": [
+          3,
+          3,
+          0,
+          3
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 60,
+      "label": 0,
+      "truth": [
+        0,
+        2
+      ],
+      "known": {
+        "rgb_sha256": "3b4d15c98b4bc4baf7e40237396eed1e1ee8c01ede8c742b07a3a7d0578a5759",
+        "predicted": [
+          0,
+          2
+        ],
+        "number": 2,
+        "request": [
+          2,
+          0,
+          0,
+          2
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "da55892205349a13d734cd226dfe89ed0c3dc6a7a88f8e08e9282e7988d215d0",
+        "predicted": [
+          0,
+          2
+        ],
+        "number": 2,
+        "request": [
+          2,
+          0,
+          0,
+          2
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 61,
+      "label": 9,
+      "truth": [
+        0,
+        2
+      ],
+      "known": {
+        "rgb_sha256": "6246c468132ba41914f6d0e8f69ea3a9debc3ca71edd9acb0a408cb2cc41267b",
+        "predicted": [
+          0,
+          2
+        ],
+        "number": 2,
+        "request": [
+          2,
+          3,
+          0,
+          2
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "35facb132071863b83a0f59914e33eb4020af586a2867793d9ad0e6e7fce54d3",
+        "predicted": [
+          0,
+          2
+        ],
+        "number": 2,
+        "request": [
+          2,
+          3,
+          0,
+          2
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 62,
+      "label": 5,
+      "truth": [
+        0,
+        2,
+        3
+      ],
+      "known": {
+        "rgb_sha256": "18209279b7aaacc900a477cca35cb0f0fbf2d94b5a8cb030fcec38a15dea3c6f",
+        "predicted": [
+          0,
+          2,
+          3
+        ],
+        "number": 3,
+        "request": [
+          0,
+          5,
+          0,
+          0
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "91ea2d8bf62fc7902ff86b27b7adbca562aa76ddeb4a607f1546638435930f83",
+        "predicted": [
+          0,
+          2,
+          3
+        ],
+        "number": 3,
+        "request": [
+          0,
+          5,
+          0,
+          0
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 63,
+      "label": 6,
+      "truth": [
+        0,
+        2,
+        3
+      ],
+      "known": {
+        "rgb_sha256": "84aa81561d4d2c96489e16c3c9b00e1556aa7547359b88ef7092969a6d8e3ac0",
+        "predicted": [
+          0,
+          2,
+          3
+        ],
+        "number": 3,
+        "request": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "18f3cbc11962c56a84eabb273c777e4384c93ebae7aaaf713f1b0a46f36f92df",
+        "predicted": [
+          0,
+          2,
+          3
+        ],
+        "number": 3,
+        "request": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 64,
+      "label": 2,
+      "truth": [],
+      "known": {
+        "rgb_sha256": "f058777f201663ee7104f180f1243589a0ccbccdc54237258319cbd9691601e8",
+        "predicted": [],
+        "number": 0,
+        "request": null,
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "8531c446e65cc545c4638166286aba446a20a9fc486e4c3e1bf9d433f109e2f5",
+        "predicted": [],
+        "number": 0,
+        "request": null,
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 65,
+      "label": 6,
+      "truth": [],
+      "known": {
+        "rgb_sha256": "5ceef7d238db3e1eaedf1e54a07faad4f450041191fb9ac776059606eb464824",
+        "predicted": [],
+        "number": 0,
+        "request": null,
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "8d51517ae49017697e1b1fc72354ae636a1c83929f4ee1c9261b68faf9bfa6c3",
+        "predicted": [],
+        "number": 0,
+        "request": null,
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 66,
+      "label": 4,
+      "truth": [
+        3
+      ],
+      "known": {
+        "rgb_sha256": "f1abbd0a11e43ca277370dae2155a9ae9030f6e02b123f3b795c73085df4a61d",
+        "predicted": [
+          3
+        ],
+        "number": 1,
+        "request": [
+          3,
+          4,
+          0,
+          3
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "a02e16b5b53fd271194d789e80e3b6a1621cc7a5887ed1c0946085ec0a417d1d",
+        "predicted": [
+          3
+        ],
+        "number": 1,
+        "request": [
+          3,
+          4,
+          0,
+          3
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 67,
+      "label": 10,
+      "truth": [
+        2
+      ],
+      "known": {
+        "rgb_sha256": "11f4ace01e0a28a59d3a124e46b8b9e9c0ff3977ad1a0d93e08efa7afdb45c6e",
+        "predicted": [
+          2
+        ],
+        "number": 1,
+        "request": [
+          2,
+          4,
+          0,
+          2
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "f95e1dce0db3e67d35b89f20ba4223bc74ee81696e59df385db676027e8ab033",
+        "predicted": [
+          2
+        ],
+        "number": 1,
+        "request": [
+          2,
+          4,
+          0,
+          2
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 68,
+      "label": 5,
+      "truth": [
+        0,
+        1
+      ],
+      "known": {
+        "rgb_sha256": "9649d53f9a6c76e079140cdda55f68362310355a94350a3b11bb1ee134a72789",
+        "predicted": [
+          0,
+          1
+        ],
+        "number": 2,
+        "request": [
+          1,
+          5,
+          0,
+          1
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "7fe8020a676bee9d8fb6b77d33698f4cef5acddc071774abfa52dbb77afcfe47",
+        "predicted": [
+          0,
+          1
+        ],
+        "number": 2,
+        "request": [
+          1,
+          5,
+          0,
+          1
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 69,
+      "label": 9,
+      "truth": [
+        1,
+        3
+      ],
+      "known": {
+        "rgb_sha256": "63ce1c2a5ec2211381a78c8bbd5beda57a4f5a2c6bfcc007e8feeb0ea2ea43e5",
+        "predicted": [
+          1,
+          3
+        ],
+        "number": 2,
+        "request": [
+          1,
+          3,
+          0,
+          1
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "9512a43327d1801f27f69a5d851ef29d1045f95354e721808e719f9cc9ae7daa",
+        "predicted": [
+          1,
+          3
+        ],
+        "number": 2,
+        "request": [
+          1,
+          3,
+          0,
+          1
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 70,
+      "label": 2,
+      "truth": [
+        0,
+        1,
+        2
+      ],
+      "known": {
+        "rgb_sha256": "80841d46d42036bab66ce9423c0df3c4ac58ae73ac5a6eea46df5a80ae81fa95",
+        "predicted": [
+          0,
+          1,
+          2
+        ],
+        "number": 3,
+        "request": [
+          2,
+          2,
+          0,
+          2
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "b8b4a9e64bc34bf3e9ada664e86e78d52d56dc008b30fc44740873f1da84fde2",
+        "predicted": [
+          0,
+          1,
+          2
+        ],
+        "number": 3,
+        "request": [
+          2,
+          2,
+          0,
+          2
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 71,
+      "label": 10,
+      "truth": [
+        0,
+        1,
+        3
+      ],
+      "known": {
+        "rgb_sha256": "e595d0c482b9e79841655335afa6652498df8e9e49a9beb1824656f5228c5a03",
+        "predicted": [
+          0,
+          1,
+          3
+        ],
+        "number": 3,
+        "request": [
+          3,
+          4,
+          0,
+          3
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "385c7087ed571bd9ad88925a8581e010e8d1af9fa13a31bb6e431dc9aea50a60",
+        "predicted": [
+          0,
+          1,
+          3
+        ],
+        "number": 3,
+        "request": [
+          3,
+          4,
+          0,
+          3
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 72,
+      "label": 2,
+      "truth": [],
+      "known": {
+        "rgb_sha256": "58b5ddc61237183151250e99e67a0c2145507ecee77d1a9430f450684b778662",
+        "predicted": [],
+        "number": 0,
+        "request": null,
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "539aa4fac779f1ba67be8222c964aa7346abf026faa7c3179772137904fae535",
+        "predicted": [],
+        "number": 0,
+        "request": null,
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 73,
+      "label": 11,
+      "truth": [],
+      "known": {
+        "rgb_sha256": "d86009a870de1d95f19e8187f2bc644d3968c47c3d03585cc5ad4874afcb9f62",
+        "predicted": [],
+        "number": 0,
+        "request": null,
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "9570f9839898fe9bb4f28c26aacedb47add2d4d883a05d9f451591eea3fc2802",
+        "predicted": [],
+        "number": 0,
+        "request": null,
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 74,
+      "label": 3,
+      "truth": [
+        2
+      ],
+      "known": {
+        "rgb_sha256": "ecc11fa4c1a3909d4451e6216c52edb65023c6f7ca45e927aa8b1049a757bf81",
+        "predicted": [
+          2
+        ],
+        "number": 1,
+        "request": [
+          2,
+          3,
+          0,
+          2
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "3ab0279a50b5013f9b81d350fe77015fba25e80be47259ad507ccf2db84a1f36",
+        "predicted": [
+          2
+        ],
+        "number": 1,
+        "request": [
+          2,
+          3,
+          0,
+          2
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 75,
+      "label": 6,
+      "truth": [
+        0
+      ],
+      "known": {
+        "rgb_sha256": "d2bf580215aa273af34bbb29c7744d1aede8a8ef0036c887daed8dfd2986dbe9",
+        "predicted": [
+          0
+        ],
+        "number": 1,
+        "request": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "6881d0d99fbc7653aeb0ef31a0ca5ba055f7f520e449882231bd717f1fabcfe6",
+        "predicted": [
+          0
+        ],
+        "number": 1,
+        "request": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 76,
+      "label": 2,
+      "truth": [
+        2,
+        3
+      ],
+      "known": {
+        "rgb_sha256": "4d8a47dfafb227bba7855d63dcf433efe05f94c8cff799bd9ed4df0ca75ac571",
+        "predicted": [
+          2,
+          3
+        ],
+        "number": 2,
+        "request": [
+          2,
+          2,
+          0,
+          2
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "e50035e4283517c6a3d89315a517f016bf99d59d4e0d9aa1601e76250492698a",
+        "predicted": [
+          2,
+          3
+        ],
+        "number": 2,
+        "request": [
+          2,
+          2,
+          0,
+          2
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 77,
+      "label": 6,
+      "truth": [
+        1,
+        2
+      ],
+      "known": {
+        "rgb_sha256": "79a92c308e77c6e0d5f7cfe0ebd75f3a821ba70f896f1595005ab7ae739a3a18",
+        "predicted": [
+          1,
+          2
+        ],
+        "number": 2,
+        "request": [
+          2,
+          0,
+          0,
+          2
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "cbaf60338b4503e1db7150c9546cef8dc000318cb272d66f4f984d71e02759fe",
+        "predicted": [
+          1,
+          2
+        ],
+        "number": 2,
+        "request": [
+          2,
+          0,
+          0,
+          2
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 78,
+      "label": 0,
+      "truth": [
+        1,
+        2,
+        3
+      ],
+      "known": {
+        "rgb_sha256": "e02bddbe31f8493ff2220a8507fb1eda284cda4399d68b39352c6f006653b142",
+        "predicted": [
+          1,
+          2,
+          3
+        ],
+        "number": 3,
+        "request": [
+          2,
+          0,
+          0,
+          2
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "76946de17fa3b45c56c924007a6903ec30c052d219ef09db43f3a692de4f96b6",
+        "predicted": [
+          1,
+          2,
+          3
+        ],
+        "number": 3,
+        "request": [
+          2,
+          0,
+          0,
+          2
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 79,
+      "label": 7,
+      "truth": [
+        0,
+        2,
+        3
+      ],
+      "known": {
+        "rgb_sha256": "32333875d1501e9e592c58c50d6aae074f96ccbdd12c1f0948fac6a5c42f0169",
+        "predicted": [
+          0,
+          2,
+          3
+        ],
+        "number": 3,
+        "request": [
+          2,
+          1,
+          0,
+          2
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "3c1a10635d52e61c1b7b9de3c5ef75a4f1e8262f621eff7409cbb6f52d81cb97",
+        "predicted": [
+          0,
+          2,
+          3
+        ],
+        "number": 3,
+        "request": [
+          2,
+          1,
+          0,
+          2
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 80,
+      "label": 3,
+      "truth": [],
+      "known": {
+        "rgb_sha256": "6fc20b08bac152fd3676042ebc4002b5c2090cafee99dd9c0a793fe2862d0acd",
+        "predicted": [],
+        "number": 0,
+        "request": null,
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "41c137dbb3addec9f4512bbc560eba2881d8c1f10b5451cd53524b9f60d37f65",
+        "predicted": [],
+        "number": 0,
+        "request": null,
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 81,
+      "label": 11,
+      "truth": [],
+      "known": {
+        "rgb_sha256": "9e9132b8796063a80bad6f61b9d5227a77e2b23aab0dca41415e1649477a04ce",
+        "predicted": [],
+        "number": 0,
+        "request": null,
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "e02c06dcbc2d549d34036dac04e72c1b01b361efc9d5e2e974509232e9bd9f11",
+        "predicted": [],
+        "number": 0,
+        "request": null,
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 82,
+      "label": 1,
+      "truth": [
+        3
+      ],
+      "known": {
+        "rgb_sha256": "ca449fe5c462db1918828c43435f6b642d4382d364cd861f88c2f56156b27864",
+        "predicted": [
+          3
+        ],
+        "number": 1,
+        "request": [
+          3,
+          1,
+          0,
+          3
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "2ad63222e9060a831238533320c9d60402e6bc2e564c923880c6e67e0ca37bf1",
+        "predicted": [
+          3
+        ],
+        "number": 1,
+        "request": [
+          3,
+          1,
+          0,
+          3
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 83,
+      "label": 9,
+      "truth": [
+        3
+      ],
+      "known": {
+        "rgb_sha256": "7914f104a462008d72dc8b944987b78b304c54d6cc65c28f0429761f011dfe6c",
+        "predicted": [
+          3
+        ],
+        "number": 1,
+        "request": [
+          3,
+          3,
+          0,
+          3
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "f0aa1c03dcefbe59561be03e92e525347fc9e52b1ae1c539e9f862b683d15d02",
+        "predicted": [
+          3
+        ],
+        "number": 1,
+        "request": [
+          3,
+          3,
+          0,
+          3
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 84,
+      "label": 3,
+      "truth": [
+        0,
+        3
+      ],
+      "known": {
+        "rgb_sha256": "3934b4875894740d33d272ec2934449eb1f652d4ddb6ea71fa41f75a08fbb154",
+        "predicted": [
+          0,
+          3
+        ],
+        "number": 2,
+        "request": [
+          3,
+          3,
+          0,
+          3
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "011044f63fcc4cf241665e088aae451b7aed1b2f1cf672a246bab07046147fc1",
+        "predicted": [
+          0,
+          3
+        ],
+        "number": 2,
+        "request": [
+          3,
+          3,
+          0,
+          3
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 85,
+      "label": 9,
+      "truth": [
+        1,
+        2
+      ],
+      "known": {
+        "rgb_sha256": "4e4b2526d5a0544b0b17d5b5a61e3a8bea3f28e6eda4da039b3e5ccabbf98a8a",
+        "predicted": [
+          1,
+          2
+        ],
+        "number": 2,
+        "request": [
+          1,
+          3,
+          0,
+          1
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "54015cad3c24707e485c219e7d3b3b1baeb9d327a12cdf293ad17c3e96edf5b8",
+        "predicted": [
+          1,
+          2
+        ],
+        "number": 2,
+        "request": [
+          1,
+          3,
+          0,
+          1
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 86,
+      "label": 3,
+      "truth": [
+        0,
+        1,
+        2
+      ],
+      "known": {
+        "rgb_sha256": "7e84ddc12de18ff2ce6c3e4b36b07f1e832399097e192ee0ca6730449088b535",
+        "predicted": [
+          0,
+          1,
+          2
+        ],
+        "number": 3,
+        "request": [
+          2,
+          3,
+          0,
+          2
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "5c75ebc1ba6ea09a299c40e9dabca47f4d35110e71ab83f6a8b5c3557940676e",
+        "predicted": [
+          0,
+          1,
+          2
+        ],
+        "number": 3,
+        "request": [
+          2,
+          3,
+          0,
+          2
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 87,
+      "label": 8,
+      "truth": [
+        1,
+        2,
+        3
+      ],
+      "known": {
+        "rgb_sha256": "2f620da535f0401df4c4fe44d56dfc446dbb7fd43ea30a0d330033cb547d80d4",
+        "predicted": [
+          1,
+          2,
+          3
+        ],
+        "number": 3,
+        "request": [
+          2,
+          2,
+          0,
+          2
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "b2c0de3acdb27331e912df14e646804f0492eebaa7a8216b215aed01f9a3b842",
+        "predicted": [
+          1,
+          2,
+          3
+        ],
+        "number": 3,
+        "request": [
+          2,
+          2,
+          0,
+          2
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 88,
+      "label": 5,
+      "truth": [],
+      "known": {
+        "rgb_sha256": "7bbddbb84b1d53ee65b30a0499da7db17ba7963dd593620f14116884233c3d20",
+        "predicted": [],
+        "number": 0,
+        "request": null,
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "e7f2fa0318191e1e8cb85c2a43d396d81ab16dac771160ec8f9a52da410480f8",
+        "predicted": [],
+        "number": 0,
+        "request": null,
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 89,
+      "label": 9,
+      "truth": [],
+      "known": {
+        "rgb_sha256": "dd625b719bbb57a967ad330e05b0fec3780b2500d9bfa77afd2797ad55bcc027",
+        "predicted": [],
+        "number": 0,
+        "request": null,
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "d567d674004ddfed6b24595eabf05ad7a3b9241fd7a84cf699f2f3e57b3bd3f1",
+        "predicted": [],
+        "number": 0,
+        "request": null,
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 90,
+      "label": 5,
+      "truth": [
+        3
+      ],
+      "known": {
+        "rgb_sha256": "5c6ed8c4579a444db356bae0d7ddb922b2f89087cbd71c278952109563d6670a",
+        "predicted": [
+          3
+        ],
+        "number": 1,
+        "request": [
+          3,
+          5,
+          0,
+          3
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "2217c48c5fd30ada059be138c2526ddc7b76a0e8e6dc6576e59a708e9cc29d7c",
+        "predicted": [
+          3
+        ],
+        "number": 1,
+        "request": [
+          3,
+          5,
+          0,
+          3
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 91,
+      "label": 9,
+      "truth": [
+        1
+      ],
+      "known": {
+        "rgb_sha256": "5526948ac34ddfb84463fae33954a586256cea0fa230c33946b19e3571ec4ee0",
+        "predicted": [
+          1
+        ],
+        "number": 1,
+        "request": [
+          1,
+          3,
+          0,
+          1
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "8b6eecebed7a5363d04fb9ab299fa5a5a00beed35fe1d17ce893b21b11b084b2",
+        "predicted": [
+          1
+        ],
+        "number": 1,
+        "request": [
+          1,
+          3,
+          0,
+          1
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 92,
+      "label": 5,
+      "truth": [
+        1,
+        3
+      ],
+      "known": {
+        "rgb_sha256": "6569eabe7b1288fe895f9b9344cd96ebf682fae01e4177aafffd6df6a5a93179",
+        "predicted": [
+          1,
+          3
+        ],
+        "number": 2,
+        "request": [
+          1,
+          5,
+          0,
+          1
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "a8de18b91dcddd43a82285488f66e89754908c5323e5c495b1871bb8bef7b0ce",
+        "predicted": [
+          1,
+          3
+        ],
+        "number": 2,
+        "request": [
+          1,
+          5,
+          0,
+          1
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 93,
+      "label": 6,
+      "truth": [
+        0,
+        2
+      ],
+      "known": {
+        "rgb_sha256": "458b2addf02f4e5f445b20b27c2e38841a94125d731fcbbffbc5510ae7570872",
+        "predicted": [
+          0,
+          2
+        ],
+        "number": 2,
+        "request": [
+          2,
+          0,
+          0,
+          2
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "4e4a0a1cf54f2dad84d80e03759413465d82b0cd4eda908475cdf42cace6685e",
+        "predicted": [
+          0,
+          2
+        ],
+        "number": 2,
+        "request": [
+          2,
+          0,
+          0,
+          2
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 94,
+      "label": 5,
+      "truth": [
+        0,
+        1,
+        2
+      ],
+      "known": {
+        "rgb_sha256": "ede6e94eb4c8956a48f151fdef99bc54de6e793f8cfb6367579cf33c7c0c9c44",
+        "predicted": [
+          0,
+          1,
+          2
+        ],
+        "number": 3,
+        "request": [
+          2,
+          5,
+          0,
+          2
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "75aeeac8fa255191de7ff9f16b9932a57e5cbccffe6eb4aedfd4301fb6b2bbed",
+        "predicted": [
+          0,
+          1,
+          2
+        ],
+        "number": 3,
+        "request": [
+          2,
+          5,
+          0,
+          2
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 95,
+      "label": 11,
+      "truth": [
+        0,
+        1,
+        2
+      ],
+      "known": {
+        "rgb_sha256": "645fdfca8ed7a9cc96cbabb60f44e926a0cef914b9118ac04fc99666dcb12804",
+        "predicted": [
+          0,
+          1,
+          2
+        ],
+        "number": 3,
+        "request": [
+          1,
+          5,
+          0,
+          1
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "4e28a3b8812b0d369ee161d6e877c4935958cb68efb9a0e9cccc65a077600bb9",
+        "predicted": [
+          0,
+          1,
+          2
+        ],
+        "number": 3,
+        "request": [
+          1,
+          5,
+          0,
+          1
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 96,
+      "label": 4,
+      "truth": [],
+      "known": {
+        "rgb_sha256": "9170368e2b6c54ca257b0fa47b601377309b7af583c0c95f19a2909738f28eb7",
+        "predicted": [],
+        "number": 0,
+        "request": null,
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "edf218ca670f7b41a0076f0f773641f3db6826c0aaf1dc813af9b8c0610ffcd7",
+        "predicted": [],
+        "number": 0,
+        "request": null,
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 97,
+      "label": 11,
+      "truth": [],
+      "known": {
+        "rgb_sha256": "62f3e354a105f9324179660a84d2b1ab5b9f758e32619d683fad575ee5b392f7",
+        "predicted": [],
+        "number": 0,
+        "request": null,
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "2f51981db4d16743d2ea8fea3c017d6b10806e61fe07d0c0acfa52ab12aaad0b",
+        "predicted": [],
+        "number": 0,
+        "request": null,
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 98,
+      "label": 2,
+      "truth": [
+        1
+      ],
+      "known": {
+        "rgb_sha256": "d39ac1506b17036c6a0d0b52ae188de50edab9b021de688c4ff84f14f727118e",
+        "predicted": [
+          1
+        ],
+        "number": 1,
+        "request": [
+          1,
+          2,
+          0,
+          1
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "96a7349d4edfc7e1c17ab5b7b71c89962872f0b5aad83ed0b803f8e57c86dba2",
+        "predicted": [
+          1
+        ],
+        "number": 1,
+        "request": [
+          1,
+          2,
+          0,
+          1
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 99,
+      "label": 10,
+      "truth": [
+        3
+      ],
+      "known": {
+        "rgb_sha256": "23cd903f24e096efbef108e37ad2db535beaaa99ba0d9f0fb4a68eb604a3dd7c",
+        "predicted": [
+          3
+        ],
+        "number": 1,
+        "request": [
+          3,
+          4,
+          0,
+          3
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "1a37bc2c9e951d3f249c1ddd44568d60e01c91ff72137fc46e51971a38671440",
+        "predicted": [
+          3
+        ],
+        "number": 1,
+        "request": [
+          3,
+          4,
+          0,
+          3
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 100,
+      "label": 1,
+      "truth": [
+        0,
+        1
+      ],
+      "known": {
+        "rgb_sha256": "9e12f0bbdd820ccc406ca23b5344a85e8a55079d0ec2c31a8a87297416a36c8f",
+        "predicted": [
+          0,
+          1
+        ],
+        "number": 2,
+        "request": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "ba2f4af4a081050cf93b4b8b76571bf18eaa7ece763ac3cb4df6f5153385d737",
+        "predicted": [
+          0,
+          1
+        ],
+        "number": 2,
+        "request": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 101,
+      "label": 10,
+      "truth": [
+        0,
+        2
+      ],
+      "known": {
+        "rgb_sha256": "b677f24350fa7e87f726c0e4913508ec48760a6a9a874694e3be5ab6c5f482b6",
+        "predicted": [
+          0,
+          2
+        ],
+        "number": 2,
+        "request": [
+          0,
+          4,
+          0,
+          0
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "5bb3eb745c5ce1de65d0e9aa1a4a4c2a19f0b7947ade8ee2c1a81d61a6c1d50e",
+        "predicted": [
+          0,
+          2
+        ],
+        "number": 2,
+        "request": [
+          2,
+          4,
+          0,
+          2
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 102,
+      "label": 5,
+      "truth": [
+        0,
+        1,
+        2
+      ],
+      "known": {
+        "rgb_sha256": "d23a8947aa7bf4b1801b0bd16c6196469422e2f6ed1a437700ee25aa9ea6c1cc",
+        "predicted": [
+          0,
+          1,
+          2
+        ],
+        "number": 3,
+        "request": [
+          0,
+          5,
+          0,
+          0
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "d5ffef349775e7c611cec3c2195e97b0ced6e378f2ef94f6d42af90a560d96b8",
+        "predicted": [
+          0,
+          1,
+          2
+        ],
+        "number": 3,
+        "request": [
+          0,
+          5,
+          0,
+          0
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 103,
+      "label": 6,
+      "truth": [
+        0,
+        2,
+        3
+      ],
+      "known": {
+        "rgb_sha256": "b6c47536d6872c59d1c7892c12a4d2f45f084f8db1ff256e0eadb16fad8bc69f",
+        "predicted": [
+          0,
+          2,
+          3
+        ],
+        "number": 3,
+        "request": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "d41363fb64a3a6f514e12ccec14a6e5d4a37535976fd828a80e510b3363b59e6",
+        "predicted": [
+          0,
+          2,
+          3
+        ],
+        "number": 3,
+        "request": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 104,
+      "label": 0,
+      "truth": [],
+      "known": {
+        "rgb_sha256": "82ecac01f5e94becba238120812d7675df2396cdccb00280b43d3c78f7d47be6",
+        "predicted": [],
+        "number": 0,
+        "request": null,
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "46c94a237904c0a797be8d96bf52af6cd82dac6946102fb4667ef74a36ade568",
+        "predicted": [],
+        "number": 0,
+        "request": null,
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 105,
+      "label": 8,
+      "truth": [],
+      "known": {
+        "rgb_sha256": "5b40315da1954daa38ae0d975e26db7670b6c6672da30fbe4f64e4798faed4d9",
+        "predicted": [],
+        "number": 0,
+        "request": null,
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "3844603113e1683698b77d215640a1e388979a0fcc1202a4d28e3bf15c65b247",
+        "predicted": [],
+        "number": 0,
+        "request": null,
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 106,
+      "label": 0,
+      "truth": [
+        0
+      ],
+      "known": {
+        "rgb_sha256": "0724191e77c28ffcf78a883199e8085272f4a4089cc6e235c33b574992f95e9b",
+        "predicted": [
+          0
+        ],
+        "number": 1,
+        "request": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "465e7dc9e6f5c24847fb6e6d569a22f4ee6d10d58c6088a91cd187a3d32aeee4",
+        "predicted": [
+          0
+        ],
+        "number": 1,
+        "request": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 107,
+      "label": 10,
+      "truth": [
+        2
+      ],
+      "known": {
+        "rgb_sha256": "bcdaf849a357f209cd5a98931654dddaf3a3cea328eab4ade64fac1c5f3e9cf1",
+        "predicted": [
+          2
+        ],
+        "number": 1,
+        "request": [
+          2,
+          4,
+          0,
+          2
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "96fc1d77d4b1a3b7d411efc3ae49b66901001a793237e900441dbe6a0226a347",
+        "predicted": [
+          2
+        ],
+        "number": 1,
+        "request": [
+          2,
+          4,
+          0,
+          2
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 108,
+      "label": 0,
+      "truth": [
+        0,
+        2
+      ],
+      "known": {
+        "rgb_sha256": "39a9d4448104eef54a90c070c539219c40bc9e22768965701517dad583f3ef5b",
+        "predicted": [
+          0,
+          2
+        ],
+        "number": 2,
+        "request": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "1eb36c8af0d08605dc062cefaf2a798d1d1f59f9ec31b5fa64594ae1bc016edc",
+        "predicted": [
+          0,
+          2
+        ],
+        "number": 2,
+        "request": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 109,
+      "label": 11,
+      "truth": [
+        1,
+        2
+      ],
+      "known": {
+        "rgb_sha256": "a5a9551ecef40c6a4a38ba4cf41cf6249305fdfbc6e3a0d69af339ae19520dca",
+        "predicted": [
+          0,
+          1,
+          2
+        ],
+        "number": 3,
+        "request": [
+          2,
+          5,
+          0,
+          2
+        ],
+        "choice": true,
+        "extra": true,
+        "missing": false,
+        "false_full": false,
+        "success": false
+      },
+      "novel": {
+        "rgb_sha256": "b0f3830db69d4ba97e1aaeeea44bfbe8765df5c59c522af2e89f3156dc937282",
+        "predicted": [
+          1,
+          2
+        ],
+        "number": 2,
+        "request": [
+          2,
+          5,
+          0,
+          2
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 110,
+      "label": 2,
+      "truth": [
+        0,
+        2,
+        3
+      ],
+      "known": {
+        "rgb_sha256": "e04be94babd211887db5a69322bbb8fa1feecf88d107fb6aaf7774786917da4a",
+        "predicted": [
+          0,
+          2,
+          3
+        ],
+        "number": 3,
+        "request": [
+          3,
+          2,
+          0,
+          3
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "d64781b34aaf11b8d8b88385e4f798c7754ff216d6b7aa47a1e51eb40abcd346",
+        "predicted": [
+          0,
+          2,
+          3
+        ],
+        "number": 3,
+        "request": [
+          3,
+          2,
+          0,
+          3
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 111,
+      "label": 10,
+      "truth": [
+        0,
+        1,
+        2
+      ],
+      "known": {
+        "rgb_sha256": "7fe9f7c61968b81620277bd8ad29ed1b4ba9f7e5635cb87004fd1dff995dd185",
+        "predicted": [
+          0,
+          1,
+          2
+        ],
+        "number": 3,
+        "request": [
+          1,
+          4,
+          0,
+          1
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "692ccd9f84451ce04e8b1bd5914ab87f6dc818d71785a6ec42e89e590aaacaf2",
+        "predicted": [
+          0,
+          1,
+          2
+        ],
+        "number": 3,
+        "request": [
+          1,
+          4,
+          0,
+          1
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 112,
+      "label": 1,
+      "truth": [],
+      "known": {
+        "rgb_sha256": "c79d716b135503fd672873dcedcd925f895c1725ae67a5f330e5020342db8bb9",
+        "predicted": [],
+        "number": 0,
+        "request": null,
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "d4fe6648f9af6a2c5c262c70de5de6968d1da49f254b920dbc29df2816ef20ef",
+        "predicted": [],
+        "number": 0,
+        "request": null,
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 113,
+      "label": 6,
+      "truth": [],
+      "known": {
+        "rgb_sha256": "00d63a96809e62a6891ebc023cc4040f7bdc9d46c6c33257d2db61ffc296ee59",
+        "predicted": [],
+        "number": 0,
+        "request": null,
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "822df045b16aed79caa0764ee9a8d8d7d7118d8a7eb787551f4836fa8b7c3c4e",
+        "predicted": [],
+        "number": 0,
+        "request": null,
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 114,
+      "label": 4,
+      "truth": [
+        3
+      ],
+      "known": {
+        "rgb_sha256": "e2b9ce3023ec6e8f44b6fa91a9bcc32caf3eb5b455028f11a5bc73fccda90e7b",
+        "predicted": [
+          3
+        ],
+        "number": 1,
+        "request": [
+          3,
+          4,
+          0,
+          3
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "caa4732422354e064af7963aa4676d75c4b7a323075fc896febdfd7d8b881de0",
+        "predicted": [
+          3
+        ],
+        "number": 1,
+        "request": [
+          3,
+          4,
+          0,
+          3
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 115,
+      "label": 10,
+      "truth": [
+        2
+      ],
+      "known": {
+        "rgb_sha256": "da405d78128bc79acd404cc8f60e42c2f957caddfc554be6590466d51a8df59e",
+        "predicted": [
+          2
+        ],
+        "number": 1,
+        "request": [
+          2,
+          4,
+          0,
+          2
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "ad381a57c1c92aee2a42596502a047c9f5e8e90c139aee98e97cdab3e14486e7",
+        "predicted": [
+          2
+        ],
+        "number": 1,
+        "request": [
+          2,
+          4,
+          0,
+          2
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 116,
+      "label": 2,
+      "truth": [
+        1,
+        3
+      ],
+      "known": {
+        "rgb_sha256": "1aca0577b754dd1774269f5c18fb35f38e7297b5a035c8c4e112f8438416ccf0",
+        "predicted": [
+          1,
+          3
+        ],
+        "number": 2,
+        "request": [
+          3,
+          2,
+          0,
+          3
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "f2227309f7341ddfa78d388ca3e54ed5969ff7fbf2dffb17a5f530defa21ceeb",
+        "predicted": [
+          1,
+          3
+        ],
+        "number": 2,
+        "request": [
+          3,
+          2,
+          0,
+          3
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 117,
+      "label": 6,
+      "truth": [
+        2,
+        3
+      ],
+      "known": {
+        "rgb_sha256": "5231a9efa01c85299c61ebd94b1dc82611c8c27e4014455193f43733bbcae640",
+        "predicted": [
+          2,
+          3
+        ],
+        "number": 2,
+        "request": [
+          3,
+          0,
+          0,
+          3
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "5f3f453842c61de6793b23d65002998e8e9088eb40d1a9fbf634d6b1b99d5514",
+        "predicted": [
+          2,
+          3
+        ],
+        "number": 2,
+        "request": [
+          3,
+          0,
+          0,
+          3
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 118,
+      "label": 2,
+      "truth": [
+        0,
+        1,
+        3
+      ],
+      "known": {
+        "rgb_sha256": "aaad28f21172efe9be9c373397671893a6b5b607f5970e82045e6fdda985277d",
+        "predicted": [
+          0,
+          1,
+          3
+        ],
+        "number": 3,
+        "request": [
+          0,
+          2,
+          0,
+          0
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "15d1e552695811d32d5a37bb6b456660ceedbacd76f1fcb7bb04d03e48d63d89",
+        "predicted": [
+          0,
+          1,
+          3
+        ],
+        "number": 3,
+        "request": [
+          0,
+          2,
+          0,
+          0
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 119,
+      "label": 8,
+      "truth": [
+        0,
+        1,
+        2
+      ],
+      "known": {
+        "rgb_sha256": "3eefad7e2ef5f78bdeecf074fc87abfb6b900ad9ce8f32175647675f1c830f42",
+        "predicted": [
+          0,
+          1,
+          2
+        ],
+        "number": 3,
+        "request": [
+          0,
+          2,
+          0,
+          0
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "19ecc4da7be768c79ee722d8430e5212e304ba4c7e8cfbc4ff80df62ff7f2c58",
+        "predicted": [
+          0,
+          1,
+          2
+        ],
+        "number": 3,
+        "request": [
+          0,
+          2,
+          0,
+          0
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 120,
+      "label": 4,
+      "truth": [],
+      "known": {
+        "rgb_sha256": "1c5b9d8691047b90f275640674c7381e95a47cb0d463e71e115597b655297dd8",
+        "predicted": [],
+        "number": 0,
+        "request": null,
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "9d147fbe3265f3b0cfd67901e203c255765c4b990261e34ffea18666a04adb8b",
+        "predicted": [],
+        "number": 0,
+        "request": null,
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 121,
+      "label": 9,
+      "truth": [],
+      "known": {
+        "rgb_sha256": "a353a75097f351bb0532cff81c1c1d9c140e03ff64253c0cad0cd91335ad99d3",
+        "predicted": [],
+        "number": 0,
+        "request": null,
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "18fd376592c5b677d9b235a13e162727040001d3fe5bab19dc936919a79475e7",
+        "predicted": [],
+        "number": 0,
+        "request": null,
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 122,
+      "label": 4,
+      "truth": [
+        3
+      ],
+      "known": {
+        "rgb_sha256": "d0ad8ece4a6e0a18284aee0f40265b084b5eebdbb1130cca32c421de7730c826",
+        "predicted": [
+          3
+        ],
+        "number": 1,
+        "request": [
+          3,
+          4,
+          0,
+          3
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "72524e9a7439277ef4ed5a13149e80fc9e06e8fea75390c34f2fd02c937b41c6",
+        "predicted": [
+          3
+        ],
+        "number": 1,
+        "request": [
+          3,
+          4,
+          0,
+          3
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 123,
+      "label": 7,
+      "truth": [
+        2
+      ],
+      "known": {
+        "rgb_sha256": "b35dd4b3698352315efdaeca0e653f8d4d88ef3e123a8ce674617874234ab2ce",
+        "predicted": [
+          2
+        ],
+        "number": 1,
+        "request": [
+          2,
+          1,
+          0,
+          2
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "972a91e6f91df9872abb117e1056da90bc130a2c3a92fbd9e3ae94529570a40a",
+        "predicted": [
+          2
+        ],
+        "number": 1,
+        "request": [
+          2,
+          1,
+          0,
+          2
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 124,
+      "label": 2,
+      "truth": [
+        2,
+        3
+      ],
+      "known": {
+        "rgb_sha256": "d511d7e3f78b30c3236ca70ea735c8e07bf13c9e895ec7d004ed347c055e1aeb",
+        "predicted": [
+          2,
+          3
+        ],
+        "number": 2,
+        "request": [
+          3,
+          2,
+          0,
+          3
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "e1a9a5516e29faf6725417f0efe2da407adc0c49caf5363c6ca79f3e98afd496",
+        "predicted": [
+          2,
+          3
+        ],
+        "number": 2,
+        "request": [
+          3,
+          2,
+          0,
+          3
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 125,
+      "label": 10,
+      "truth": [
+        2,
+        3
+      ],
+      "known": {
+        "rgb_sha256": "67701029fa23850ae6ca6f14861c1595d10a7b57f45cb0126da5f0b20bc667b1",
+        "predicted": [
+          2,
+          3
+        ],
+        "number": 2,
+        "request": [
+          2,
+          4,
+          0,
+          2
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "fc1365797e53e9a4f3c6ee99316323cc6634effe7fee082d40cdd18015cb99cd",
+        "predicted": [
+          2,
+          3
+        ],
+        "number": 2,
+        "request": [
+          3,
+          4,
+          0,
+          3
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 126,
+      "label": 3,
+      "truth": [
+        1,
+        2,
+        3
+      ],
+      "known": {
+        "rgb_sha256": "bec333ec707ba5a93112b0c207ea5365251aa7cea54089ea4af4a4cce295c2b2",
+        "predicted": [
+          1,
+          2,
+          3
+        ],
+        "number": 3,
+        "request": [
+          3,
+          3,
+          0,
+          3
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "c719b107982f6a9d9fe1a2e4ed21bfbb21d7ab8140c0b78b46355151915a7694",
+        "predicted": [
+          1,
+          2,
+          3
+        ],
+        "number": 3,
+        "request": [
+          3,
+          3,
+          0,
+          3
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 127,
+      "label": 8,
+      "truth": [
+        0,
+        1,
+        3
+      ],
+      "known": {
+        "rgb_sha256": "18472e630788843480abc6fe4b62d033836fa928717d4e95fa33d00808aed320",
+        "predicted": [
+          0,
+          1,
+          3
+        ],
+        "number": 3,
+        "request": [
+          1,
+          2,
+          0,
+          1
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "d6d4ec56469704b6997e23b44fb3e954217137d6f042093d6c9c52c0911c4aee",
+        "predicted": [
+          0,
+          1,
+          3
+        ],
+        "number": 3,
+        "request": [
+          1,
+          2,
+          0,
+          1
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 128,
+      "label": 1,
+      "truth": [],
+      "known": {
+        "rgb_sha256": "9410342db388365d843fab5dbe3e147d18c6230855e0e6e18b662911ca2b500e",
+        "predicted": [],
+        "number": 0,
+        "request": null,
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "b3c8b55d4db8fb1252a8d952f29fda8257fd923c7d437d40db088123a23ceab2",
+        "predicted": [],
+        "number": 0,
+        "request": null,
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 129,
+      "label": 11,
+      "truth": [],
+      "known": {
+        "rgb_sha256": "9079673a74feeb863351f434ee2800a98a16b0edf72bad9e7893281d33f73adb",
+        "predicted": [],
+        "number": 0,
+        "request": null,
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "00fc1e8349524e57fea67c3bdba98291079f4271eba2532a598740df281cebe5",
+        "predicted": [],
+        "number": 0,
+        "request": null,
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 130,
+      "label": 4,
+      "truth": [
+        3
+      ],
+      "known": {
+        "rgb_sha256": "4185dbe97dca03526d1351795e54bb0a352c00b7ba36b836af25072e14c5c2b2",
+        "predicted": [
+          3
+        ],
+        "number": 1,
+        "request": [
+          3,
+          4,
+          0,
+          3
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "5891993ac23643cad50db2df963524f0eb2ccdf544b01a188d3b53ac9b66c006",
+        "predicted": [
+          3
+        ],
+        "number": 1,
+        "request": [
+          3,
+          4,
+          0,
+          3
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 131,
+      "label": 10,
+      "truth": [
+        1
+      ],
+      "known": {
+        "rgb_sha256": "73253806c1cdb20e41c9d06e17b22c7aac5c262bb39518a6e70bc96933b8c487",
+        "predicted": [
+          1
+        ],
+        "number": 1,
+        "request": [
+          1,
+          4,
+          0,
+          1
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "b3df2b8ba9890e7ef91f7cb403fb638b07fdbb464581e799596eb70879c2e5e8",
+        "predicted": [
+          1
+        ],
+        "number": 1,
+        "request": [
+          1,
+          4,
+          0,
+          1
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 132,
+      "label": 2,
+      "truth": [
+        0,
+        3
+      ],
+      "known": {
+        "rgb_sha256": "8505e95646ee8a6e226e4f755baf467c11dd5a8d317deb4a6fe915412734651e",
+        "predicted": [
+          0,
+          3
+        ],
+        "number": 2,
+        "request": [
+          0,
+          2,
+          0,
+          0
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "9468189446a088a5e7310a8d66a32bdd5fc4df2518a0b31773407a18a3a0f253",
+        "predicted": [
+          0,
+          3
+        ],
+        "number": 2,
+        "request": [
+          3,
+          2,
+          0,
+          3
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 133,
+      "label": 7,
+      "truth": [
+        1,
+        2
+      ],
+      "known": {
+        "rgb_sha256": "f17b3977c93b56ba7265a17199c1132828224af5f24fbc7d4a45a35fddbec274",
+        "predicted": [
+          1,
+          2
+        ],
+        "number": 2,
+        "request": [
+          2,
+          1,
+          0,
+          2
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "eac89dad8c4be27665494e5cb1825717190ccea86f4cea68cf98eda47900da54",
+        "predicted": [
+          1,
+          2
+        ],
+        "number": 2,
+        "request": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 134,
+      "label": 2,
+      "truth": [
+        1,
+        2,
+        3
+      ],
+      "known": {
+        "rgb_sha256": "f19d9f4850e7632ce23f9e76d05a02eafa0e4a5469b1b128c4a2e17abad12d4a",
+        "predicted": [
+          1,
+          2,
+          3
+        ],
+        "number": 3,
+        "request": [
+          3,
+          2,
+          0,
+          3
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "b33ccfd5149b76613f4efc4db3213e6ba531d2cbc0120da6b162a5382d6f57ce",
+        "predicted": [
+          1,
+          2,
+          3
+        ],
+        "number": 3,
+        "request": [
+          3,
+          2,
+          0,
+          3
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 135,
+      "label": 10,
+      "truth": [
+        0,
+        2,
+        3
+      ],
+      "known": {
+        "rgb_sha256": "d4be76e7a4639ae9d1e408aec4d595f1fd6ba4884fed1743440481c1635a9c12",
+        "predicted": [
+          0,
+          2,
+          3
+        ],
+        "number": 3,
+        "request": [
+          2,
+          4,
+          0,
+          2
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "c31d1e94d19ce2541c473dd3153badc171884b9831e8acf0ebfaf54942fafde9",
+        "predicted": [
+          0,
+          2,
+          3
+        ],
+        "number": 3,
+        "request": [
+          2,
+          4,
+          0,
+          2
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 136,
+      "label": 1,
+      "truth": [],
+      "known": {
+        "rgb_sha256": "0d47f3556eb6eca56bc94741e1da86e3a809cfabbcd9048b55dabc007d5853d8",
+        "predicted": [],
+        "number": 0,
+        "request": null,
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "098a04f09d920be428622f68827ca23e87d9828f91903b9b2967a5299b59daa2",
+        "predicted": [],
+        "number": 0,
+        "request": null,
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 137,
+      "label": 6,
+      "truth": [],
+      "known": {
+        "rgb_sha256": "aafc9c079217174fbcbd0b48a2bb08a892f6849dc3a7406f4d4fee357b63e6df",
+        "predicted": [],
+        "number": 0,
+        "request": null,
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "0757d952f0b4cb5cdca1900815c03a15b6cdb3efb7edd6fc1a0d412048aab4de",
+        "predicted": [],
+        "number": 0,
+        "request": null,
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 138,
+      "label": 3,
+      "truth": [
+        3
+      ],
+      "known": {
+        "rgb_sha256": "813d822145a1ee1a1e51d8fe48d1122462a1ca48915b7fef3c78d0788675c623",
+        "predicted": [
+          3
+        ],
+        "number": 1,
+        "request": [
+          3,
+          3,
+          0,
+          3
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "ff2998197a649c4f09db8e40599f8b73617d61b5f3d034db4de4fd8990af050c",
+        "predicted": [
+          3
+        ],
+        "number": 1,
+        "request": [
+          3,
+          3,
+          0,
+          3
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 139,
+      "label": 8,
+      "truth": [
+        3
+      ],
+      "known": {
+        "rgb_sha256": "3086a1a722406dfd4580ccf9486a5f45c98a2bfb120cfb21c81aac2849edfdb9",
+        "predicted": [
+          3
+        ],
+        "number": 1,
+        "request": [
+          3,
+          2,
+          0,
+          3
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "16802c6776a8592dccf9cced3f56e688a2640511319c4d9ea9569f54a77e5e30",
+        "predicted": [
+          3
+        ],
+        "number": 1,
+        "request": [
+          3,
+          2,
+          0,
+          3
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 140,
+      "label": 1,
+      "truth": [
+        0,
+        1
+      ],
+      "known": {
+        "rgb_sha256": "d5c800efbfd56945de6cd369f211f2ef72c607f700b04c3ef3ad5239c852a5ac",
+        "predicted": [
+          0,
+          1
+        ],
+        "number": 2,
+        "request": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "99a5e03cdb6f4ea34cc5ff5e3c61d2fa698f360a2cefd8339df4a24afdc9bbca",
+        "predicted": [
+          0,
+          1
+        ],
+        "number": 2,
+        "request": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 141,
+      "label": 6,
+      "truth": [
+        1,
+        2
+      ],
+      "known": {
+        "rgb_sha256": "78c43c2b44406bc1dda06c880940732556e65763fec1275fbaec30bf93d6d8ba",
+        "predicted": [
+          1,
+          2
+        ],
+        "number": 2,
+        "request": [
+          2,
+          0,
+          0,
+          2
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "2e0f7c2da7247c58243c7c5827fbf05f169bc77494e4796437950f32c839f3db",
+        "predicted": [
+          1,
+          2
+        ],
+        "number": 2,
+        "request": [
+          2,
+          0,
+          0,
+          2
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 142,
+      "label": 3,
+      "truth": [
+        0,
+        1,
+        2
+      ],
+      "known": {
+        "rgb_sha256": "e8506987b3c188eda8e9c465933f850f17b293f66b35b0750f5dc6915d59dd06",
+        "predicted": [
+          0,
+          1,
+          2
+        ],
+        "number": 3,
+        "request": [
+          2,
+          3,
+          0,
+          2
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "3d0d2d098d306bfb49543de2a6eb5bb9f6de918e6de9be0a72b6bc9a29b6f50f",
+        "predicted": [
+          0,
+          1,
+          2
+        ],
+        "number": 3,
+        "request": [
+          2,
+          3,
+          0,
+          2
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 143,
+      "label": 10,
+      "truth": [
+        1,
+        2,
+        3
+      ],
+      "known": {
+        "rgb_sha256": "04bb7c397fcce4805206b967cbacfae66e5dd5c25ef25b17c161245dad7f93e6",
+        "predicted": [
+          1,
+          2,
+          3
+        ],
+        "number": 3,
+        "request": [
+          3,
+          4,
+          0,
+          3
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "a3313b5cc00760ccb5b538e1ba28c08c577b86b94b4fea43f87dc2512f652c53",
+        "predicted": [
+          1,
+          2,
+          3
+        ],
+        "number": 3,
+        "request": [
+          3,
+          4,
+          0,
+          3
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 144,
+      "label": 3,
+      "truth": [],
+      "known": {
+        "rgb_sha256": "569aa373ac595da03ca666af25f9b549096dc40a3ad3fe75bc43c5f490b3fc40",
+        "predicted": [],
+        "number": 0,
+        "request": null,
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "18fdef0d33f21be0da5232e565b2b57d49f6b960f1fd09592d601a56e48b536e",
+        "predicted": [],
+        "number": 0,
+        "request": null,
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 145,
+      "label": 10,
+      "truth": [],
+      "known": {
+        "rgb_sha256": "1485c9c01562910db2d2da2dfc2bd37d26942bde601f2e7a810c3479459ca8a5",
+        "predicted": [],
+        "number": 0,
+        "request": null,
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "a2a05eb09a890f465d4a49c43f1aa25efb06d3b194b4e540c011da623f3c3c00",
+        "predicted": [],
+        "number": 0,
+        "request": null,
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 146,
+      "label": 4,
+      "truth": [
+        1
+      ],
+      "known": {
+        "rgb_sha256": "d712ade0c884b1d60f54159ba1480c3f993ef4d8eb8d367a0ceb6658d8e3f0b8",
+        "predicted": [
+          1
+        ],
+        "number": 1,
+        "request": [
+          1,
+          4,
+          0,
+          1
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "e6c48478dc033abdc40664115c6f451fba983729447cc6ff48ede0fd4b65047e",
+        "predicted": [
+          1
+        ],
+        "number": 1,
+        "request": [
+          1,
+          4,
+          0,
+          1
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 147,
+      "label": 6,
+      "truth": [
+        3
+      ],
+      "known": {
+        "rgb_sha256": "92b9842f81f4a2f6cbd6376feb8a49096b1086603f5c81a1996ae941bce87506",
+        "predicted": [
+          3
+        ],
+        "number": 1,
+        "request": [
+          3,
+          0,
+          0,
+          3
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "af63b0723b82ecc1700c75b1e67522116d06f2fac596137943432245b565e1e5",
+        "predicted": [
+          3
+        ],
+        "number": 1,
+        "request": [
+          3,
+          0,
+          0,
+          3
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 148,
+      "label": 4,
+      "truth": [
+        1,
+        2
+      ],
+      "known": {
+        "rgb_sha256": "5cac627365be209c980ff07b15994d7a28ca16e3a2b3f4150c208fc0c320d8ce",
+        "predicted": [
+          1,
+          2
+        ],
+        "number": 2,
+        "request": [
+          1,
+          4,
+          0,
+          1
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "42e7ef903f27e35ad07606594caa45d7c501000e35b574992db38e9db6f02ec3",
+        "predicted": [
+          1,
+          2
+        ],
+        "number": 2,
+        "request": [
+          1,
+          4,
+          0,
+          1
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 149,
+      "label": 8,
+      "truth": [
+        1,
+        3
+      ],
+      "known": {
+        "rgb_sha256": "0cf2d86a7eb1787d939a049a8036bf606756f52e18a538d008d8b617390461e3",
+        "predicted": [
+          1,
+          3
+        ],
+        "number": 2,
+        "request": [
+          3,
+          2,
+          0,
+          3
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "e5cb9a77d632f9c5dcb454f72c123e91605e91241fbbb7402514eea40c17fb46",
+        "predicted": [
+          1,
+          3
+        ],
+        "number": 2,
+        "request": [
+          3,
+          2,
+          0,
+          3
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 150,
+      "label": 0,
+      "truth": [
+        0,
+        2,
+        3
+      ],
+      "known": {
+        "rgb_sha256": "93cd3a1052720a6d8ecc8d6b0c8a78dbe55198572f4a9f9424b34a10efe1fcbf",
+        "predicted": [
+          0,
+          2,
+          3
+        ],
+        "number": 3,
+        "request": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "cb0bb039f15fef69884a1622deb5e140040ced690a67003ff6a535883bedf326",
+        "predicted": [
+          0,
+          2,
+          3
+        ],
+        "number": 3,
+        "request": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 151,
+      "label": 9,
+      "truth": [
+        1,
+        2,
+        3
+      ],
+      "known": {
+        "rgb_sha256": "1a130381d5b5990dfc48bbba0d13a2ff4924b731ec82807116f4c8f4e67b46b2",
+        "predicted": [
+          1,
+          2,
+          3
+        ],
+        "number": 3,
+        "request": [
+          2,
+          3,
+          0,
+          2
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "a8aa262a065c07d7ba1c974197d3e62433d8931dcd4d18a7d195ca532f1452b4",
+        "predicted": [
+          1,
+          2,
+          3
+        ],
+        "number": 3,
+        "request": [
+          2,
+          3,
+          0,
+          2
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 152,
+      "label": 2,
+      "truth": [],
+      "known": {
+        "rgb_sha256": "3fa141fc46e29db22351389a3a1f9702a4bb56ce690974d10e3979ab3e293e0e",
+        "predicted": [],
+        "number": 0,
+        "request": null,
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "02033171406aaa05e8c4f014c4b2a5ca4998445d384f528b37729d2cae710e1f",
+        "predicted": [],
+        "number": 0,
+        "request": null,
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 153,
+      "label": 7,
+      "truth": [],
+      "known": {
+        "rgb_sha256": "d59b7dacc71824d2adeac26206f5dd9c7be83ff820e9dc6f5c09e4b980c03fc4",
+        "predicted": [],
+        "number": 0,
+        "request": null,
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "e9ca5be0fcd9ba0caf02bb1fa2a8690e269a5a2df2a2520f7a42865003f9416e",
+        "predicted": [],
+        "number": 0,
+        "request": null,
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 154,
+      "label": 4,
+      "truth": [
+        2
+      ],
+      "known": {
+        "rgb_sha256": "80b2fc177bc37eeb526068512a190f750b52b2c40c32d4ee448a0acbc01859fc",
+        "predicted": [
+          2
+        ],
+        "number": 1,
+        "request": [
+          2,
+          4,
+          0,
+          2
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "799cea858230dc45fc3c6b49ca3da88940845d44761bb9690f0a9d5bff9805db",
+        "predicted": [
+          2
+        ],
+        "number": 1,
+        "request": [
+          2,
+          4,
+          0,
+          2
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 155,
+      "label": 9,
+      "truth": [
+        1
+      ],
+      "known": {
+        "rgb_sha256": "855b06900abdac6bfe69d187da735c107b6e24f78d308e601cdc2a456991a267",
+        "predicted": [
+          1
+        ],
+        "number": 1,
+        "request": [
+          1,
+          3,
+          0,
+          1
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "77facb6b56bc31845a83e806b14a7141f661dbef27af722eb60d1b5b0bff1ff3",
+        "predicted": [
+          1
+        ],
+        "number": 1,
+        "request": [
+          1,
+          3,
+          0,
+          1
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 156,
+      "label": 0,
+      "truth": [
+        0,
+        1
+      ],
+      "known": {
+        "rgb_sha256": "dbd973ce16a16b1935a56c0186e33ec4373aff6e6cdd0e08aebc8ac41c407451",
+        "predicted": [
+          0,
+          1
+        ],
+        "number": 2,
+        "request": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "d00b7347f670e5a8de9a273c9f85a48892176d81bfdbd5544768af215082d098",
+        "predicted": [
+          0,
+          1
+        ],
+        "number": 2,
+        "request": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 157,
+      "label": 10,
+      "truth": [
+        2,
+        3
+      ],
+      "known": {
+        "rgb_sha256": "684f6e561b56a160eee656d0e935ecd53d908242f6b86bdd63c44a293c610bcb",
+        "predicted": [
+          2,
+          3
+        ],
+        "number": 2,
+        "request": [
+          3,
+          4,
+          0,
+          3
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "344f5b9958377aa5824faf680ecf58435e44549ebc13665fe2f9c6c576d0f96f",
+        "predicted": [
+          2,
+          3
+        ],
+        "number": 2,
+        "request": [
+          3,
+          4,
+          0,
+          3
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 158,
+      "label": 3,
+      "truth": [
+        1,
+        2,
+        3
+      ],
+      "known": {
+        "rgb_sha256": "2e5ec28803a811f255ee7d41d3547a5dd9316cfee3300f5d04c095a1e6c4214d",
+        "predicted": [
+          1,
+          2,
+          3
+        ],
+        "number": 3,
+        "request": [
+          2,
+          3,
+          0,
+          2
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "1182ab2b1601f5471454956db5ca1b9091f15506b7dea6e12459cf2b3efc9da0",
+        "predicted": [
+          1,
+          2,
+          3
+        ],
+        "number": 3,
+        "request": [
+          2,
+          3,
+          0,
+          2
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    },
+    {
+      "index": 159,
+      "label": 6,
+      "truth": [
+        0,
+        2,
+        3
+      ],
+      "known": {
+        "rgb_sha256": "a29bc5f3c3dbe35692a422b8627c76ae9ffd30da27d6e4a4c477df306ecdf0f3",
+        "predicted": [
+          0,
+          2,
+          3
+        ],
+        "number": 3,
+        "request": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      },
+      "novel": {
+        "rgb_sha256": "b8a0bc5f079cda2572c6b171009fd7dda2ab0c2a5c1dc0b801fb5f0d947ee594",
+        "predicted": [
+          0,
+          2,
+          3
+        ],
+        "number": 3,
+        "request": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "choice": true,
+        "extra": false,
+        "missing": false,
+        "false_full": false,
+        "success": true
+      }
+    }
+  ]
+}

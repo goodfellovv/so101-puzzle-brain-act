@@ -1,0 +1,23 @@
+Thu Dec 31 18:09:45 UTC 2026
+1a2cac379c5e81d09d7c74f6aa457b7c9e28428f
+1a2cac3 Verify K67 recovers both husky parts, with 21.29 percent false acceptance of offsets on fresh images
+No broken requirements found.
+32da57b3663f5f17b2982bd7641e3761c7fb8af13ca5ef3557d3535486277395  checkpoints/library/k67.pt
+3c362a6383352840be5fcbaf1ee822bb6d6f37c8ef48830ab4c86c8ce637a388  SO101-k68.mp4
+323536bb23d42972272237f35f31b4d101b014241186df76e7cb17be5716a12a  SO101-k65.mp4
+data/library/sim/scene.xml
+data/library/trio/scene.xml
+..........                                                               [100%]
+10 passed in 15.93s
+1 None 1487 True
+1 None 3251 True
+{'controlled_frames': 654, 'distance_mm': 97.60357414348056, 'requested_again': [1487, 2091], 'recovered': True, 'commands': 3251, 'placed': [1, 2], 'others_untouched': True}
+control True 1487 [1, 2]
+{'tick': 0, 'event': 'start', 'top': 2, 'target': 5, 'center_mm': 97.0402, 'yaw_deg': 138.8748, 'placed': []}
+{'tick': 604, 'event': 'advance', 'top': 5, 'target': 5, 'center_mm': 0.5699, 'yaw_deg': 0.0903, 'placed': [2]}
+{'tick': 654, 'event': 'displacement', 'top': 2, 'target': 5, 'center_mm': 97.0402, 'yaw_deg': 138.8748, 'placed': []}
+{'tick': 1487, 'event': 'advance', 'top': 2, 'target': 5, 'center_mm': 97.0402, 'yaw_deg': 2.5031, 'placed': [1]}
+{'tick': 2091, 'event': 'retry', 'top': 5, 'target': 5, 'center_mm': 2.0456, 'yaw_deg': 0.136, 'placed': [1]}
+{'tick': 3251, 'event': 'stop', 'top': 5, 'target': 5, 'center_mm': 1.4777, 'yaw_deg': 0.9457, 'placed': [1, 2]}
+{'tick': 3281, 'event': 'settled', 'top': 5, 'target': 5, 'center_mm': 1.4777, 'yaw_deg': 0.9457, 'placed': [1, 2]}
+Thu Dec 31 18:10:41 UTC 2026

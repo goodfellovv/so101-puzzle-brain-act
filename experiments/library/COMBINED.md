@@ -132,3 +132,12 @@ python -m training.return_video paired.mp4
 ~~~
 
 [Три серии предыдущей версии K39](https://github.com/goodfellovv/so101-puzzle-brain-act/blob/kit-aware-k39/experiments/library/TRIO.md) включают 8/10 заданий с неполным набором. Они проводились отдельно и с другими весами.
+
+### После выпуска
+
+В [экспериментальной ветке K67](https://github.com/goodfellovv/so101-puzzle-brain-act/blob/assembly-feedback-k67/experiments/library/FEEDBACK.md) изменён модуль сравнения верхнего RGB с образцом. При том же воздействии сеть исправила положение и остановилась с 2/2 на такте 3251. В [чистом клоне K67](results/k67-fresh.log) использовано то же окружение, что для K62. Веса, записи и видео обеих проверок скачаны заново без авторизации. Проверки динамики и итоговых отчётов совпали. В независимой проверке зрения 21,29% смещений за допуск ошибочно зачтены при поставленной цели до 20%. Это экспериментальный результат, его нельзя переносить на десять эпизодов K64.
+
+* [Видео с исходной K62](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/assembly-feedback-k67/feedback/SO101-k65.mp4?download=true)
+* [Видео после обучения K67](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/assembly-feedback-k67/feedback/SO101-k68.mp4?download=true)
+
+После выпуска в ветке K62 обновлены два теста. Проверка теперь учитывает отдельную серию из шести фруктов и четырёх собак и проверяет код обоих зрительных модулей ACT. [Повторная сверка](results/k62-extended.log) подтвердила совпадение всех 177 зафиксированных файлов K64, включая параметры K62, код управления, оценщик и входные данные. Для запуска с этими дополнениями подходит тег conditioned-grip-k62-verified.

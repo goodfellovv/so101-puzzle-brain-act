@@ -1,0 +1,95 @@
+"""Install a third visual collection on identical MuJoCo dynamics, outside inference."""
+
+import io
+import json
+import xml.etree.ElementTree as ET
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from zipfile import ZipFile
+
+import numpy as np
+from PIL import Image
+
+from evaluate import checksum
+from floating_scene import remove_tape
+from library_scene import COMMANDS, ROOT
+from pixel_render import PixelSim
+from reference_setup import card, names
+from sim import CUBES
+from trio_scene import TrioSim
+
+
+def commands(archive, manifest):
+    _, requested = card(archive, json.loads(manifest.read_text()))
+    all_requests = COMMANDS + requested
+    names(all_requests)
+    return all_requests
+
+
+def sources(archive, manifest):
+    return {"archive": checksum(archive), "card": checksum(manifest)}
+
+
+def stage(directory, archive, manifest):
+    base = ROOT / "sim"
+    textures = sorted((base / "textures").glob("*.png"))
+    if len(textures) != 48:
+        raise ValueError("Prepare fruit and stories using python -m library_scene")
+    commands(archive, manifest)
+    labels = [r[0] for r in json.loads(manifest.read_text())]
+    paths = [f"{label}{part}.jpg" for part in range(1, 5) for label in labels]
+    out = directory / "textures"
+    out.mkdir()
+    (directory / "assets").symlink_to((base / "assets").resolve())
+    for item in textures:
+        (out / item.name).symlink_to(item.resolve())
+    xml = ET.parse(base / "scene.xml")
+    assets = xml.find("asset")
+    with ZipFile(archive) as data:
+        for i, key in enumerate(paths):
+            name = f"custom_{i}"
+            with Image.open(io.BytesIO(data.read(key))) as source:
+                image = source.convert("RGB")
+                # Bound simulator texture memory for large scans. Registration
+                # always reads the supplied JPEGs at their original resolution.
+                if image.width > 640:
+                    image = image.resize((640, 640))
+                image.save(out / (name + ".png"))
+            ET.SubElement(
+                assets,
+                "texture",
+                name=name,
+                type="2d",
+                file=name + ".png",
+                vflip="true",
+            )
+            ET.SubElement(
+                assets, "material", name=name, texture=name, specular="0", shininess="0"
+            )
+    xml.write(directory / "scene.xml", encoding="utf-8")
+    return directory / "scene.xml"
+
+
+class ReferenceSim(TrioSim):
+    def __init__(self, archive, manifest):
+        with TemporaryDirectory(prefix="so101-card-") as directory:
+            scene = stage(Path(directory), archive, manifest)
+            PixelSim.__init__(self, path=scene)
+        remove_tape(self)
+        self.plates = np.array(
+            [
+                [self.model.geom(f"{cube}_face_{face}").id for face in range(6)]
+                for cube in CUBES
+            ]
+        )
+        self.artwork = np.vstack(
+            [
+                self.model.geom_matid[self.plates],
+                *[
+                    np.array(
+                        [self.model.material(f"{kit}_{i}").id for i in range(24)]
+                    ).reshape(4, 6)
+                    for kit in ("story", "custom")
+                ],
+            ]
+        )

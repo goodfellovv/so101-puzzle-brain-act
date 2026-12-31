@@ -14,7 +14,15 @@ WEIGHTS = Path("checkpoints/library/k56.pt")
 OUTPUT = Path("experiments/library/results/k56-first.json")
 
 
-def run():
+def run(
+    *,
+    scene=TrioSim,
+    commands=ALL,
+    weights=WEIGHTS,
+    seed=SEED,
+    output=OUTPUT,
+    metadata=None,
+):
     import torch
 
     from brain_act.neural import EVENTS, text_input
@@ -24,8 +32,8 @@ def run():
     from training.kit_data import prepare
 
     prepare()
-    net = load(WEIGHTS)
-    env = TrioSim()
+    net = load(weights)
+    env = scene()
     rows = []
     calls = []
 
@@ -37,13 +45,13 @@ def run():
         rig = RandomMount(env)
         bounds = env.model.actuator_ctrlrange[env._actuators].T
         for i in range(200):
-            rng = np.random.default_rng([SEED, i, 75631])
+            rng = np.random.default_rng([seed, i, 75631])
             ids = mix(rng, 2, i % 5)
             label = int(rng.integers(12, 18))
             env.bind(ids)
-            layout(env, SEED, i, None)
-            rig.vary(SEED, i, shifted=True)
-            cmd = text_input(ALL[label])
+            layout(env, seed, i, None)
+            rig.vary(seed, i, shifted=True)
+            cmd = text_input(commands[label])
             calls.clear()
             with torch.inference_mode():
                 state, result = control_tick(env, net, cmd, net.initial(), bounds)
@@ -103,14 +111,16 @@ def run():
         env.close()
     scores = [sum(r["correct"] for r in rows if len(r["truth"]) == k) for k in range(5)]
     report = {
-        "seed": SEED,
-        "weights": checksum(WEIGHTS),
+        "seed": seed,
+        "weights": checksum(weights),
         "per_count": scores,
         "correct": sum(scores),
         "gate": sum(scores) >= 192 and scores[4] >= 39,
     }
+    if metadata is not None:
+        report["reference"] = metadata
     print(report, flush=True)
-    write(OUTPUT, dict(report, trials=rows))
+    write(output, dict(report, trials=rows))
 
 
 if __name__ == "__main__":

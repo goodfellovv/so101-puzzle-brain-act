@@ -1,0 +1,7 @@
+k21dev seed 3184206 total/count/list/action/all
+different [160, 158, 158, 160, 158] duplicate [160, 155, 155, 159, 154]
+by available parts [n, correct] [[71, 71], [73, 71], [73, 71], [71, 68], [32, 31]]
+gate True
+real 56.40
+user 51.00
+sys 2.10

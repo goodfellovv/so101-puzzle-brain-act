@@ -85,3 +85,32 @@ python -m training.kit_site --partial
 python -m training.kit_verify "$folder"
 python -m training.kit_video --series "$folder" output.mp4
 ~~~
+
+## Новая версия K22
+
+У K22 два изменения по сравнению с K10. В обеих камерах небольшая сеть оценивает надёжность каждого пикселя по цвету перед сопоставлением с образцом. На верхнем обзоре обучаемое внимание сопоставляет свидетельства для каждого фрагмента с остальными предложениями. Поиск по известным рисункам и выбор места остаются внутри PyTorch. Кисть переобучена на смещениях собственного внимания. Двигательный декодер, библиотека действий и интерфейс двух сетей сохранены.
+
+Для самостоятельного запуска K22 достаточно файла checkpoints/library/k22.pt, исходного архива в data/library/tales.zip и установки requirements-neural.txt. Для сравнения с прежними опытами нужны их прежние веса. Ветка имеет отдельный тег `kit-aware-k10` для сверки старых протоколов K13 и K14.
+
+~~~bash
+python -m library_scene
+python -m library_trial 0 --model k22
+python -m training.kit_audit outputs/library/k22 checkpoints/library/k22.pt outputs/library/audit-k22.json
+python -m training.kit_contrast k22
+python evaluate.py --distribution library-full-v1 --factory brain_act.kit:load \
+  --checkpoint checkpoints/library/k22.pt --out outputs/library --workers 2
+~~~
+
+Последовательность для дообучения после создания K10 приведена ниже. Отдельные модели, которые не прошли итоговую проверку, сохраняют свои промежуточные компоненты для следующего опыта. В тренировках с K19 используется приближение, что рука у основания тёмная. Освещение и цвет реальной руки могут оказаться вне диапазона обучения.
+
+~~~bash
+python -m training.kit_refine --camera 0
+python -m training.kit_refine --camera 1
+python -m training.kit_precision
+python -m training.kit_field
+python -m training.kit_occlusion
+python -m training.kit_transfer_mask
+python -m training.kit_curriculum
+python -m training.kit_occluded_fit
+python -m training.kit_joint
+~~~

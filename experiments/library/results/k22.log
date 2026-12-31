@@ -1,0 +1,11 @@
+inventory 504 of 512 full 100 of 102
+joint 25 inventory 504 of 512 full 100 of 102
+joint 50 inventory 501 of 512 full 100 of 102
+joint 75 inventory 504 of 512 full 100 of 102
+joint 100 inventory 503 of 512 full 100 of 102
+joint 125 inventory 503 of 512 full 100 of 102
+joint 150 inventory 504 of 512 full 101 of 102
+gate True
+real 94.51
+user 75.03
+sys 13.07

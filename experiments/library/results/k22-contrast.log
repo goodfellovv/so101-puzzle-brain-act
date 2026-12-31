@@ -1,0 +1,7 @@
+k22 seed 3184206 total/count/list/action/all
+different [160, 159, 159, 160, 159] duplicate [160, 155, 153, 159, 153]
+by available parts [n, correct] [[71, 71], [73, 71], [73, 71], [71, 67], [32, 32]]
+gate True
+real 55.60
+user 49.41
+sys 2.09

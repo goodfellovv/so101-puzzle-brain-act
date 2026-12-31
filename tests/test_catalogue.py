@@ -67,7 +67,7 @@ def test_perception_contract():
     ]
 
 
-@pytest.fixture(scope="module", params=["k07", "k10"])
+@pytest.fixture(scope="module", params=["k07", "k10", "k22"])
 def policy(request):
     prepare()
     path = Path("checkpoints/library") / f"{request.param}.pt"

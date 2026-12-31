@@ -1,0 +1,7 @@
+ideal {'ok': 36864, 'wrong_release': 0, 'cycle': 0, 'over_budget': 0, 'missing': 0}
+{'kit': 0, 'views': 336, 'unobserved': 3, 'k39': {'ok': 26825, 'wrong_release': 0, 'cycle': 5453, 'over_budget': 64, 'missing': 4522, 'read_errors': 6}, 'k56': {'ok': 31956, 'wrong_release': 0, 'cycle': 364, 'over_budget': 0, 'missing': 4544, 'read_errors': 6}}
+{'kit': 1, 'views': 1008, 'unobserved': 0, 'k39': {'ok': 36627, 'wrong_release': 0, 'cycle': 237, 'over_budget': 0, 'missing': 0, 'read_errors': 3}, 'k56': {'ok': 36864, 'wrong_release': 0, 'cycle': 0, 'over_budget': 0, 'missing': 0, 'read_errors': 0}}
+{'kit': 2, 'views': 1344, 'unobserved': 0, 'k39': {'ok': 36650, 'wrong_release': 12, 'cycle': 202, 'over_budget': 0, 'missing': 0, 'read_errors': 2}, 'k56': {'ok': 36654, 'wrong_release': 36, 'cycle': 174, 'over_budget': 0, 'missing': 0, 'read_errors': 6}}
+real 19.39
+user 9.54
+sys 2.89

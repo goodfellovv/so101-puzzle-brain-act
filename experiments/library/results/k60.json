@@ -1,0 +1,82 @@
+{
+  "seed": 37982,
+  "digests": {
+    "checkpoints/library/k39.pt": "afae81f3d862936f94b9b001c7101aff466831dac6c8513049b69625c1aeddf5",
+    "checkpoints/library/k56.pt": "b76b426caeb29b255c016fdd78d742bd75bc796416827ae2d0ece1135c00c9f3",
+    "data/library/held-1.pt": "28ad9470e4301b9b520328a85b835f709ef051f3146c2178ece83c76d86f2bd6",
+    "data/library/dogs-held-1.pt": "7e9d0c0930208be1262773405a5a83d0de5a4cbfbefc151eec2b8b4fa3666b09"
+  },
+  "ideal": {
+    "ok": 36864,
+    "wrong_release": 0,
+    "cycle": 0,
+    "over_budget": 0,
+    "missing": 0
+  },
+  "kits": [
+    {
+      "kit": 0,
+      "views": 336,
+      "unobserved": 3,
+      "k39": {
+        "ok": 26825,
+        "wrong_release": 0,
+        "cycle": 5453,
+        "over_budget": 64,
+        "missing": 4522,
+        "read_errors": 6
+      },
+      "k56": {
+        "ok": 31956,
+        "wrong_release": 0,
+        "cycle": 364,
+        "over_budget": 0,
+        "missing": 4544,
+        "read_errors": 6
+      }
+    },
+    {
+      "kit": 1,
+      "views": 1008,
+      "unobserved": 0,
+      "k39": {
+        "ok": 36627,
+        "wrong_release": 0,
+        "cycle": 237,
+        "over_budget": 0,
+        "missing": 0,
+        "read_errors": 3
+      },
+      "k56": {
+        "ok": 36864,
+        "wrong_release": 0,
+        "cycle": 0,
+        "over_budget": 0,
+        "missing": 0,
+        "read_errors": 0
+      }
+    },
+    {
+      "kit": 2,
+      "views": 1344,
+      "unobserved": 0,
+      "k39": {
+        "ok": 36650,
+        "wrong_release": 12,
+        "cycle": 202,
+        "over_budget": 0,
+        "missing": 0,
+        "read_errors": 2
+      },
+      "k56": {
+        "ok": 36654,
+        "wrong_release": 36,
+        "cycle": 174,
+        "over_budget": 0,
+        "missing": 0,
+        "read_errors": 6
+      }
+    }
+  ],
+  "confirmed_in_model": true
+}

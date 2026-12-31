@@ -1,0 +1,4 @@
+k22 paired 160 {'known': {'success': 155, 'choice': 158, 'extra': 4, 'missing': 4, 'false_full': 1, 'by_count': [40, 38, 39, 38], 'gate': True}, 'novel': {'success': 36, 'choice': 109, 'extra': 124, 'missing': 0, 'false_full': 106, 'by_count': [0, 3, 8, 25], 'gate': False}, 'changed': 160}
+real 89.28
+user 73.76
+sys 4.81

@@ -15,8 +15,9 @@ from trio_scene import TrioSim
 SPLITS = {"train": (19601873, 1296), "dev": (73841123, 360)}
 
 
-def sample(brain, sim, rig, split, i):
-    seed = SPLITS[split][0]
+def sample(brain, sim, rig, split, i, *, seed=None):
+    if seed is None:
+        seed = SPLITS[split][0]
     rng = np.random.default_rng([seed, i])
     kit, face = divmod(i % 18, 6)
     site = rng.uniform([0.188, -0.09], [0.245, 0.09])

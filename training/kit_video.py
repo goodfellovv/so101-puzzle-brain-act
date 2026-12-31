@@ -75,6 +75,7 @@ def _render(files, output, pilots, stride, recovery, cache):
         foot = "На такте 940 в двух нижних сценах первую деталь вернули на стол. Обе сети узнают об этом только из новых кадров."
     p.text((25, size[1] - 38), foot, font=font(18), fill=TEXT)
     head, small = font(20 if pilots else 16, True), font(17 if pilots else 15)
+    compact = font(14, True)
     sim = TrioSim() if rows[0].get("collections") == 3 else LibrarySim()
     rig = RandomMount(sim)
     process = encode(output, *size)
@@ -132,15 +133,20 @@ def _render(files, output, pilots, stride, recovery, cache):
                 header = (mode + "   ·   " if pilots else f"{i + 1:02}   ") + row[
                     "command"
                 ]
-                p.text((x + 10, y + 7), header, font=head, fill="white")
                 status = f"Такт {min(row['steps'], j)}"
                 if done:
                     n = len(row["available"])
                     status = f"{len(row['placed'])}/{n}" if n else "СТОП"
+                # Preserve the gutter between long Russian requests and the timer.
+                length = head.getlength(header) + head.getlength("Такт 5000")
+                label = compact if length > width - 30 else head
+                p.text(
+                    (x + 10, y + 19), header, font=label, anchor="lm", fill="white"
+                )
                 p.text(
                     (x + width - 10, y + 19),
                     status,
-                    font=head,
+                    font=label,
                     anchor="rm",
                     fill="white",
                 )

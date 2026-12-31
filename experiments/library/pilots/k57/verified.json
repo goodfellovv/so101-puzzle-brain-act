@@ -1,0 +1,37 @@
+{
+  "seed": 841610,
+  "diagnostic": true,
+  "weights": "b76b426caeb29b255c016fdd78d742bd75bc796416827ae2d0ece1135c00c9f3",
+  "cases": [
+    {
+      "command": "Собери корги.",
+      "available": 4,
+      "placed": 0,
+      "commands": 5000,
+      "hit": false
+    },
+    {
+      "command": "Собери хаски.",
+      "available": 2,
+      "placed": 2,
+      "commands": 1560,
+      "hit": true
+    },
+    {
+      "command": "Собери терьера.",
+      "available": 3,
+      "placed": 3,
+      "commands": 3510,
+      "hit": true
+    },
+    {
+      "command": "Собери далматина.",
+      "available": 0,
+      "placed": 0,
+      "commands": 0,
+      "hit": true
+    }
+  ],
+  "positive_hits": 2,
+  "empty_correct": true
+}

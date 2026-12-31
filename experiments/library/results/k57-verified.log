@@ -1,0 +1,8 @@
+0 None 5000 False
+1 None 1560 True
+2 None 3510 True
+3 None 0 True
+{'seed': 841610, 'diagnostic': True, 'weights': 'b76b426caeb29b255c016fdd78d742bd75bc796416827ae2d0ece1135c00c9f3', 'cases': [{'command': 'Собери корги.', 'available': 4, 'placed': 0, 'commands': 5000, 'hit': False}, {'command': 'Собери хаски.', 'available': 2, 'placed': 2, 'commands': 1560, 'hit': True}, {'command': 'Собери терьера.', 'available': 3, 'placed': 3, 'commands': 3510, 'hit': True}, {'command': 'Собери далматина.', 'available': 0, 'placed': 0, 'commands': 0, 'hit': True}], 'positive_hits': 2, 'empty_correct': True}
+real 36.58
+user 30.39
+sys 3.06

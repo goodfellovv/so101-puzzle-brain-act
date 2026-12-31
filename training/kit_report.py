@@ -1,4 +1,4 @@
-"""Offline case browser for the two K22 series, generated from verified logs only."""
+"""Offline case browser for two matching series, generated from verified logs only."""
 
 import argparse
 import hashlib
@@ -10,7 +10,7 @@ import numpy as np
 
 from evaluate import checksum
 from floating_report import STYLE
-from library_scene import LibrarySim
+from library_scene import LibrarySim, configure_foreign
 from robust_report import frame
 from training.closed_mount import RandomMount
 
@@ -141,7 +141,17 @@ def detail(env, rig, row, trace, name):
 
 
 def build(full, mixed, audit, out):
-    held = series(full, "library-full-v1"), series(mixed, "library-mixed-v1")
+    novel = read(mixed / "plan.json")["distribution"] == "library-open-v1"
+    model = "K30" if novel else "K22"
+    title_note = (
+        "У всех посторонних деталей новые абстрактные узоры. "
+        if novel
+        else "Посторонние детали взяты из второго знакомого комплекта. "
+    )
+    held = (
+        series(full, "library-fruits-v1" if novel else "library-full-v1"),
+        series(mixed, "library-open-v1" if novel else "library-mixed-v1"),
+    )
     if held[0][0]["frozen"] != held[1][0]["frozen"]:
         raise ValueError("Different policies or assets")
     scores = [x[2]["successes"] for x in held]
@@ -149,8 +159,9 @@ def build(full, mixed, audit, out):
     actions = sum(x[2]["commands"] for x in held)
     body = [
         f"""<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>SO-101 · K22 · Две серии MuJoCo</title><style>{STYLE}{EXTRA}</style><main><header>
-    <p>SO-101 &nbsp; / &nbsp; MuJoCo &nbsp; / &nbsp; K22</p><h1>{scores[0]}/10 полных сборок<br>{scores[1]}/10 заданий с подменами</h1>
+    <title>SO-101 · {model} · Две серии MuJoCo</title><style>{STYLE}{EXTRA}</style><main><header>
+    <p>SO-101 &nbsp; / &nbsp; MuJoCo &nbsp; / &nbsp; {model}</p><h1>{scores[0]}/10 полных сборок<br>{scores[1]}/10 заданий с подменами</h1>
+    <p>{title_note}Запрашиваемые рисунки знакомы модели.</p>
     <p>Каждому из {actions:,} действий предшествовали две фотографии и вызов обеих сетей. Всего {calls:,} пар вызовов, включая остановки. Обе серии повторно проверены по журналам команд.</p>
     <nav><a href="#full">Полные наборы</a><a href="#mixed">Подмены</a><a href="#control">Кадр и шесть команд</a></nav></header>
     <section><h2>Как читать результат</h2><p>KitBrain получает команду и верхний RGB, выбирает место сборки и одну деталь. KitACT получает цель, RGB кисти и углы суставов. Обе сети хранят память. В скобках указаны такты выбора. Номера частей идут слева направо, начиная с нуля в верхнем ряду.</p>
@@ -159,6 +170,7 @@ def build(full, mixed, audit, out):
     ]
     env = LibrarySim()
     rig = RandomMount(env)
+    original = env.model.tex_data.copy() if novel else None
     try:
         for folder, (plan, rows, check), name, title in zip(
             (full, mixed),
@@ -177,6 +189,13 @@ def build(full, mixed, audit, out):
             <p>Детали {done}/{total} · Состав {check["inventory"]}/10 · Остановки {check["stopped"]}/10</p>
             <nav>{links}</nav><p>Seed <code>{plan["seed"]}</code></p></section>""")
             for i, row in enumerate(rows):
+                if name == "mixed" and novel:
+                    env.model.tex_data[:] = original
+                    if (
+                        configure_foreign(env, row["seed"], i, row["label"])
+                        != row["foreign_art"]
+                    ):
+                        raise ValueError("Incorrect artwork for report")
                 path = folder / f"{i:02}.npz"
                 if checksum(path) != row["trace_sha256"] or row["index"] != i:
                     raise ValueError("Trace mismatch")

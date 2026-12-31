@@ -3,16 +3,43 @@
 import argparse
 import json
 from pathlib import Path
+from tempfile import TemporaryFile
 
+import numpy as np
 from PIL import Image, ImageDraw
 
-from library_scene import LibrarySim
+from library_scene import LibrarySim, configure_foreign
 from training.closed_mount import RandomMount
 from training.closed_video import PAPER, RED, TEAL, TEXT, digest, encode, font, read
 
 
+def foreign_frames(sim, rig, rows, traces, stride, cache):
+    """Render one episode at a time to avoid uploading 24 textures for every frame."""
+    original = sim.model.tex_data.copy()
+    offsets = {}
+    for i, (row, (q, _)) in enumerate(zip(rows, traces, strict=True)):
+        sim.model.tex_data[:] = original
+        meta = configure_foreign(sim, row["seed"], i, row["label"])
+        if meta != row["foreign_art"]:
+            raise ValueError("Unexpected texture assignment")
+        sim.bind([card["identity"] for card in row["cards"]])
+        for j in [*range(0, len(q) - 1, stride), len(q) - 1]:
+            sim.data.qpos[:] = q[j]
+            rig.vary(row["seed"], i, shifted=True)
+            rgb = sim.frames(["top"])["top"]
+            offsets[i, j] = cache.tell()
+            cache.write(rgb.tobytes())
+    return offsets
+
+
 def video(files, output, pilots=False, stride=9, recovery=False):
+    with TemporaryFile() as cache:
+        _render(files, output, pilots, stride, recovery, cache)
+
+
+def _render(files, output, pilots, stride, recovery, cache):
     rows = [json.loads(p.read_text()) for p in files]
+    novel = "foreign_art" in rows[0]
     traces = [read(p.with_suffix(".npz")) for p in files]
     last = max(len(q) - 1 for q, _ in traces)
     size = (1560, 892) if pilots else (1728, 808)
@@ -22,6 +49,8 @@ def video(files, output, pilots=False, stride=9, recovery=False):
     title = "SO-101    /    Сборка рисунка на столе"
     if recovery:
         title = "SO-101    /    K22    /    Повторная сборка после смещения детали"
+    if novel:
+        title = "SO-101    /    K30    /    Незнакомые рисунки на посторонних кубиках"
     p.text((25, 12), title, font=font(31, True), fill="white")
     sub = (
         "Опыты с двумя камерами    •    слева вид сверху, справа вид с кисти"
@@ -48,6 +77,8 @@ def video(files, output, pilots=False, stride=9, recovery=False):
     process = encode(output, *size)
     checked = 0
     try:
+        if novel:
+            offsets = foreign_frames(sim, rig, rows, traces, stride, cache)
         for tick in [*range(0, last, stride), last]:
             for i, (row, (q, hashes), src) in enumerate(
                 zip(rows, traces, files, strict=True)
@@ -56,14 +87,20 @@ def video(files, output, pilots=False, stride=9, recovery=False):
                 done = j == len(q) - 1
                 if done and tick - stride >= j:
                     continue
-                sim.bind([card["identity"] for card in row["cards"]])
-                sim.data.qpos[:] = q[j]
-                rig.vary(row["seed"], row["index"], shifted=True)
                 w, h = (376, 282) if pilots else (320, 240)
                 x = 20 + (i % 2) * 768 if pilots else 24 + (i % 5) * 340
                 y = 110 + (i // 2) * 372 if pilots else 112 + (i // 5) * 322
                 names = ["top", "wrist"] if pilots else ["top"]
-                for c, view in enumerate(sim.frames(names).values()):
+                if novel:
+                    cache.seek(offsets[i, j])
+                    buffer = cache.read(240 * 320 * 3)
+                    views = [np.frombuffer(buffer, dtype=np.uint8).reshape(240, 320, 3)]
+                else:
+                    sim.bind([card["identity"] for card in row["cards"]])
+                    sim.data.qpos[:] = q[j]
+                    rig.vary(row["seed"], row["index"], shifted=True)
+                    views = sim.frames(names).values()
+                for c, view in enumerate(views):
                     if j < len(hashes):
                         if digest(view) != hashes[j, c]:
                             raise ValueError(f"Replay mismatch at {i=} {j=} {c=}")

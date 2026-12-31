@@ -1,5 +1,6 @@
 """One controlled disturbance in MuJoCo. No access to policy state or actions."""
 
+import argparse
 import json
 from pathlib import Path
 
@@ -22,10 +23,12 @@ INDEX = 1
 
 
 class Disturbance(LibrarySim):
-    def arm_intervention(self):
+    def arm_intervention(self, separate):
         self.counter = 0
         self.joint = self.data.joint(CUBES[BODY] + "_free")
         self.before = self.joint.qpos.copy()
+        if separate:
+            self.before[:2] = [0.230, -0.110]
 
     def advance(self, **kw):
         super().advance(**kw)
@@ -41,9 +44,9 @@ class Disturbance(LibrarySim):
 
 
 @torch.inference_mode()
-def main():
+def main(separate):
     prepare()
-    folder = Path("outputs/library/k12")
+    folder = Path("outputs/library") / ("k12b" if separate else "k12")
     folder.mkdir(exist_ok=True, parents=True)
     label, count = PILOTS[INDEX]
     policy = load(OUT / "k07.pt")
@@ -52,7 +55,7 @@ def main():
     try:
         task, spec, shift = arrange(env, SEED, INDEX, label, count)
         assert task.ids[BODY] == 7
-        env.arm_intervention()
+        env.arm_intervention(separate)
         row = run_trial(env, policy, None, path, kit_task=task, verbose=True)
         row.update(
             seed=SEED,
@@ -72,6 +75,7 @@ def main():
         row.update(
             external={
                 "at": AT,
+                "separate": separate,
                 "body": BODY,
                 "distance_mm": env.move_mm,
                 "baseline": checksum(reference),
@@ -91,4 +95,6 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--separate", action="store_true")
+    main(parser.parse_args().separate)

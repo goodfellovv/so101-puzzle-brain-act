@@ -1,0 +1,119 @@
+{
+  "command": "Собери петуха.",
+  "steps": 0,
+  "stopped": true,
+  "clipped_ticks": 0,
+  "audit": {
+    "cameras": 1,
+    "brain": 1,
+    "act": 1,
+    "written": 0
+  },
+  "decisions": [
+    [
+      0,
+      "stop",
+      null
+    ]
+  ],
+  "available": [],
+  "predicted": [],
+  "number": 0,
+  "placed": [],
+  "cards": [
+    {
+      "body": 0,
+      "identity": 3,
+      "part": 3,
+      "wanted": false,
+      "face": 4,
+      "center_mm": 125.10592832745802,
+      "yaw_deg": 37.345098259271076,
+      "lift_mm": 4.728452837610142e-06,
+      "shift_mm": 4.728167277767195e-06,
+      "success": false
+    },
+    {
+      "body": 1,
+      "identity": 1,
+      "part": 1,
+      "wanted": false,
+      "face": 2,
+      "center_mm": 53.17199228219495,
+      "yaw_deg": 72.88779105324946,
+      "lift_mm": 4.728485786947845e-06,
+      "shift_mm": 4.728168466777945e-06,
+      "success": false
+    },
+    {
+      "body": 2,
+      "identity": 2,
+      "part": 2,
+      "wanted": false,
+      "face": 0,
+      "center_mm": 119.62484298325569,
+      "yaw_deg": 62.254486503647385,
+      "lift_mm": 4.728570448392366e-06,
+      "shift_mm": 4.728167371416556e-06,
+      "success": false
+    },
+    {
+      "body": 3,
+      "identity": 0,
+      "part": 0,
+      "wanted": false,
+      "face": 2,
+      "center_mm": 253.1983880268394,
+      "yaw_deg": 7.488603771324098,
+      "lift_mm": 4.728524717612093e-06,
+      "shift_mm": 4.728170774169061e-06,
+      "success": false
+    }
+  ],
+  "withdrawn": true,
+  "others_untouched": true,
+  "correct_queries": true,
+  "success": true,
+  "site": [
+    0.18800675868988037,
+    0.07958444207906723
+  ],
+  "seed": 493816,
+  "index": 3,
+  "label": 9,
+  "count": 0,
+  "conditions": {
+    "tilt": [
+      [
+        -0.555876201883883,
+        -0.8864862589579424,
+        -0.7655606227625509
+      ],
+      [
+        1.6820561549139241,
+        2.049855068734555,
+        1.7983239557410007
+      ]
+    ],
+    "brightness": 0.7512032812832837,
+    "tint": [
+      0.9940004089812833,
+      1.015058217458228,
+      1.0059995910187167
+    ],
+    "azimuth": -4.888089359839629
+  },
+  "displacement": [
+    [
+      -0.0011609579116365922,
+      -0.00042842482718622767,
+      0.0008937996892461364
+    ],
+    [
+      -0.000539073781483647,
+      0.00012031008892211086,
+      -0.000284186209080189
+    ]
+  ],
+  "trace_sha256": "1a3a651567d622974a82b671d88890568b8be32c3e9c14ba0f59a468503b961e"
+}

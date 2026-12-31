@@ -1,0 +1,9 @@
+217e835adff716807c3dec90f743ca0a8429a492
+data/library/sim/scene.xml
+........                                                                 [100%]
+8 passed in 13.06s
+trial 493816 3 Собери петуха.
+network inventory [ 0.013  0.014  0.009  0.011  3.755 -0.314 -1.296 -1.795 -2.387]
+0 stop [0, 0, 0, 0] 0 [[0. 0. 0. 0.]]
+available [] predicted [] placed [] success True
+locked files 99

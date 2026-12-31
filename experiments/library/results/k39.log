@@ -1,0 +1,7 @@
+checkpoints/library/k39.pt afae81f3d862936f94b9b001c7101aff466831dac6c8513049b69625c1aeddf5
+trio [254, 255, 249] 62 original [252, 254, 256] 101 excess 0
+trio [[1, 0, 205], [4, 0, 179], [11, 0, 640]] original [[1, 0, 512], [13, 0, 512]] excess 0
+gate True
+real 52.42
+user 41.76
+sys 7.49

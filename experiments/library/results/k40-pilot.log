@@ -1,0 +1,10 @@
+afae81f3d862936f94b9b001c7101aff466831dac6c8513049b69625c1aeddf5  checkpoints/library/k39.pt
+trial 841610 3 Собери далматина.
+network inventory [ 2.000e-03  3.000e-03  2.000e-03  2.000e-03  6.638e+00  1.010e-01
+ -3.341e+00 -3.798e+00 -4.103e+00]
+0 stop [0, 0, 0, 0] 0 [[0.001 0.    0.001 0.   ]]
+available [] predicted [] placed [] success True
+zero-inventory pilot OK
+real 28.95
+user 24.26
+sys 3.13

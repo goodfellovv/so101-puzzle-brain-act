@@ -16,15 +16,20 @@ from training.kit_data import BASE, OUT, frame, prepare
 
 
 @torch.inference_mode()
-def collect(act, test):
-    seed = 174596 if test else 958302
+def collect(act, test, *, dogs=False):
+    seed = (174596 if test else 958302) + 10_000_000 * int(dogs)
     poses = np.load("data/D048.npz" if test else "data/D040.npz")
     z = np.array([[0, -1, 0], [1, 0, 0], [0, 0, 1]])
     axes = np.stack(
         [FACE_RIGHT, np.cross(FACE_NORMALS, FACE_RIGHT), FACE_NORMALS], axis=-1
     )
     rotations = [np.linalg.matrix_power(z, i) @ b.T for b in axes for i in range(4)]
-    s = LibrarySim()
+    if dogs:
+        from trio_scene import TrioSim
+
+        s = TrioSim()
+    else:
+        s = LibrarySim()
     rig = RandomMount(s)
     s.reset("scatter_0")
     home = s.data.qpos.copy()
@@ -56,7 +61,7 @@ def collect(act, test):
                     grid, color, _ = act.adapt.grid(obs, act.adapt.initial())
                     set_state(s, state)
                 ids = rng.permutation(4) + rng.integers(2, size=4) * 4
-                ids[c] = rng.integers(4) + 4 * int((i + j) % 4 != 0)
+                ids[c] = rng.integers(4) + (8 if dogs else 4 * int((i + j) % 4 != 0))
                 s.bind(ids)
                 p = s.data.joint(CUBES[c] + "_free").qpos
                 d = rng.uniform(-1.35, 1.35)

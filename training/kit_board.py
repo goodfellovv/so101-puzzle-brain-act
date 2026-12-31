@@ -16,27 +16,33 @@ from training.kit_data import BASE, OUT, frame, prepare
 
 
 @torch.inference_mode()
-def collect(b):
-    s = LibrarySim()
+def collect(b, *, dogs=False):
+    if dogs:
+        from trio_scene import TrioSim
+
+        s = TrioSim()
+    else:
+        s = LibrarySim()
     s.reset("scatter_0")
     rig = RandomMount(s)
     images, targets = [], []
     try:
-        for i in range(960):
-            seed = 452814 if i < 768 else 671385
+        split = 384 if dogs else 768
+        for i in range(split + 192):
+            seed = (452814 if i < split else 671385) + 10_000_000 * int(dogs)
             rng = np.random.default_rng([seed, i])
-            label = i % 12
+            label = (12 + i % 6) if dogs else i % 12
             kit, face = divmod(label, 6)
             ids = np.arange(4) + 4 * kit
             site = rng.uniform([0.188, -0.09], [0.245, 0.09])
             faces = np.full(4, face)
             state = rng.choice(7, 4, p=[0.40, 0.13, 0.12, 0.1, 0.1, 0.08, 0.07])
-            if i < 96:
+            if i < (48 if dogs else 96):
                 state[:] = 0
             radii = rng.uniform(0, 0.00115, 4)
             angle = rng.uniform(-np.pi, np.pi, 4)
             yaw = rng.uniform(-0.041, 0.041, 4)
-            if i < 96:
+            if i < (48 if dogs else 96):
                 yaw *= 0.04
                 radii *= 0.04
             radii[state == 1] = rng.uniform(0.00205, 0.006, (state == 1).sum())
@@ -45,6 +51,8 @@ def collect(b):
             )
             faces[state == 3] = (face + rng.integers(1, 6, (state == 3).sum())) % 6
             ids[state == 5] = (ids[state == 5] + 4) % 8
+            if dogs:
+                ids[state == 5] = rng.integers(8, size=(state == 5).sum())
             ids[state == 6] = (
                 kit * 4 + (ids[state == 6] + rng.integers(1, 4, (state == 6).sum())) % 4
             )
@@ -59,7 +67,7 @@ def collect(b):
             set_cubes(s, p[perm], faces[perm], yaw[perm])
             for name in CUBES:
                 s.data.joint(name + "_free").qpos[2] = 0.01994
-            rig.vary(seed, i, shifted=True, train=i < 768)
+            rig.vary(seed, i, shifted=True, train=i < split)
             rgb = frame(s, "top")
             grid, white, _ = b.adapt.grid(rgb, b.adapt.initial())
             window = b.board.window(torch.tensor(site).float()[None]).unflatten(

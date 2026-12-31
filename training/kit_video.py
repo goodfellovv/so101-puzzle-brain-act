@@ -1,0 +1,124 @@
+"""Re-render all demonstration runs or a complete evaluation from recorded states."""
+
+import argparse
+import json
+from pathlib import Path
+
+from PIL import Image, ImageDraw
+
+from library_scene import LibrarySim
+from training.closed_mount import RandomMount
+from training.closed_video import PAPER, RED, TEAL, TEXT, digest, encode, font, read
+
+
+def video(files, output, pilots=False, stride=9):
+    rows = [json.loads(p.read_text()) for p in files]
+    traces = [read(p.with_suffix(".npz")) for p in files]
+    last = max(len(q) - 1 for q, _ in traces)
+    size = (1560, 892) if pilots else (1728, 808)
+    bg = Image.new("RGB", size, PAPER)
+    p = ImageDraw.Draw(bg)
+    p.rectangle((0, 0, size[0], 92), fill=TEXT)
+    title = "SO-101    /    Сборка рисунка на столе"
+    p.text((25, 12), title, font=font(31, True), fill="white")
+    sub = (
+        "Опыты с двумя камерами    •    слева вид сверху, справа вид с кисти"
+        if pilots
+        else "10 новых раскладок    •    Разные грани, повороты, свет и положение камер"
+    )
+    p.text(
+        (26, 57),
+        f"{sub}    •    MuJoCo    •    {stride * 20 / 30:g}×",
+        font=font(20),
+        fill="#9BE2D3",
+    )
+    foot = (
+        "Числа показывают, сколько подходящих частей установлено из доступных. В правой нижней сцене одну деталь убрали после установки."
+        if pilots
+        else f"Seed {rows[0]['seed']}     •     Успех требует правильной остановки и точности каждой доступной детали до 2 мм и 5°."
+    )
+    p.text((25, size[1] - 38), foot, font=font(18), fill=TEXT)
+    head, small = font(20 if pilots else 16, True), font(17 if pilots else 15)
+    sim = LibrarySim()
+    rig = RandomMount(sim)
+    process = encode(output, *size)
+    checked = 0
+    try:
+        for tick in [*range(0, last, stride), last]:
+            for i, (row, (q, hashes), src) in enumerate(
+                zip(rows, traces, files, strict=True)
+            ):
+                j = min(len(q) - 1, tick)
+                done = j == len(q) - 1
+                if done and tick - stride >= j:
+                    continue
+                sim.bind([card["identity"] for card in row["cards"]])
+                sim.data.qpos[:] = q[j]
+                rig.vary(row["seed"], row["index"], shifted=True)
+                w, h = (376, 282) if pilots else (320, 240)
+                x = 20 + (i % 2) * 768 if pilots else 24 + (i % 5) * 340
+                y = 110 + (i // 2) * 372 if pilots else 112 + (i // 5) * 322
+                names = ["top", "wrist"] if pilots else ["top"]
+                for c, view in enumerate(sim.frames(names).values()):
+                    if j < len(hashes):
+                        if digest(view) != hashes[j, c]:
+                            raise ValueError(f"Replay mismatch at {i=} {j=} {c=}")
+                        checked += 1
+                    bg.paste(
+                        Image.fromarray(view).resize((w, h)), (x + c * (w + 2), y + 39)
+                    )
+                width = w * len(names) + len(names) - 1
+                color = (TEAL if row["success"] else RED) if done else TEXT
+                p.rectangle((x, y, x + width - 1, y + 38), fill=color)
+                p.rectangle((x, y + 39 + h, x + width - 1, y + 69 + h), fill=PAPER)
+                mode = "K07 + помеха" if "external" in row else src.parent.name.upper()
+                header = (mode + "   ·   " if pilots else f"{i + 1:02}   ") + row[
+                    "command"
+                ]
+                p.text((x + 10, y + 7), header, font=head, fill="white")
+                status = f"Такт {min(row['steps'], j)}"
+                if done:
+                    n = len(row["available"])
+                    status = f"{len(row['placed'])}/{n}" if n else "Нет деталей"
+                p.text(
+                    (x + width - 10, y + 19),
+                    status,
+                    font=head,
+                    anchor="rm",
+                    fill="white",
+                )
+                line = f"Сеть нашла {row['number']} из 4"
+                if done:
+                    line += "    ·    " + ("СТОП" if row["stopped"] else "Лимит")
+                if "external" in row and j >= row["external"]["at"]:
+                    repeated = row["external"]["requested_again"]
+                    line += "    ·    " + (
+                        "Сеть заново запросила деталь"
+                        if repeated and j >= repeated[0]
+                        else "Установленная деталь убрана"
+                    )
+                p.text((x + 2, y + 43 + h), line, font=small, fill=color)
+            process.stdin.write(bg.tobytes())
+        for _ in range(60):
+            process.stdin.write(bg.tobytes())
+    finally:
+        sim.close()
+        process.stdin.close()
+        if process.wait():
+            raise RuntimeError("video encoder failed")
+    print(output, "matched source frame hashes", checked)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("output", type=Path)
+    parser.add_argument("--series", type=Path)
+    args = parser.parse_args()
+    if args.series:
+        files = [args.series / f"{i:02}.json" for i in range(10)]
+    else:
+        files = [
+            Path("outputs/library") / f"{key}.json"
+            for key in ("k10/00", "k07/01", "k07/02", "k12/01")
+        ]
+    video(files, args.output, not args.series)

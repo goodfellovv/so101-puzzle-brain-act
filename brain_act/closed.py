@@ -236,7 +236,7 @@ class SensorACT(nn.Module):
             [scores[:, :2], scores[:, 2:3] * values, scores[:, 3:]], 1
         ), shift
 
-    def pickup(self, pair, piece, face, history):
+    def pickup(self, pair, piece, face, history, collection=None):
         att, indices, visual, identity = self.attention(pair)
         mode, z, codes = self.readout(att, indices, visual, piece)
         forecast = self.strategy.predict(piece, att, identity, z)
@@ -269,7 +269,7 @@ class SensorACT(nn.Module):
         return self.decoder.factor(new)
 
     def forward(self, wrist, q, goal, hidden):
-        piece, face, _, cells, site = goal.split([4, 6, 4, 8, 2], 1)
+        piece, face, _, cells, site = goal[:, :24].split([4, 6, 4, 8, 2], 1)
         old, state, target, previous, latent, memory, history, optics, prev = hidden
         grid, white, optics = self.adapt.grid(wrist, optics)
         rgb = self.adapt.sample(wrist, grid[:, ::2, ::2], white)
@@ -290,7 +290,9 @@ class SensorACT(nn.Module):
         pair = torch.stack([memory, frame], 1)
         memory = memory + write[:, :, None, None] * (frame - memory)
         ids = read.nonzero()[:, 0]
-        mode, z, style = self.pickup(pair[ids], piece[ids], face[ids], history[ids])
+        mode, z, style = self.pickup(
+            pair[ids], piece[ids], face[ids], history[ids], goal[ids, 24:]
+        )
         history = history.index_copy(0, ids, style)
         # Mode and latent are written by visual attention. The other proposals
         # need the previous grasp mode when selecting a regrasp.

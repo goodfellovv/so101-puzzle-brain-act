@@ -54,7 +54,7 @@ def set_cubes(s, p, f, a):
 
 
 def layout(s, seed, index, fruit):
-    s.reset("scatter_0", goal=GOALS[fruit])
+    s.reset("scatter_0", goal=GOALS[fruit] if fruit is not None else None)
     p, f, a = sample(seed, index)
     set_cubes(s, p, f, a)
     mujoco.mj_step(

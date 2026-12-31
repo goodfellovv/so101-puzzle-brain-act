@@ -29,10 +29,12 @@ def control_tick(sim, net, cmd, state, bounds):
 
 
 @torch.inference_mode()
-def run_trial(sim, policy, fruit, path, ticks=5000, *, verbose=False):
+def run_trial(
+    sim, policy, fruit, path, ticks=5000, *, verbose=False, kit_task=None, snapshot=None
+):
     from evaluate import SETTLE_TICKS, final_score
 
-    command = COMMANDS[fruit]
+    command = COMMANDS[fruit] if kit_task is None else kit_task.command
     cmd = text_input(command)
     state = getattr(policy, "initial", initial)()
     bounds = sim.model.actuator_ctrlrange[sim._actuators].T
@@ -74,13 +76,21 @@ def run_trial(sim, policy, fruit, path, ticks=5000, *, verbose=False):
                 raise ValueError("Invalid RGB -> brain -> ACT -> action path")
             event_name = EVENTS[event.item()]
             target = [int(k.argmax()) for k in goal[:, :22].split([4, 6, 4, 8], -1)]
-            if goal.shape[-1] == 24:
-                here = goal[0, 22:].numpy().copy()
+            if goal.shape[-1] in (24, 26):
+                here = goal[0, 22:24].numpy().copy()
                 if not np.isfinite(here).all() or (
                     sites and not np.array_equal(here, sites[0])
                 ):
                     raise ValueError("Brain changed the assembly site")
                 sites.append(here)
+            if kit_task is not None and tick == 0:
+                # Read model outputs for the audit. They never steer the arm.
+                samples["inventory"] = state[0][5][0, 6:].numpy().copy()
+                samples["collection"] = goal[0, 24:].numpy().copy()
+                if verbose:
+                    print(
+                        "network inventory", samples["inventory"].round(3), flush=True
+                    )
             if event_name in ("continue", "retry") and (
                 not goals or goals[-1] != target
             ):
@@ -104,6 +114,8 @@ def run_trial(sim, policy, fruit, path, ticks=5000, *, verbose=False):
             hashes.append([hashlib.sha256(t.numpy()).hexdigest() for t in (top, wrist)])
             raw_log.append(raw[0].numpy().copy())
             events.append(event.item())
+            if snapshot is not None and (tick % 500 == 0 or event_name != "continue"):
+                snapshot(poses, goals, decisions, sites, samples)
             if event_name == "stop":
                 stopped = True
                 break
@@ -134,7 +146,10 @@ def run_trial(sim, policy, fruit, path, ticks=5000, *, verbose=False):
         **samples,
         **({"site": np.stack(sites)} if sites else {}),
     )
-    if sites:
+    if kit_task is not None:
+        result = kit_task.score(sim, sites[0], np.asarray(poses), samples, decisions)
+        result["site"] = sites[0].tolist()
+    elif sites:
         from floating_scene import score_at
 
         result = score_at(sim, fruit, sites[0])

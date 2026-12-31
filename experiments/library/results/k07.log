@@ -1,0 +1,8 @@
+text and goals 28 48 48
+update 25 valid 0.6802 stop 1.0 repair 0.0 of 295
+update 50 valid 0.966 stop 1.0 repair 0.1797 of 295
+update 75 valid 0.9987 stop 1.0 repair 0.9898 of 295
+parameters [747855, 5556645]
+real 12.84
+user 11.14
+sys 1.50

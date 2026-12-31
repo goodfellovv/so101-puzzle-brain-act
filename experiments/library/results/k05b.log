@@ -1,0 +1,5 @@
+update 0 accept rate correct/translation/yaw/face/empty/set/slot [1.0, 0.4176, 0.14, 0.0, 0.0, 0.0, 0.0]
+update 50 accept rate correct/translation/yaw/face/empty/set/slot [0.9969, 0.2088, 0.08, 0.0, 0.0, 0.0, 0.0]
+real 14.07
+user 12.04
+sys 1.57

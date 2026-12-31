@@ -299,6 +299,12 @@ def evaluate(
     distribution="scatter",
     workers=1,
 ):
+    if distribution in ("library-full-v1", "library-mixed-v1"):
+        from library_series import evaluate_kits
+
+        return evaluate_kits(
+            factory, checkpoint, development, out, distribution, workers
+        )
     arrange, metadata = distribution_spec(distribution)
     trial = run_trial
     environment = Sim
@@ -392,7 +398,15 @@ if __name__ == "__main__":
     parser.add_argument("--out", type=Path, default=Path("runs"))
     parser.add_argument(
         "--distribution",
-        choices=["scatter", "free-v1", "tabletop-v1", "pixel-v1", *NEURAL_FACTORIES],
+        choices=[
+            "scatter",
+            "free-v1",
+            "tabletop-v1",
+            "pixel-v1",
+            "library-full-v1",
+            "library-mixed-v1",
+            *NEURAL_FACTORIES,
+        ],
         default="scatter",
     )
     evaluate(**vars(parser.parse_args()))

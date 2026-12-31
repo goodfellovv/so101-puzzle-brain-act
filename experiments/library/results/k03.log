@@ -1,0 +1,11 @@
+camera 1 id 1008 face+id 1007 inventory 240 of 256
+kit 0 pose 498 of 512 median error mm/deg 1.152 1.079
+kit 1 pose 491 of 512 median error mm/deg 1.272 1.676
+criteria (0.984375, 0.9375) True
+camera 0 id 961 face+id 958 inventory 200 of 256
+kit 0 pose 484 of 512 median error mm/deg 0.618 0.958
+kit 1 pose 493 of 512 median error mm/deg 1.034 1.863
+criteria (0.9384765625, 0.78125) False
+real 25.85
+user 17.84
+sys 4.48

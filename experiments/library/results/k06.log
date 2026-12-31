@@ -1,0 +1,7 @@
+dev entries 256
+train entries 1024
+update 50 lists 0.9512 counts 0.9492 by count [(101, 102), (98, 102), (96, 104), (95, 102), (96, 102)]
+update 100 lists 0.9512 counts 0.9512 by count [(102, 102), (99, 102), (96, 104), (95, 102), (95, 102)]
+real 38.46
+user 31.32
+sys 5.61

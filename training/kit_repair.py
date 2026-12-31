@@ -1,0 +1,94 @@
+"""One controlled disturbance in MuJoCo. No access to policy state or actions."""
+
+import json
+from pathlib import Path
+
+import mujoco
+import numpy as np
+import torch
+
+from brain_act.kit import load
+from evaluate import checksum, write
+from library_scene import LibrarySim
+from library_trial import PILOTS, arrange
+from neural_trial import run_trial
+from sim import CUBES
+from training.kit_data import OUT, prepare
+
+AT = 940
+BODY = 3
+SEED = 493816
+INDEX = 1
+
+
+class Disturbance(LibrarySim):
+    def arm_intervention(self):
+        self.counter = 0
+        self.joint = self.data.joint(CUBES[BODY] + "_free")
+        self.before = self.joint.qpos.copy()
+
+    def advance(self, **kw):
+        super().advance(**kw)
+        self.counter += 1
+        if self.counter == AT:
+            self.move_mm = float(
+                1000 * np.linalg.norm(self.joint.qpos[:2] - self.before[:2])
+            )
+            self.joint.qpos[:] = self.before
+            self.joint.qvel[:] = 0
+            mujoco.mj_forward(self.model, self.data)
+            print("external change", AT, "body", BODY, "mm", self.move_mm, flush=True)
+
+
+@torch.inference_mode()
+def main():
+    prepare()
+    folder = Path("outputs/library/k12")
+    folder.mkdir(exist_ok=True, parents=True)
+    label, count = PILOTS[INDEX]
+    policy = load(OUT / "k07.pt")
+    env = Disturbance()
+    path = folder / "01.npz"
+    try:
+        task, spec, shift = arrange(env, SEED, INDEX, label, count)
+        assert task.ids[BODY] == 7
+        env.arm_intervention()
+        row = run_trial(env, policy, None, path, kit_task=task, verbose=True)
+        row.update(
+            seed=SEED,
+            index=INDEX,
+            label=label,
+            count=count,
+            conditions=spec,
+            displacement=shift,
+            trace_sha256=checksum(path),
+        )
+        reference = Path("outputs/library/k07/01.npz")
+        with np.load(reference) as baseline, np.load(path) as test:
+            for name in ("sha256", "raw", "qpos", "action"):
+                np.testing.assert_array_equal(baseline[name][:AT], test[name][:AT])
+            assert test["sha256"][AT, 0] != baseline["sha256"][AT, 0]
+        repeated = [t for t, _, g in row["decisions"] if t >= AT and g and g[0] == 3]
+        row.update(
+            external={
+                "at": AT,
+                "body": BODY,
+                "distance_mm": env.move_mm,
+                "baseline": checksum(reference),
+                "requested_again": repeated,
+            }
+        )
+        write(folder / "01.json", row)
+        print(
+            json.dumps(row["external"]),
+            "success",
+            row["success"],
+            "repaired",
+            bool(repeated and row["success"]),
+        )
+    finally:
+        env.close()
+
+
+if __name__ == "__main__":
+    main()

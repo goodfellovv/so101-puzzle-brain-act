@@ -1,0 +1,9 @@
+camera 1 update 100 available/pose/top1 [[1.0, 1.0, 1.0], [1.0, 0.9922, 0.8672]]
+camera 1 update 200 available/pose/top1 [[1.0, 1.0, 0.9922], [1.0, 0.9922, 0.8984]]
+camera 1 update 300 available/pose/top1 [[1.0, 1.0, 1.0], [1.0, 1.0, 0.9297]]
+all 1 available/pose/top1 [[1.0, 1.0, 0.9941], [1.0, 0.998, 0.9648]]
+camera 0 update 100 available/pose/top1 [[1.0, 0.9922, 0.9844], [1.0, 1.0, 0.9766]]
+all 0 available/pose/top1 [[1.0, 0.998, 0.9902], [1.0, 1.0, 0.9707]]
+real 64.65
+user 52.64
+sys 3.60

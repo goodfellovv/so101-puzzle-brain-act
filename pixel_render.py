@@ -28,10 +28,10 @@ def compact():
 
 
 class PixelSim(Sim):
-    def __init__(self):
+    def __init__(self, path=SCENE_PATH):
         super().__init__(render=False, light_render=True)
         old = self.model
-        self.model = mujoco.MjModel.from_xml_path(str(SCENE_PATH), assets=compact())
+        self.model = mujoco.MjModel.from_xml_path(str(path), assets=compact())
         for field in (
             "body_mass",
             "body_inertia",

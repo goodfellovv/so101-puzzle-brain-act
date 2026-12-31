@@ -1,0 +1,7 @@
+trial 493816 3 Собери петуха.
+network inventory [ 0.013  0.014  0.009  0.011  3.755 -0.314 -1.296 -1.795 -2.387]
+0 stop [0, 0, 0, 0] 0 [[0. 0. 0. 0.]]
+available [] predicted [] placed [] success True
+real 17.04
+user 10.19
+sys 3.38

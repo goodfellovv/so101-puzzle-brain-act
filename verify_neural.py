@@ -57,6 +57,8 @@ def traced_tick(tick, sim, net, *args):
             "brain_act.floating",
             "brain_act.closed",
             "brain_act.autonomous",
+            "brain_act.kit",
+            "brain_act.catalogue",
             "pixel_render",
         } and not key.startswith("<"):
             calls.append(f"{module}.{code.co_qualname}")
@@ -96,6 +98,7 @@ def traced_tick(tick, sim, net, *args):
                 "brain_act.floating.FreeBrain.forward",
                 "brain_act.closed.AssemblyBrain.forward",
                 "brain_act.closed.VisualBrain.forward",
+                "brain_act.kit.KitBrain.forward",
             )
         )
         == 1,
@@ -115,11 +118,22 @@ def repredict(folder, plan, weights, ticks, episode=0):
 
     torch.set_num_threads(1)
     torch.backends.nnpack.set_flags(False)
-    net = neural_loader(plan)(weights)
-    fruit = plan["fruits"][episode]
-    sim = PixelSim()
-    layout(sim, int(plan["seed"]), episode, fruit)
-    apply_conditions(sim, plan, episode)
+    if plan["distribution"].startswith("library-"):
+        from brain_act.kit import load
+        from library_scene import LibrarySim
+        from library_trial import arrange
+
+        net = load(weights)
+        sim = LibrarySim()
+        task, _, _ = arrange(sim, int(plan["seed"]), episode, *plan["cases"][episode])
+        instruction = task.command
+    else:
+        net = neural_loader(plan)(weights)
+        fruit = plan["fruits"][episode]
+        sim = PixelSim()
+        layout(sim, int(plan["seed"]), episode, fruit)
+        apply_conditions(sim, plan, episode)
+        instruction = COMMANDS[fruit]
     state = getattr(net, "initial", initial)()
     bounds = sim.model.actuator_ctrlrange[sim._actuators].T
     samples = []
@@ -128,7 +142,7 @@ def repredict(folder, plan, weights, ticks, episode=0):
     effects = []
     try:
         with np.load(folder / f"{episode:02d}.npz") as log, torch.inference_mode():
-            command = text_input(COMMANDS[fruit])
+            command = text_input(instruction)
             hashes = log["sha256"]
             raw, actions, targets, events = [
                 log[k] for k in ("raw", "action", "goal", "event")
@@ -149,8 +163,8 @@ def repredict(folder, plan, weights, ticks, episode=0):
                     f"input {i}",
                 )
                 np.testing.assert_array_equal(raw[i], u[0].numpy())
-                if plan["distribution"] == "floating-v1":
-                    np.testing.assert_array_equal(log["site"][i], goal[0, 22:].numpy())
+                if goal.shape[-1] in (24, 26):
+                    np.testing.assert_array_equal(log["site"][i], goal[0, 22:24].numpy())
                 if i == len(actions):
                     require(EVENTS[events[i]] == "stop", "missing stop")
                     break
@@ -177,12 +191,12 @@ def repredict(folder, plan, weights, ticks, episode=0):
                     samples.append(
                         {
                             "tick": i,
-                            "command": COMMANDS[fruit],
+                            "command": instruction,
                             "event": EVENTS[event.item()],
                             "goal": targets[i].tolist(),
                             **(
-                                {"site": goal[0, 22:].tolist()}
-                                if goal.shape[-1] == 24
+                                {"site": goal[0, 22:24].tolist()}
+                                if goal.shape[-1] in (24, 26)
                                 else {}
                             ),
                             "top_sha256": hashes[i, 0],

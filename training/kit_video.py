@@ -41,6 +41,7 @@ def video(files, output, pilots=False, stride=9, recovery=False):
 def _render(files, output, pilots, stride, recovery, cache):
     rows = [json.loads(p.read_text()) for p in files]
     novel = "foreign_art" in rows[0]
+    registered = pilots and rows[0].get("collections") == 3
     traces = [read(p.with_suffix(".npz")) for p in files]
     last = max(len(q) - 1 for q, _ in traces)
     size = (1560, 892) if pilots else (1728, 808)
@@ -50,6 +51,8 @@ def _render(files, output, pilots, stride, recovery, cache):
     title = "SO-101    /    Сборка рисунка на столе"
     if rows[0].get("collections") == 3:
         title = "SO-101    /    Фрукты, сказки и собаки"
+    if registered:
+        title = "SO-101    /    K56    /    Подключение собак по рисункам"
     if recovery:
         title = "SO-101    /    K22    /    Повторная сборка после смещения детали"
     if novel:
@@ -71,6 +74,8 @@ def _render(files, output, pilots, stride, recovery, cache):
         if pilots
         else f"Seed {rows[0]['seed']}     •     Успех требует правильной остановки и точности каждой доступной детали до 2 мм и 5°."
     )
+    if registered:
+        foot = f"Seed {rows[0]['seed']}    •    Четыре отладочных опыта. Зелёный цвет означает выполнение всей доступной части задачи."
     if recovery:
         foot = "На такте 940 в двух нижних сценах первую деталь вернули на стол. Обе сети узнают об этом только из новых кадров."
     p.text((25, size[1] - 38), foot, font=font(18), fill=TEXT)
@@ -117,6 +122,8 @@ def _render(files, output, pilots, stride, recovery, cache):
                 p.rectangle((x, y, x + width - 1, y + 38), fill=color)
                 p.rectangle((x, y + 39 + h, x + width - 1, y + 69 + h), fill=PAPER)
                 mode = src.parent.name.upper()
+                if registered:
+                    mode = f"Подходят {len(row['available'])} из 4"
                 if "external" in row:
                     mode = (
                         "Сдвиг в сторону"
@@ -140,9 +147,7 @@ def _render(files, output, pilots, stride, recovery, cache):
                 # Preserve the gutter between long Russian requests and the timer.
                 length = head.getlength(header) + head.getlength("Такт 5000")
                 label = compact if length > width - 30 else head
-                p.text(
-                    (x + 10, y + 19), header, font=label, anchor="lm", fill="white"
-                )
+                p.text((x + 10, y + 19), header, font=label, anchor="lm", fill="white")
                 p.text(
                     (x + width - 10, y + 19),
                     status,
@@ -177,12 +182,15 @@ if __name__ == "__main__":
     parser.add_argument("output", type=Path)
     option = parser.add_mutually_exclusive_group()
     option.add_argument("--series", type=Path)
+    option.add_argument("--reference", type=Path, help="Four K57 diagnostics")
     option.add_argument(
         "--recovery", type=Path, help="K24 series folder for a full kit comparison"
     )
     args = parser.parse_args()
     if args.series:
         files = [args.series / f"{i:02}.json" for i in range(10)]
+    elif args.reference:
+        files = [args.reference / f"{i:02}.json" for i in range(4)]
     elif args.recovery:
         root = Path("outputs/library")
         files = [

@@ -33,7 +33,7 @@ def video(files, output, pilots=False, stride=9):
         fill="#9BE2D3",
     )
     foot = (
-        "Числа показывают, сколько подходящих частей установлено из доступных. В правой нижней сцене одну деталь убрали после установки."
+        "Внизу одну деталь вернули на стол на такте 940. Слева она перекрыла следующую клетку, справа оказалась на свободном месте."
         if pilots
         else f"Seed {rows[0]['seed']}     •     Успех требует правильной остановки и точности каждой доступной детали до 2 мм и 5°."
     )
@@ -71,7 +71,13 @@ def video(files, output, pilots=False, stride=9):
                 color = (TEAL if row["success"] else RED) if done else TEXT
                 p.rectangle((x, y, x + width - 1, y + 38), fill=color)
                 p.rectangle((x, y + 39 + h, x + width - 1, y + 69 + h), fill=PAPER)
-                mode = "K07 + помеха" if "external" in row else src.parent.name.upper()
+                mode = src.parent.name.upper()
+                if "external" in row:
+                    mode = (
+                        "Сдвиг в сторону"
+                        if row["external"].get("separate")
+                        else "Перекрытие поля"
+                    )
                 header = (mode + "   ·   " if pilots else f"{i + 1:02}   ") + row[
                     "command"
                 ]
@@ -119,6 +125,6 @@ if __name__ == "__main__":
     else:
         files = [
             Path("outputs/library") / f"{key}.json"
-            for key in ("k10/00", "k07/01", "k07/02", "k12/01")
+            for key in ("k10/00", "k07/02", "k12/01", "k12b/01")
         ]
     video(files, args.output, not args.series)

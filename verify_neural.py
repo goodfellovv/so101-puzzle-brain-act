@@ -220,15 +220,14 @@ def repredict(folder, plan, weights, ticks, episode=0):
         sim.close()
 
 
-def replay(sim, layout, seed, fruit, index, row, log):
+def replay(sim, layout, seed, fruit, index, row, log, *, kit_task=None):
     key = layout(sim, seed, index, fruit)
     q = log["qpos"]
     act = log["action"]
     n = len(act)
     require(row["index"] == index and row["key"] == key, "episode mismatch")
-    require(
-        str(log["command"]) == row["command"] == COMMANDS[fruit], "command mismatch"
-    )
+    command = COMMANDS[fruit] if kit_task is None else kit_task.command
+    require(str(log["command"]) == row["command"] == command, "command mismatch")
     require(
         n == row["steps"] <= ACCEPTANCE_TICKS and n == len(log["goal"]),
         "length",
@@ -281,9 +280,9 @@ def replay(sim, layout, seed, fruit, index, row, log):
     np.testing.assert_array_equal(q[0], sim.data.qpos)
     for k in range(n + SETTLE_TICKS):
         if k < n:
-            sim.step(act[k], render=False)
+            sim.step(act[k], render=False, telemetry=False)
         else:
-            sim.advance()
+            sim.advance(telemetry=False)
         require(
             np.array_equal(q[k + 1], sim.data.qpos), f"trajectory mismatch {index}/{k}"
         )
@@ -295,7 +294,10 @@ def replay(sim, layout, seed, fruit, index, row, log):
             sites.shape == (m, 2) and np.all(sites == row["site"]),
             "mutating assembly site",
         )
-        check = score_at(sim, fruit, row["site"])
+        if kit_task is None:
+            check = score_at(sim, fruit, row["site"])
+        else:
+            check = kit_task.score(sim, sites[0], q, log, row["decisions"])
     else:
         check = final_score(sim, fruit)
     check["success"] = bool(row["stopped"] and check["success"])

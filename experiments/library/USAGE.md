@@ -43,6 +43,7 @@ python -m training.kit_contrast k10
 ~~~bash
 for i in 0 1 2 3; do python -m library_trial "$i"; done
 python -m training.kit_repair
+python -m training.kit_repair --separate
 python -m training.kit_review outputs/library/{k07/0?,k10/00,k12/01}.json
 python -m training.kit_video outputs/library/demo.mp4
 ~~~
@@ -77,3 +78,10 @@ python -m training.kit_site --partial
 ~~~
 
 В журнале K01–K12 отдельно указаны проверки распознавания, разметки ориентаций, оценки доступности и физического управления. Файлы с иллюстрациями остаются у владельца.
+
+Для реплея результатов K13 или K14 указать путь к полному каталогу с plan.json, results.json и десятью парами json и npz.
+
+~~~bash
+python -m training.kit_verify "$folder"
+python -m training.kit_video --series "$folder" output.mp4
+~~~

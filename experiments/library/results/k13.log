@@ -1,0 +1,34 @@
+outputs/library/acceptance-library-mixed-v1-f1cdcd52ff3c8f4f seed 295977322596329473830776082469224314970
+trial 295977322596329473830776082469224314970 1 Собери колобка.
+trial 295977322596329473830776082469224314970 0 Собери клубнику.
+available [] predicted [] placed [] success True
+trial 295977322596329473830776082469224314970 2 Собери мишку.
+available [0, 3] predicted [0, 3] placed [0, 3] success True
+tasks 1 inventory 1 full assemblies 0 of 1
+tasks 2 inventory 2 full assemblies 0 of 2
+trial 295977322596329473830776082469224314970 3 Собери Рябу.
+available [1, 3] predicted [1, 3] placed [1, 3] success True
+tasks 3 inventory 3 full assemblies 0 of 3
+trial 295977322596329473830776082469224314970 4 Собери грушу.
+available [0, 1, 3] predicted [0, 1, 3] placed [0, 1, 3] success True
+tasks 4 inventory 4 full assemblies 0 of 4
+available [0, 2, 3] predicted [0, 2, 3] placed [0, 2, 3] success True
+tasks 5 inventory 5 full assemblies 0 of 5
+trial 295977322596329473830776082469224314970 5 Собери виноград.
+trial 295977322596329473830776082469224314970 6 Собери лягушку.
+available [0, 3] predicted [0, 3] placed [0, 3] success True
+trial 295977322596329473830776082469224314970 7 Собери петуха.
+available [0, 2, 3] predicted [0, 2, 3] placed [0, 2, 3] success True
+tasks 6 inventory 6 full assemblies 0 of 6
+tasks 7 inventory 7 full assemblies 0 of 7
+trial 295977322596329473830776082469224314970 8 Собери вишню.
+available [1] predicted [1] placed [1] success True
+trial 295977322596329473830776082469224314970 9 Собери репу.
+available [0, 3] predicted [0, 3] placed [0, 3] success True
+tasks 8 inventory 8 full assemblies 0 of 8
+tasks 9 inventory 9 full assemblies 0 of 9
+available [0, 2, 3] predicted [0, 2, 3] placed [0, 2, 3] success True
+tasks 10 inventory 10 full assemblies 0 of 10
+real 1145.86
+user 1928.61
+sys 36.70

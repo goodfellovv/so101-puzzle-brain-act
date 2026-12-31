@@ -1,0 +1,12 @@
+data/library/sim/scene.xml
+data/library/trio/scene.xml
+....                                                                     [100%]
+4 passed in 13.60s
+trial 841610 3 Собери далматина.
+network inventory [ 2.000e-03  3.000e-03  2.000e-03  2.000e-03  6.638e+00  1.010e-01
+ -3.341e+00 -3.798e+00 -4.103e+00]
+0 stop [0, 0, 0, 0] 0 [[0.001 0.    0.001 0.   ]]
+available [] predicted [] placed [] success True
+real 51.60
+user 40.74
+sys 5.94

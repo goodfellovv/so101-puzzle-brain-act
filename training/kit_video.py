@@ -51,6 +51,10 @@ def _render(files, output, pilots, stride, recovery, cache, kit):
     title = "SO-101    /    Сборка рисунка на столе"
     if rows[0].get("collections") == 3:
         title = "SO-101    /    Фрукты, сказки и собаки"
+    if not pilots and rows[0].get("collections") == 3 and not any(
+        6 <= r["label"] < 12 for r in rows
+    ):
+        title = "SO-101    /    K62    /    Шесть фруктов и четыре собаки"
     if registered:
         title = "SO-101    /    K56    /    Подключение собак по рисункам"
     if kit:

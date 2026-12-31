@@ -58,6 +58,8 @@ def traced_tick(tick, sim, net, *args):
             "brain_act.closed",
             "brain_act.autonomous",
             "brain_act.kit",
+            "grip_fusion",
+            "reference_policy",
             "brain_act.catalogue",
             "pixel_render",
         } and not key.startswith("<"):
@@ -143,7 +145,7 @@ def repredict(folder, plan, weights, ticks, episode=0):
     state = getattr(net, "initial", initial)()
     bounds = sim.model.actuator_ctrlrange[sim._actuators].T
     samples = []
-    closed = hasattr(net.act, "servo")
+    closed = hasattr(getattr(net.act, "core", net.act), "servo")
     alternative = None
     effects = []
     try:

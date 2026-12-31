@@ -1,0 +1,120 @@
+{
+  "command": "Собери далматина.",
+  "steps": 0,
+  "stopped": true,
+  "clipped_ticks": 0,
+  "audit": {
+    "cameras": 1,
+    "brain": 1,
+    "act": 1,
+    "written": 0
+  },
+  "decisions": [
+    [
+      0,
+      "stop",
+      null
+    ]
+  ],
+  "available": [],
+  "predicted": [],
+  "number": 0,
+  "placed": [],
+  "cards": [
+    {
+      "body": 0,
+      "identity": 3,
+      "part": 3,
+      "wanted": false,
+      "face": 4,
+      "center_mm": 102.12228838791685,
+      "yaw_deg": 165.9593780389588,
+      "lift_mm": 4.728623926447684e-06,
+      "shift_mm": 4.728175465556344e-06,
+      "success": false
+    },
+    {
+      "body": 1,
+      "identity": 6,
+      "part": 2,
+      "wanted": false,
+      "face": 0,
+      "center_mm": 118.05202102565579,
+      "yaw_deg": 152.62385931023607,
+      "lift_mm": 4.728524717612093e-06,
+      "shift_mm": 4.728168923717323e-06,
+      "success": false
+    },
+    {
+      "body": 2,
+      "identity": 0,
+      "part": 0,
+      "wanted": false,
+      "face": 5,
+      "center_mm": 168.1928584355699,
+      "yaw_deg": 139.96812311097773,
+      "lift_mm": 4.728570479617389e-06,
+      "shift_mm": 4.728166037971875e-06,
+      "success": false
+    },
+    {
+      "body": 3,
+      "identity": 5,
+      "part": 1,
+      "wanted": false,
+      "face": 5,
+      "center_mm": 119.4513249897794,
+      "yaw_deg": 120.50929127440101,
+      "lift_mm": 4.7286239403254715e-06,
+      "shift_mm": 4.728167556335556e-06,
+      "success": false
+    }
+  ],
+  "withdrawn": true,
+  "others_untouched": true,
+  "correct_queries": true,
+  "success": true,
+  "site": [
+    0.18804730474948883,
+    0.085999995470047
+  ],
+  "seed": 841610,
+  "index": 3,
+  "label": 15,
+  "count": 0,
+  "conditions": {
+    "tilt": [
+      [
+        -0.637121055254942,
+        -1.4830958998283363,
+        -0.744150458409518
+      ],
+      [
+        2.09006028588796,
+        -0.9918819304312898,
+        -2.652297679152592
+      ]
+    ],
+    "brightness": 0.9032365159950898,
+    "tint": [
+      0.977564521564817,
+      0.9963341624405153,
+      1.022435478435183
+    ],
+    "azimuth": 20.530837657693766
+  },
+  "displacement": [
+    [
+      0.0018359662765342214,
+      -6.764920587862155e-05,
+      -0.0002973375283713908
+    ],
+    [
+      -6.796746630154659e-05,
+      -0.000313477295884688,
+      5.661589532806308e-05
+    ]
+  ],
+  "collections": 3,
+  "trace_sha256": "fdc70992651cc0ed1bdcc74494fbbe7375f8a8cc197f22047a1da391e75dcc8a"
+}

@@ -11,7 +11,8 @@ import numpy as np
 
 from evaluate import checksum, write
 
-TRIO_DISTRIBUTIONS = ("library-dogs-v1", "library-trio-mixed-v1")
+CROSS = "library-cross-v1"
+TRIO_DISTRIBUTIONS = ("library-dogs-v1", "library-trio-mixed-v1", CROSS)
 DISTRIBUTIONS = (
     *TRIO_DISTRIBUTIONS,
     "library-full-v1",
@@ -19,7 +20,7 @@ DISTRIBUTIONS = (
     "library-open-v1",
     "library-fruits-v1",
 )
-FULL = ("library-full-v1", "library-fruits-v1", "library-dogs-v1")
+FULL = ("library-full-v1", "library-fruits-v1", "library-dogs-v1", CROSS)
 WEIGHTS = "brain_act.kit:load"
 CATALOGUE = Path("data/library/tales.zip")
 SCENE = Path("data/library/sim/scene.xml")
@@ -29,6 +30,10 @@ def cases(seed, distribution):
     rng = np.random.default_rng([seed, 5621])
     if distribution not in DISTRIBUTIONS:
         raise ValueError(distribution)
+    if distribution == CROSS:
+        labels = np.r_[np.arange(6), 12 + rng.choice(6, 4, replace=False)]
+        rng.shuffle(labels)
+        return [[int(label), 4] for label in labels]
     labels = (
         np.r_[np.arange(6), 6 + rng.choice(6, 4, replace=False)]
         if distribution == "library-fruits-v1"
@@ -70,6 +75,8 @@ def frozen(checkpoint, distribution=None):
     files.extend(
         Path(name)
         for name in (
+            "grip_fusion.py",
+            "reference_policy.py",
             "library_series.py",
             "library_trial.py",
             "library_scene.py",

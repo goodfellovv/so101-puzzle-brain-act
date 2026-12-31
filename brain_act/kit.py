@@ -200,4 +200,9 @@ def build(weights):
 
 
 def load(path):
-    return build(torch.load(path, weights_only=True, map_location="cpu", mmap=True))
+    weights = torch.load(path, weights_only=True, map_location="cpu", mmap=True)
+    if set(weights) == {"base", "grip", "reliability", "scale"}:
+        from grip_fusion import build as fused
+
+        return fused(weights)
+    return build(weights)

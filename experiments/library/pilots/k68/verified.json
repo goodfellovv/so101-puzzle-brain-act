@@ -1,0 +1,15 @@
+{
+  "controlled_frames": 654,
+  "distance_mm": 97.60357414348056,
+  "requested_again": [
+    1487,
+    2091
+  ],
+  "recovered": true,
+  "commands": 3251,
+  "placed": [
+    1,
+    2
+  ],
+  "others_untouched": true
+}

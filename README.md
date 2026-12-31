@@ -1,3 +1,11 @@
+# K67 · остановка после исправления ошибки
+
+Ветка `feature/assembly-feedback` проверяет новую оценку результата по верхнему RGB. В одной паре прогонов с хаски K67 справилась с двумя доступными частями из четырёх как без вмешательства, так и после смещения установленной части на 97,6 мм. В независимой проверке зрения 21,3% ошибочных смещений получили ложный зачёт при максимуме 20%. Поэтому это экспериментальная версия. Приёмку 8/10 прошла [K62](https://github.com/goodfellovv/so101-puzzle-brain-act/tree/conditioned-grip-k62).
+
+[Разбор, критерии, запуск](experiments/library/FEEDBACK.md) · [Две камеры и парный опыт](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/assembly-feedback-k67/feedback/SO101-k68.mp4?download=true) · [Веса K67](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/tree/assembly-feedback-k67/feedback) · [Данные и записи](https://huggingface.co/datasets/goodfellovv/so101-puzzle-brain-act-data/tree/assembly-feedback-k67/feedback)
+
+---
+
 # SO-101 · K62 · 8/10 полных сборок в MuJoCo
 
 На десяти новых раскладках с четырьмя кубиками K62 собрала **пять из шести фруктов и три из четырёх собак**. 35/40 деталей в допуске. Вишня остановлена после ошибочной оценки состава, повторный захват при сборке пуделя не помог уложиться в лимит. Приёмку и повторный расчёт физики прошла одна фиксированная пара сетей.

@@ -1,0 +1,155 @@
+{
+  "seed": "3172006463205430317",
+  "frames": 720,
+  "accepted": {
+    "fruit": {
+      "center": {
+        "count": 119,
+        "k62": 117,
+        "k67": 116,
+        "added": 2,
+        "lost": 3
+      },
+      "edge": {
+        "count": 308,
+        "k62": 258,
+        "k67": 274,
+        "added": 29,
+        "lost": 13
+      },
+      "offset": {
+        "count": 271,
+        "k62": 86,
+        "k67": 56,
+        "added": 7,
+        "lost": 37
+      },
+      "rotation": {
+        "count": 126,
+        "k62": 46,
+        "k67": 35,
+        "added": 4,
+        "lost": 15
+      },
+      "empty": {
+        "count": 136,
+        "k62": 0,
+        "k67": 0,
+        "added": 0,
+        "lost": 0
+      }
+    },
+    "tale": {
+      "center": {
+        "count": 130,
+        "k62": 120,
+        "k67": 129,
+        "added": 10,
+        "lost": 1
+      },
+      "edge": {
+        "count": 302,
+        "k62": 252,
+        "k67": 274,
+        "added": 40,
+        "lost": 18
+      },
+      "offset": {
+        "count": 281,
+        "k62": 105,
+        "k67": 76,
+        "added": 13,
+        "lost": 42
+      },
+      "rotation": {
+        "count": 117,
+        "k62": 32,
+        "k67": 26,
+        "added": 2,
+        "lost": 8
+      },
+      "empty": {
+        "count": 130,
+        "k62": 0,
+        "k67": 0,
+        "added": 0,
+        "lost": 0
+      }
+    },
+    "dog": {
+      "center": {
+        "count": 115,
+        "k62": 106,
+        "k67": 115,
+        "added": 9,
+        "lost": 0
+      },
+      "edge": {
+        "count": 321,
+        "k62": 157,
+        "k67": 277,
+        "added": 123,
+        "lost": 3
+      },
+      "offset": {
+        "count": 270,
+        "k62": 41,
+        "k67": 43,
+        "added": 21,
+        "lost": 19
+      },
+      "rotation": {
+        "count": 121,
+        "k62": 23,
+        "k67": 20,
+        "added": 4,
+        "lost": 7
+      },
+      "empty": {
+        "count": 133,
+        "k62": 0,
+        "k67": 0,
+        "added": 0,
+        "lost": 0
+      }
+    },
+    "all": {
+      "center": {
+        "count": 364,
+        "k62": 343,
+        "k67": 360,
+        "added": 21,
+        "lost": 4
+      },
+      "edge": {
+        "count": 931,
+        "k62": 667,
+        "k67": 825,
+        "added": 192,
+        "lost": 34
+      },
+      "offset": {
+        "count": 822,
+        "k62": 232,
+        "k67": 175,
+        "added": 41,
+        "lost": 98
+      },
+      "rotation": {
+        "count": 364,
+        "k62": 101,
+        "k67": 81,
+        "added": 10,
+        "lost": 30
+      },
+      "empty": {
+        "count": 399,
+        "k62": 0,
+        "k67": 0,
+        "added": 0,
+        "lost": 0
+      }
+    }
+  },
+  "passed": false
+}

@@ -1,0 +1,22 @@
+{
+  "k62_k67": {
+    "action": 1487,
+    "raw": 1487,
+    "goal": 1487,
+    "event": 1487,
+    "qpos": 1488,
+    "sha256": 1488,
+    "first_event_at_end": 5,
+    "second_event_at_end": 5
+  },
+  "k65_k68": {
+    "action": 3251,
+    "raw": 3251,
+    "goal": 3251,
+    "event": 3251,
+    "qpos": 3252,
+    "sha256": 3252,
+    "first_event_at_end": 2,
+    "second_event_at_end": 5
+  }
+}

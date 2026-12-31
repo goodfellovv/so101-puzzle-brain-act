@@ -1,4 +1,6 @@
-"""Generate held-out-from-acceptance, multi-material views exclusively for training."""
+"""Synthetic wrist examples for training and independent development checks."""
+
+import argparse
 
 import mujoco
 import numpy as np
@@ -13,21 +15,29 @@ from training.kit_data import OUT, frame, prepare
 from training.trio_sources import TrainingSim
 
 
+def config(test):
+    return (
+        ("k55", 256, 32, 49280016, 8305706)
+        if test
+        else ("k53", 768, 48, 63753921, 6378290)
+    )
+
+
 @torch.inference_mode()
-def collect():
+def collect(test=False):
+    tag, count, block, seed, first = config(test)
     act = load(OUT / "k34.pt").act
     qs = np.load("data/closed/attention.npy")[698 + np.array([0, 27, 54]), 7:13]
     images = np.lib.format.open_memmap(
-        ROOT / "k53-wrist.npy", mode="w+", shape=(768, 3, 160, 160), dtype=np.uint8
+        ROOT / f"{tag}-wrist.npy", mode="w+", shape=(count, 3, 160, 160), dtype=np.uint8
     )
     labels = []
     s = TrainingSim()
-    seed = 63753921
     try:
         rig = RandomMount(s)
         for i in range(len(images)):
-            if not i % 48:
-                s.register(0, 6378290 + i // 48)
+            if not i % block:
+                s.register(0, first + i // block)
             rng = np.random.default_rng([seed, i, 640])
             s.bind(rng.permutation(4))
             s.reset("scatter_0")
@@ -35,7 +45,7 @@ def collect():
             set_cubes(s, p, f, yaw)
             for name in CUBES:
                 s.data.joint(name + "_free").qpos[2] = 0.01994
-            rig.vary(seed, i, shifted=True, train=True)
+            rig.vary(seed, i, shifted=True, train=not test)
             shots = []
             for q in qs:
                 s.data.qpos[:6] = q
@@ -46,22 +56,25 @@ def collect():
             rgb = act.attention.fuse(pair)
             images[i] = (rgb[0] * 255).round().clamp(0, 255).byte().numpy()
             labels.append(np.column_stack([p, f, yaw, -np.ones(4)]))
-            if (i + 1) % 96 == 0:
+            if (i + 1) % (2 * block) == 0:
                 images.flush()
-                np.save(ROOT / "k53-labels.npy", labels)
-                print("train", seed, i + 1, flush=True)
+                np.save(ROOT / f"{tag}-labels.npy", labels)
+                print("dev" if test else "train", seed, i + 1, flush=True)
     finally:
         s.close()
 
 
-def data():
-    x = np.load(ROOT / "k53-wrist.npy", mmap_mode="c")
-    y = np.load(ROOT / "k53-labels.npy")
-    if len(x) != len(y) or len(y) != 768:
+def data(test=False):
+    tag, count, *_ = config(test)
+    x = np.load(ROOT / f"{tag}-wrist.npy", mmap_mode="c")
+    y = np.load(ROOT / f"{tag}-labels.npy")
+    if len(x) != len(y) or len(y) != count:
         raise ValueError("Incomplete views")
     return torch.from_numpy(x), torch.tensor(y, dtype=torch.float32)
 
 
 if __name__ == "__main__":
     prepare()
-    collect()
+    p = argparse.ArgumentParser()
+    p.add_argument("--dev", action="store_true")
+    collect(p.parse_args().dev)

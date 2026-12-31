@@ -30,6 +30,15 @@ def art(seed, face, side):
     return colour
 
 
+def printed(seed):
+    raw = np.stack([art(seed, i, 128)[:, ::-1] for i in range(6)], axis=1)
+    prints = [
+        np.array(Image.fromarray(x).resize((16, 16)))
+        for x in raw.reshape(-1, 128, 128, 3)
+    ]
+    return torch.tensor(np.stack(prints)).permute(0, 3, 1, 2).float() / 127.5 - 1
+
+
 class TrainingSim(LibrarySim):
     def __init__(self):
         # Only the XML layout is needed. Replace every print with a small buffer.
@@ -63,9 +72,4 @@ class TrainingSim(LibrarySim):
 
     def register(self, kit, seed):
         substitute(self, kit, seed, art)
-        raw = np.stack([art(seed, i, 128)[:, ::-1] for i in range(6)], axis=1)
-        prints = [
-            np.array(Image.fromarray(x).resize((16, 16)))
-            for x in raw.reshape(-1, 128, 128, 3)
-        ]
-        return torch.tensor(np.stack(prints)).permute(0, 3, 1, 2).float() / 127.5 - 1
+        return printed(seed)

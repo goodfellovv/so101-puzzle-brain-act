@@ -27,3 +27,53 @@
 * При переносе K30 до обучения на собаках [проверены 160 пар](results/k35-blind.json). При замене чужих кубиков собаками 141/160 правильных первых решений против 156/160 на знакомых материалах. Эта проверка проводилась с запросами фруктов и сказок. В последующих версиях собаки входят в обучение.
 * Каждому из четырёх номеров картинки соответствует фиксированная позиция в квадрате 2×2. Шесть сторон кубика известны заранее. В симуляции +Z, −Z, +X, −X, +Y, −Y соответствуют корги, пуделю, терьеру, далматину, мопсу и хаски. Реальная расклейка по файлам не устанавливается. Два одинаковых сверху кубика с разными скрытыми рисунками по одному взгляду сверху неразличимы.
 * В начале четыре кубика лежат по отдельности в [достижимой области](../../pixel_layout.py). Их порядок, места, верхние грани и повороты случайны. Основание и старт руки фиксированы. Сдвиги и наклоны обеих камер, цвет, направление света и яркость меняются между сценами, [диапазоны](USAGE.md). Проверка в MuJoCo не устанавливает результат на физической руке или на четвёртом наборе.
+
+## Запуск
+
+В корне свежего клона на Linux с Python 3.12 и OSMesa установить зависимости. Для видео потребуются также FFmpeg и шрифт DejaVu Sans. Личный ZIP с кодом и весами уже содержит файлы из трёх строк cp. В публичной копии нужны оригинальные ZIP без переименования файлов внутри архивов.
+
+~~~bash
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-neural.txt
+export MUJOCO_GL=osmesa LP_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MALLOC_ARENA_MAX=2
+mkdir -p data/library checkpoints/library
+cp /path/to/1-кубики-сказки.zip data/library/tales.zip
+cp /path/to/1-кубики-собаки.zip data/library/dogs.zip
+cp /path/to/k39.pt checkpoints/library/
+python -m library_scene
+python -m trio_scene
+python -m pytest -q tests/test_catalogue.py -k 'k39 or three_collections'
+python -m library_trial 3 --model k39 --trio
+python -m library_trial 0 --model k39 --trio
+~~~
+
+Эпизод 3 проверяет отсутствие нужных деталей, эпизод 0 — корги из четырёх кубиков. В журнале outputs/library/k39 доступны команды суставов, оценки сети, исходная и конечная позы. Новые испытания используют новые случайные числа. При малом объёме памяти достаточно одного рабочего процесса.
+
+~~~bash
+for kind in library-dogs-v1 library-trio-mixed-v1 library-fruits-v1; do
+  python evaluate.py --distribution "$kind" --factory brain_act.kit:load \
+    --checkpoint checkpoints/library/k39.pt --workers 1 --out outputs/fresh
+done
+~~~
+
+## Обучение
+
+Для продолжения эксперимента нужны базовые данные [K22](USAGE.md), [K30](K30.md) и тренировочные архивы, включая демонстрации D040 и D048. Следующий порядок применяется после генерации обеих сцен. K35 зафиксирована до первого обучения на собаках. Работать в новом каталоге с исходными K30 и кэшем предыдущих наборов. Повторный запуск обучения не доказывает слепой перенос на уже открытом комплекте.
+
+~~~bash
+python -m training.kit_rank
+python -m training.trio_blind
+python -m training.trio_data held
+python -m training.trio_heads contact
+python -m training.trio_heads language
+python -m training.trio_data board
+python -m training.trio_heads board
+python -m training.trio_data images
+python -m training.trio_transfer --base k34
+python -m training.trio_inventory
+python -m training.trio_precision
+python -m training.trio_integrate
+~~~
+
+При новом обучении удалите кэш scores-k36-*.pt предыдущей генерации в data/library или используйте чистый каталог. Числа для решения о допуске, семена, результаты и время вычислений записаны в [протоколе](README.md).

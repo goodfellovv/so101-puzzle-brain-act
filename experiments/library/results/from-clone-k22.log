@@ -1,0 +1,8 @@
+73a6d10a192b86060385af31915f6599328d35ed
+data/library/sim/scene.xml
+trial 493816 3 Собери петуха.
+network inventory [ 1.000e-03  1.000e-03  1.000e-03  1.000e-03  5.881e+00 -2.760e-01
+ -2.438e+00 -2.536e+00 -3.627e+00]
+0 stop [0, 0, 0, 0] 0 [[0. 0. 0. 0.]]
+available [] predicted [] placed [] success True
+locked files 99

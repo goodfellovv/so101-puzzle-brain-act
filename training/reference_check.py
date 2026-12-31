@@ -7,21 +7,22 @@ from pathlib import Path
 import numpy as np
 
 from evaluate import checksum, write
-from library_trial import DOG_PILOTS, KitTask
+from library_trial import KitTask
 from pixel_layout import NAME, layout
-from reference_rollout import SEED, WEIGHTS
+from reference_protocol import options, schedule
 from sim import Sim
-from training.kit_data import OUT
 from trio_scene import mix
 from verify_neural import replay, require
 
 
-def verify(folder):
-    require(checksum(OUT / "k56.pt") == WEIGHTS, "different reference checkpoint")
+def verify(folder, protocol):
+    require(
+        checksum(protocol.weights) == protocol.digest, "different reference checkpoint"
+    )
     env = Sim(render=False)
     results = []
     try:
-        for index, (label, count) in enumerate(DOG_PILOTS):
+        for index, (label, count) in enumerate(protocol.trials):
             path = folder / f"{index:02}.npz"
             row = json.loads(path.with_suffix(".json").read_text())
             require(
@@ -32,20 +33,25 @@ def verify(folder):
                     row["count"],
                     row["collections"],
                 )
-                == (SEED, index, label, count, 3),
+                == (protocol.seed, index, label, count, 3),
                 "schedule mismatch",
             )
             require(
-                row["weights"] == WEIGHTS and row["trace_sha256"] == checksum(path),
+                row["weights"] == protocol.digest
+                and row["trace_sha256"] == checksum(path),
                 "checkpoint or recording mismatch",
             )
-            rng = np.random.default_rng([SEED, index, 6513])
+            rng = np.random.default_rng([protocol.seed, index, 6513])
             task = KitTask(label, mix(rng, label // 6, count))
+            task.command = protocol.labels[label]
+            require(
+                row.get("sources") == protocol.metadata.get("sources"), "unexpected kit"
+            )
             with np.load(path) as trace:
                 hit = replay(
                     env,
                     layout,
-                    SEED,
+                    protocol.seed,
                     None,
                     index,
                     dict(row, key=NAME),
@@ -64,9 +70,9 @@ def verify(folder):
     finally:
         env.close()
     report = {
-        "seed": SEED,
+        "seed": protocol.seed,
         "diagnostic": True,
-        "weights": WEIGHTS,
+        "weights": protocol.digest,
         "cases": results,
         "positive_hits": sum(r["hit"] for r in results if r["available"]),
         "empty_correct": all(r["hit"] for r in results if not r["available"]),
@@ -78,4 +84,6 @@ def verify(folder):
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("folder", type=Path, default=Path("outputs/library/k57"), nargs="?")
-    verify(p.parse_args().folder)
+    options(p)
+    args = p.parse_args()
+    verify(args.folder, schedule(args.kit, args.benchmark))

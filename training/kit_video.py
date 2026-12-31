@@ -33,12 +33,12 @@ def foreign_frames(sim, rig, rows, traces, stride, cache):
     return offsets
 
 
-def video(files, output, pilots=False, stride=9, recovery=False):
+def video(files, output, pilots=False, stride=9, recovery=False, kit=None):
     with TemporaryFile() as cache:
-        _render(files, output, pilots, stride, recovery, cache)
+        _render(files, output, pilots, stride, recovery, cache, kit)
 
 
-def _render(files, output, pilots, stride, recovery, cache):
+def _render(files, output, pilots, stride, recovery, cache, kit):
     rows = [json.loads(p.read_text()) for p in files]
     novel = "foreign_art" in rows[0]
     registered = pilots and rows[0].get("collections") == 3
@@ -53,6 +53,8 @@ def _render(files, output, pilots, stride, recovery, cache):
         title = "SO-101    /    Фрукты, сказки и собаки"
     if registered:
         title = "SO-101    /    K56    /    Подключение собак по рисункам"
+    if kit:
+        title = "SO-101    /    Сборка новых рисунков по карточке"
     if recovery:
         title = "SO-101    /    K22    /    Повторная сборка после смещения детали"
     if novel:
@@ -81,7 +83,17 @@ def _render(files, output, pilots, stride, recovery, cache):
     p.text((25, size[1] - 38), foot, font=font(18), fill=TEXT)
     head, small = font(20 if pilots else 16, True), font(17 if pilots else 15)
     compact = font(14, True)
-    sim = TrioSim() if rows[0].get("collections") == 3 else LibrarySim()
+    if kit:
+        from reference_scene import ReferenceSim, sources
+
+        source = sources(*kit)
+        if not registered or any(r.get("sources") != source for r in rows):
+            raise ValueError("Registered art mismatch")
+        sim = ReferenceSim(*kit)
+    elif "sources" in rows[0]:
+        raise ValueError("Pass --kit ZIP JSON for the captured artwork")
+    else:
+        sim = TrioSim() if rows[0].get("collections") == 3 else LibrarySim()
     rig = RandomMount(sim)
     process = encode(output, *size)
     checked = 0
@@ -180,6 +192,7 @@ def _render(files, output, pilots, stride, recovery, cache):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("output", type=Path)
+    parser.add_argument("--kit", nargs=2, type=Path, metavar=("ZIP", "JSON"))
     option = parser.add_mutually_exclusive_group()
     option.add_argument("--series", type=Path)
     option.add_argument("--reference", type=Path, help="Four K57 diagnostics")
@@ -204,4 +217,6 @@ if __name__ == "__main__":
             Path("outputs/library") / f"{key}.json"
             for key in ("k10/00", "k07/02", "k12/01", "k12b/01")
         ]
-    video(files, args.output, not args.series, recovery=bool(args.recovery))
+    video(
+        files, args.output, not args.series, recovery=bool(args.recovery), kit=args.kit
+    )

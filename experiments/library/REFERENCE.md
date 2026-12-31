@@ -58,3 +58,15 @@ python -m reference_benchmark --kit /path/to/tiles.zip /path/to/names.json --out
 ~~~
 
 В первых решениях среда делает до одного физического шага. При STOP приводам ничего не передаётся. Проверка журнала полных эпизодов заново интегрирует все записанные команды и дополнительно дожидается 30 тактов покоя. Заявленные результаты относятся к симуляции с фиксированным креплением основания и начальной позой руки, переменными освещением, настройкой камер, положениями и гранями.
+
+Для четырёх проб движения на том же комплекте нужны 180/200 совместных первых решений. Это диагностический порог. Полный критерий первого решения строже. Оценка движения использует четыре заранее заданных сценария и обе камеры. Параметры двигателя из карточки комплекта не выводятся.
+
+~~~bash
+card=(--kit data/library/vegetables.zip experiments/library/cards/vegetables.json)
+bench=(--benchmark outputs/fresh/vegetables)
+for i in 0 1 2 3; do
+  python -m reference_rollout "$i" "${card[@]}" "${bench[@]}" --out outputs/fresh/rollouts
+done
+python -m training.reference_check outputs/fresh/rollouts "${card[@]}" "${bench[@]}"
+python -m training.kit_video --reference outputs/fresh/rollouts "${card[@]}" example.mp4
+~~~

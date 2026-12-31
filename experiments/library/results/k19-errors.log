@@ -1,0 +1,11 @@
+errors by body [2, 0, 4, 1, 1, 0, 0, 1] closest distances in mm
+5 identity 7 face 0 xy [45, -130] nearest 0.47 peak 6.97 choice 2 peak probability 0.08 best 0.998 strongest alternate 6
+21 identity 2 face 3 xy [42, -116] nearest 1.31 peak 1.31 choice 1 peak probability 0.457 best 0.457 strongest alternate 1
+25 identity 4 face 5 xy [41, -119] nearest 2.19 peak 2.19 choice 6 peak probability 0.136 best 0.136 strongest alternate 6
+47 identity 0 face 1 xy [59, -131] nearest 1.86 peak 1.86 choice 0 peak probability 0.544 best 0.713 strongest alternate 0
+56 identity 2 face 3 xy [42, -109] nearest 1.68 peak 2.26 choice 3 peak probability 0.035 best 0.316 strongest alternate 3
+208 identity 0 face 5 xy [40, -112] nearest 2.92 peak 3.09 choice 0 peak probability 0.988 best 0.998 strongest alternate 0
+coverage 1024 1014
+real 18.76
+user 16.11
+sys 2.61

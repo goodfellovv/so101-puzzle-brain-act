@@ -1,0 +1,11 @@
+wrong poses [5, 21] >10 0 p50 mm 1.208
+update 100 wrong poses [5, 16] >10 3 p50 mm 1.176
+update 200 wrong poses [4, 14] >10 1 p50 mm 1.15
+update 300 wrong poses [4, 15] >10 2 p50 mm 1.153
+update 400 wrong poses [4, 12] >10 2 p50 mm 1.158
+update 500 wrong poses [4, 12] >10 1 p50 mm 1.169
+update 600 wrong poses [3, 13] >10 1 p50 mm 1.135
+update 700 wrong poses [3, 12] >10 2 p50 mm 1.15
+update 750 wrong poses [4, 11] >10 1 p50 mm 1.136
+wrong poses [4, 11] >10 1 p50 mm 1.136
+gate False

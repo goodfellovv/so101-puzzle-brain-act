@@ -1,0 +1,13 @@
+inventory 503 of 512 full 100 of 102
+masked keys 50 inventory 504 of 512 full 99 of 102
+masked keys 100 inventory 504 of 512 full 99 of 102
+masked keys 150 inventory 505 of 512 full 99 of 102
+inventory 503 of 512 full 100 of 102
+recovery 50 inventory 500 of 512 full 99 of 102
+recovery 100 inventory 502 of 512 full 100 of 102
+recovery 150 inventory 504 of 512 full 100 of 102
+recovery 200 inventory 503 of 512 full 100 of 102
+recovery 250 inventory 503 of 512 full 100 of 102
+recovery 300 inventory 503 of 512 full 100 of 102
+inventory 504 of 512 full 100 of 102
+gate False

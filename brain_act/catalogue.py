@@ -118,3 +118,51 @@ class Inventory(nn.Module):
 
     def forward(self, vision, identity):
         return self.decode(self.signals(vision, identity))
+
+
+class ContextInventory(Inventory):
+    """Compare visual evidence among fragments and across collections."""
+
+    def __init__(self):
+        super().__init__()
+        self.attend = nn.Linear(32, 48)
+        self.consensus = nn.Sequential(nn.Linear(80, 32), nn.SiLU(), nn.Linear(32, 1))
+
+    def decode(self, signals):
+        vote = self.vote(signals)
+        summary = torch.cat([vote.amax(1), vote.mean(1)], -1)
+        query, key, value = self.attend(summary).chunk(3, -1)
+        context = ((query @ key.transpose(-2, -1)) * 0.25).softmax(-1) @ value
+        peers = (
+            summary.unflatten(1, (2, 4))
+            .mean(2, True)
+            .expand(-1, -1, 4, -1)
+            .flatten(1, 2)
+        )
+        detail = self.consensus(torch.cat([summary, context, peers], -1))
+        logits = (self.presence(summary) + detail).squeeze(-1).unflatten(-1, (2, 4))
+        return logits, self.count(logits.sigmoid().sort(-1).values)
+
+
+class VisibleAttention(PictureAttention):
+    """Learn which pixels support the similarity between a glimpse and a template."""
+
+    def __init__(self):
+        super().__init__()
+        self.visible = nn.Sequential(nn.Linear(3, 12), nn.SiLU(), nn.Linear(12, 1))
+
+    def encode(self, raw):
+        x = raw.unflatten(-1, (3, 81))
+        weight = self.visible(x.transpose(-1, -2)).sigmoid().transpose(-1, -2)
+        mean = (x * weight).sum(-1, True) / weight.sum(-1, True).clamp_min(1)
+        return torch.cat([(x - 0.35 * mean).flatten(-2), weight.squeeze(-2)], -1)
+
+    def classify(self, query):
+        pixels, mask = query.split([243, 81], -1)
+        weights = torch.cat([mask, mask, mask], -1)
+        memory = F.normalize(self.keys, dim=-1)
+        corr = F.linear(pixels * weights, memory)
+        norm = (pixels.square() * weights).sum(-1, True)
+        energy = F.linear(weights, memory.square())
+        raw = self.temp * corr * torch.rsqrt((norm * energy).clamp_min(0.1))
+        return raw.amax(-2).transpose(-1, -2).unflatten(-2, (8, 6)).flatten(-2)

@@ -115,3 +115,26 @@ def test_classification_is_permutation_invariant(policy):
     c, d = m.decode(signal[:, :, order])
     torch.testing.assert_close(a.flatten(1)[:, order], c.flatten(1))
     torch.testing.assert_close(b, d)
+
+
+@torch.inference_mode()
+def test_visibility_attention_with_empty_and_live_memory():
+    view = catalogue.VisibleAttention()
+    torch.nn.init.normal_(view.keys)
+    for count in (0, 1):
+        rgb = torch.rand(count, 3, 160, 160)
+        centers = torch.ones(count, 28, 2) * 80
+        y = view(rgb, centers)
+        assert y.shape == (count, 28, 8, 24)
+        assert torch.isfinite(y).all()
+
+
+@torch.inference_mode()
+def test_context_inventory_invariant_to_fragment_order():
+    model = catalogue.ContextInventory()
+    x = torch.randn(6, 28, 8, 6)
+    p, n = model.decode(x)
+    perm = torch.tensor([2, 0, 3, 1, 7, 5, 4, 6])
+    pp, nn = model.decode(x[:, torch.randperm(28)][:, :, perm])
+    torch.testing.assert_close(p.flatten(1)[:, perm], pp.flatten(1))
+    torch.testing.assert_close(n, nn)

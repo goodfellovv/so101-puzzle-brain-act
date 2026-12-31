@@ -1,0 +1,181 @@
+{
+  "command": "Собери мишку.",
+  "steps": 3519,
+  "stopped": true,
+  "clipped_ticks": 1400,
+  "audit": {
+    "cameras": 3520,
+    "brain": 3520,
+    "act": 3520,
+    "written": 3519
+  },
+  "decisions": [
+    [
+      0,
+      "start",
+      [
+        3,
+        1,
+        0,
+        3
+      ]
+    ],
+    [
+      882,
+      "advance",
+      [
+        1,
+        1,
+        0,
+        1
+      ]
+    ],
+    [
+      1761,
+      "advance",
+      [
+        0,
+        1,
+        0,
+        0
+      ]
+    ],
+    [
+      2637,
+      "advance",
+      [
+        3,
+        1,
+        0,
+        3
+      ]
+    ],
+    [
+      3519,
+      "stop",
+      null
+    ]
+  ],
+  "available": [
+    0,
+    1,
+    3
+  ],
+  "predicted": [
+    0,
+    1,
+    3
+  ],
+  "number": 3,
+  "placed": [
+    0,
+    1,
+    3
+  ],
+  "cards": [
+    {
+      "body": 0,
+      "identity": 5,
+      "part": 1,
+      "wanted": true,
+      "face": 1,
+      "center_mm": 0.5303626604455339,
+      "yaw_deg": 0.3004451736212127,
+      "lift_mm": 104.07412263450097,
+      "shift_mm": 95.27596294664053,
+      "success": true
+    },
+    {
+      "body": 1,
+      "identity": 4,
+      "part": 0,
+      "wanted": true,
+      "face": 1,
+      "center_mm": 1.0256086926891426,
+      "yaw_deg": 0.23707702763997418,
+      "lift_mm": 98.65348326895915,
+      "shift_mm": 132.38093079725732,
+      "success": true
+    },
+    {
+      "body": 2,
+      "identity": 3,
+      "part": 3,
+      "wanted": false,
+      "face": 4,
+      "center_mm": 143.16511064927298,
+      "yaw_deg": 59.83833021167147,
+      "lift_mm": 4.7284396606506185e-06,
+      "shift_mm": 4.728201208554625e-06,
+      "success": false
+    },
+    {
+      "body": 3,
+      "identity": 7,
+      "part": 3,
+      "wanted": true,
+      "face": 1,
+      "center_mm": 0.3934420146166333,
+      "yaw_deg": 0.5220379274296252,
+      "lift_mm": 97.16398205376511,
+      "shift_mm": 54.6801827093486,
+      "success": true
+    }
+  ],
+  "withdrawn": true,
+  "others_untouched": true,
+  "correct_queries": true,
+  "success": true,
+  "site": [
+    0.2061379849910736,
+    0.00120324338786304
+  ],
+  "seed": 493816,
+  "index": 1,
+  "label": 7,
+  "count": 3,
+  "conditions": {
+    "tilt": [
+      [
+        -1.42582746755025,
+        -0.18825426530781486,
+        -0.39875279561066
+      ],
+      [
+        0.47506385374063487,
+        -0.992864781364235,
+        -0.4520494702414841
+      ]
+    ],
+    "brightness": 0.754727291790596,
+    "tint": [
+      1.043021350036585,
+      0.9941387396249888,
+      0.956978649963415
+    ],
+    "azimuth": -19.332107966572725
+  },
+  "displacement": [
+    [
+      0.0007344742357853558,
+      0.000967324890773853,
+      0.0003824974652904409
+    ],
+    [
+      -0.00024891417326134113,
+      -0.000315833962231806,
+      -1.9856225134959924e-05
+    ]
+  ],
+  "trace_sha256": "0ffc88201ec6d34b49cf39f6a259b6945acd406a0588fd04bef8e817e5131a71",
+  "external": {
+    "at": 940,
+    "separate": true,
+    "body": 3,
+    "distance_mm": 90.69374371539743,
+    "baseline": "e72bd66d477cdb7d3d654678b4edd1fec62e5ad25d82725f851f7846211b5e86",
+    "requested_again": [
+      2637
+    ]
+  }
+}

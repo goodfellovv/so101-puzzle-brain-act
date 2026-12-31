@@ -4,7 +4,12 @@ import torch
 from torch import nn
 from torch.nn import functional as F
 
-from brain_act.catalogue import CatalogueView, Inventory
+from brain_act.catalogue import (
+    CatalogueView,
+    ContextInventory,
+    Inventory,
+    VisibleAttention,
+)
 from brain_act.closed import (
     ClosedController,
     MissedGrasp,
@@ -169,6 +174,12 @@ def build(weights):
         )
         model = ClosedController(act)
         model.brain = KitBrain()
+        if "brain.view.appearance.visible.0.weight" in weights:
+            model.brain.view.appearance = VisibleAttention()
+        if "act.attention.appearance.visible.0.weight" in weights:
+            model.act.attention.appearance = VisibleAttention()
+        if "brain.inventory.consensus.0.weight" in weights:
+            model.brain.inventory = ContextInventory()
         if weights["brain.site.score.weight"].size(0) == 1:
             model.brain.site = Destination("brain.site.footprint.weight" in weights)
     model.load_state_dict(weights, assign=True)

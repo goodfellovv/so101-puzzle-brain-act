@@ -67,13 +67,14 @@ class Check:
                 ids = np.flatnonzero((part == k) & (answer == pose))
                 if len(ids):
                     samples[k, pose] = rng.choice(ids, size=VARIANTS)
-            self.groups.append((x[use], answer, samples))
+            self.groups.append((x[use], answer, samples, y[use, 2]))
 
     @torch.no_grad()
-    def __call__(self, reader):
+    def __call__(self, reader, *, conditioned=False):
         errors, cycles, wrong, late = [], [], [], []
-        for x, y, draws in self.groups:
-            pred = reader(x).argmax(-1).numpy()
+        for x, y, draws, identity in self.groups:
+            logits = reader(x, identity) if conditioned else reader(x)
+            pred = logits.argmax(-1).numpy()
             errors.append(int((pred != y).sum()))
             score = bench(self.policy, np.where(draws < 0, -1, pred[draws]))
             cycles.append(score["cycle"])

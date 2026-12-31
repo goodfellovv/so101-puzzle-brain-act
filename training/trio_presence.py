@@ -26,7 +26,7 @@ def memory(prints):
 
 
 @torch.inference_mode()
-def collect():
+def collect(save_frames=False):
     brain = load(OUT / "k34.pt").brain
     view = brain.view
     old = view.appearance.keys.detach().clone()
@@ -61,8 +61,16 @@ def collect():
                     source.append((255 * x).round().clamp(0, 255).byte())
                     labels.append(np.column_stack([p, f, yaw, ids + 4]))
                 y = torch.tensor(np.stack(labels), dtype=torch.float32)
-                features.append(evidence(brain, torch.cat(source), y))
+                if save_frames:
+                    torch.save(
+                        (torch.cat(source), y, view.appearance.keys.detach().clone()),
+                        ROOT / f"k54-{test}-{group}.pt",
+                    )
+                else:
+                    features.append(evidence(brain, torch.cat(source), y))
                 print("data", seed, group + 1, "groups", flush=True)
+            if save_frames:
+                continue
             bank = tuple(torch.cat(t) for t in zip(*features, strict=True))
             torch.save(bank, ROOT / f"k48-{test}.pt")
     finally:

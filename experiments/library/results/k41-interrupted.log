@@ -1,0 +1,31 @@
+outputs/k39/acceptance-library-dogs-v1-83c746e8962f2216 seed 257181687968330663390364303768728252759
+trial 257181687968330663390364303768728252759 0 Собери мопса.
+trial 257181687968330663390364303768728252759 1 Собери пуделя.
+Traceback (most recent call last):
+  File "/root/so101-puzzle-brain-act/evaluate.py", line 428, in <module>
+    evaluate(**vars(parser.parse_args()))
+  File "/root/so101-puzzle-brain-act/evaluate.py", line 317, in evaluate
+    return evaluate_kits(
+           ^^^^^^^^^^^^^^
+  File "/root/so101-puzzle-brain-act/library_series.py", line 152, in evaluate_kits
+    return finish(folder, checkpoint, workers)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/so101-puzzle-brain-act/library_series.py", line 176, in finish
+    for result in pool.map(
+  File "/usr/lib/python3.12/concurrent/futures/process.py", line 642, in _chain_from_iterable_of_lists
+    for element in iterable:
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 619, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 317, in _result_or_cancel
+    return fut.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+concurrent.futures.process.BrokenProcessPool: A process in the process pool was terminated abruptly while the future was running or pending.
+real 152.74
+user 1.74
+sys 0.47

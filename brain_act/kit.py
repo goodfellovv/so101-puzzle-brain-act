@@ -201,6 +201,10 @@ def build(weights):
 
 def load(path):
     weights = torch.load(path, weights_only=True, map_location="cpu", mmap=True)
+    if set(weights) == {"model", "judge"}:
+        from brain_act.placement import build as feedback
+
+        return feedback(weights)
     if set(weights) == {"base", "grip", "reliability", "scale"}:
         from grip_fusion import build as fused
 

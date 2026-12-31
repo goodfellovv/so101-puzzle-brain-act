@@ -6,7 +6,7 @@ from pathlib import Path
 
 import numpy as np
 
-import placement_policy
+from brain_act.kit import load
 from evaluate import checksum, write
 from pixel_layout import NAME, layout
 from training.kit_data import OUT, prepare
@@ -76,5 +76,5 @@ if __name__ == "__main__":
         trial(
             None if case == "control" else fixed_plan(),
             folder=folder,
-            net=placement_policy.load(WEIGHT),
+            net=load(WEIGHT),
         )

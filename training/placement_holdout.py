@@ -3,7 +3,6 @@
 import numpy as np
 import torch
 
-import placement_policy
 from brain_act.kit import load
 from evaluate import checksum, write
 from training.closed_mount import RandomMount
@@ -21,7 +20,7 @@ SEED, SIZE = 3172006463205430317, 720
 def run():
     assert checksum(BASE) == OLD and checksum(WEIGHT) == HASH
     a = load(BASE).brain
-    b = placement_policy.load(WEIGHT).brain
+    b = load(WEIGHT).brain
     for name, value in a.state_dict().items():
         if not name.startswith("board.verify."):
             assert torch.equal(value, b.state_dict()[name])

@@ -3,8 +3,8 @@
 import torch
 from torch.nn import functional as F
 
-import placement_policy
 from brain_act.kit import load
+from brain_act.placement import PatchVerifier
 from evaluate import checksum
 from training.kit_data import OUT, prepare
 from training.placement_fit import BASE, datasets, objective, rates
@@ -32,7 +32,7 @@ def train():
     train, dev = datasets(board)
     initial = rates(load(BASE).brain.board, dev)
     print("base", initial, flush=True)
-    model = placement_policy.PatchVerifier(board.verify)
+    model = PatchVerifier(board.verify)
     batches = [cache(model, group) for group in train]
     held = [cache(model, group) for group in dev]
     opt = torch.optim.AdamW(model.judge.parameters(), lr=0.002)
@@ -79,7 +79,7 @@ def train():
             if best[0] == 0 or it - last >= 400:
                 break
     print("best", last, "gate", best[0] == 0, checksum(DEST), flush=True)
-    net = placement_policy.load(DEST)
+    net = load(DEST)
     assert rates(net.brain.board, dev) == expected
     motor = load(BASE).act.state_dict()
     for k, v in net.act.state_dict().items():

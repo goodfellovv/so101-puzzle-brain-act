@@ -62,8 +62,7 @@ class PatchVerifier(nn.Module):
         return self.classify(self.features(x))
 
 
-def load(path):
-    state = torch.load(path, weights_only=True, map_location="cpu", mmap=True)
+def build(state):
     net = grip_fusion.build(state["model"])
     board = net.brain.board
     board.verify = PatchVerifier(board.verify)

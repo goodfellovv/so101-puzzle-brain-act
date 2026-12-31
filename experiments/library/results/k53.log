@@ -1,0 +1,13 @@
+first estimates 256 unknown False unavailable 0
+first estimates 192 unknown True unavailable 0
+known, gross, novel 3 6 2 13
+first estimates 768 unknown True unavailable 0
+first estimates 384 unknown True unavailable 0
+cache 3072 hard 611
+cache 1536 hard 54
+step 100 known, gross, novel 3 8 3 11
+best 100 (0, 22) gate True
+e3b4e4e003e52e70514d7fca6e9bbb23ff2a616ec445d6f21546ede44084cdf0
+real 74.77
+user 43.22
+sys 25.24

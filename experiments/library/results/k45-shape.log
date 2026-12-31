@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/root/so101-puzzle-brain-act/training/trio_projection.py", line 138, in <module>
+    fit()
+  File "/root/so101-puzzle-brain-act/.venv/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/root/so101-puzzle-brain-act/training/trio_projection.py", line 87, in fit
+    w = projection(data, v)
+        ^^^^^^^^^^^^^^^^^^^
+  File "/root/so101-puzzle-brain-act/training/trio_projection.py", line 39, in projection
+    out[i, mask] = torch.linalg.solve(mat, b[i, mask])
+                                           ~^^^^^^^^^
+IndexError: index 81 is out of bounds for dimension 0 with size 81
+real 13.37
+user 7.42
+sys 4.35

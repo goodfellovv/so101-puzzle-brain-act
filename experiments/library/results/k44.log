@@ -1,0 +1,19 @@
+rotation direction -1 training score 0.04974665492773056
+rotation direction 1 training score 0.09498859941959381
+update 0
+0 conditioned, free, joint [324, 300, 298] / 336
+1 conditioned, free, joint [991, 946, 942] / 1008
+update 25
+0 conditioned, free, joint [329, 317, 315] / 336
+1 conditioned, free, joint [1007, 988, 987] / 1008
+update 50
+0 conditioned, free, joint [329, 316, 313] / 336
+1 conditioned, free, joint [1008, 994, 994] / 1008
+update 75
+0 conditioned, free, joint [330, 318, 315] / 336
+1 conditioned, free, joint [1008, 999, 999] / 1008
+best 75 (0.9821428571428571, 1338) gate True
+K44 66513f35006018f647ca5705d3c88d68676011311a1d46bf1626afa4e1cd3763
+real 18.03
+user 12.04
+sys 4.16

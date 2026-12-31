@@ -138,3 +138,15 @@ python -m training.kit_repair --model k22 --separate
 python -m training.kit_video --recovery "$full" outputs/k22/recovery.mp4
 python -m training.kit_unseen k22 outputs/k22/unseen.json
 ~~~
+
+## K28. Незнакомые рисунки на посторонних деталях
+
+Вариант K28 обучается поверх K22. Первыми нужны K01, K21 и файл k22.pt. Все изменения ограничены весами головы оценки комплекта. Код управления тот же. Первая диагностическая серия соответствует K27, во второй другой тип помехи и другие начальные положения. Только первый кадр. Протоколы и критерии в журнале.
+
+~~~bash
+python -m training.kit_reject collect
+python -m training.kit_reject fit
+python -m training.kit_contrast k28
+python -m training.kit_unseen k28 outputs/k22/k29-paired.json
+python -m training.kit_unseen k28 outputs/k22/k29-new.json --holdout
+~~~

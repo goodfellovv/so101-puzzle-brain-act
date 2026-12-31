@@ -1,0 +1,14 @@
+novel 8439167 target kit 0 scenes 64
+novel 8439167 target kit 0 scenes 128
+novel 8439167 target kit 0 scenes 192
+novel 8439167 target kit 0 scenes 256
+novel 8439167 target kit 1 scenes 64
+novel 8439167 target kit 1 scenes 128
+novel 8439167 target kit 1 scenes 192
+novel 8439167 target kit 1 scenes 256
+novel 6341029 target kit 0 scenes 64
+novel 6341029 target kit 1 scenes 64
+known and novel train/dev 1664 256 512 128
+real 212.70
+user 196.28
+sys 5.22

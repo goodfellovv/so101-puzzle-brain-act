@@ -1,0 +1,6 @@
+K01 504 101 novel exact/extra/full 31 97 77
+step 25 K01 504 101 novel exact/extra/full 128 0 0
+gate True best update 25
+real 12.36
+user 9.13
+sys 1.74

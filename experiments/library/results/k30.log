@@ -1,0 +1,6 @@
+before stress 120 8
+step 25 stress 125 3 K01 503 101 novel exact/extra/full 128 0 0
+gate True
+real 20.95
+user 9.39
+sys 2.03

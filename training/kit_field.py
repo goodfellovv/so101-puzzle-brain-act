@@ -81,6 +81,7 @@ def fit():
             score, done = evaluate(brain, data)
             if score > best or done:
                 last, best, saved = it, score, deepcopy(m.state_dict())
+                torch.save(saved, OUT / "k17-proposals.pt")
             if done or it - last >= 150:
                 break
     m.load_state_dict(saved)

@@ -103,6 +103,7 @@ def main():
             score, done = measure(view, dev[:, 1], t)
             if score < best or done:
                 best, last, saved = score, it, deepcopy(view.state_dict())
+                torch.save(saved, OUT / "k16-proposals.pt")
             if it - last >= 300:
                 break
     view.load_state_dict(saved)

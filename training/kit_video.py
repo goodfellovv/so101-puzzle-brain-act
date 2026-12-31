@@ -85,7 +85,7 @@ def video(files, output, pilots=False, stride=9):
                 status = f"Такт {min(row['steps'], j)}"
                 if done:
                     n = len(row["available"])
-                    status = f"{len(row['placed'])}/{n}" if n else "Нет деталей"
+                    status = f"{len(row['placed'])}/{n}" if n else "СТОП"
                 p.text(
                     (x + width - 10, y + 19),
                     status,

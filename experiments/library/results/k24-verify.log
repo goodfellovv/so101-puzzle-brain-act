@@ -1,0 +1,14 @@
+0 None 4092 True
+1 None 3532 True
+2 None 3506 True
+3 None 3808 True
+4 None 3324 True
+5 None 3777 True
+6 None 3821 True
+7 None 4637 True
+8 None 3815 True
+9 None 4396 True
+{'seed': '278744137880196847407764789350009464292', 'distribution': 'library-full-v1', 'replayed': 10, 'successes': 10, 'full': 10, 'inventory': 10, 'commands': 38708, 'clipped': 17028, 'max_clip_rad': [0.0, 0.0, 0.0, 0.0, 0.0, 0.0001863002014159676], 'stopped': 10, 'network_pairs': 38718}
+real 96.19
+user 89.12
+sys 1.95

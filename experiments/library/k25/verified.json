@@ -1,0 +1,20 @@
+{
+  "seed": "188722613790881381919101829231371493204",
+  "distribution": "library-mixed-v1",
+  "replayed": 10,
+  "successes": 8,
+  "full": 0,
+  "inventory": 10,
+  "commands": 23167,
+  "clipped": 10585,
+  "max_clip_rad": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0002473353576659676
+  ],
+  "stopped": 9,
+  "network_pairs": 23176
+}

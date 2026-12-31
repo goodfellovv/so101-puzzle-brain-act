@@ -1,0 +1,20 @@
+{
+  "seed": "291013115117844943332519604798397345714",
+  "distribution": "library-cross-v1",
+  "replayed": 10,
+  "successes": 8,
+  "full": 8,
+  "inventory": 9,
+  "commands": 38390,
+  "clipped": 16353,
+  "max_clip_rad": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0002816676330565926
+  ],
+  "stopped": 9,
+  "network_pairs": 38399
+}

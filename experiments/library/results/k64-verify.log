@@ -1,0 +1,14 @@
+0 None 3551 True
+1 None 3531 True
+2 None 4108 True
+3 None 2622 False
+4 None 4610 True
+5 None 3242 True
+6 None 3815 True
+7 None 3790 True
+8 None 5000 False
+9 None 4121 True
+{'seed': '291013115117844943332519604798397345714', 'distribution': 'library-cross-v1', 'replayed': 10, 'successes': 8, 'full': 8, 'inventory': 9, 'commands': 38390, 'clipped': 16353, 'max_clip_rad': [0.0, 0.0, 0.0, 0.0, 0.0, 0.0002816676330565926], 'stopped': 9, 'network_pairs': 38399}
+real 92.96
+user 84.31
+sys 2.45

@@ -1,0 +1,34 @@
+outputs/k62/acceptance-library-cross-v1-bf1949060281dacf seed 291013115117844943332519604798397345714
+trial 291013115117844943332519604798397345714 0 Собери яблоко.
+available [0, 1, 2, 3] predicted [0, 1, 2, 3] placed [0, 1, 2, 3] success True
+tasks 1 inventory 1 full assemblies 1 of 1
+trial 291013115117844943332519604798397345714 1 Собери далматина.
+available [0, 1, 2, 3] predicted [0, 1, 2, 3] placed [0, 1, 2, 3] success True
+tasks 2 inventory 2 full assemblies 2 of 2
+trial 291013115117844943332519604798397345714 2 Собери хаски.
+available [0, 1, 2, 3] predicted [0, 1, 2, 3] placed [0, 1, 2, 3] success True
+tasks 3 inventory 3 full assemblies 3 of 3
+trial 291013115117844943332519604798397345714 3 Собери вишню.
+available [0, 1, 2, 3] predicted [0, 1, 2] placed [0, 1, 2] success False
+tasks 3 inventory 3 full assemblies 3 of 4
+trial 291013115117844943332519604798397345714 4 Собери виноград.
+available [0, 1, 2, 3] predicted [0, 1, 2, 3] placed [0, 1, 2, 3] success True
+tasks 4 inventory 4 full assemblies 4 of 5
+trial 291013115117844943332519604798397345714 5 Собери грушу.
+available [0, 1, 2, 3] predicted [0, 1, 2, 3] placed [0, 1, 2, 3] success True
+tasks 5 inventory 5 full assemblies 5 of 6
+trial 291013115117844943332519604798397345714 6 Собери банан.
+available [0, 1, 2, 3] predicted [0, 1, 2, 3] placed [0, 1, 2, 3] success True
+tasks 6 inventory 6 full assemblies 6 of 7
+trial 291013115117844943332519604798397345714 7 Собери клубнику.
+available [0, 1, 2, 3] predicted [0, 1, 2, 3] placed [0, 1, 2, 3] success True
+tasks 7 inventory 7 full assemblies 7 of 8
+trial 291013115117844943332519604798397345714 8 Собери пуделя.
+available [0, 1, 2, 3] predicted [0, 1, 2, 3] placed [] success False
+tasks 7 inventory 8 full assemblies 7 of 9
+trial 291013115117844943332519604798397345714 9 Собери мопса.
+available [0, 1, 2, 3] predicted [0, 1, 2, 3] placed [0, 1, 2, 3] success True
+tasks 8 inventory 9 full assemblies 8 of 10
+real 4968.75
+user 3769.01
+sys 1054.98

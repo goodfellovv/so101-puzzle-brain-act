@@ -1,0 +1,20 @@
+{
+  "seed": "257181687968330663390364303768728252759",
+  "distribution": "library-dogs-v1",
+  "replayed": 10,
+  "successes": 7,
+  "full": 7,
+  "inventory": 10,
+  "commands": 44055,
+  "clipped": 20584,
+  "max_clip_rad": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0003453253936767098
+  ],
+  "stopped": 7,
+  "network_pairs": 44062
+}

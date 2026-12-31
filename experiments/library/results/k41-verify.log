@@ -1,0 +1,14 @@
+0 None 4061 True
+1 None 4093 True
+2 None 3502 True
+3 None 5000 False
+4 None 4335 True
+5 None 5000 False
+6 None 5000 False
+7 None 4340 True
+8 None 4077 True
+9 None 4647 True
+{'seed': '257181687968330663390364303768728252759', 'distribution': 'library-dogs-v1', 'replayed': 10, 'successes': 7, 'full': 7, 'inventory': 10, 'commands': 44055, 'clipped': 20584, 'max_clip_rad': [0.0, 0.0, 0.0, 0.0, 0.0, 0.0003453253936767098], 'stopped': 7, 'network_pairs': 44062}
+real 111.00
+user 101.70
+sys 2.25

@@ -1,0 +1,13 @@
+{'index': 0, 'passed': True, 'checked': 14, 'valid': 14, 'wrong_vision': 0, 'wrong_exact': 0, 'transition_disagreements': 0}
+{'index': 1, 'passed': True, 'checked': 15, 'valid': 15, 'wrong_vision': 0, 'wrong_exact': 0, 'transition_disagreements': 1}
+{'index': 2, 'passed': True, 'checked': 13, 'valid': 13, 'wrong_vision': 0, 'wrong_exact': 0, 'transition_disagreements': 1}
+{'index': 3, 'passed': False, 'checked': 19, 'valid': 19, 'wrong_vision': 1, 'wrong_exact': 1, 'transition_disagreements': 2}
+{'index': 4, 'passed': True, 'checked': 15, 'valid': 15, 'wrong_vision': 0, 'wrong_exact': 0, 'transition_disagreements': 0}
+{'index': 5, 'passed': False, 'checked': 17, 'valid': 17, 'wrong_vision': 3, 'wrong_exact': 1, 'transition_disagreements': 0}
+{'index': 6, 'passed': False, 'checked': 17, 'valid': 17, 'wrong_vision': 2, 'wrong_exact': 2, 'transition_disagreements': 0}
+{'index': 7, 'passed': True, 'checked': 16, 'valid': 16, 'wrong_vision': 0, 'wrong_exact': 0, 'transition_disagreements': 1}
+{'index': 8, 'passed': True, 'checked': 14, 'valid': 14, 'wrong_vision': 0, 'wrong_exact': 0, 'transition_disagreements': 0}
+{'index': 9, 'passed': True, 'checked': 16, 'valid': 16, 'wrong_vision': 0, 'wrong_exact': 0, 'transition_disagreements': 0}
+real 27.88
+user 16.37
+sys 4.91

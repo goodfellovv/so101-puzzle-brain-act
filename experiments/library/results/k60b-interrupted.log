@@ -1,0 +1,21 @@
+{'index': 0, 'passed': True, 'checked': 14, 'valid': 14, 'wrong_vision': 0, 'wrong_exact': 0, 'transition_disagreements': 0}
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/root/so101-puzzle-brain-act/training/kit_turn_audit.py", line 179, in <module>
+    run(args.folder, args.dest)
+  File "/root/so101-puzzle-brain-act/.venv/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/root/so101-puzzle-brain-act/training/kit_turn_audit.py", line 150, in run
+    points = episode(sim, model.act, row, log)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/so101-puzzle-brain-act/training/kit_turn_audit.py", line 76, in episode
+    grid, white, _ = act.adapt.grid(view(0), act.adapt.initial())
+                                    ^^^^^^^
+  File "/root/so101-puzzle-brain-act/training/kit_turn_audit.py", line 73, in view
+    raise ValueError(f"Wrist mismatch at {tick}")
+ValueError: Wrist mismatch at 0
+real 17.97
+user 10.48
+sys 3.17

@@ -17,7 +17,7 @@ def main():
     args = parser.parse_args()
     row = json.loads((args.folder / f"{args.index:02}.json").read_text())
     plan = {
-        "distribution": "library-audit",
+        "distribution": "library-open-v1" if "foreign_art" in row else "library-audit",
         "seed": row["seed"],
         "cases": {args.index: [row["label"], row["count"]]},
     }

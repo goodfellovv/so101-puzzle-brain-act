@@ -8,7 +8,7 @@ import numpy as np
 import torch
 
 from brain_act.kit import load
-from library_scene import COMMANDS, LibrarySim, inventory
+from library_scene import COMMANDS, LibrarySim, configure_foreign, inventory
 from neural_trial import run_trial
 from pixel_layout import layout
 from sim import CELL_CENTERS, CUBES, POSITION_TOLERANCE, YAW_TOLERANCE
@@ -109,12 +109,13 @@ def arrange(s, seed, index, label, count):
 
 
 @torch.inference_mode()
-def episode(weights, folder, seed, index, label, count, verbose=True):
+def episode(weights, folder, seed, index, label, count, verbose=True, foreign=False):
     prepare()
     folder.mkdir(exist_ok=True, parents=True)
     policy = load(weights)
     env = LibrarySim()
     try:
+        artwork = configure_foreign(env, seed, index, label) if foreign else None
         task, spec, shift = arrange(env, seed, index, label, count)
         print("trial", seed, index, task.command, flush=True)
 
@@ -158,6 +159,8 @@ def episode(weights, folder, seed, index, label, count, verbose=True):
             conditions=spec,
             displacement=shift,
         )
+        if artwork:
+            row["foreign_art"] = artwork
         from evaluate import checksum, write
 
         row["trace_sha256"] = checksum(folder / f"{index:02}.npz")

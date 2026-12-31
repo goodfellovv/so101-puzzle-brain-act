@@ -52,6 +52,17 @@ def verify(folder, weights):
                 "changed schedule",
             )
             require(row["trace_sha256"] == checksum(path), "trace hash")
+            if plan["distribution"] == "library-open-v1":
+                require(
+                    row.get("foreign_art")
+                    == {
+                        "generator": ("patterns", "spots")[i % 2],
+                        "texture_seed": str((seed << 8) | i),
+                    },
+                    "foreign texture assignment",
+                )
+            else:
+                require("foreign_art" not in row, "unexpected alternate artwork")
             rng = np.random.default_rng([seed, i, 6513])
             task = KitTask(label, inventory(rng, label // 6, count))
             with np.load(path) as log:

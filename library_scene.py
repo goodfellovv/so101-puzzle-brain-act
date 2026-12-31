@@ -105,5 +105,15 @@ def inventory(rng, kit, count):
     return rng.permutation(np.r_[wanted, other]).astype(int)
 
 
+def configure_foreign(env, seed, index, label):
+    """Setup-only texture variation. Leave the entire requested kit intact."""
+    from training.kit_unseen import patterns, spots, substitute
+
+    art = (int(seed) << 8) | index
+    generator = (patterns, spots)[index % 2]
+    substitute(env, 1 - label // 6, art, generator)
+    return {"generator": generator.__name__, "texture_seed": str(art)}
+
+
 if __name__ == "__main__":
     print(scene())

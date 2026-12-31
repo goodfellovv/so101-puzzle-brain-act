@@ -11,7 +11,7 @@ import torch
 from brain_act import catalogue, kit
 from brain_act.neural import text_input
 from library_scene import COMMANDS, inventory
-from library_series import DISTRIBUTIONS, cases
+from library_series import DISTRIBUTIONS, FULL, cases
 from training.kit_data import prepare
 
 
@@ -25,11 +25,10 @@ def test_composition():
         first = cases(582201, name)
         assert first == cases(582201, name)
         assert first != cases(582202, name)
-        assert set(range(6, 12)).issubset({label for label, _ in first})
+        group = range(6) if name == "library-fruits-v1" else range(6, 12)
+        assert set(group).issubset({label for label, _ in first})
         assert len(first) == 10
-        assert {n for _, n in first} == (
-            {4} if name == DISTRIBUTIONS[0] else {0, 1, 2, 3}
-        )
+        assert {n for _, n in first} == ({4} if name in FULL else {0, 1, 2, 3})
 
 
 def test_perception_contract():
@@ -67,7 +66,7 @@ def test_perception_contract():
     ]
 
 
-@pytest.fixture(scope="module", params=["k07", "k10", "k22"])
+@pytest.fixture(scope="module", params=["k07", "k10", "k22", "k30"])
 def policy(request):
     prepare()
     path = Path("checkpoints/library") / f"{request.param}.pt"

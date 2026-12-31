@@ -120,11 +120,15 @@ def repredict(folder, plan, weights, ticks, episode=0):
     torch.backends.nnpack.set_flags(False)
     if plan["distribution"].startswith("library-"):
         from brain_act.kit import load
-        from library_scene import LibrarySim
+        from library_scene import LibrarySim, configure_foreign
         from library_trial import arrange
 
         net = load(weights)
         sim = LibrarySim()
+        if plan["distribution"] == "library-open-v1":
+            configure_foreign(
+                sim, int(plan["seed"]), episode, plan["cases"][episode][0]
+            )
         task, _, _ = arrange(sim, int(plan["seed"]), episode, *plan["cases"][episode])
         instruction = task.command
     else:
@@ -164,7 +168,9 @@ def repredict(folder, plan, weights, ticks, episode=0):
                 )
                 np.testing.assert_array_equal(raw[i], u[0].numpy())
                 if goal.shape[-1] in (24, 26):
-                    np.testing.assert_array_equal(log["site"][i], goal[0, 22:24].numpy())
+                    np.testing.assert_array_equal(
+                        log["site"][i], goal[0, 22:24].numpy()
+                    )
                 if i == len(actions):
                     require(EVENTS[events[i]] == "stop", "missing stop")
                     break

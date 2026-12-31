@@ -72,7 +72,12 @@ def final_score(sim, fruit):
     clear = released_and_clear(sim)
     assembled = bool(sim._is_success())
     success = assembled and clear and all(row["supported"] for row in cells)
-    return dict(cells=cells, sim_success=assembled, withdrawn=clear, success=success)
+    return {
+        "cells": cells,
+        "sim_success": assembled,
+        "withdrawn": clear,
+        "success": success,
+    }
 
 
 def schedule(development=False):
@@ -299,7 +304,12 @@ def evaluate(
     distribution="scatter",
     workers=1,
 ):
-    if distribution in ("library-full-v1", "library-mixed-v1"):
+    if distribution in (
+        "library-full-v1",
+        "library-mixed-v1",
+        "library-open-v1",
+        "library-fruits-v1",
+    ):
         from library_series import evaluate_kits
 
         return evaluate_kits(
@@ -367,14 +377,14 @@ def evaluate(
             complete = len(trials) == 10
             write(
                 folder / "results.json",
-                dict(
-                    trials=trials,
-                    successes=wins,
-                    complete=complete,
-                    passed=not development
+                {
+                    "trials": trials,
+                    "successes": wins,
+                    "complete": complete,
+                    "passed": not development
                     and complete
                     and wins >= metadata.get("required", 8),
-                ),
+                },
             )
             print(index, fruit, result["success"], wins, "/", len(trials), flush=True)
     finally:
@@ -405,6 +415,8 @@ if __name__ == "__main__":
             "pixel-v1",
             "library-full-v1",
             "library-mixed-v1",
+            "library-open-v1",
+            "library-fruits-v1",
             *NEURAL_FACTORIES,
         ],
         default="scatter",

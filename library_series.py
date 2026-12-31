@@ -11,7 +11,13 @@ import numpy as np
 
 from evaluate import checksum, write
 
-DISTRIBUTIONS = ("library-full-v1", "library-mixed-v1")
+DISTRIBUTIONS = (
+    "library-full-v1",
+    "library-mixed-v1",
+    "library-open-v1",
+    "library-fruits-v1",
+)
+FULL = ("library-full-v1", "library-fruits-v1")
 WEIGHTS = "brain_act.kit:load"
 CATALOGUE = Path("data/library/tales.zip")
 SCENE = Path("data/library/sim/scene.xml")
@@ -21,11 +27,15 @@ def cases(seed, distribution):
     rng = np.random.default_rng([seed, 5621])
     if distribution not in DISTRIBUTIONS:
         raise ValueError(distribution)
-    labels = np.r_[np.arange(6, 12), rng.choice(6, 4, replace=False)]
+    labels = (
+        np.r_[np.arange(6), 6 + rng.choice(6, 4, replace=False)]
+        if distribution == "library-fruits-v1"
+        else np.r_[np.arange(6, 12), rng.choice(6, 4, replace=False)]
+    )
     rng.shuffle(labels)
     counts = (
         np.full(10, 4)
-        if distribution == DISTRIBUTIONS[0]
+        if distribution in FULL
         else rng.permutation([0, 1, 2, 2, 2, 2, 3, 3, 3, 3])
     )
     return [[int(a), int(b)] for a, b in zip(labels, counts, strict=True)]
@@ -52,6 +62,7 @@ def frozen(checkpoint):
             "pixel_layout.py",
             "floating_scene.py",
             "training/kit_data.py",
+            "training/kit_unseen.py",
             "visual_meshes.py",
             "transfer_layout.py",
         )
@@ -83,7 +94,15 @@ def run(args):
         return saved
     from library_trial import episode
 
-    result = episode(checkpoint, folder, seed, i, *jobs[i], verbose=False)
+    result = episode(
+        checkpoint,
+        folder,
+        seed,
+        i,
+        *jobs[i],
+        verbose=False,
+        foreign=plan["distribution"] == "library-open-v1",
+    )
     return result
 
 

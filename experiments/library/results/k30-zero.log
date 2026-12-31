@@ -1,0 +1,8 @@
+trial 493816 3 Собери петуха.
+network inventory [ 0.008  0.007  0.022  0.007  6.681 -0.544 -2.848 -2.796 -3.945]
+0 stop [0, 0, 0, 0] 0 [[0. 0. 0. 0.]]
+available [] predicted [] placed [] success True
+zero case True 0 {'generator': 'spots', 'texture_seed': '126416899'}
+real 15.94
+user 11.02
+sys 2.12

@@ -1,0 +1,20 @@
+tensors 256 changed 18
+brain.inventory.vote.0.weight
+brain.inventory.vote.0.bias
+brain.inventory.vote.2.weight
+brain.inventory.vote.2.bias
+brain.inventory.presence.0.weight
+brain.inventory.presence.0.bias
+brain.inventory.presence.2.weight
+brain.inventory.presence.2.bias
+brain.inventory.count.0.weight
+brain.inventory.count.0.bias
+brain.inventory.count.2.weight
+brain.inventory.count.2.bias
+brain.inventory.attend.weight
+brain.inventory.attend.bias
+brain.inventory.consensus.0.weight
+brain.inventory.consensus.0.bias
+brain.inventory.consensus.2.weight
+brain.inventory.consensus.2.bias
+modified entries only in brain.inventory

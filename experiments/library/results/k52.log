@@ -1,0 +1,7 @@
+update 0 known procedural stress [(503, 101), (496, 99), (477, 95)] excess 4
+update 25 known procedural stress [(504, 101), (500, 100), (483, 96)] excess 2
+update 50 known procedural stress [(504, 101), (496, 100), (482, 97)] excess 0
+best 50 (0, -1780) gate True 775727ba68a3914f46cc5950ede47ef53da336e4755c7e3884b434ed839a4022
+real 20.16
+user 14.51
+sys 3.68

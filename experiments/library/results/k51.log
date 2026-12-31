@@ -1,0 +1,11 @@
+first estimates 512 unknown False unavailable 0
+first estimates 384 unknown True unavailable 0
+freeze 3576 2ad07959c647da7b3c94d5567cd6c7274e90cc5825b30ca3836472aae8966247
+first estimates 256 unknown False unavailable 0
+first estimates 192 unknown True unavailable 0
+known, gross, novel 3 6 2 13
+known, gross, novel 3 5 2 14
+gate False
+real 87.73
+user 49.45
+sys 29.49

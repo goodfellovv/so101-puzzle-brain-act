@@ -1,0 +1,198 @@
+"""Reference-conditioned inference. Only PyTorch modules and two RGB policy networks."""
+
+import torch
+from torch import nn
+from torch.nn import functional as F
+
+from brain_act.kit import KitACT
+from brain_act.kit import build as kit_controller
+from brain_act.neural import hard
+
+
+class SharedVerifier(nn.Module):
+    def __init__(self):
+        super().__init__()
+        self.encode = nn.Sequential(
+            nn.Conv2d(3, 10, 3, 1, 1),
+            nn.GroupNorm(5, 10),
+            nn.SiLU(),
+            nn.Conv2d(10, 8, 3, 1, 1),
+        )
+        self.classify = nn.Sequential(
+            nn.Conv2d(21, 20, 4, 2, 1),
+            nn.SiLU(),
+            nn.Conv2d(20, 32, 4, 2, 1),
+            nn.SiLU(),
+            nn.Conv2d(32, 40, 4, 2, 1),
+            nn.SiLU(),
+            nn.Flatten(),
+            nn.Linear(360, 48),
+            nn.SiLU(),
+            nn.Linear(48, 1),
+        )
+
+    def forward(self, x):
+        a, b = x[:, :3], x[:, 3:6]
+        left, right = self.encode(torch.cat([a, b])).chunk(2)
+        delta = (left - right).abs()
+        shared = (left + right) * 0.5
+        raw = a - b
+        color = raw - raw.mean((-2, -1), True)
+        contrast = (a.mean(1, True) - 0.5).abs() + (b.mean(1, True) - 0.5).abs()
+        inputs = torch.cat(
+            [delta, shared, 4 * color.abs(), contrast, raw.mean(1, True)], 1
+        )
+        return self.classify(inputs)
+
+    def compare(self, pairs):
+        return self(pairs.flatten(1, 2)).flatten()
+
+
+class Focus(nn.Module):
+    """Outputs a displacement and quadrature features relative to live attention."""
+
+    def __init__(self):
+        super().__init__()
+        self.read = nn.Sequential(
+            nn.Conv2d(3, 16, 4, 2),
+            nn.SiLU(),
+            nn.Conv2d(16, 24, 3, 2),
+            nn.SiLU(),
+            nn.Conv2d(24, 48, 3),
+            nn.SiLU(),
+            nn.Conv2d(48, 64, 3),
+            nn.SiLU(),
+            nn.Flatten(),
+        )
+        self.decode = nn.Sequential(
+            nn.Linear(64 * 3 * 3 + 2, 96), nn.SiLU(), nn.Linear(96, 4)
+        )
+
+    def forward(self, rgb, initial):
+        z = self.read(rgb)
+        return self.decode(torch.cat([z, initial], 1)) + F.pad(initial, (2, 0))
+
+
+def feature(rgb, weight):
+    # Normalize each learned patch jointly. Use colour and local contrast.
+    x = rgb - 0.83 * (rgb * weight).sum(-1, True) / weight.sum()
+    c = rgb - rgb.mean(-2, True)
+    return F.normalize((torch.cat([x, c], -2) * weight).flatten(-2), dim=-1)
+
+
+class CommandMemory(nn.Module):
+    """Attend over complete UTF-8 prompts registered for each target face."""
+
+    def __init__(self, names):
+        super().__init__()
+        self.register_buffer("names", names)
+
+    def forward(self, text):
+        logits = 2 * F.linear(text, self.names) - self.names.square().sum(-1)
+        return logits.unflatten(-1, (-1, 4)).amax(-1)
+
+
+class GripMemory(nn.Module):
+    def __init__(self, reliability):
+        super().__init__()
+        self.register_buffer("weight", reliability)
+        self.register_buffer("bank", torch.zeros(1, 24, 1176), persistent=False)
+
+    def forward(self, crops):
+        query = feature(crops[:, :588].unflatten(1, (3, 196)), self.weight)
+        return 48 * (self.bank @ query.unsqueeze(-1)).squeeze(-1)
+
+
+class FocusACT(KitACT):
+    """One more neural glimpse centred on the attended wrist features."""
+
+    def pickup(self, pair, piece, face, history, collection):
+        rgb = (self.attention.fuse(pair) - 0.55) * 3
+        attention, ix, h, identity, _ = self.attention.retrieve(rgb)
+        att = (
+            collection[:, None]
+            @ attention.unflatten(1, (collection.shape[-1], 4)).flatten(2)
+        ).reshape(len(pair), 4, 28)
+        appearance = (
+            collection[:, None]
+            @ identity.unflatten(2, (collection.shape[-1], 4))
+            .transpose(1, 2)
+            .flatten(2)
+        ).reshape(len(pair), 28, 96)
+        glimpses = self.attention.positions[ix] + 4 * h[:, :, 1:3]
+        query = (piece[:, None] @ att) @ torch.cat([glimpses, h[:, :, 3:]], -1)
+        grid = (self.window + query[:, :, :2].unsqueeze(1) - 79.5) / 80
+        patch = F.grid_sample(rgb, grid, padding_mode="zeros", align_corners=False)
+        details = self.focus(patch, query[:, 0, 2:])
+        features = torch.cat(
+            [
+                h[:, :, :1],
+                h[:, :, 1:3] + details[:, None, :2] * 0.5,
+                details[:, None, 2:].expand(-1, h.shape[1], -1),
+            ],
+            -1,
+        )
+        mode, z, codes = self.readout(att, ix, features, piece)
+        forecast = self.strategy.predict(piece, att, appearance, z)
+        intent = hard(self.contact.intent(torch.cat([face, forecast], 1)))
+        z, style = self.strategy(
+            piece, torch.zeros_like(piece), history, mode, z, codes, intent, piece
+        )
+        return mode, z, style
+
+
+class PrintedACT(nn.Module):
+    def __init__(self, core, memory):
+        super().__init__()
+        self.core = core
+        self.register_buffer("memory", memory)
+
+    def initial(self):
+        return self.core.initial()
+
+    def references(self, goal):
+        return torch.einsum("bk,bp,kpdf->bdf", goal[:, 24:], goal[:, :4], self.memory)
+
+    def forward(self, wrist, q, goal, hidden):
+        return torch.func.functional_call(
+            self.core,
+            {"contact.read.bank": self.references(goal)},
+            (wrist, q, goal, hidden),
+        )
+
+
+def build(state):
+    base = state["base"]
+    net = kit_controller(base)
+    b = net.brain
+    kits = state["grip"].size(0)
+    if kits < 3 or len(state["names"]) != 24 * kits:
+        raise ValueError("Incomplete command memory")
+    b.instruction = CommandMemory(state["names"])
+    b.goal[0] = nn.Linear(6 * kits + 4, 80)
+    b.goal[0].load_state_dict(state["goal"], assign=True)
+    b.view.appearance.keys = nn.Parameter(state["top"])
+    b.board.prototype = nn.Parameter(state["prototypes"])
+    b.board.verify = SharedVerifier()
+    b.board.verify.load_state_dict(state["verifier"], assign=True)
+    b.inventory.load_state_dict(state["inventory"], assign=True)
+    with torch.device("meta"):
+        act = FocusACT(
+            net.act.decoder.queries.weight.size(0) // 6,
+            net.act.decoder.factor.weight.size(0),
+            kits,
+        )
+    act.attention = net.act.attention
+    act.load_state_dict(net.act.state_dict(), assign=True)
+    act.attention.appearance.keys = nn.Parameter(state["hand"])
+    act.attention.propose.load_state_dict(state["proposal"], assign=True)
+    act.focus = Focus()
+    act.focus.load_state_dict(state["focus"], assign=True)
+    act.register_buffer("window", state["window"])
+    act.contact.read = GripMemory(state["reliability"])
+    net.act = PrintedACT(act, state["grip"])
+    return net.eval()
+
+
+def load(path):
+    return build(torch.load(path, weights_only=True, map_location="cpu", mmap=True))

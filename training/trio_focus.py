@@ -8,37 +8,13 @@ from torch.nn import functional as F
 
 from brain_act.kit import load
 from evaluate import checksum
+from reference_policy import Focus
 from training.kit_data import OUT, dataset, prepare
 from training.kit_foreign_hand import DATA
 from training.neural_priority import SITES
 from training.trio_projection import encode, rows
 from training.trio_reference import prints
 from training.trio_transfer import read
-
-
-class Focus(nn.Module):
-    """Outputs a displacement and quadrature features relative to live attention."""
-
-    def __init__(self):
-        super().__init__()
-        self.read = nn.Sequential(
-            nn.Conv2d(3, 16, 4, 2),
-            nn.SiLU(),
-            nn.Conv2d(16, 24, 3, 2),
-            nn.SiLU(),
-            nn.Conv2d(24, 48, 3),
-            nn.SiLU(),
-            nn.Conv2d(48, 64, 3),
-            nn.SiLU(),
-            nn.Flatten(),
-        )
-        self.decode = nn.Sequential(
-            nn.Linear(64 * 3 * 3 + 2, 96), nn.SiLU(), nn.Linear(96, 4)
-        )
-
-    def forward(self, rgb, initial):
-        z = self.read(rgb)
-        return self.decode(torch.cat([z, initial], 1)) + F.pad(initial, (2, 0))
 
 
 @torch.no_grad()

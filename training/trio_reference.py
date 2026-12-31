@@ -50,11 +50,7 @@ def similarity(query, reference):
     return unit(query).T @ unit(reference)
 
 
-def feature(rgb, weight):
-    # Normalize each learned patch jointly. Use colour and local contrast.
-    x = rgb - 0.83 * (rgb * weight).sum(-1, True) / weight.sum()
-    c = rgb - rgb.mean(-2, True)
-    return F.normalize((torch.cat([x, c], -2) * weight).flatten(-2), dim=-1)
+from reference_policy import feature
 
 
 class PrintReader(nn.Module):

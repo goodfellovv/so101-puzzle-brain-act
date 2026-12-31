@@ -3,53 +3,14 @@
 import argparse
 
 import torch
-from torch import nn
 from torch.nn import functional as F
 
 from evaluate import checksum
 from library_scene import ROOT
+from reference_policy import SharedVerifier
 from training.kit_data import OUT, prepare
 from training.trio_cells import source_pairs
 from training.trio_transfer import read
-
-
-class SharedVerifier(nn.Module):
-    def __init__(self):
-        super().__init__()
-        self.encode = nn.Sequential(
-            nn.Conv2d(3, 10, 3, 1, 1),
-            nn.GroupNorm(5, 10),
-            nn.SiLU(),
-            nn.Conv2d(10, 8, 3, 1, 1),
-        )
-        self.classify = nn.Sequential(
-            nn.Conv2d(21, 20, 4, 2, 1),
-            nn.SiLU(),
-            nn.Conv2d(20, 32, 4, 2, 1),
-            nn.SiLU(),
-            nn.Conv2d(32, 40, 4, 2, 1),
-            nn.SiLU(),
-            nn.Flatten(),
-            nn.Linear(360, 48),
-            nn.SiLU(),
-            nn.Linear(48, 1),
-        )
-
-    def forward(self, x):
-        a, b = x[:, :3], x[:, 3:6]
-        left, right = self.encode(torch.cat([a, b])).chunk(2)
-        delta = (left - right).abs()
-        shared = (left + right) * 0.5
-        raw = a - b
-        color = raw - raw.mean((-2, -1), True)
-        contrast = (a.mean(1, True) - 0.5).abs() + (b.mean(1, True) - 0.5).abs()
-        inputs = torch.cat(
-            [delta, shared, 4 * color.abs(), contrast, raw.mean(1, True)], 1
-        )
-        return self.classify(inputs)
-
-    def compare(self, pairs):
-        return self(pairs.flatten(1, 2)).flatten()
 
 
 def exposure(data, rng, training=False):

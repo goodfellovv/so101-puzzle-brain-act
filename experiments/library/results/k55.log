@@ -1,0 +1,48 @@
+first estimates 1024 unknown False unavailable 0
+first estimates 48 unknown False unavailable 0
+first estimates 48 unknown False unavailable 0
+first estimates 48 unknown False unavailable 0
+first estimates 48 unknown False unavailable 0
+first estimates 48 unknown False unavailable 0
+first estimates 48 unknown False unavailable 0
+first estimates 48 unknown False unavailable 0
+first estimates 48 unknown False unavailable 0
+first estimates 48 unknown False unavailable 0
+first estimates 48 unknown False unavailable 0
+first estimates 48 unknown False unavailable 0
+first estimates 48 unknown False unavailable 0
+first estimates 48 unknown False unavailable 0
+first estimates 48 unknown False unavailable 0
+first estimates 48 unknown False unavailable 0
+first estimates 48 unknown False unavailable 0
+first estimates 256 unknown False unavailable 0
+first estimates 32 unknown False unavailable 0
+first estimates 32 unknown False unavailable 0
+first estimates 32 unknown False unavailable 0
+first estimates 32 unknown False unavailable 0
+first estimates 32 unknown False unavailable 0
+first estimates 32 unknown False unavailable 0
+first estimates 32 unknown False unavailable 0
+first estimates 32 unknown False unavailable 0
+errors [3, 8, 69] gross [2, 1, 13]
+step 50 errors [3, 3, 32] gross [1, 1, 13]
+step 100 errors [3, 5, 25] gross [1, 1, 13]
+step 150 errors [3, 4, 23] gross [1, 1, 13]
+step 200 errors [3, 4, 22] gross [1, 1, 13]
+step 250 errors [3, 4, 22] gross [1, 1, 13]
+step 300 errors [3, 5, 22] gross [1, 1, 13]
+step 350 errors [3, 5, 22] gross [1, 1, 13]
+step 400 errors [3, 4, 21] gross [1, 1, 13]
+step 450 errors [4, 4, 23] gross [1, 1, 13]
+step 500 errors [3, 3, 22] gross [1, 1, 13]
+step 550 errors [4, 3, 23] gross [1, 1, 13]
+step 600 errors [5, 2, 20] gross [1, 1, 13]
+step 650 errors [4, 4, 23] gross [1, 1, 13]
+step 700 errors [3, 4, 21] gross [1, 1, 13]
+step 750 errors [3, 3, 23] gross [1, 1, 13]
+step 800 errors [4, 5, 21] gross [1, 1, 13]
+best 600 (27, 27) gate False
+dc03e4d1aa72f007d4142bdb473805c96b36a1664a6b6280f77d6317df0beba8
+real 212.99
+user 127.32
+sys 71.66

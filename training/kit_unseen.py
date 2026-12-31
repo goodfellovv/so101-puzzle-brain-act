@@ -36,7 +36,22 @@ def patterns(seed, face, side):
     return tiles.reshape(4, side, side, 3)[:, ::-1]
 
 
-def substitute(env, kit, seed=ART):
+def spots(seed, face, side):
+    """Second family of prints. No periodic fields or K27 palette."""
+    rng = np.random.default_rng([seed, face])
+    axis = np.arange(2 * side, dtype=np.float32) / (2 * side)
+    x, y = axis[None], axis[:, None]
+    rgb = np.empty((2 * side, 2 * side, 3), dtype=np.uint8)
+    rgb[:] = rng.integers(158, 250, size=3)
+    for radius in np.geomspace(0.35, 0.035, 30).astype(np.float32):
+        cx, cy = rng.random(2, dtype=np.float32)
+        mask = (x - cx) ** 2 + (y - cy) ** 2 < radius**2
+        rgb[mask] = rng.integers(12, 249, size=3)
+    tiles = rgb.reshape(2, side, 2, side, 3).transpose(0, 2, 1, 3, 4)
+    return tiles.reshape(4, side, side, 3)[:, ::-1]
+
+
+def substitute(env, kit, seed=ART, generator=patterns):
     """Change all sides of one kit inside the isolated test simulator only."""
     m = env.model
     mat = env.artwork[4 * kit : 4 * kit + 4]
@@ -48,7 +63,7 @@ def substitute(env, kit, seed=ART):
         raise ValueError("Unequal face sizes")
     env._renderer.close()
     for face in range(6):
-        group = patterns(seed, face, side)
+        group = generator(seed, face, side)
         for t, pixels in zip(tex[:, face], group, strict=True):
             c, p = int(m.tex_nchannel[t]), int(m.tex_adr[t])
             target = m.tex_data[p : p + side * side * c].reshape(side, side, c)
@@ -110,8 +125,11 @@ def summarize(rows, kind):
 
 
 @torch.inference_mode()
-def measure(tag, path):
+def measure(tag, path, holdout=False):
     prepare()
+    seed, art, generator = (
+        (8135792, 697054, spots) if holdout else (SEED, ART, patterns)
+    )
     weights = OUT / (tag + ".pt")
     brain = load(weights).brain
     rows = []
@@ -124,8 +142,10 @@ def measure(tag, path):
             for kind in ("known", "novel"):
                 for i in range(kit, 160, 2):
                     if kind == "novel" and i % 40 == kit:
-                        substitute(env, 1 - kit, seed=ART + i // 40)
-                    top, label, truth = scene(env, rig, i)
+                        substitute(
+                            env, 1 - kit, seed=art + i // 40, generator=generator
+                        )
+                    top, label, truth = scene(env, rig, i, seed)
                     obs = predict(brain, top, label, truth)
                     if kind == "known":
                         poses[i] = env.data.qpos.copy()
@@ -156,8 +176,9 @@ def measure(tag, path):
         path,
         {
             "model": checksum(weights),
-            "seed": SEED,
-            "art": ART,
+            "seed": seed,
+            "art": art,
+            "generator": generator.__name__,
             "summary": summary,
             "rows": rows,
         },
@@ -168,5 +189,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("tag")
     parser.add_argument("output", type=Path)
+    parser.add_argument("--holdout", action="store_true")
     opt = parser.parse_args()
-    measure(opt.tag, opt.output)
+    measure(opt.tag, opt.output, opt.holdout)

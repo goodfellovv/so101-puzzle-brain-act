@@ -1,0 +1,8 @@
+update 0 known procedural [(503, 101, 102), (324, 48, 102)]
+update 25 known procedural [(502, 101, 102), (483, 95, 102)]
+update 50 known procedural [(503, 100, 102), (492, 98, 102)]
+update 75 known procedural [(503, 101, 102), (496, 99, 102)]
+best 75 (0, -1199) gate True 56cd2457f8f3871bccc6d1eb8b5cc5bb91884a79c6ce93d4e83a82e6e3780ef1
+real 25.51
+user 16.47
+sys 5.05

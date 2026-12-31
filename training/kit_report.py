@@ -1,4 +1,4 @@
-"""Offline case browser for two matching series, generated from verified logs only."""
+"""Offline case browser for one policy, generated from verified series only."""
 
 import argparse
 import hashlib
@@ -141,7 +141,7 @@ def detail(env, rig, row, trace, name):
     <small><a href="#{name}">К списку сцен</a></small></article>"""
 
 
-def build(full, mixed, audit, out):
+def build(full, mixed, audit, out, fruits=None):
     novel = read(mixed / "plan.json")["distribution"] == "library-open-v1"
     trio = read(mixed / "plan.json")["distribution"] == "library-trio-mixed-v1"
     weights = [k for k in read(full / "plan.json")["frozen"] if k.endswith(".pt")]
@@ -173,16 +173,46 @@ def build(full, mixed, audit, out):
     )
     if held[0][0]["frozen"] != held[1][0]["frozen"]:
         raise ValueError("Different policies or assets")
+    folders = [full, mixed]
+    names = ["full", "mixed"]
+    titles = ["Полные наборы", "Подмены"]
+    if fruits is not None:
+        if not trio:
+            raise ValueError("The third series is for the three-collection test")
+        additional = series(fruits, "library-fruits-v1")
+        baseline = additional[0]["frozen"]
+        shared = held[0][0]["frozen"]
+        if weights[0] not in baseline or any(
+            shared.get(name) != digest for name, digest in baseline.items()
+        ):
+            raise ValueError("Different controller in the fruit test")
+        folders.append(fruits)
+        names.append("fruit")
+        titles = ["Все шесть собак", "Подмены", "Все шесть фруктов"]
+        title_note = (
+            "В первой серии шесть собак, два фрукта и две сказки. Во второй "
+            "столько же запросов с подменами. В третьей шесть фруктов и четыре сказки. "
+        )
+        held += (additional,)
     scores = [x[2]["successes"] for x in held]
     calls = sum(x[2]["network_pairs"] for x in held)
     actions = sum(x[2]["commands"] for x in held)
+    headline = (
+        f"{scores[0]}/10 полных сборок<br>{scores[1]}/10 заданий с подменами"
+        if fruits is None
+        else f"{scores[0]}/10 · серия с собаками<br>{scores[1]}/10 · неполные наборы"
+        f"<br>{scores[2]}/10 · серия с фруктами"
+    )
+    menu = "".join(
+        f'<a href="#{key}">{text}</a>' for key, text in zip(names, titles, strict=True)
+    )
     body = [
         f"""<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>SO-101 · {model} · Две серии MuJoCo</title><style>{STYLE}{EXTRA}</style><main><header>
-    <p>SO-101 &nbsp; / &nbsp; MuJoCo &nbsp; / &nbsp; {model}</p><h1>{scores[0]}/10 полных сборок<br>{scores[1]}/10 заданий с подменами</h1>
+    <title>SO-101 · {model} · Испытания MuJoCo</title><style>{STYLE}{EXTRA}</style><main><header>
+    <p>SO-101 &nbsp; / &nbsp; MuJoCo &nbsp; / &nbsp; {model}</p><h1>{headline}</h1>
     <p>{title_note}Запрашиваемые рисунки знакомы модели.</p>
-    <p>Каждому из {actions:,} действий предшествовали две фотографии и вызов обеих сетей. Всего {calls:,} пар вызовов, включая остановки. Обе серии повторно проверены по журналам команд.</p>
-    <nav><a href="#full">Полные наборы</a><a href="#mixed">Подмены</a><a href="#control">Кадр и шесть команд</a></nav></header>
+    <p>Каждому из {actions:,} действий предшествовали два кадра и вызов обеих сетей. Всего {calls:,} пар вызовов, включая остановки. Все серии повторно проверены по журналам команд.</p>
+    <nav>{menu}<a href="#control">Кадр и шесть команд</a></nav></header>
     <section><h2>Как читать результат</h2><p>KitBrain получает команду и верхний RGB, выбирает место сборки и одну деталь. KitACT получает цель, RGB кисти и углы суставов. Обе сети хранят память. В скобках указаны такты выбора. Номера частей идут слева направо, начиная с нуля в верхнем ряду.</p>
     <p>В зачёт идут только правильные грани при ошибке центра до 2 мм, поворота до 5° и наклона до 3°. Нужны верная оценка комплекта, правильные запросы, отвод руки и самостоятельная остановка. Чужой кубик нельзя поднять на 5 мм или сместить более чем на 2 мм. При 0/0 требуется распознать отсутствие частей и остановиться.</p>
     <aside>Обучены {"три комплекта и 18 команд" if trio else "два комплекта и 12 команд"}. Состав и место выбираются по первому наблюдению. Качество установки проверяется по следующим кадрам. На новых рисунках, с другим расположением скрытых граней или на физической руке этот результат не проверен.</aside></section>"""
@@ -192,12 +222,17 @@ def build(full, mixed, audit, out):
     original = env.model.tex_data.copy() if novel else None
     try:
         for folder, (plan, rows, check), name, title in zip(
-            (full, mixed),
+            folders,
             held,
-            ("full", "mixed"),
-            ("Полные наборы", "Подмены"),
+            names,
+            titles,
             strict=True,
         ):
+            if name == "fruit":
+                env.close()
+                rig = env = None
+                env = LibrarySim()
+                rig = RandomMount(env)
             links = "".join(
                 f"""<a class="{"good" if row["success"] else "bad"}" href="#{name}-{i}">{i + 1:02} {"✓" if row["success"] else "✗"}</a>"""
                 for i, row in enumerate(rows)
@@ -223,7 +258,8 @@ def build(full, mixed, audit, out):
                         panel = audit_panel(env, rig, row, trace, audit)
                     body.append(detail(env, rig, row, trace, name))
     finally:
-        env.close()
+        if env is not None:
+            env.close()
     body.extend([panel, "</main></html>"])
     out.write_text("".join(body), encoding="utf-8")
 
@@ -234,5 +270,6 @@ if __name__ == "__main__":
     cli.add_argument("mixed", type=Path)
     cli.add_argument("output", type=Path)
     cli.add_argument("--audit", type=Path, default=EXPTS / "k22-tick.json")
+    cli.add_argument("--fruits", type=Path)
     args = cli.parse_args()
-    build(args.full, args.mixed, read(args.audit), args.output)
+    build(args.full, args.mixed, read(args.audit), args.output, args.fruits)

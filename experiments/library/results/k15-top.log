@@ -1,0 +1,23 @@
+camera 0 ID 969 top4 200 poses [484, 493] misses >10 27
+keys 50 camera 0 ID 967 top4 205 poses [494, 493] misses >10 21
+keys 100 camera 0 ID 968 top4 206 poses [499, 481] misses >10 24
+keys 150 camera 0 ID 974 top4 206 poses [498, 487] misses >10 19
+keys 200 camera 0 ID 967 top4 206 poses [487, 493] misses >10 24
+keys 250 camera 0 ID 969 top4 202 poses [496, 491] misses >10 18
+keys 300 camera 0 ID 970 top4 208 poses [499, 474] misses >10 26
+keys 350 camera 0 ID 969 top4 208 poses [496, 491] misses >10 21
+camera 0 ID 974 top4 206 poses [498, 487] misses >10 19
+inventory 488 of 512 full 95 of 102
+head 50 inventory 488 of 512 full 97 of 102
+head 100 inventory 485 of 512 full 96 of 102
+head 150 inventory 485 of 512 full 98 of 102
+head 200 inventory 488 of 512 full 98 of 102
+head 250 inventory 484 of 512 full 96 of 102
+head 300 inventory 487 of 512 full 98 of 102
+head 350 inventory 486 of 512 full 98 of 102
+head 400 inventory 485 of 512 full 97 of 102
+inventory 488 of 512 full 98 of 102
+gate 0 False
+real 80.28
+user 68.22
+sys 4.91

@@ -1,0 +1,13 @@
+camera 1 ID 1008 top4 240 poses [498, 491] misses >10 6
+keys 50 camera 1 ID 1011 top4 243 poses [504, 492] misses >10 3
+keys 100 camera 1 ID 1014 top4 246 poses [507, 491] misses >10 1
+keys 150 camera 1 ID 1012 top4 244 poses [507, 491] misses >10 0
+keys 200 camera 1 ID 1014 top4 246 poses [505, 492] misses >10 0
+keys 250 camera 1 ID 1014 top4 246 poses [505, 492] misses >10 1
+keys 300 camera 1 ID 1014 top4 246 poses [507, 492] misses >10 2
+keys 350 camera 1 ID 1014 top4 246 poses [505, 492] misses >10 2
+camera 1 ID 1012 top4 244 poses [507, 491] misses >10 0
+gate 1 False
+real 45.76
+user 34.02
+sys 5.20

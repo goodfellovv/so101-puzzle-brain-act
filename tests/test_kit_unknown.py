@@ -3,8 +3,8 @@
 import numpy as np
 import torch
 
-from training.kit_unseen import patterns, spots, summarize
 from training.kit_reject import quality
+from training.kit_unseen import patterns, spots, summarize
 
 
 def test_new_materials_are_reproducible_and_change_all_faces():

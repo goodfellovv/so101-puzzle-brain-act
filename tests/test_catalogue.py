@@ -8,10 +8,12 @@ import numpy as np
 import pytest
 import torch
 
+import grip_fusion
+import reference_policy
 from brain_act import catalogue, kit
 from brain_act.neural import text_input
 from library_scene import COMMANDS, inventory
-from library_series import DISTRIBUTIONS, FULL, TRIO_DISTRIBUTIONS, cases
+from library_series import CROSS, DISTRIBUTIONS, FULL, TRIO_DISTRIBUTIONS, cases
 from training.kit_data import prepare
 from trio_scene import ALL, mix
 
@@ -27,23 +29,33 @@ def test_composition():
         assert first == cases(582201, name)
         assert first != cases(582202, name)
         group = range(6) if name == "library-fruits-v1" else range(6, 12)
-        if name in TRIO_DISTRIBUTIONS:
+        by_kit = [sum(label // 6 == k for label, _ in first) for k in range(3)]
+        if name == CROSS:
+            group = range(6)
+            assert by_kit == [6, 0, 4]
+            assert len({label for label, _ in first}) == 10
+        elif name in TRIO_DISTRIBUTIONS:
             group = range(12, 18)
-            assert sorted(
-                [sum(label // 6 == k for label, _ in first) for k in range(3)]
-            ) == [2, 2, 6]
+            assert by_kit == [2, 2, 6]
         assert set(group).issubset({label for label, _ in first})
         assert len(first) == 10
         assert {n for _, n in first} == ({4} if name in FULL else {0, 1, 2, 3})
 
 
 def test_perception_contract():
-    for module in (kit, catalogue):
+    # Inspect the two standalone neural modules as well as their callers.
+    imports = {
+        (kit, grip_fusion.__name__): {"build"},
+        (grip_fusion, reference_policy.__name__): {"PrintedACT", "feature"},
+    }
+    for module in (kit, catalogue, grip_fusion, reference_policy):
         for node in ast.walk(ast.parse(inspect.getsource(module))):
             if isinstance(node, ast.Import):
                 assert all(x.name == "torch" for x in node.names)
-            if isinstance(node, ast.ImportFrom):
-                assert node.module.startswith(("torch", "brain_act."))
+            if isinstance(node, ast.ImportFrom) and not node.module.startswith(
+                ("torch", "brain_act.")
+            ):
+                assert {x.name for x in node.names} == imports[(module, node.module)]
             if isinstance(node, ast.Attribute):
                 assert node.attr not in (
                     "numpy",

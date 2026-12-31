@@ -9,10 +9,10 @@ from evaluate import checksum, write
 from training.paired_return import FOLDER, CheckScene, kit, require
 
 
-def inspect():
-    trace = FOLDER / "01.npz"
+def inspect(folder=FOLDER):
+    trace = folder / "01.npz"
     row = json.loads(trace.with_suffix(".json").read_text())
-    plan = json.loads((FOLDER / "intervention.json").read_text())
+    plan = json.loads((folder / "intervention.json").read_text())
     require(checksum(trace) == row["trace_sha256"], "record mismatch")
     task = kit()
     sim = CheckScene(render=False)
@@ -21,7 +21,10 @@ def inspect():
         with np.load(trace) as record:
             q = record["qpos"]
             events = [(t, name) for t, name, _ in row["decisions"]]
-            events += [(plan["at"], "displacement"), (row["steps"], "limit")]
+            events.append((plan["at"], "displacement"))
+            if not row["stopped"]:
+                events.append((row["steps"], "limit"))
+            events.append((len(q) - 1, "settled"))
             for t, name in sorted(events):
                 sim.data.qpos[:] = q[t]
                 mujoco.mj_forward(sim.model, sim.data)
@@ -44,7 +47,7 @@ def inspect():
     finally:
         sim.close()
     require(report[-1]["placed"] == row["placed"], "final state mismatch")
-    write(FOLDER / "decisions.json", report)
+    write(folder / "decisions.json", report)
     return report
 
 

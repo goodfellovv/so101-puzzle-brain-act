@@ -119,13 +119,14 @@ def schedule():
 
 
 @torch.inference_mode()
-def trial(plan):
-    net = load(WEIGHTS)
+def trial(plan, *, folder=FOLDER, net=None):
+    if net is None:
+        net = load(WEIGHTS)
     sim = PairedScene()
     try:
         task, spec, shift = arrange(sim, SEED, INDEX, LABEL, COUNT)
         sim.install(plan)
-        path = FOLDER / "01.npz"
+        path = folder / "01.npz"
         row = run_trial(sim, net, None, path, kit_task=task, verbose=True)
         row.update(
             seed=SEED,
@@ -142,19 +143,19 @@ def trial(plan):
         sim.close()
 
 
-def verify(plan):
-    path = FOLDER / "01.npz"
+def verify(plan, *, folder=FOLDER, reference=REFERENCE):
+    path = folder / "01.npz"
     row = json.loads(path.with_suffix(".json").read_text())
     require(
         row["trace_sha256"] == checksum(path)
-        and plan["baseline"] == checksum(REFERENCE),
+        and plan["baseline"] == checksum(reference),
         "record mismatch",
     )
     at = plan["at"]
     sim = CheckScene(render=False)
     sim.install(plan)
     try:
-        with np.load(REFERENCE) as base, np.load(path) as test:
+        with np.load(reference) as base, np.load(path) as test:
             for name in ("sha256", "raw", "qpos", "action"):
                 np.testing.assert_array_equal(base[name][:at], test[name][:at])
             require(base["sha256"][at, 0] != test["sha256"][at, 0], "no image change")
@@ -182,7 +183,7 @@ def verify(plan):
         "placed": row["placed"],
         "others_untouched": row["others_untouched"],
     }
-    write(FOLDER / "verified.json", report)
+    write(folder / "verified.json", report)
     print(report, flush=True)
 
 

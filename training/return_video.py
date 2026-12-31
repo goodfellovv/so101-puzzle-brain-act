@@ -13,11 +13,11 @@ from training.paired_return import FOLDER, REFERENCE
 from trio_scene import TrioSim
 
 
-def render(output):
-    files = (REFERENCE, FOLDER / "01.npz")
+def render(output, folder=FOLDER, reference=REFERENCE, label="K62"):
+    files = (reference, folder / "01.npz")
     rows = [json.loads(p.with_suffix(".json").read_text()) for p in files]
-    plan = json.loads((FOLDER / "intervention.json").read_text())
-    check = json.loads((FOLDER / "verified.json").read_text())
+    plan = json.loads((folder / "intervention.json").read_text())
+    check = json.loads((folder / "verified.json").read_text())
     for path, row in zip(files, rows, strict=True):
         if checksum(path) != row["trace_sha256"]:
             raise ValueError("Recording changed")
@@ -35,7 +35,7 @@ def render(output):
     )
     pen.text(
         (23, 58),
-        "K62    ·    MuJoCo    ·    Слева камера сверху, справа с кисти    ·    Seed 841610    ·    4×",
+        f"{label}    ·    MuJoCo    ·    Слева камера сверху, справа с кисти    ·    Seed 841610    ·    4×",
         font=small,
         fill="#9BE2D3",
     )

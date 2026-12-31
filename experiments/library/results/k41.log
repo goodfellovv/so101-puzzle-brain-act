@@ -1,0 +1,77 @@
+outputs/k39/acceptance-library-dogs-v1-83c746e8962f2216 seed 257181687968330663390364303768728252759
+trial 257181687968330663390364303768728252759 0 Собери мопса.
+trial 257181687968330663390364303768728252759 1 Собери пуделя.
+Traceback (most recent call last):
+  File "/root/so101-puzzle-brain-act/evaluate.py", line 428, in <module>
+    evaluate(**vars(parser.parse_args()))
+  File "/root/so101-puzzle-brain-act/evaluate.py", line 317, in evaluate
+    return evaluate_kits(
+           ^^^^^^^^^^^^^^
+  File "/root/so101-puzzle-brain-act/library_series.py", line 152, in evaluate_kits
+    return finish(folder, checkpoint, workers)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/so101-puzzle-brain-act/library_series.py", line 176, in finish
+    for result in pool.map(
+  File "/usr/lib/python3.12/concurrent/futures/process.py", line 642, in _chain_from_iterable_of_lists
+    for element in iterable:
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 619, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 317, in _result_or_cancel
+    return fut.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+concurrent.futures.process.BrokenProcessPool: A process in the process pool was terminated abruptly while the future was running or pending.
+real 152.74
+user 1.74
+sys 0.47
+trial 257181687968330663390364303768728252759 0 Собери мопса.
+available [0, 1, 2, 3] predicted [0, 1, 2, 3] placed [0, 1, 2, 3] success True
+tasks 1 inventory 1 full assemblies 1 of 1
+trial 257181687968330663390364303768728252759 1 Собери пуделя.
+available [0, 1, 2, 3] predicted [0, 1, 2, 3] placed [0, 1, 2, 3] success True
+tasks 2 inventory 2 full assemblies 2 of 2
+trial 257181687968330663390364303768728252759 2 Собери клубнику.
+available [0, 1, 2, 3] predicted [0, 1, 2, 3] placed [0, 1, 2, 3] success True
+tasks 3 inventory 3 full assemblies 3 of 3
+trial 257181687968330663390364303768728252759 3 Собери терьера.
+available [0, 1, 2, 3] predicted [0, 1, 2, 3] placed [0, 2, 3] success False
+tasks 3 inventory 4 full assemblies 3 of 4
+trial 257181687968330663390364303768728252759 4 Собери Рябу.
+available [0, 1, 2, 3] predicted [0, 1, 2, 3] placed [0, 1, 2, 3] success True
+tasks 4 inventory 5 full assemblies 4 of 5
+trial 257181687968330663390364303768728252759 5 Собери виноград.
+available [0, 1, 2, 3] predicted [0, 1, 2, 3] placed [2, 3] success False
+tasks 4 inventory 6 full assemblies 4 of 6
+trial 257181687968330663390364303768728252759 6 Собери корги.
+available [0, 1, 2, 3] predicted [0, 1, 2, 3] placed [0, 1, 2] success False
+tasks 4 inventory 7 full assemblies 4 of 7
+trial 257181687968330663390364303768728252759 7 Собери репу.
+available [0, 1, 2, 3] predicted [0, 1, 2, 3] placed [0, 1, 2, 3] success True
+tasks 5 inventory 8 full assemblies 5 of 8
+trial 257181687968330663390364303768728252759 8 Собери хаски.
+available [0, 1, 2, 3] predicted [0, 1, 2, 3] placed [0, 1, 2, 3] success True
+tasks 6 inventory 9 full assemblies 6 of 9
+trial 257181687968330663390364303768728252759 9 Собери далматина.
+/usr/lib/python3.12/multiprocessing/resource_tracker.py:254: UserWarning: resource_tracker: There appear to be 5 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '
+15:16:35 after 5400 s worker time limit, resume frozen pending only
+tasks 1 inventory 1 full assemblies 1 of 1
+tasks 2 inventory 2 full assemblies 2 of 2
+tasks 3 inventory 3 full assemblies 3 of 3
+tasks 3 inventory 4 full assemblies 3 of 4
+tasks 4 inventory 5 full assemblies 4 of 5
+tasks 4 inventory 6 full assemblies 4 of 6
+tasks 4 inventory 7 full assemblies 4 of 7
+tasks 5 inventory 8 full assemblies 5 of 8
+tasks 6 inventory 9 full assemblies 6 of 9
+trial 257181687968330663390364303768728252759 9 Собери далматина.
+available [0, 1, 2, 3] predicted [0, 1, 2, 3] placed [0, 1, 2, 3] success True
+tasks 7 inventory 10 full assemblies 7 of 10
+real 599.35
+user 453.64
+sys 109.85

@@ -1,0 +1,8 @@
+step 0 known procedural 503 101 496 99
+step 100 known procedural 502 100 429 102
+step 200 known procedural 504 101 443 102
+step 300 known procedural 502 101 416 102
+best 0 (7, -1199) gate False 6d20de6b23a2a801cf55a6c81da91d59d0af1060c6007b7b8cee1f2b1c80a359
+real 170.76
+user 104.72
+sys 53.01

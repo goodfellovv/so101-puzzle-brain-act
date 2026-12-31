@@ -1,0 +1,9 @@
+40 correct 38
+80 correct 78
+120 correct 116
+160 correct 154
+200 correct 193
+{'seed': 35428819, 'weights': 'b76b426caeb29b255c016fdd78d742bd75bc796416827ae2d0ece1135c00c9f3', 'per_count': [40, 39, 37, 39, 38], 'correct': 193, 'gate': False}
+real 84.20
+user 58.12
+sys 19.89

@@ -1,0 +1,8 @@
+assembled k34 -> k36
+k36 trio-dev correct by target [250, 255, 217] full [52, 64] of 256
+k36 trio-dev wrist [miss, >10 mm, n] [[0, 0, 205], [5, 0, 179], [99, 0, 640]]
+k36 dev correct by target [249, 254, 256] full [101, 102] of 256
+k36 dev wrist [miss, >10 mm, n] [[1, 0, 512], [8, 0, 512], [0, 0, 0]]
+real 59.17
+user 45.06
+sys 9.48

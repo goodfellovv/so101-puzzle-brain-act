@@ -1,0 +1,14 @@
+0 None 2052 False
+1 None 5000 False
+2 None 1479 True
+3 None 0 True
+4 None 2045 True
+5 None 883 True
+6 None 3608 False
+7 None 2612 True
+8 None 2963 True
+9 None 5000 False
+{'seed': '272541505656364247863755927218418976204', 'distribution': 'library-open-v1', 'replayed': 10, 'successes': 6, 'full': 0, 'inventory': 10, 'commands': 25642, 'clipped': 10355, 'max_clip_rad': [0.0, 0.0, 0.0, 0.0, 0.0, 0.00028071395874018634], 'stopped': 8, 'network_pairs': 25650}
+real 71.78
+user 65.24
+sys 2.70

@@ -1,0 +1,20 @@
+{
+  "seed": "272541505656364247863755927218418976204",
+  "distribution": "library-open-v1",
+  "replayed": 10,
+  "successes": 6,
+  "full": 0,
+  "inventory": 10,
+  "commands": 25642,
+  "clipped": 10355,
+  "max_clip_rad": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.00028071395874018634
+  ],
+  "stopped": 8,
+  "network_pairs": 25650
+}

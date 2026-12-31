@@ -1,0 +1,14 @@
+0 None 3805 True
+1 None 3535 True
+2 None 4651 True
+3 None 4946 True
+4 None 5000 False
+5 None 5000 False
+6 None 3698 True
+7 None 3818 True
+8 None 4066 True
+9 None 5000 False
+{'seed': '292502965163567409141792897917642178591', 'distribution': 'library-fruits-v1', 'replayed': 10, 'successes': 7, 'full': 7, 'inventory': 10, 'commands': 43519, 'clipped': 19266, 'max_clip_rad': [0.0, 0.0, 0.0, 0.0, 0.0, 0.000265097541809034], 'stopped': 7, 'network_pairs': 43526}
+real 113.48
+user 104.92
+sys 2.41

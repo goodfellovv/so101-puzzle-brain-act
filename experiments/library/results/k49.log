@@ -1,0 +1,26 @@
+first estimates 256 unknown False unavailable 0
+first estimates 192 unknown True unavailable 0
+known, gross, novel 3 13 3 65
+first estimates 384 unknown True unavailable 0
+update 100 known, gross, novel 13 14 3 72
+update 200 known, gross, novel 14 21 3 94
+update 300 known, gross, novel 8 22 3 56
+update 400 known, gross, novel 5 22 2 41
+update 500 known, gross, novel 5 14 3 41
+update 600 known, gross, novel 4 15 2 31
+update 700 known, gross, novel 4 12 3 24
+update 800 known, gross, novel 5 9 3 30
+update 900 known, gross, novel 4 9 2 21
+update 1000 known, gross, novel 4 8 2 20
+update 1100 known, gross, novel 4 10 2 20
+update 1200 known, gross, novel 4 8 2 16
+update 1300 known, gross, novel 3 6 2 13
+update 1400 known, gross, novel 2 6 2 16
+update 1500 known, gross, novel 3 5 2 16
+update 1600 known, gross, novel 3 5 2 14
+update 1700 known, gross, novel 3 6 2 14
+best 1300 (2, 22) gate False
+e01234317e6ee9ac332dd4fedec8ecd1862795bc070ddec034ca747e43e51dec
+real 386.99
+user 229.79
+sys 138.36

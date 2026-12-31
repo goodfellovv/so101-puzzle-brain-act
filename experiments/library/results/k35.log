@@ -1,0 +1,1 @@
+before training on dogs {'known': {'success': 156, 'choice': 159, 'extra': 4, 'missing': 0, 'false_full': 2, 'by_count': [40, 39, 39, 38], 'gate': True}, 'novel': {'success': 141, 'choice': 149, 'extra': 18, 'missing': 1, 'false_full': 3, 'by_count': [31, 36, 38, 36], 'gate': False}, 'changed': 160}

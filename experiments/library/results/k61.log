@@ -1,0 +1,12 @@
+update 0 read [6, 3, 2] cycles [5453, 237, 202] wrong [0, 0, 12] late [64, 0, 0]
+update 50 read [33, 42, 3] cycles [10063, 2360, 79] wrong [0, 258, 0] late [116, 54, 0]
+update 100 read [36, 24, 4] cycles [7174, 1563, 410] wrong [110, 196, 0] late [317, 22, 0]
+update 150 read [31, 13, 2] cycles [8660, 571, 52] wrong [0, 8, 30] late [391, 2, 0]
+update 200 read [37, 21, 2] cycles [8374, 1612, 12] wrong [611, 100, 0] late [638, 1, 0]
+update 250 read [28, 13, 2] cycles [7511, 1388, 16] wrong [261, 0, 0] late [419, 6, 0]
+update 300 read [30, 22, 2] cycles [8945, 1870, 43] wrong [0, 162, 0] late [186, 9, 0]
+best step 0 gate False a02d2a28962a21c995b65b9ff17df0bfa2bb8759f37c80ef4146703959dae405
+read [6, 3, 2] cycles [5453, 237, 202] wrong [0, 0, 12] late [64, 0, 0]
+real 27.47
+user 17.78
+sys 5.37

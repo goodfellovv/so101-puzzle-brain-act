@@ -1,0 +1,8 @@
+0 None 5000 False
+1 None 5000 False
+2 None 4843 True
+3 None 0 True
+{'seed': 83540561, 'diagnostic': True, 'weights': '9f9be0accaca469e211de786f00327f78c0ef40434077bec6c6ffa4dcdcb7372', 'cases': [{'command': 'Собери морковь.', 'available': 4, 'placed': 1, 'commands': 5000, 'hit': False}, {'command': 'Собери помидор.', 'available': 2, 'placed': 1, 'commands': 5000, 'hit': False}, {'command': 'Собери баклажан.', 'available': 3, 'placed': 3, 'commands': 4843, 'hit': True}, {'command': 'Собери тыкву.', 'available': 0, 'placed': 0, 'commands': 0, 'hit': True}], 'positive_hits': 1, 'empty_correct': True}
+real 42.26
+user 37.82
+sys 2.32

@@ -1,0 +1,167 @@
+{
+  "command": "Собери баклажан.",
+  "steps": 4843,
+  "stopped": true,
+  "clipped_ticks": 2518,
+  "audit": {
+    "cameras": 4844,
+    "brain": 4844,
+    "act": 4844,
+    "written": 4843
+  },
+  "decisions": [
+    [
+      0,
+      "start",
+      [
+        2,
+        2,
+        0,
+        2
+      ]
+    ],
+    [
+      2534,
+      "advance",
+      [
+        1,
+        2,
+        0,
+        1
+      ]
+    ],
+    [
+      3684,
+      "advance",
+      [
+        0,
+        2,
+        0,
+        0
+      ]
+    ],
+    [
+      4843,
+      "stop",
+      null
+    ]
+  ],
+  "available": [
+    0,
+    1,
+    2
+  ],
+  "predicted": [
+    0,
+    1,
+    2
+  ],
+  "number": 3,
+  "placed": [
+    0,
+    1,
+    2
+  ],
+  "cards": [
+    {
+      "body": 0,
+      "identity": 9,
+      "part": 1,
+      "wanted": true,
+      "face": 2,
+      "center_mm": 0.45625972112630975,
+      "yaw_deg": 0.9532534073079231,
+      "lift_mm": 98.34632121692341,
+      "shift_mm": 168.22121567370385,
+      "success": true
+    },
+    {
+      "body": 1,
+      "identity": 8,
+      "part": 0,
+      "wanted": true,
+      "face": 2,
+      "center_mm": 0.8861036593635833,
+      "yaw_deg": 0.1223515020321314,
+      "lift_mm": 105.50035909843513,
+      "shift_mm": 148.7407059845741,
+      "success": true
+    },
+    {
+      "body": 2,
+      "identity": 5,
+      "part": 1,
+      "wanted": false,
+      "face": 0,
+      "center_mm": 120.57890485135765,
+      "yaw_deg": 48.23611436676342,
+      "lift_mm": 0.3114433080281115,
+      "shift_mm": 1.2694511093567575,
+      "success": false
+    },
+    {
+      "body": 3,
+      "identity": 10,
+      "part": 2,
+      "wanted": true,
+      "face": 2,
+      "center_mm": 1.0723847609817385,
+      "yaw_deg": 0.17713779561424647,
+      "lift_mm": 107.25461311186888,
+      "shift_mm": 102.61255965097554,
+      "success": true
+    }
+  ],
+  "withdrawn": true,
+  "others_untouched": true,
+  "correct_queries": true,
+  "success": true,
+  "site": [
+    0.2017800509929657,
+    -0.030159613117575645
+  ],
+  "seed": 83540561,
+  "index": 2,
+  "label": 14,
+  "count": 3,
+  "conditions": {
+    "tilt": [
+      [
+        1.3877796440958265,
+        -1.0298512355719855,
+        1.6123820532916688
+      ],
+      [
+        0.1417255262563999,
+        1.6985428234221973,
+        -1.2315880770360188
+      ]
+    ],
+    "brightness": 0.7742459002775837,
+    "tint": [
+      0.9890982809192845,
+      1.0088088215355784,
+      1.0109017190807155
+    ],
+    "azimuth": -29.742763086801823
+  },
+  "displacement": [
+    [
+      0.0004062942718232163,
+      -0.0007974630057046612,
+      0.0007585188784620187
+    ],
+    [
+      -0.00041846629143431325,
+      -0.00014738924696502836,
+      7.737581760326066e-05
+    ]
+  ],
+  "collections": 3,
+  "trace_sha256": "319db0655036c7e04a087a58a7905afc9c245620535d1cd4a880cafa82656676",
+  "weights": "9f9be0accaca469e211de786f00327f78c0ef40434077bec6c6ffa4dcdcb7372",
+  "sources": {
+    "archive": "4919b0f060b27b53ef46e3d31af68ab580ef5180aad78d40cc9134c58c8476ad",
+    "card": "300a97e0ccc87d10626a63196ea8443b0df78b1e0ab75220105fed4ef8155356"
+  }
+}

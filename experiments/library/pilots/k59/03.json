@@ -1,0 +1,125 @@
+{
+  "command": "Собери тыкву.",
+  "steps": 0,
+  "stopped": true,
+  "clipped_ticks": 0,
+  "audit": {
+    "cameras": 1,
+    "brain": 1,
+    "act": 1,
+    "written": 0
+  },
+  "decisions": [
+    [
+      0,
+      "stop",
+      null
+    ]
+  ],
+  "available": [],
+  "predicted": [],
+  "number": 0,
+  "placed": [],
+  "cards": [
+    {
+      "body": 0,
+      "identity": 6,
+      "part": 2,
+      "wanted": false,
+      "face": 1,
+      "center_mm": 98.84228879269268,
+      "yaw_deg": 131.19821622949507,
+      "lift_mm": 4.728452854957377e-06,
+      "shift_mm": 4.728170317238685e-06,
+      "success": false
+    },
+    {
+      "body": 1,
+      "identity": 5,
+      "part": 1,
+      "wanted": false,
+      "face": 4,
+      "center_mm": 101.1575179763296,
+      "yaw_deg": 9.764048227204505,
+      "lift_mm": 4.7284252138735106e-06,
+      "shift_mm": 4.728167608224449e-06,
+      "success": false
+    },
+    {
+      "body": 2,
+      "identity": 3,
+      "part": 3,
+      "wanted": false,
+      "face": 5,
+      "center_mm": 120.5561888976365,
+      "yaw_deg": 150.74161707179826,
+      "lift_mm": 4.728570451861813e-06,
+      "shift_mm": 4.728171488864019e-06,
+      "success": false
+    },
+    {
+      "body": 3,
+      "identity": 2,
+      "part": 2,
+      "wanted": false,
+      "face": 4,
+      "center_mm": 79.32815255525033,
+      "yaw_deg": 104.90704979118689,
+      "lift_mm": 4.72842520346517e-06,
+      "shift_mm": 4.728166530583535e-06,
+      "success": false
+    }
+  ],
+  "withdrawn": true,
+  "others_untouched": true,
+  "correct_queries": true,
+  "success": true,
+  "site": [
+    0.193995401263237,
+    0.01713741570711136
+  ],
+  "seed": 83540561,
+  "index": 3,
+  "label": 15,
+  "count": 0,
+  "conditions": {
+    "tilt": [
+      [
+        -0.9255170313917799,
+        0.8473424591844846,
+        2.266752622766994
+      ],
+      [
+        -0.20649061198101282,
+        -1.0348834266154383,
+        2.6147731463602066
+      ]
+    ],
+    "brightness": 1.1856116895332154,
+    "tint": [
+      0.9810426914304732,
+      0.9964790010279443,
+      1.018957308569527
+    ],
+    "azimuth": 0.9184849993934705
+  },
+  "displacement": [
+    [
+      0.0018220363584814186,
+      -0.0018265146239162863,
+      -0.00039882627072381085
+    ],
+    [
+      0.000556644025782331,
+      9.513095050378845e-05,
+      -7.647704329399607e-05
+    ]
+  ],
+  "collections": 3,
+  "trace_sha256": "ad982e7124d2db4d6f8c8caaed755277ea4c3a623a9314656055df81cb08e927",
+  "weights": "9f9be0accaca469e211de786f00327f78c0ef40434077bec6c6ffa4dcdcb7372",
+  "sources": {
+    "archive": "4919b0f060b27b53ef46e3d31af68ab580ef5180aad78d40cc9134c58c8476ad",
+    "card": "300a97e0ccc87d10626a63196ea8443b0df78b1e0ab75220105fed4ef8155356"
+  }
+}

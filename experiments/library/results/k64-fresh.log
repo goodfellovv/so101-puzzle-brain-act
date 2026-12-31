@@ -1,0 +1,31 @@
+Thu Dec 31 17:25:38 UTC 2026
+ac3eee8 Verify K62 at eight full assemblies in ten fresh trials including all six fruit requests
+checkpoints/library/k62.pt: OK
+No broken requirements found.
+Thu Dec 31 17:27:27 UTC 2026
+data/library/sim/scene.xml
+data/library/trio/scene.xml
+....                                                                     [100%]
+4 passed in 10.35s
+trial 841610 3 Собери далматина.
+network inventory [ 2.000e-03  3.000e-03  2.000e-03  2.000e-03  6.638e+00  1.010e-01
+ -3.341e+00 -3.798e+00 -4.103e+00]
+0 stop [0, 0, 0, 0] 0 [[0.001 0.    0.001 0.   ]]
+available [] predicted [] placed [] success True
+0 [3, 3, 0, 3] [1.3962633609771729, -1.0470412969589233, 1.047670602798462, 0.43645134568214417, 6.150322860776214e-06, 0.8500000238418579] 0.0
+40 [3, 3, 0, 3] [0.6868273019790649, -0.8089082837104797, -0.3843747079372406, 1.5759663581848145, -0.7040494680404663, 0.32001009583473206] 0.0
+54 [3, 3, 0, 3] [0.202041357755661, -0.9718170166015625, -0.25772255659103394, 1.6290593147277832, -0.6912151575088501, 0.4899996519088745] 0.01126629114151001
+80 [3, 3, 0, 3] [0.8038778901100159, -0.20176032185554504, 0.3205224871635437, 1.4191234111785889, 1.3427643775939941, 0.49001407623291016] 0.0
+peak wrist effect through 84 [84, 2.1670093536376953]
+0 None 3551 True
+1 None 3531 True
+2 None 4108 True
+3 None 2622 False
+4 None 4610 True
+5 None 3242 True
+6 None 3815 True
+7 None 3790 True
+8 None 5000 False
+9 None 4121 True
+{'seed': '291013115117844943332519604798397345714', 'distribution': 'library-cross-v1', 'replayed': 10, 'successes': 8, 'full': 8, 'inventory': 9, 'commands': 38390, 'clipped': 16353, 'max_clip_rad': [0.0, 0.0, 0.0, 0.0, 0.0, 0.0002816676330565926], 'stopped': 9, 'network_pairs': 38399}
+Thu Dec 31 17:30:21 UTC 2026

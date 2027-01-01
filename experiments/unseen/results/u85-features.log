@@ -1,0 +1,22 @@
+48 frames
+96 frames
+144 frames
+192 frames
+240 frames
+288 frames
+336 frames
+384 frames
+432 frames
+480 frames
+528 frames
+576 frames
+624 frames
+672 frames
+720 frames
+768 frames
+61bb534f4e7652f1ee59c39c837cf684753477c766a13dca0119b98b4955f94a
+free n 1920 miss, gross, p95 (141, 36, 3.364423990249634)
+margin n 384 miss, gross, p95 (61, 12, 4.426477909088135)
+real 306.76
+user 138.96
+sys 58.29

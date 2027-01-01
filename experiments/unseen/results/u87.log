@@ -1,0 +1,64 @@
+original n 2048 miss, gross, p95 (22, 3, 2.2523064613342285)
+original n 576 miss, gross, p95 (27, 10, 2.9666812419891357)
+original n 1024 miss, gross, p95 (60, 13, 3.1028456687927246)
+original n 960 miss, gross, p95 (19, 3, 2.4350767135620117)
+free n 960 miss, gross, p95 (62, 9, 3.176605224609375)
+margin n 192 miss, gross, p95 (27, 3, 3.9502744674682617)
+prior n 2048 miss, gross, p95 (23, 3, 2.2636587619781494)
+prior n 576 miss, gross, p95 (27, 10, 2.9378700256347656)
+prior n 1024 miss, gross, p95 (59, 13, 3.073923349380493)
+prior n 960 miss, gross, p95 (18, 3, 2.439143419265747)
+25 best 25 passed False
+free n 960 miss, gross, p95 (61, 9, 3.1903562545776367)
+margin n 192 miss, gross, p95 (27, 3, 3.9824321269989014)
+prior n 2048 miss, gross, p95 (22, 3, 2.2475473880767822)
+prior n 576 miss, gross, p95 (26, 10, 2.9615020751953125)
+prior n 1024 miss, gross, p95 (62, 13, 3.076200246810913)
+prior n 960 miss, gross, p95 (17, 3, 2.4232137203216553)
+50 best 25 passed False
+free n 960 miss, gross, p95 (63, 9, 3.1976242065429688)
+margin n 192 miss, gross, p95 (28, 3, 3.989013910293579)
+prior n 2048 miss, gross, p95 (22, 3, 2.2475476264953613)
+prior n 576 miss, gross, p95 (26, 10, 2.9562292098999023)
+prior n 1024 miss, gross, p95 (60, 13, 3.0856614112854004)
+prior n 960 miss, gross, p95 (17, 3, 2.4232089519500732)
+75 best 25 passed False
+free n 960 miss, gross, p95 (62, 9, 3.192492961883545)
+margin n 192 miss, gross, p95 (27, 3, 3.9871883392333984)
+prior n 2048 miss, gross, p95 (22, 3, 2.252333164215088)
+prior n 576 miss, gross, p95 (26, 10, 2.963749408721924)
+prior n 1024 miss, gross, p95 (61, 13, 3.085893154144287)
+prior n 960 miss, gross, p95 (17, 3, 2.423219680786133)
+100 best 25 passed False
+free n 960 miss, gross, p95 (62, 9, 3.1917169094085693)
+margin n 192 miss, gross, p95 (27, 3, 3.9904778003692627)
+prior n 2048 miss, gross, p95 (22, 3, 2.248471260070801)
+prior n 576 miss, gross, p95 (26, 10, 2.9617085456848145)
+prior n 1024 miss, gross, p95 (61, 13, 3.0756564140319824)
+prior n 960 miss, gross, p95 (17, 3, 2.423250675201416)
+125 best 25 passed False
+free n 960 miss, gross, p95 (62, 9, 3.191668748855591)
+margin n 192 miss, gross, p95 (27, 3, 3.983919620513916)
+prior n 2048 miss, gross, p95 (22, 3, 2.247546434402466)
+prior n 576 miss, gross, p95 (26, 10, 2.9616403579711914)
+prior n 1024 miss, gross, p95 (61, 13, 3.085977554321289)
+prior n 960 miss, gross, p95 (17, 3, 2.423247814178467)
+150 best 25 passed False
+free n 960 miss, gross, p95 (62, 9, 3.1962575912475586)
+margin n 192 miss, gross, p95 (27, 3, 3.9924471378326416)
+prior n 2048 miss, gross, p95 (22, 3, 2.2523488998413086)
+prior n 576 miss, gross, p95 (26, 10, 2.9617910385131836)
+prior n 1024 miss, gross, p95 (60, 13, 3.0859014987945557)
+prior n 960 miss, gross, p95 (17, 3, 2.4232423305511475)
+175 best 25 passed False
+free n 960 miss, gross, p95 (61, 9, 3.191518783569336)
+margin n 192 miss, gross, p95 (27, 3, 3.9743716716766357)
+prior n 2048 miss, gross, p95 (22, 3, 2.2475476264953613)
+prior n 576 miss, gross, p95 (26, 10, 2.961620569229126)
+prior n 1024 miss, gross, p95 (61, 13, 3.0860867500305176)
+prior n 960 miss, gross, p95 (17, 3, 2.4232518672943115)
+200 best 25 passed False
+chosen 25 (True, False, 89, 7.126879692077637) 189bb0f3fad9d5164698b1455241764a1cfa8be990df8f02838b682506c8c09a passed False
+real 30.33
+user 11.77
+sys 2.96

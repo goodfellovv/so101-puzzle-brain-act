@@ -1,0 +1,13 @@
+counts [ 0  0  0  0  0 14  0  4 30] mean 2.1458333333333335 max 4
+approximate risk (np.float64(0.2677567827663496), np.int64(412)) (np.float64(0.25095583301350766), np.int64(428))
+used before [ 0  0 24  0  0  6  0  0 18  0  0  0  0  0 14  0  4 30 28  0  0  2  0  0
+ 18  0  0  0  0  0  0 30  0  0 18  0] after [ 0  0 26  2  0  0  0  0 20  0  0  0  0  0 30  0  0 18 28  0  0  0  0  0
+ 20  0  0  0  0  0  0 30  0  0 18  0]
+verified states 384/384, turns mean/max 2.2291666666666665 4
+fit [6] 384 steps 50
+fit [2] 384 steps 60
+counts [ 0  0  0  0  0 30  0  0 18] mean 2.2291666666666665 max 4
+saved 355c7320998d524f56755774e060b33a27d6b0a5274419cd8df03f3cc6f0dd83
+real 22.54
+user 10.59
+sys 1.80

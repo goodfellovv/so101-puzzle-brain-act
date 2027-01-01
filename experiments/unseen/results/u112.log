@@ -1,0 +1,41 @@
+48 images
+96 images
+144 images
+192 images
+240 images
+288 images
+336 images
+384 images
+432 images
+480 images
+528 images
+576 images
+624 images
+672 images
+720 images
+768 images
+free 1920 miss 144 gross 25 reachable 19 four 13
+criterion True
+original (25, 144, 0, 46, 0, 0) comparison (20, 140, 0, 42, 1, 5)
+verified 48
+verified 96
+verified 144
+verified 192
+verified 240
+verified 288
+verified 336
+verified 384
+verified 432
+verified 480
+verified 528
+verified 576
+verified 624
+verified 672
+verified 720
+verified 768
+0 before (14, 81, 0, 22, 0, 0) after (13, 80, 0, 20, 0, 1)
+1 before (11, 63, 0, 24, 0, 0) after (7, 60, 0, 22, 1, 4)
+passed True
+real 721.67
+user 368.74
+sys 123.85

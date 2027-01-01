@@ -74,6 +74,10 @@ class ComparativeView(nn.Module):
         return self.encoder.appearance
 
     @property
+    def propose(self):
+        return self.encoder.propose
+
+    @property
     def positions(self):
         return self.encoder.positions
 

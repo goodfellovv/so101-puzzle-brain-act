@@ -10,7 +10,9 @@ import torch
 
 from brain_act import (
     boundary,
+    comparison,
     detail,
+    membership,
     placement,
     pointing,
     reliability,
@@ -50,7 +52,17 @@ def test_scene_without_private_kits(tmp_path):
 
 
 def test_no_geometry_or_external_measurements():
-    for mod in (unseen, placement, detail, pointing, boundary, reliability, resistance):
+    for mod in (
+        unseen,
+        placement,
+        detail,
+        pointing,
+        boundary,
+        reliability,
+        resistance,
+        comparison,
+        membership,
+    ):
         for node in ast.walk(ast.parse(inspect.getsource(mod))):
             if isinstance(node, ast.Attribute):
                 assert node.attr not in {
@@ -68,7 +80,9 @@ def test_no_geometry_or_external_measurements():
                 assert all(n.name in ("torch", "grip_fusion") for n in node.names)
 
 
-@pytest.mark.parametrize("version", ["u14", "u22", "u43", "u44", "u58", "u78", "u99"])
+@pytest.mark.parametrize(
+    "version", ["u14", "u22", "u43", "u44", "u58", "u78", "u99", "u120"]
+)
 @torch.inference_mode()
 def test_register_kit_without_private_art(tmp_path, version):
     path = MODELS / f"{version}-package.pt"
@@ -87,16 +101,19 @@ def test_register_kit_without_private_art(tmp_path, version):
     net = build(state)
     assert isinstance(net.brain.view, detail.DetailView) == (version != "u14")
     assert isinstance(net.act.focus, pointing.ContextFocus) == (
-        version in ("u43", "u44", "u58", "u78", "u99")
+        version in ("u43", "u44", "u58", "u78", "u99", "u120")
     )
     assert isinstance(net.act.attention.propose, boundary.Margin) == (
-        version in ("u58", "u78", "u99")
+        version in ("u58", "u78", "u99", "u120")
     )
     assert isinstance(net.brain.board.verify.judge, reliability.Mixture) == (
-        version in ("u78", "u99")
+        version in ("u78", "u99", "u120")
     )
-    assert hasattr(net.act, "history") == (version == "u99")
-    if version == "u99":
+    assert hasattr(net.act, "history") == (version in ("u99", "u120"))
+    assert isinstance(net.act.attention, comparison.ComparativeView) == (
+        version == "u120"
+    )
+    if version in ("u99", "u120"):
         assert isinstance(net.act.history, resistance.History)
         assert isinstance(net.act.revision, resistance.Revision)
         assert net.act.initial()[3].shape == (1, 18)
@@ -212,3 +229,44 @@ def test_resistance_only_changes_act_feedback():
     resistance.History().load_state_dict(b["core"].pop("resistance"))
     resistance.Revision().load_state_dict(b["core"].pop("revision"))
     torch.testing.assert_close(a, b, rtol=0, atol=0)
+
+
+@torch.inference_mode()
+def test_only_wrist_comparison_weights_changed():
+    paths = [MODELS / f"{v}-package.pt" for v in ("u99", "u120")]
+    if not all(p.is_file() for p in paths):
+        pytest.skip("install U99 and U120 to compare them")
+    a, b = [torch.load(p, weights_only=True, mmap=True) for p in paths]
+    comparison.Comparison().load_state_dict(b["core"].pop("comparison"))
+    torch.testing.assert_close(a, b, rtol=0, atol=0)
+
+
+@torch.inference_mode()
+def test_order_independent_wrist_assignment():
+    prepare()
+    g = torch.Generator().manual_seed(9712690)
+    B, K = 2, 5
+
+    def random(*shape):
+        return torch.randn(*shape, generator=g)
+
+    heat = random(B, 28, 5)
+    keys = random(B, 28, 2)
+    raw = random(B, 28, K * 4, 24)
+    details = random(B, 4, K * 4, 48)
+    prior = random(B, K * 4, 28).softmax(-1)
+    net = comparison.ComparativeView(
+        torch.nn.Identity(), comparison.Comparison(), torch.empty(0)
+    )
+
+    def run(index):
+        return net.revise(
+            prior[:, index], raw[:, :, index], details[:, :, index], heat, keys
+        )
+
+    ix = torch.arange(K * 4)
+    reference = run(ix)
+    order = ix.reshape(K, 4)[[4, 3, 1, 2, 0]][:, [1, 3, 2, 0]].flatten()
+    torch.testing.assert_close(reference[:, order], run(order))
+    torch.testing.assert_close(reference[:, 4:8], run(ix[4:8]))
+    torch.testing.assert_close(reference.sum(-1), torch.ones(B, K * 4))

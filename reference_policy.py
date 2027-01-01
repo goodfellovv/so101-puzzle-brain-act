@@ -273,6 +273,12 @@ def build(state):
         layer = Boundary()
         layer.load_state_dict(state["margin"], assign=True)
         act.attention.propose = Margin(act.attention.propose, layer)
+    if "comparison" in state:
+        from brain_act.comparison import ComparativeView, Comparison
+
+        vote = Comparison()
+        vote.load_state_dict(state["comparison"], assign=True)
+        act.attention = ComparativeView(act.attention, vote, state["field"])
     act.focus = Focus()
     act.focus.load_state_dict(state["focus"], assign=True)
     if "context_focus" in state:

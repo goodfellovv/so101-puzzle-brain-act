@@ -1,0 +1,20 @@
+images compared 48
+images compared 96
+images compared 144
+images compared 192
+images compared 240
+images compared 288
+images compared 336
+images compared 384
+images compared 432
+images compared 480
+images compared 528
+images compared 576
+all 1440 errors [103  87] gross [15 15] p95 [3.2434 3.0567]
+edge 288 errors [48 30] gross [5 5] p95 [4.1551 3.4727]
+rest 1152 errors [55 57] gross [10 10] p95 [2.8413 2.9053]
+near 864 errors [71 57] gross [8 8] p95 [3.3402 3.082 ]
+passed True
+real 363.15
+user 156.02
+sys 67.99

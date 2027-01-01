@@ -1,0 +1,18 @@
+Cloning into '/root/so101-puzzle-brain-act/outputs/unseen/public194'...
+Updating files: 100% (1997/1997), done.
+HEAD is now at 9e4b6d7 Register the first toy sheet for the frozen network and report the separate edge experiment
+9e4b6d783fdcb88f0ee58c572f0cfdde57808ac9
+checkpoints/unseen/u43-package.pt: OK
+checkpoints/unseen/u44-package.pt: OK
+checkpoints/unseen/u58-package.pt: OK
+checkpoints/unseen/u78-package.pt: OK
+checkpoints/unseen/u99-package.pt: OK
+checkpoints/unseen/u120-package.pt: OK
+checkpoints/unseen/u126-package.pt: OK
+checkpoints/unseen/u137-package.pt: OK
+checkpoints/unseen/u191-package.pt: OK
+data/unseen/toys.zip 470c78bb38647ab234baedcaa55a28615f5bedcf2fdde55ca5e78f8de282a5ca
+real 0.79
+user 0.33
+sys 0.10
+data/unseen/toys.zip: OK

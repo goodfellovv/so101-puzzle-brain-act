@@ -1,0 +1,4 @@
+model checkpoints/unseen/u194.pt 8db97d339d195f26d077cd698e33683e4d6d0839ce0330aaf008559602ec788e
+real 9.97
+user 4.77
+sys 1.07

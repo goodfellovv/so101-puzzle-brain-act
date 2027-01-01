@@ -178,7 +178,7 @@ VISIBILITY_GUIDE = """# Обнаружение отсутствующей цел
 
 ```bash
 sha256sum --check unseen-visibility.sha256
-python -m training.unseen_visibility
+python -m training.unseen_support --kit
 python -m training.unseen_approval
 ```
 """

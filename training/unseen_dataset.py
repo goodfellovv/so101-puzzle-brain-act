@@ -7,6 +7,7 @@ from pathlib import Path
 from zipfile import ZipFile
 
 PACKS = {
+    "fragments": "5a2b0c03707dfb58e934b2f09fec7930441dce5efa722a424136ccdb45b5553e",
     "comparison": "523e8f6184e436907d55acb09be64b03cbbe3b0361bfa2c37856d7f6c946e8f2",
     "resistance": "7d9774052b12337e05d657d3f225adcb97edeea809033a60125473172ccfcee1",
     "boundary": "cfa42a1f083f1f5a427741327f5634885e69986dc90f9287babf3eb271e4bd8e",

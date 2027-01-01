@@ -1,0 +1,1841 @@
+{
+  "trials": [
+    {
+      "command": "Собери грушу.",
+      "steps": 4084,
+      "stopped": true,
+      "clipped_ticks": 2009,
+      "audit": {
+        "cameras": 4085,
+        "brain": 4085,
+        "act": 4085,
+        "written": 4084
+      },
+      "decisions": [
+        [
+          0,
+          "start",
+          [
+            0,
+            4,
+            0,
+            0
+          ]
+        ],
+        [
+          1165,
+          "advance",
+          [
+            1,
+            4,
+            0,
+            1
+          ]
+        ],
+        [
+          2332,
+          "advance",
+          [
+            3,
+            4,
+            0,
+            3
+          ]
+        ],
+        [
+          2920,
+          "advance",
+          [
+            2,
+            4,
+            0,
+            2
+          ]
+        ],
+        [
+          4084,
+          "stop",
+          null
+        ]
+      ],
+      "available": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "predicted": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "number": 4,
+      "placed": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "cards": [
+        {
+          "body": 0,
+          "identity": 3,
+          "part": 3,
+          "wanted": true,
+          "face": 4,
+          "center_mm": 0.22710590453869836,
+          "yaw_deg": 0.37633549262457355,
+          "lift_mm": 97.30282347981073,
+          "shift_mm": 164.02456539497672,
+          "success": true
+        },
+        {
+          "body": 1,
+          "identity": 0,
+          "part": 0,
+          "wanted": true,
+          "face": 4,
+          "center_mm": 0.8702068792664467,
+          "yaw_deg": 7.083274054277955e-05,
+          "lift_mm": 102.02703218148294,
+          "shift_mm": 124.99521932687492,
+          "success": true
+        },
+        {
+          "body": 2,
+          "identity": 1,
+          "part": 1,
+          "wanted": true,
+          "face": 4,
+          "center_mm": 0.32883430644496947,
+          "yaw_deg": 0.22844942543649296,
+          "lift_mm": 103.55933260936403,
+          "shift_mm": 150.40267142135116,
+          "success": true
+        },
+        {
+          "body": 3,
+          "identity": 2,
+          "part": 2,
+          "wanted": true,
+          "face": 4,
+          "center_mm": 1.3158246679128236,
+          "yaw_deg": 0.265675381304417,
+          "lift_mm": 103.6904167302008,
+          "shift_mm": 188.18324689626905,
+          "success": true
+        }
+      ],
+      "withdrawn": true,
+      "others_untouched": true,
+      "correct_queries": true,
+      "success": true,
+      "site": [
+        0.18804660439491272,
+        0.08161953091621399
+      ],
+      "seed": 238127280438752133617647317952622740042,
+      "index": 0,
+      "label": 4,
+      "count": 4,
+      "conditions": {
+        "tilt": [
+          [
+            0.5135195099907187,
+            -0.9003703534435773,
+            2.646450377944218
+          ],
+          [
+            2.3198656217939773,
+            -1.2105803675571059,
+            -1.2586928683531835
+          ]
+        ],
+        "brightness": 0.9649238517469616,
+        "tint": [
+          1.0196658229309765,
+          1.0010558780441645,
+          0.9803341770690235
+        ],
+        "azimuth": 25.58194160768832
+      },
+      "displacement": [
+        [
+          -0.0009612525478400365,
+          -0.0014605588459402387,
+          -0.000889573733136718
+        ],
+        [
+          -0.0005471903646200419,
+          -0.0004275899338438907,
+          -0.0002416623075895487
+        ]
+      ],
+      "collections": 3,
+      "trace_sha256": "a0bd50717db55e35d6ec3f3cb150facd16aeb60ba85701fdd05abc72dd9c77ce",
+      "weights": "59502f967874aa00391231f63d69fe68c7d98a3e43ae004246d3289479f189ce",
+      "sources": {
+        "archive": "604b5271b9ed5401bffcc453db3e0499d470c432f4e9eae4ffbe54f440f0ff8b",
+        "card": "481893b2ca289fe3792d7526a08e3244a35d75f60a334d2bcc2c3382a9664d6f"
+      },
+      "public_scene": true
+    },
+    {
+      "command": "Собери яблоко.",
+      "steps": 3545,
+      "stopped": true,
+      "clipped_ticks": 1393,
+      "audit": {
+        "cameras": 3546,
+        "brain": 3546,
+        "act": 3546,
+        "written": 3545
+      },
+      "decisions": [
+        [
+          0,
+          "start",
+          [
+            3,
+            3,
+            0,
+            3
+          ]
+        ],
+        [
+          1169,
+          "advance",
+          [
+            2,
+            3,
+            0,
+            2
+          ]
+        ],
+        [
+          2057,
+          "advance",
+          [
+            1,
+            3,
+            0,
+            1
+          ]
+        ],
+        [
+          2943,
+          "advance",
+          [
+            0,
+            3,
+            0,
+            0
+          ]
+        ],
+        [
+          3545,
+          "stop",
+          null
+        ]
+      ],
+      "available": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "predicted": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "number": 4,
+      "placed": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "cards": [
+        {
+          "body": 0,
+          "identity": 0,
+          "part": 0,
+          "wanted": true,
+          "face": 3,
+          "center_mm": 1.3736777200692174,
+          "yaw_deg": 0.1518910436361821,
+          "lift_mm": 95.91434765686147,
+          "shift_mm": 232.0291905265513,
+          "success": true
+        },
+        {
+          "body": 1,
+          "identity": 3,
+          "part": 3,
+          "wanted": true,
+          "face": 3,
+          "center_mm": 0.5480619515094501,
+          "yaw_deg": 0.5063103187173525,
+          "lift_mm": 100.85349571168999,
+          "shift_mm": 65.90504482058552,
+          "success": true
+        },
+        {
+          "body": 2,
+          "identity": 1,
+          "part": 1,
+          "wanted": true,
+          "face": 3,
+          "center_mm": 0.2657677104353889,
+          "yaw_deg": 0.09191345477914654,
+          "lift_mm": 98.52014584334201,
+          "shift_mm": 135.51265603532875,
+          "success": true
+        },
+        {
+          "body": 3,
+          "identity": 2,
+          "part": 2,
+          "wanted": true,
+          "face": 3,
+          "center_mm": 1.2041908635798502,
+          "yaw_deg": 0.19766205524852684,
+          "lift_mm": 103.45129854343001,
+          "shift_mm": 125.71873339467598,
+          "success": true
+        }
+      ],
+      "withdrawn": true,
+      "others_untouched": true,
+      "correct_queries": true,
+      "success": true,
+      "site": [
+        0.18802867829799652,
+        0.08488636463880539
+      ],
+      "seed": 238127280438752133617647317952622740042,
+      "index": 1,
+      "label": 3,
+      "count": 4,
+      "conditions": {
+        "tilt": [
+          [
+            0.30060449686668256,
+            -1.105595815989453,
+            -2.13516721777144
+          ],
+          [
+            -1.1719725864631214,
+            -1.0598249258631536,
+            0.8121910534126775
+          ]
+        ],
+        "brightness": 0.9593614830235435,
+        "tint": [
+          1.0506531257697858,
+          1.0081166726170678,
+          0.9493468742302142
+        ],
+        "azimuth": 25.21384818003431
+      },
+      "displacement": [
+        [
+          0.001840741610948918,
+          0.0013728144159336874,
+          -1.6702746080615505e-05
+        ],
+        [
+          5.952542327764333e-05,
+          2.6142703528916122e-05,
+          -0.00014825805228163891
+        ]
+      ],
+      "collections": 3,
+      "trace_sha256": "9f4d9d954c4f4fd76855f3b0b0becf31bf2ced59b2fe03d5ec0f5a8acad54256",
+      "weights": "59502f967874aa00391231f63d69fe68c7d98a3e43ae004246d3289479f189ce",
+      "sources": {
+        "archive": "604b5271b9ed5401bffcc453db3e0499d470c432f4e9eae4ffbe54f440f0ff8b",
+        "card": "481893b2ca289fe3792d7526a08e3244a35d75f60a334d2bcc2c3382a9664d6f"
+      },
+      "public_scene": true
+    },
+    {
+      "command": "Собери банан.",
+      "steps": 5000,
+      "stopped": false,
+      "clipped_ticks": 2282,
+      "audit": {
+        "cameras": 5000,
+        "brain": 5000,
+        "act": 5000,
+        "written": 5000
+      },
+      "decisions": [
+        [
+          0,
+          "start",
+          [
+            2,
+            2,
+            0,
+            2
+          ]
+        ],
+        [
+          886,
+          "advance",
+          [
+            0,
+            2,
+            0,
+            0
+          ]
+        ],
+        [
+          1768,
+          "advance",
+          [
+            1,
+            2,
+            0,
+            1
+          ]
+        ],
+        [
+          2661,
+          "advance",
+          [
+            3,
+            2,
+            0,
+            3
+          ]
+        ],
+        [
+          3823,
+          "advance",
+          [
+            1,
+            2,
+            0,
+            1
+          ]
+        ],
+        [
+          4025,
+          "advance",
+          [
+            2,
+            2,
+            0,
+            2
+          ]
+        ],
+        [
+          4929,
+          "advance",
+          [
+            0,
+            2,
+            0,
+            0
+          ]
+        ]
+      ],
+      "available": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "predicted": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "number": 4,
+      "placed": [
+        2
+      ],
+      "cards": [
+        {
+          "body": 0,
+          "identity": 3,
+          "part": 3,
+          "wanted": true,
+          "face": 0,
+          "center_mm": 62.99080758579755,
+          "yaw_deg": 19.017214900378843,
+          "lift_mm": 101.05377469044392,
+          "shift_mm": 78.38822020784824,
+          "success": false
+        },
+        {
+          "body": 1,
+          "identity": 0,
+          "part": 0,
+          "wanted": true,
+          "face": 2,
+          "center_mm": 23.189826930172227,
+          "yaw_deg": 3.397188484589307,
+          "lift_mm": 104.7764472472859,
+          "shift_mm": 75.53867646699058,
+          "success": false
+        },
+        {
+          "body": 2,
+          "identity": 1,
+          "part": 1,
+          "wanted": true,
+          "face": 1,
+          "center_mm": 128.30138290268752,
+          "yaw_deg": 153.9458772803932,
+          "lift_mm": 105.1001322851785,
+          "shift_mm": 217.4487273569718,
+          "success": false
+        },
+        {
+          "body": 3,
+          "identity": 2,
+          "part": 2,
+          "wanted": true,
+          "face": 2,
+          "center_mm": 0.7026857320489648,
+          "yaw_deg": 0.3035355273506951,
+          "lift_mm": 103.25214096186322,
+          "shift_mm": 112.80597183651118,
+          "success": true
+        }
+      ],
+      "withdrawn": false,
+      "others_untouched": true,
+      "correct_queries": true,
+      "success": false,
+      "site": [
+        0.1883736550807953,
+        -0.0019476194866001606
+      ],
+      "seed": 238127280438752133617647317952622740042,
+      "index": 2,
+      "label": 2,
+      "count": 4,
+      "conditions": {
+        "tilt": [
+          [
+            1.0689789098390405,
+            -0.14586199225134922,
+            0.1636111872027941
+          ],
+          [
+            2.234457683515406,
+            -0.08643560372883663,
+            -2.0036175407848
+          ]
+        ],
+        "brightness": 0.8825768444510065,
+        "tint": [
+          1.0331323231385774,
+          1.0102779510531528,
+          0.9668676768614227
+        ],
+        "azimuth": -23.422933610908
+      },
+      "displacement": [
+        [
+          -0.001736315399784536,
+          0.0008679511218747855,
+          0.0008794915863651952
+        ],
+        [
+          0.000555647353386689,
+          -0.0005816939764008204,
+          0.00016553942062300117
+        ]
+      ],
+      "collections": 3,
+      "trace_sha256": "7515d1f0540a4e1561a8e8eabfd27a25718a8daa64a3676b32e42341ab5b5c42",
+      "weights": "59502f967874aa00391231f63d69fe68c7d98a3e43ae004246d3289479f189ce",
+      "sources": {
+        "archive": "604b5271b9ed5401bffcc453db3e0499d470c432f4e9eae4ffbe54f440f0ff8b",
+        "card": "481893b2ca289fe3792d7526a08e3244a35d75f60a334d2bcc2c3382a9664d6f"
+      },
+      "public_scene": true
+    },
+    {
+      "command": "Собери грушу.",
+      "steps": 3504,
+      "stopped": true,
+      "clipped_ticks": 1640,
+      "audit": {
+        "cameras": 3505,
+        "brain": 3505,
+        "act": 3505,
+        "written": 3504
+      },
+      "decisions": [
+        [
+          0,
+          "start",
+          [
+            1,
+            4,
+            0,
+            1
+          ]
+        ],
+        [
+          883,
+          "advance",
+          [
+            0,
+            4,
+            0,
+            0
+          ]
+        ],
+        [
+          2051,
+          "advance",
+          [
+            2,
+            4,
+            0,
+            2
+          ]
+        ],
+        [
+          2924,
+          "advance",
+          [
+            3,
+            4,
+            0,
+            3
+          ]
+        ],
+        [
+          3504,
+          "stop",
+          null
+        ]
+      ],
+      "available": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "predicted": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "number": 4,
+      "placed": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "cards": [
+        {
+          "body": 0,
+          "identity": 0,
+          "part": 0,
+          "wanted": true,
+          "face": 4,
+          "center_mm": 0.9874353701257402,
+          "yaw_deg": 0.22600278353574096,
+          "lift_mm": 102.80112297145246,
+          "shift_mm": 93.76472820745937,
+          "success": true
+        },
+        {
+          "body": 1,
+          "identity": 3,
+          "part": 3,
+          "wanted": true,
+          "face": 4,
+          "center_mm": 0.5302105765520406,
+          "yaw_deg": 0.6535447111511035,
+          "lift_mm": 96.69421503355302,
+          "shift_mm": 153.23291431554915,
+          "success": true
+        },
+        {
+          "body": 2,
+          "identity": 1,
+          "part": 1,
+          "wanted": true,
+          "face": 4,
+          "center_mm": 0.5500560310686821,
+          "yaw_deg": 0.9557976341158054,
+          "lift_mm": 99.12068919962528,
+          "shift_mm": 36.29932912212712,
+          "success": true
+        },
+        {
+          "body": 3,
+          "identity": 2,
+          "part": 2,
+          "wanted": true,
+          "face": 4,
+          "center_mm": 0.31994010104652587,
+          "yaw_deg": 0.07276195116485004,
+          "lift_mm": 103.49675754973997,
+          "shift_mm": 240.925724117793,
+          "success": true
+        }
+      ],
+      "withdrawn": true,
+      "others_untouched": true,
+      "correct_queries": true,
+      "success": true,
+      "site": [
+        0.19193896651268005,
+        -0.083830326795578
+      ],
+      "seed": 238127280438752133617647317952622740042,
+      "index": 3,
+      "label": 4,
+      "count": 4,
+      "conditions": {
+        "tilt": [
+          [
+            0.28524580030465974,
+            0.752264657584845,
+            2.8155188164578475
+          ],
+          [
+            -0.515105026569535,
+            -0.5467947213609631,
+            2.5911311335712472
+          ]
+        ],
+        "brightness": 0.8273843325754101,
+        "tint": [
+          1.0309005755838898,
+          0.9887586958294124,
+          0.9690994244161102
+        ],
+        "azimuth": 12.776380949444345
+      },
+      "displacement": [
+        [
+          -0.0011622191760078456,
+          -0.0012999810303772,
+          0.0006665834622193072
+        ],
+        [
+          -0.00044489741272849746,
+          -0.00012102284779098128,
+          0.0002551647892055781
+        ]
+      ],
+      "collections": 3,
+      "trace_sha256": "d69ef7ac1059aa6fe38bca9cee1b53c3464cb3f711fe0d4c305bd164ab9b630f",
+      "weights": "59502f967874aa00391231f63d69fe68c7d98a3e43ae004246d3289479f189ce",
+      "sources": {
+        "archive": "604b5271b9ed5401bffcc453db3e0499d470c432f4e9eae4ffbe54f440f0ff8b",
+        "card": "481893b2ca289fe3792d7526a08e3244a35d75f60a334d2bcc2c3382a9664d6f"
+      },
+      "public_scene": true
+    },
+    {
+      "command": "Собери банан.",
+      "steps": 3259,
+      "stopped": true,
+      "clipped_ticks": 1407,
+      "audit": {
+        "cameras": 3260,
+        "brain": 3260,
+        "act": 3260,
+        "written": 3259
+      },
+      "decisions": [
+        [
+          0,
+          "start",
+          [
+            0,
+            2,
+            0,
+            0
+          ]
+        ],
+        [
+          604,
+          "advance",
+          [
+            3,
+            2,
+            0,
+            3
+          ]
+        ],
+        [
+          1491,
+          "advance",
+          [
+            1,
+            2,
+            0,
+            1
+          ]
+        ],
+        [
+          2654,
+          "advance",
+          [
+            2,
+            2,
+            0,
+            2
+          ]
+        ],
+        [
+          3259,
+          "stop",
+          null
+        ]
+      ],
+      "available": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "predicted": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "number": 4,
+      "placed": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "cards": [
+        {
+          "body": 0,
+          "identity": 2,
+          "part": 2,
+          "wanted": true,
+          "face": 2,
+          "center_mm": 0.61632385286205,
+          "yaw_deg": 0.10225080902879417,
+          "lift_mm": 95.83144057226504,
+          "shift_mm": 151.17000052861212,
+          "success": true
+        },
+        {
+          "body": 1,
+          "identity": 0,
+          "part": 0,
+          "wanted": true,
+          "face": 2,
+          "center_mm": 0.9011868304820828,
+          "yaw_deg": 0.22365766146531268,
+          "lift_mm": 100.035955687719,
+          "shift_mm": 37.5455617582383,
+          "success": true
+        },
+        {
+          "body": 2,
+          "identity": 3,
+          "part": 3,
+          "wanted": true,
+          "face": 2,
+          "center_mm": 0.8709444435416652,
+          "yaw_deg": 0.19164785130067,
+          "lift_mm": 98.59718871676348,
+          "shift_mm": 209.10108756704912,
+          "success": true
+        },
+        {
+          "body": 3,
+          "identity": 1,
+          "part": 1,
+          "wanted": true,
+          "face": 2,
+          "center_mm": 0.5756418453612472,
+          "yaw_deg": 0.313722985231142,
+          "lift_mm": 98.38595168257208,
+          "shift_mm": 78.10567124172306,
+          "success": true
+        }
+      ],
+      "withdrawn": true,
+      "others_untouched": true,
+      "correct_queries": true,
+      "success": true,
+      "site": [
+        0.1897580921649933,
+        -0.085999995470047
+      ],
+      "seed": 238127280438752133617647317952622740042,
+      "index": 4,
+      "label": 2,
+      "count": 4,
+      "conditions": {
+        "tilt": [
+          [
+            -0.5461600784122795,
+            -0.3487578272516514,
+            -2.5301463490166944
+          ],
+          [
+            -1.1424320620132267,
+            -0.4885051245415395,
+            -1.6440909789618536
+          ]
+        ],
+        "brightness": 0.8139726573207539,
+        "tint": [
+          0.9922358738693278,
+          1.0016158771751875,
+          1.0077641261306722
+        ],
+        "azimuth": 25.95518443684417
+      },
+      "displacement": [
+        [
+          0.0017491695951429756,
+          0.0013238590425951955,
+          0.0004788622390806043
+        ],
+        [
+          -0.00036366678536990557,
+          -2.707352637036586e-05,
+          3.209013131642193e-05
+        ]
+      ],
+      "collections": 3,
+      "trace_sha256": "9a758c7a8386ea62ac32454a6d485274d3b1fac762821d81a28155a9305b78ff",
+      "weights": "59502f967874aa00391231f63d69fe68c7d98a3e43ae004246d3289479f189ce",
+      "sources": {
+        "archive": "604b5271b9ed5401bffcc453db3e0499d470c432f4e9eae4ffbe54f440f0ff8b",
+        "card": "481893b2ca289fe3792d7526a08e3244a35d75f60a334d2bcc2c3382a9664d6f"
+      },
+      "public_scene": true
+    },
+    {
+      "command": "Собери клубнику.",
+      "steps": 4347,
+      "stopped": true,
+      "clipped_ticks": 1997,
+      "audit": {
+        "cameras": 4348,
+        "brain": 4348,
+        "act": 4348,
+        "written": 4347
+      },
+      "decisions": [
+        [
+          0,
+          "start",
+          [
+            3,
+            0,
+            0,
+            3
+          ]
+        ],
+        [
+          1451,
+          "advance",
+          [
+            2,
+            0,
+            0,
+            2
+          ]
+        ],
+        [
+          2039,
+          "advance",
+          [
+            1,
+            0,
+            0,
+            1
+          ]
+        ],
+        [
+          3473,
+          "advance",
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          4347,
+          "stop",
+          null
+        ]
+      ],
+      "available": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "predicted": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "number": 4,
+      "placed": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "cards": [
+        {
+          "body": 0,
+          "identity": 2,
+          "part": 2,
+          "wanted": true,
+          "face": 0,
+          "center_mm": 1.4872359081867867,
+          "yaw_deg": 0.1542005471397497,
+          "lift_mm": 101.72337042321521,
+          "shift_mm": 110.98776088196799,
+          "success": true
+        },
+        {
+          "body": 1,
+          "identity": 0,
+          "part": 0,
+          "wanted": true,
+          "face": 0,
+          "center_mm": 0.6482349495476681,
+          "yaw_deg": 0.0884372248302114,
+          "lift_mm": 100.1762628447848,
+          "shift_mm": 139.74768162413437,
+          "success": true
+        },
+        {
+          "body": 2,
+          "identity": 1,
+          "part": 1,
+          "wanted": true,
+          "face": 0,
+          "center_mm": 0.6351701350517112,
+          "yaw_deg": 0.3346806356781685,
+          "lift_mm": 102.60862994726585,
+          "shift_mm": 146.3223536564703,
+          "success": true
+        },
+        {
+          "body": 3,
+          "identity": 3,
+          "part": 3,
+          "wanted": true,
+          "face": 0,
+          "center_mm": 0.7796776304458901,
+          "yaw_deg": 0.6297905469092555,
+          "lift_mm": 102.66967692974765,
+          "shift_mm": 113.66679009709749,
+          "success": true
+        }
+      ],
+      "withdrawn": true,
+      "others_untouched": true,
+      "correct_queries": true,
+      "success": true,
+      "site": [
+        0.2041601538658142,
+        -0.031251460313797
+      ],
+      "seed": 238127280438752133617647317952622740042,
+      "index": 5,
+      "label": 0,
+      "count": 4,
+      "conditions": {
+        "tilt": [
+          [
+            -0.9181734789504427,
+            0.15572171451571137,
+            -0.5289373385788478
+          ],
+          [
+            1.3570421990078596,
+            1.7503883442531143,
+            -2.0934893699759516
+          ]
+        ],
+        "brightness": 0.9673888906523432,
+        "tint": [
+          1.0180960654424942,
+          1.0039768402162816,
+          0.9819039345575058
+        ],
+        "azimuth": -22.10772440207389
+      },
+      "displacement": [
+        [
+          -0.0017760966272066336,
+          0.0006647896514348606,
+          0.00031460676763002106
+        ],
+        [
+          6.181179896440935e-06,
+          6.864486248782828e-05,
+          -0.00014794345585296295
+        ]
+      ],
+      "collections": 3,
+      "trace_sha256": "3311d72a71dc13f1c6709e531d6370a6e3d738965f4030bc687d3f4bf473b41c",
+      "weights": "59502f967874aa00391231f63d69fe68c7d98a3e43ae004246d3289479f189ce",
+      "sources": {
+        "archive": "604b5271b9ed5401bffcc453db3e0499d470c432f4e9eae4ffbe54f440f0ff8b",
+        "card": "481893b2ca289fe3792d7526a08e3244a35d75f60a334d2bcc2c3382a9664d6f"
+      },
+      "public_scene": true
+    },
+    {
+      "command": "Собери вишню.",
+      "steps": 4070,
+      "stopped": true,
+      "clipped_ticks": 1799,
+      "audit": {
+        "cameras": 4071,
+        "brain": 4071,
+        "act": 4071,
+        "written": 4070
+      },
+      "decisions": [
+        [
+          0,
+          "start",
+          [
+            0,
+            1,
+            0,
+            0
+          ]
+        ],
+        [
+          1162,
+          "advance",
+          [
+            1,
+            1,
+            0,
+            1
+          ]
+        ],
+        [
+          2325,
+          "advance",
+          [
+            3,
+            1,
+            0,
+            3
+          ]
+        ],
+        [
+          2916,
+          "advance",
+          [
+            2,
+            1,
+            0,
+            2
+          ]
+        ],
+        [
+          4070,
+          "stop",
+          null
+        ]
+      ],
+      "available": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "predicted": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "number": 4,
+      "placed": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "cards": [
+        {
+          "body": 0,
+          "identity": 2,
+          "part": 2,
+          "wanted": true,
+          "face": 1,
+          "center_mm": 1.5056193993962244,
+          "yaw_deg": 0.12350664114262608,
+          "lift_mm": 102.24683727134038,
+          "shift_mm": 122.51268726420885,
+          "success": true
+        },
+        {
+          "body": 1,
+          "identity": 0,
+          "part": 0,
+          "wanted": true,
+          "face": 1,
+          "center_mm": 0.9746351752270006,
+          "yaw_deg": 0.1885819489034344,
+          "lift_mm": 102.12933980566946,
+          "shift_mm": 108.72270186065994,
+          "success": true
+        },
+        {
+          "body": 2,
+          "identity": 3,
+          "part": 3,
+          "wanted": true,
+          "face": 1,
+          "center_mm": 0.5954767055675152,
+          "yaw_deg": 0.15953209987432593,
+          "lift_mm": 103.27209260284995,
+          "shift_mm": 135.276516332263,
+          "success": true
+        },
+        {
+          "body": 3,
+          "identity": 1,
+          "part": 1,
+          "wanted": true,
+          "face": 1,
+          "center_mm": 0.922134718869275,
+          "yaw_deg": 0.4492377947325014,
+          "lift_mm": 101.96114694852562,
+          "shift_mm": 140.44637994739398,
+          "success": true
+        }
+      ],
+      "withdrawn": true,
+      "others_untouched": true,
+      "correct_queries": true,
+      "success": true,
+      "site": [
+        0.20552383363246918,
+        0.005332476459443569
+      ],
+      "seed": 238127280438752133617647317952622740042,
+      "index": 6,
+      "label": 1,
+      "count": 4,
+      "conditions": {
+        "tilt": [
+          [
+            1.383043278783188,
+            0.4590422710906309,
+            2.259319792039375
+          ],
+          [
+            0.038228161912545744,
+            0.16054617469040744,
+            -2.022092835410761
+          ]
+        ],
+        "brightness": 0.8366402773805564,
+        "tint": [
+          1.0364176532649023,
+          0.9972502687564244,
+          0.9635823467350977
+        ],
+        "azimuth": -25.856482887419634
+      },
+      "displacement": [
+        [
+          -0.0009168369953428179,
+          -0.0013619142578158007,
+          -0.0009134485148671017
+        ],
+        [
+          0.0003072496435674315,
+          -0.0005188452453328682,
+          -0.00021962851663721603
+        ]
+      ],
+      "collections": 3,
+      "trace_sha256": "4a166a7f13fce64736ba931e813630f1578a85708b2c61914b5ea66038898a35",
+      "weights": "59502f967874aa00391231f63d69fe68c7d98a3e43ae004246d3289479f189ce",
+      "sources": {
+        "archive": "604b5271b9ed5401bffcc453db3e0499d470c432f4e9eae4ffbe54f440f0ff8b",
+        "card": "481893b2ca289fe3792d7526a08e3244a35d75f60a334d2bcc2c3382a9664d6f"
+      },
+      "public_scene": true
+    },
+    {
+      "command": "Собери виноград.",
+      "steps": 4400,
+      "stopped": true,
+      "clipped_ticks": 1824,
+      "audit": {
+        "cameras": 4401,
+        "brain": 4401,
+        "act": 4401,
+        "written": 4400
+      },
+      "decisions": [
+        [
+          0,
+          "start",
+          [
+            3,
+            5,
+            0,
+            3
+          ]
+        ],
+        [
+          886,
+          "advance",
+          [
+            2,
+            5,
+            0,
+            2
+          ]
+        ],
+        [
+          2340,
+          "advance",
+          [
+            0,
+            5,
+            0,
+            0
+          ]
+        ],
+        [
+          3223,
+          "advance",
+          [
+            1,
+            5,
+            0,
+            1
+          ]
+        ],
+        [
+          4400,
+          "stop",
+          null
+        ]
+      ],
+      "available": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "predicted": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "number": 4,
+      "placed": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "cards": [
+        {
+          "body": 0,
+          "identity": 1,
+          "part": 1,
+          "wanted": true,
+          "face": 5,
+          "center_mm": 0.2963546960084901,
+          "yaw_deg": 0.1312005778734485,
+          "lift_mm": 104.06569832683572,
+          "shift_mm": 138.13544526519152,
+          "success": true
+        },
+        {
+          "body": 1,
+          "identity": 2,
+          "part": 2,
+          "wanted": true,
+          "face": 5,
+          "center_mm": 1.1173272695966534,
+          "yaw_deg": 0.1935751629673922,
+          "lift_mm": 102.25702713328724,
+          "shift_mm": 159.66398450822075,
+          "success": true
+        },
+        {
+          "body": 2,
+          "identity": 0,
+          "part": 0,
+          "wanted": true,
+          "face": 5,
+          "center_mm": 0.9734978108616936,
+          "yaw_deg": 1.0055861033418647,
+          "lift_mm": 98.80862344416401,
+          "shift_mm": 134.98745408759433,
+          "success": true
+        },
+        {
+          "body": 3,
+          "identity": 3,
+          "part": 3,
+          "wanted": true,
+          "face": 5,
+          "center_mm": 0.5224109349931126,
+          "yaw_deg": 0.3990270195071814,
+          "lift_mm": 103.21010945868362,
+          "shift_mm": 48.684666455865845,
+          "success": true
+        }
+      ],
+      "withdrawn": true,
+      "others_untouched": true,
+      "correct_queries": true,
+      "success": true,
+      "site": [
+        0.18800009787082672,
+        0.08475153148174286
+      ],
+      "seed": 238127280438752133617647317952622740042,
+      "index": 7,
+      "label": 5,
+      "count": 4,
+      "conditions": {
+        "tilt": [
+          [
+            1.2523250603454668,
+            0.42591606314725805,
+            -1.6949853062690439
+          ],
+          [
+            1.0958269376294072,
+            -0.460426802022475,
+            -0.5192221813294939
+          ]
+        ],
+        "brightness": 0.9556499746035133,
+        "tint": [
+          0.9683643579830598,
+          1.0124037631208258,
+          1.0316356420169404
+        ],
+        "azimuth": 29.036169857652695
+      },
+      "displacement": [
+        [
+          -0.00034341867006774376,
+          0.0008905245496652707,
+          -0.000910570962401808
+        ],
+        [
+          -1.38290329884998e-05,
+          0.00035951395860526667,
+          -0.00025334417270475807
+        ]
+      ],
+      "collections": 3,
+      "trace_sha256": "a515317513368b621bb2078177e86ed570659181ebf8bed38b8034322628eea5",
+      "weights": "59502f967874aa00391231f63d69fe68c7d98a3e43ae004246d3289479f189ce",
+      "sources": {
+        "archive": "604b5271b9ed5401bffcc453db3e0499d470c432f4e9eae4ffbe54f440f0ff8b",
+        "card": "481893b2ca289fe3792d7526a08e3244a35d75f60a334d2bcc2c3382a9664d6f"
+      },
+      "public_scene": true
+    },
+    {
+      "command": "Собери яблоко.",
+      "steps": 3491,
+      "stopped": true,
+      "clipped_ticks": 1452,
+      "audit": {
+        "cameras": 3492,
+        "brain": 3492,
+        "act": 3492,
+        "written": 3491
+      },
+      "decisions": [
+        [
+          0,
+          "start",
+          [
+            1,
+            3,
+            0,
+            1
+          ]
+        ],
+        [
+          1168,
+          "advance",
+          [
+            0,
+            3,
+            0,
+            0
+          ]
+        ],
+        [
+          2046,
+          "advance",
+          [
+            3,
+            3,
+            0,
+            3
+          ]
+        ],
+        [
+          2908,
+          "advance",
+          [
+            2,
+            3,
+            0,
+            2
+          ]
+        ],
+        [
+          3491,
+          "stop",
+          null
+        ]
+      ],
+      "available": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "predicted": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "number": 4,
+      "placed": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "cards": [
+        {
+          "body": 0,
+          "identity": 3,
+          "part": 3,
+          "wanted": true,
+          "face": 3,
+          "center_mm": 1.3887885816014371,
+          "yaw_deg": 0.4722409982638816,
+          "lift_mm": 102.635673745654,
+          "shift_mm": 217.05907689700646,
+          "success": true
+        },
+        {
+          "body": 1,
+          "identity": 2,
+          "part": 2,
+          "wanted": true,
+          "face": 3,
+          "center_mm": 1.188170690557472,
+          "yaw_deg": 0.12429290344737781,
+          "lift_mm": 99.89597662934264,
+          "shift_mm": 145.44561018265063,
+          "success": true
+        },
+        {
+          "body": 2,
+          "identity": 1,
+          "part": 1,
+          "wanted": true,
+          "face": 3,
+          "center_mm": 0.3622697775232897,
+          "yaw_deg": 0.6412946943345127,
+          "lift_mm": 104.09884274823052,
+          "shift_mm": 69.8642923710418,
+          "success": true
+        },
+        {
+          "body": 3,
+          "identity": 0,
+          "part": 0,
+          "wanted": true,
+          "face": 3,
+          "center_mm": 0.8426992348609774,
+          "yaw_deg": 0.09607500839287289,
+          "lift_mm": 102.46295979902841,
+          "shift_mm": 150.1398215644141,
+          "success": true
+        }
+      ],
+      "withdrawn": true,
+      "others_untouched": true,
+      "correct_queries": true,
+      "success": true,
+      "site": [
+        0.20114408433437347,
+        -0.03603830188512802
+      ],
+      "seed": 238127280438752133617647317952622740042,
+      "index": 8,
+      "label": 3,
+      "count": 4,
+      "conditions": {
+        "tilt": [
+          [
+            -0.24053826889044871,
+            0.9703946550086955,
+            0.797048739094294
+          ],
+          [
+            -0.17687205442771192,
+            1.26146293523081,
+            -1.1335570261343424
+          ]
+        ],
+        "brightness": 0.9047662019502909,
+        "tint": [
+          0.9631569100507514,
+          0.9941961378002263,
+          1.0368430899492487
+        ],
+        "azimuth": 3.2995762630873884
+      },
+      "displacement": [
+        [
+          -0.00027105936539097543,
+          -0.0010146230888988424,
+          0.00035739969679903183
+        ],
+        [
+          -0.00026296961162011745,
+          -0.0004057173636126693,
+          0.00016567647095231305
+        ]
+      ],
+      "collections": 3,
+      "trace_sha256": "dcd2c9b3632479873cc567b292a8d8fb84e4e03623800c7843688ac48bfdfe20",
+      "weights": "59502f967874aa00391231f63d69fe68c7d98a3e43ae004246d3289479f189ce",
+      "sources": {
+        "archive": "604b5271b9ed5401bffcc453db3e0499d470c432f4e9eae4ffbe54f440f0ff8b",
+        "card": "481893b2ca289fe3792d7526a08e3244a35d75f60a334d2bcc2c3382a9664d6f"
+      },
+      "public_scene": true
+    },
+    {
+      "command": "Собери клубнику.",
+      "steps": 3253,
+      "stopped": true,
+      "clipped_ticks": 1212,
+      "audit": {
+        "cameras": 3254,
+        "brain": 3254,
+        "act": 3254,
+        "written": 3253
+      },
+      "decisions": [
+        [
+          0,
+          "start",
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        [
+          1163,
+          "advance",
+          [
+            1,
+            0,
+            0,
+            1
+          ]
+        ],
+        [
+          2049,
+          "advance",
+          [
+            2,
+            0,
+            0,
+            2
+          ]
+        ],
+        [
+          2653,
+          "advance",
+          [
+            3,
+            0,
+            0,
+            3
+          ]
+        ],
+        [
+          3253,
+          "stop",
+          null
+        ]
+      ],
+      "available": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "predicted": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "number": 4,
+      "placed": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "cards": [
+        {
+          "body": 0,
+          "identity": 0,
+          "part": 0,
+          "wanted": true,
+          "face": 0,
+          "center_mm": 1.0552561809675673,
+          "yaw_deg": 0.011751818194161606,
+          "lift_mm": 101.36110908163329,
+          "shift_mm": 97.70292790921363,
+          "success": true
+        },
+        {
+          "body": 1,
+          "identity": 2,
+          "part": 2,
+          "wanted": true,
+          "face": 0,
+          "center_mm": 1.586307674506829,
+          "yaw_deg": 0.175635868698465,
+          "lift_mm": 96.93756417159477,
+          "shift_mm": 132.4658131160813,
+          "success": true
+        },
+        {
+          "body": 2,
+          "identity": 1,
+          "part": 1,
+          "wanted": true,
+          "face": 0,
+          "center_mm": 0.3216107276072857,
+          "yaw_deg": 0.3520640278885915,
+          "lift_mm": 104.0599338803365,
+          "shift_mm": 224.64781112528814,
+          "success": true
+        },
+        {
+          "body": 3,
+          "identity": 3,
+          "part": 3,
+          "wanted": true,
+          "face": 0,
+          "center_mm": 0.35806214199924075,
+          "yaw_deg": 0.4041593233752901,
+          "lift_mm": 97.4447961680682,
+          "shift_mm": 155.15218104678252,
+          "success": true
+        }
+      ],
+      "withdrawn": true,
+      "others_untouched": true,
+      "correct_queries": true,
+      "success": true,
+      "site": [
+        0.1880001574754715,
+        0.08325804769992828
+      ],
+      "seed": 238127280438752133617647317952622740042,
+      "index": 9,
+      "label": 0,
+      "count": 4,
+      "conditions": {
+        "tilt": [
+          [
+            -0.6504783486082482,
+            -0.9959502234265218,
+            -0.940118369188867
+          ],
+          [
+            -1.0769956123389235,
+            2.3716971183180218,
+            2.4416919216090305
+          ]
+        ],
+        "brightness": 1.0862005476818046,
+        "tint": [
+          0.9559002763077356,
+          1.0066831530069702,
+          1.0440997236922644
+        ],
+        "azimuth": -21.849740811774996
+      },
+      "displacement": [
+        [
+          0.0017428874176147464,
+          -0.0003424369557521976,
+          0.000742589166807506
+        ],
+        [
+          0.00030789179575971786,
+          0.0002126743556758309,
+          -0.00024008614463103057
+        ]
+      ],
+      "collections": 3,
+      "trace_sha256": "2305dd768be4193308cd842d2c4f8cde073da58fe5b5e86dc2d0930a9750ef7d",
+      "weights": "59502f967874aa00391231f63d69fe68c7d98a3e43ae004246d3289479f189ce",
+      "sources": {
+        "archive": "604b5271b9ed5401bffcc453db3e0499d470c432f4e9eae4ffbe54f440f0ff8b",
+        "card": "481893b2ca289fe3792d7526a08e3244a35d75f60a334d2bcc2c3382a9664d6f"
+      },
+      "public_scene": true
+    }
+  ],
+  "successes": 9,
+  "correct_inventory": 10,
+  "full_assemblies": 9,
+  "complete": true,
+  "passed": true
+}

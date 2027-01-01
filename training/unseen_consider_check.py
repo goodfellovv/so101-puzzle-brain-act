@@ -31,25 +31,30 @@ def labels(seed, i):
     return inventory(rng, 0, i % 5)
 
 
-def render():
+def render(*, seed=SEED, first=FIRST, groups=GROUPS, dest=DEST, painter=None):
     prepare()
-    DEST.mkdir(exist_ok=True, parents=True)
+    dest.mkdir(exist_ok=True, parents=True)
     env = TrainingSim()
     try:
         rig = RandomMount(env)
-        for group in range(GROUPS):
-            substitute(env, 0, FIRST + group, cloth if group % 2 else art)
-            substitute(env, 1, FIRST + group + 100, art)
+        for group in range(groups):
+            substitute(
+                env,
+                0,
+                first + group,
+                painter if painter is not None else (cloth if group % 2 else art),
+            )
+            substitute(env, 1, first + group + 100, art)
             for start in range(group * 100, group * 100 + 100, 20):
-                f = DEST / f"views-{start:04d}.npy"
+                f = dest / f"views-{start:04d}.npy"
                 if f.exists():
                     continue
                 batch = []
                 for i in range(start, start + 20):
-                    env.bind(labels(SEED, i))
+                    env.bind(labels(seed, i))
                     env.reset("scatter_0")
-                    rig.vary(SEED, i, shifted=True)
-                    set_cubes(env, *sample(SEED, i))
+                    rig.vary(seed, i, shifted=True)
+                    set_cubes(env, *sample(seed, i))
                     batch.append(env.frames(["top"])["top"].copy())
                 np.save(f.with_suffix(".tmp.npy"), batch)
                 f.with_suffix(".tmp.npy").rename(f)
@@ -59,20 +64,26 @@ def render():
 
 
 @torch.inference_mode()
-def extract():
+def extract(
+    *, seed=SEED, first=FIRST, groups=GROUPS, dest=DEST, painter=None, name="u91"
+):
     prepare()
     net = load(MODELS / "u22.pt").brain
     proj = read(MODELS / "u58-package.pt")["projections"][0]
-    for g in range(GROUPS):
-        out = DATA / f"u91-{g:02d}.pt"
+    for g in range(groups):
+        out = DATA / f"{name}-{g:02d}.pt"
         if out.exists():
             continue
-        images = (reference if g % 2 else printed)(FIRST + g)
+        images = (
+            reference(first + g, painter)
+            if painter
+            else (reference if g % 2 else printed)(first + g)
+        )
         net.view.appearance.keys[48:].copy_(encode(F.linear(rows(images), proj)))
         batches = []
         for start in range(100 * g, 100 * g + 100, 20):
             pics = torch.from_numpy(
-                np.load(DEST / f"views-{start:04d}.npy", mmap_mode="c")
+                np.load(dest / f"views-{start:04d}.npy", mmap_mode="c")
             )
             for k, frame in enumerate(pics.split(2)):
                 top = frame.permute(0, 3, 1, 2).float() / 255
@@ -85,7 +96,7 @@ def extract():
                 logits, _ = net.inventory.decode(signals)
                 truth = []
                 for i in range(start + k * 2, start + k * 2 + len(frame)):
-                    ids = labels(SEED, i)
+                    ids = labels(seed, i)
                     t = np.isin(np.arange(4), ids)
                     assert t.sum() == i % 5
                     truth.append(t)

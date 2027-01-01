@@ -1,0 +1,19 @@
+48 scenes
+96 scenes
+144 scenes
+192 scenes
+240 scenes
+288 scenes
+placed 0 n 72 miss, gross, p95 (14, 9, 146.3428955078125)
+placed 1 n 72 miss, gross, p95 (9, 5, 59.885841369628906)
+placed 2 n 72 miss, gross, p95 (9, 5, 72.25726318359375)
+placed 3 n 72 miss, gross, p95 (10, 8, 210.3662109375)
+kit 0 n 96 miss, gross, p95 (13, 13, 152.28103637695312)
+kit 1 n 96 miss, gross, p95 (13, 8, 145.39108276367188)
+kit 2 n 96 miss, gross, p95 (16, 6, 55.99122619628906)
+near 0 n 245 miss, gross, p95 (11, 3, 2.7969729900360107)
+near 1 n 43 miss, gross, p95 (31, 24, 244.55796813964844)
+all (42, 27, 149.06834411621094) actionable True
+real 135.52
+user 47.84
+sys 19.62

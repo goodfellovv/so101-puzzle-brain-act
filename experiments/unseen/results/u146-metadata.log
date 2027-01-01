@@ -1,0 +1,24 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/root/so101-puzzle-brain-act/training/unseen_mixed.py", line 195, in <module>
+    run()
+  File "/root/so101-puzzle-brain-act/.venv/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/root/so101-puzzle-brain-act/training/unseen_mixed.py", line 85, in run
+    identical(read(weights), fresh)
+  File "/root/so101-puzzle-brain-act/training/unseen_combined.py", line 55, in identical
+    torch.testing.assert_close(x, y, rtol=0, atol=0)
+  File "/root/so101-puzzle-brain-act/.venv/lib/python3.12/site-packages/torch/testing/_comparison.py", line 1565, in assert_close
+    error_metas = not_close_error_metas(
+                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/so101-puzzle-brain-act/.venv/lib/python3.12/site-packages/torch/testing/_comparison.py", line 1284, in not_close_error_metas
+    raise error_meta.to_error() from None  # noqa: RSE102
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: No comparison pair was able to handle inputs of type <class 'str'> and <class 'str'>.
+
+The failure occurred for item ['sources'][0]['archive']
+real 13.45
+user 5.63
+sys 1.43

@@ -1,0 +1,12 @@
+counts [ 0  0  0  0  0 14  0  4 30] mean 2.1458333333333335 max 4
+32 states
+64 states
+96 states
+128 states
+160 states
+192 states
+errors [16. 18. 19. 20. 19.] damage [0. 0. 0. 0. 0.] p95 [2.2575 2.6944 2.7946 2.877  2.8317] drift [5 7 7 8 8] passed [False False False False False]
+passed False
+real 181.71
+user 148.74
+sys 2.94

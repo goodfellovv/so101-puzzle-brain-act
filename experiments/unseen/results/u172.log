@@ -1,0 +1,11 @@
+u45 scenes 0 early 0 all 0
+u61 scenes 0 early 0 all 0
+u81 scenes 0 early 0 all 0
+u104 scenes 0 early 0 all 0
+u106 scenes 0 early 0 all 0
+u140 2 body 3 height 0.295 rise 0.263 tick 3324 since request 7 complete True launch False
+history 0 example []
+inspect learning data False
+real 1.94
+user 0.80
+sys 0.28

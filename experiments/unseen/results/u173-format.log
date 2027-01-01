@@ -1,0 +1,27 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/root/so101-puzzle-brain-act/training/unseen_high_contact.py", line 77, in <module>
+    check()
+  File "/root/so101-puzzle-brain-act/training/unseen_high_contact.py", line 24, in check
+    np.testing.assert_array_equal(
+  File "/root/so101-puzzle-brain-act/.venv/lib/python3.12/site-packages/numpy/_utils/__init__.py", line 86, in wrapper
+    return fun(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/root/so101-puzzle-brain-act/.venv/lib/python3.12/site-packages/numpy/testing/_private/utils.py", line 1057, in assert_array_equal
+    assert_array_compare(operator.__eq__, actual, desired, err_msg=err_msg,
+  File "/root/so101-puzzle-brain-act/.venv/lib/python3.12/site-packages/numpy/testing/_private/utils.py", line 807, in assert_array_compare
+    raise AssertionError(msg)
+AssertionError:
+Arrays are not equal
+
+(shapes (4911, 6), (4910, 6) mismatch)
+ ACTUAL: array([[ 1.396263e+00, -1.047041e+00,  1.047671e+00,  4.364513e-01,
+         6.150323e-06,  8.500000e-01],
+       [ 1.396263e+00, -1.046839e+00,  1.048223e+00,  4.365895e-01,...
+ DESIRED: array([[ 1.396263e+00, -1.047041e+00,  1.047671e+00,  4.364513e-01,
+         6.150323e-06,  8.500000e-01],
+       [ 1.396263e+00, -1.046839e+00,  1.048223e+00,  4.365895e-01,...
+real 3.86
+user 1.03
+sys 0.45

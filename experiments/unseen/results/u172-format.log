@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/root/so101-puzzle-brain-act/training/unseen_launch.py", line 71, in <module>
+    run()
+  File "/root/so101-puzzle-brain-act/training/unseen_launch.py", line 55, in run
+    events = list(episodes(series, range(10)))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/so101-puzzle-brain-act/training/unseen_launch.py", line 15, in episodes
+    assert len(pos) == record["steps"] + 1
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+real 0.40
+user 0.23
+sys 0.08

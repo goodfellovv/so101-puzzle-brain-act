@@ -1,5 +1,6 @@
 """Experimental release perception. Train on regrips, split by held pose, not view."""
 
+import argparse
 from pathlib import Path
 
 import numpy as np
@@ -74,13 +75,18 @@ def pass_gate(before, after):
     )
 
 
-def train():
+def train(*, cached=False):
     prepare()
     if DEST.exists():
         raise FileExistsError(DEST)
     torch.manual_seed(29790113)
-    dev = samples(True)
-    train_sets = samples(False)
+    if cached:
+        train_sets, dev = torch.load(
+            DATA / "u32-features.pt", weights_only=True, mmap=True
+        )
+    else:
+        dev = samples(True)
+        train_sets = samples(False)
     print("counts", *([len(x) for x, _ in a] for a in (train_sets, dev)), flush=True)
     old = score(initial(), dev)
     print("old", old.tolist(), flush=True)
@@ -154,5 +160,22 @@ def holdout():
 
 
 if __name__ == "__main__":
-    train()
-    holdout()
+    parser = argparse.ArgumentParser()
+    parser.add_argument(
+        "--cached", action="store_true", help="Train from published features"
+    )
+    parser.add_argument(
+        "--export", action="store_true", help="Write features from private scenes"
+    )
+    args = parser.parse_args()
+    if args.export:
+        prepare()
+        path = DATA / "u32-features.pt"
+        if path.exists():
+            raise FileExistsError(path)
+        torch.save((samples(False), samples(True)), path)
+        print(path, checksum(path), flush=True)
+    else:
+        train(cached=args.cached)
+        if not args.cached:
+            holdout()

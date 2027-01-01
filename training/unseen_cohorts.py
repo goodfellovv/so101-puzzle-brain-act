@@ -40,7 +40,11 @@ def grouped(split):
 
 
 def initial():
-    state = torch.load(MODELS / "u14.pt", weights_only=True, mmap=True)["base"]
+    # Both files share the original ACT. U22 is the public example release.
+    path = MODELS / "u14.pt"
+    if not path.is_file():
+        path = MODELS / "u22.pt"
+    state = torch.load(path, weights_only=True, mmap=True)["base"]
     prefix = "act.contact.shift."
     model = Contact().shift
     model.load_state_dict(

@@ -32,7 +32,9 @@ def fit(old):
 @torch.no_grad()
 def run():
     prepare()
-    b = load(MODELS / "u20-dev.pt").brain
+    # The public U22 example and U20-dev share the same scene selection weights.
+    base = MODELS / "u20-dev.pt"
+    b = load(base if base.is_file() else MODELS / "u22.pt").brain
     new = fit(b.site)
     if DEST.exists():
         raise FileExistsError(DEST)

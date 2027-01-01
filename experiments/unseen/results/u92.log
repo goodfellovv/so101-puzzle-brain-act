@@ -1,0 +1,28 @@
+0 [(False, False, 123), (False, True, 180)]
+1 [(False, False, 123), (False, False, 123)]
+2 [(False, False, 122), (False, False, 122)]
+3 [(False, False, 123), (False, False, 132)]
+4 [(False, False, 123), (False, False, 123)]
+5 [(False, False, 122), (False, False, 180)]
+6 [(False, False, 123), (False, True, 180)]
+7 [(False, False, 123), (False, False, 135)]
+8 [(False, False, 123), (False, True, 180)]
+9 [(False, False, 122), (False, False, 122)]
+10 [(False, False, 122), (False, True, 180)]
+11 [(False, False, 122), (False, False, 122)]
+12 [(False, False, 123), (False, False, 123)]
+13 [(False, False, 123), (False, True, 180)]
+14 [(False, False, 123), (False, False, 124)]
+15 [(False, False, 123), (False, False, 123)]
+16 [(False, False, 122), (False, False, 180)]
+17 [(False, False, 123), (False, True, 180)]
+18 [(False, False, 122), (False, True, 180)]
+19 [(False, False, 122), (False, True, 180)]
+20 [(False, False, 123), (False, False, 123)]
+21 [(False, False, 123), (False, False, 131)]
+22 [(False, False, 123), (False, False, 180)]
+23 [(False, False, 123), (False, False, 180)]
+held and jam by group [[0, 0], [0, 8]] passed False
+real 103.08
+user 47.71
+sys 2.38

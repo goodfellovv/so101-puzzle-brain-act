@@ -35,7 +35,7 @@ def proposal(act, p, a, q):
     return option, act.decoder.queries(latent).view(-1, 6)
 
 
-def episode(env, act, seed, i, move):
+def start(env, act, seed, i, move):
     rng = np.random.default_rng([seed, i, 117])
     p = rng.uniform([0.165, -0.095], [0.251, 0.095])
     a = rng.uniform(-np.pi, np.pi)
@@ -56,6 +56,11 @@ def episode(env, act, seed, i, move):
     q = angles(env)
     option, chunk = proposal(act, p, a, q)
     state, pose = act.servo.select(torch.zeros(1, 48), torch.ones(1, 1), option)
+    return lower, upper, q, option, chunk, state, pose
+
+
+def episode(env, act, seed, i, move):
+    lower, upper, q, option, chunk, state, pose = start(env, act, seed, i, move)
     rows = []
     for k in range(180):
         target = pose @ chunk

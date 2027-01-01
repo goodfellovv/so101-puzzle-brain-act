@@ -3,7 +3,6 @@
 import argparse
 import json
 from pathlib import Path
-from tempfile import TemporaryFile
 
 import numpy as np
 from PIL import Image, ImageDraw
@@ -95,7 +94,7 @@ def montage(cache, record, offsets, dest):
     )
     draw.text(
         (22, 1174),
-        "Успех   —   нужный кубик выше 55 мм в захвате 3 такта подряд, все остальные ниже 45 мм. Проверяется только начало сборки.",
+        "Успех   —   нужный кубик выше 55 мм в захвате 3 такта подряд, все остальные ниже 45 мм. Оранжевый цвет означает сдвиг чужой детали.",
         font=legend,
         fill=TEXT,
     )
@@ -122,6 +121,10 @@ def montage(cache, record, offsets, dest):
                 x, y = 320 * (i % 6), 96 + 268 * (i // 6)
                 done = tick >= max(frames)
                 color = (TEAL if row["success"] else RED) if done else TEXT
+                status = "Взят" if row["success"] else "Ошибка"
+                if done and not row["untouched"] and row["success"]:
+                    color = "#904B08"
+                    status = "Взят, сдвиг"
                 d.rectangle((x, y, x + 319, y + 27), fill=color)
                 d.text(
                     (x + 10, y + 3),
@@ -131,9 +134,7 @@ def montage(cache, record, offsets, dest):
                 )
                 d.text(
                     (x + 309, y + 3),
-                    ("Взят" if row["success"] else "Ошибка")
-                    if done
-                    else f"{len(row['truth'])} из 4",
+                    status if done else f"{len(row['truth'])} из 4",
                     font=caption,
                     fill="white",
                     anchor="ra",
@@ -153,9 +154,20 @@ def montage(cache, record, offsets, dest):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
-    p.add_argument("dest", type=Path)
+    p.add_argument("cache", type=Path)
+    p.add_argument("--render", type=Path)
     opt = p.parse_args()
     record = json.loads(Path("experiments/unseen/results/u147-check.json").read_text())
-    with TemporaryFile() as cache:
-        frames = capture(cache, record)
-        montage(cache, record, frames, opt.dest)
+    metadata = opt.cache.with_suffix(".json")
+    if opt.render is None:
+        with opt.cache.open("wb") as cache:
+            frames = capture(cache, record)
+        metadata.write_text(json.dumps([frames, record]))
+    else:
+        saved, previous = json.loads(metadata.read_text())
+        for row, captioned in zip(record["trials"], previous["trials"], strict=True):
+            row["caption"] = captioned["caption"]
+        assert previous == record
+        offsets = [{int(t): n for t, n in entry.items()} for entry in saved]
+        with opt.cache.open("rb") as cache:
+            montage(cache, record, offsets, opt.render)

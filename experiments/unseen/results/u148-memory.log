@@ -1,0 +1,29 @@
+0 matches 56
+1 matches 56
+2 matches 56
+3 matches 56
+4 matches 56
+5 matches 56
+6 matches 56
+7 matches 56
+8 matches 56
+9 matches 56
+10 matches 56
+11 matches 56
+12 matches 56
+13 matches 56
+14 matches 56
+15 matches 56
+16 matches 56
+17 matches 56
+18 matches 56
+19 matches 56
+20 matches 56
+21 matches 56
+22 matches 56
+23 matches 56
+verified top frames 1344
+[vost#0:0/libx264 @ 0x5bb9f8691180] Error submitting a packet to the muxer: Immediate exit requested
+[out#0/mp4 @ 0x5bb9f868fd40] Error muxing a packet
+[out#0/mp4 @ 0x5bb9f868fd40] Error writing trailer: Immediate exit requested
+[out#0/mp4 @ 0x5bb9f868fd40] Error closing file: Immediate exit requested

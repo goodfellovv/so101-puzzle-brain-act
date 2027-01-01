@@ -1,0 +1,68 @@
+u45 0 gap 70.7 inventory True success True
+u45 1 gap 92.45 inventory True success False
+u45 2 gap 88.13 inventory True success False
+u45 3 gap 74.65 inventory True success False
+u45 4 gap 78.51 inventory True success True
+u45 5 gap 75.67 inventory True success True
+u45 6 gap 84.39 inventory True success True
+u45 7 gap 108.24 inventory True success True
+u45 8 gap 64.77 inventory True success True
+u45 9 gap 120.89 inventory True success True
+u46 0 gap 90.21 inventory True success True
+u46 1 skipped [] True
+u46 2 gap 91.95 inventory True success True
+u46 3 gap 94.53 inventory True success True
+u46 4 gap 90.72 inventory True success True
+u46 5 skipped [] True
+u46 6 gap 86.61 inventory True success True
+u46 7 gap 133.14 inventory True success True
+u46 8 gap 86.11 inventory True success True
+u46 9 gap 81.9 inventory True success True
+u61 0 gap 72.43 inventory True success True
+u61 1 gap 76.33 inventory True success False
+u61 2 gap 79.02 inventory True success False
+u61 3 gap 98.16 inventory True success True
+u61 4 gap 71.78 inventory True success True
+u61 5 gap 50.32 inventory True success True
+u61 6 gap 100.99 inventory True success True
+u61 7 gap 93.24 inventory True success True
+u61 8 gap 115.0 inventory True success False
+u61 9 gap 112.84 inventory True success True
+u62 0 gap 87.11 inventory True success True
+u62 1 skipped [] True
+u62 2 gap 101.82 inventory True success True
+u62 3 skipped [] True
+u62 4 gap 65.32 inventory False success False
+u62 5 gap 62.69 inventory True success True
+u62 6 gap 86.97 inventory True success True
+u62 7 gap 66.31 inventory True success True
+u62 8 gap 80.22 inventory True success True
+u62 9 gap 126.02 inventory True success True
+u81 0 gap 82.6 inventory True success True
+u81 1 gap 106.25 inventory True success False
+u81 2 gap 121.75 inventory True success True
+u81 3 gap 77.67 inventory True success True
+u81 4 gap 85.3 inventory True success False
+u81 5 gap 98.82 inventory True success False
+u81 6 gap 84.78 inventory True success True
+u81 7 gap 78.76 inventory True success True
+u81 8 gap 94.01 inventory True success False
+u81 9 gap 81.5 inventory True success False
+u82 0 gap 103.81 inventory True success True
+u82 1 gap 80.46 inventory True success True
+u82 2 gap 91.34 inventory True success True
+u82 3 gap 68.15 inventory True success False
+u82 4 gap 43.84 inventory True success True
+u82 5 gap 113.25 inventory True success True
+u82 6 skipped [] True
+u82 7 gap 107.61 inventory True success False
+u82 8 skipped [] True
+u82 9 gap 65.35 inventory True success False
+65 n 4 mismatch 0 failed 0 rate 0.0
+65 n 50 mismatch 1 failed 15 rate 0.30000000000000004
+50 n 1 mismatch 0 failed 0 rate 0.0
+50 n 53 mismatch 1 failed 15 rate 0.28301886792452835
+actionable False
+real 2.90
+user 1.35
+sys 0.44

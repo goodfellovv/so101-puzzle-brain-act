@@ -1,0 +1,9 @@
+temporary original [4012, 0, 0] new [4066, 0, 0]
+blocked original [141, 0, 3928] new [4088, 0, 0]
+bump original [4026, 0, 0] new [4084, 0, 0]
+late original [3990, 0, 0] new [1, 0, 0]
+first and vicinity [[0, 56], [0, 56]]
+passed True
+real 49.52
+user 23.51
+sys 3.90

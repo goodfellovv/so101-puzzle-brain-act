@@ -25,7 +25,7 @@ class PictureAttention(nn.Module):
         windows = attention[:, :, None, None, None, :] + self.windows
         grid = (windows.flatten(2, 4) - 79.5) / 80
         rgb = F.grid_sample(frame, grid, align_corners=False)
-        z = rgb.unflatten(-1, (4, 5, 81)).permute(0, 2, 3, 4, 1, 5)
+        z = rgb.unflatten(-1, (4, self.windows.shape[1], 81)).permute(0, 2, 3, 4, 1, 5)
         return self.encode(z.flatten(-2))
 
     def classify(self, query):

@@ -161,6 +161,21 @@ class FocusACT(KitACT):
         return mode, z, style
 
 
+class MultiViewACT(FocusACT):
+    """Use a goal-conditioned wrist projection shared across collections."""
+
+    def contact_view(self, rgb, piece, collection):
+        visual = F.avg_pool2d(rgb[:, :, :108, 32:144], 4).flatten(2) * 2 - 1
+        query = feature(visual, self.reliability)
+        keys = self.memory[collection.argmax(1), piece.argmax(1)]
+        logits = 48 * (keys @ query.unsqueeze(-1)).squeeze(-1)
+        return logits, self.depth(rgb)
+
+    def depth(self, rgb):
+        contact = F.avg_pool2d(rgb[:, :, :96, 40:120].mean(1, True), 4)
+        return self.contact.shift((contact - 0.4).flatten(1))
+
+
 class PrintedACT(nn.Module):
     def __init__(self, core, memory):
         super().__init__()
@@ -193,11 +208,17 @@ def build(state):
     b.goal[0].load_state_dict(state["goal"], assign=True)
     b.view.appearance.keys = nn.Parameter(state["top"])
     b.board.prototype = nn.Parameter(state["prototypes"])
-    b.board.verify = SharedVerifier()
+    if "multi" in state:
+        from brain_act.placement import PatchVerifier
+
+        b.board.verify = PatchVerifier(b.board.verify)
+    else:
+        b.board.verify = SharedVerifier()
     b.board.verify.load_state_dict(state["verifier"], assign=True)
     b.inventory.load_state_dict(state["inventory"], assign=True)
     with torch.device("meta"):
-        act = FocusACT(
+        actuator = MultiViewACT if "multi" in state else FocusACT
+        act = actuator(
             net.act.decoder.queries.weight.size(0) // 6,
             net.act.decoder.factor.weight.size(0),
             kits,
@@ -209,10 +230,17 @@ def build(state):
     act.focus = Focus()
     act.focus.load_state_dict(state["focus"], assign=True)
     act.register_buffer("window", state["window"])
-    act.contact.read = GripMemory(state["reliability"])
+
     b.adapt = ReuseGrid.from_camera(b.adapt)
     act.adapt = ReuseGrid.from_camera(act.adapt)
-    net.act = PrintedACT(act, state["grip"])
+    if "multi" in state:
+        del act.contact.read
+        act.register_buffer("reliability", state["reliability"])
+        act.register_buffer("memory", state["grip"])
+        net.act = act
+    else:
+        act.contact.read = GripMemory(state["reliability"])
+        net.act = PrintedACT(act, state["grip"])
     return net.eval()
 
 

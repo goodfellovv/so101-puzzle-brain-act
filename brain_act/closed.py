@@ -224,10 +224,13 @@ class SensorACT(nn.Module):
             torch.zeros(1, 3),
         )
 
-    def choose(self, option, q, rgb, face, piece):
+    def contact_view(self, rgb, piece, collection):
+        return self.contact.vision(rgb)
+
+    def choose(self, option, q, rgb, face, piece, collection=None):
         used = option.sum(1, True)
         scores = hard(self.select(torch.cat([q, used], 1)))
-        eye, shift = self.contact.vision(rgb)
+        eye, shift = self.contact_view(rgb, piece, collection)
         relative = hard(self.contact.intent(torch.cat([face, hard(eye)], 1)))
         turns = option[:, 2:5]
         memory = torch.cat([turns, 1 - turns.sum(1, True)], 1)
@@ -275,7 +278,7 @@ class SensorACT(nn.Module):
         rgb = self.adapt.sample(wrist, grid[:, ::2, ::2], white)
         evidence = self.wrist(rgb)
         follow, refresh, write = self.servo(state, target, previous, q)
-        candidate, shift = self.choose(old, q, rgb, face, piece)
+        candidate, shift = self.choose(old, q, rgb, face, piece, goal[:, 24:])
         candidate, refresh = self.observer(
             candidate, refresh, q, previous, target, evidence
         )

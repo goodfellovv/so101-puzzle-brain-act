@@ -81,7 +81,7 @@ def test_no_geometry_or_external_measurements():
 
 
 @pytest.mark.parametrize(
-    "version", ["u14", "u22", "u43", "u44", "u58", "u78", "u99", "u120"]
+    "version", ["u14", "u22", "u43", "u44", "u58", "u78", "u99", "u120", "u126"]
 )
 @torch.inference_mode()
 def test_register_kit_without_private_art(tmp_path, version):
@@ -101,19 +101,19 @@ def test_register_kit_without_private_art(tmp_path, version):
     net = build(state)
     assert isinstance(net.brain.view, detail.DetailView) == (version != "u14")
     assert isinstance(net.act.focus, pointing.ContextFocus) == (
-        version in ("u43", "u44", "u58", "u78", "u99", "u120")
+        version in ("u43", "u44", "u58", "u78", "u99", "u120", "u126")
     )
     assert isinstance(net.act.attention.propose, boundary.Margin) == (
-        version in ("u58", "u78", "u99", "u120")
+        version in ("u58", "u78", "u99", "u120", "u126")
     )
     assert isinstance(net.brain.board.verify.judge, reliability.Mixture) == (
-        version in ("u78", "u99", "u120")
+        version in ("u78", "u99", "u120", "u126")
     )
-    assert hasattr(net.act, "history") == (version in ("u99", "u120"))
+    assert hasattr(net.act, "history") == (version in ("u99", "u120", "u126"))
     assert isinstance(net.act.attention, comparison.ComparativeView) == (
-        version == "u120"
+        version in ("u120", "u126")
     )
-    if version in ("u99", "u120"):
+    if version in ("u99", "u120", "u126"):
         assert isinstance(net.act.history, resistance.History)
         assert isinstance(net.act.revision, resistance.Revision)
         assert net.act.initial()[3].shape == (1, 18)

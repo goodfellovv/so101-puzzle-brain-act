@@ -1,0 +1,5 @@
+changed only ['brain.outcome.cell.weight_ih_l0', 'brain.outcome.cell.weight_hh_l0', 'brain.outcome.cell.bias_ih_l0', 'brain.outcome.cell.bias_hh_l0', 'brain.outcome.gain.0.weight', 'brain.outcome.gain.0.bias', 'brain.outcome.gain.2.weight', 'brain.outcome.gain.2.bias', 'brain.outcome.finish.0.weight', 'brain.outcome.finish.0.bias', 'brain.outcome.finish.2.weight', 'brain.outcome.finish.2.bias']
+candidate checkpoints/unseen/u44-package.pt 381bee62e8c191756e37dfc92e325bf1faeef3de1b6c8941e12f690aeb200cf1
+real 14.53
+user 5.77
+sys 1.08

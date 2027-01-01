@@ -8,7 +8,7 @@ from unittest.mock import patch
 import pytest
 import torch
 
-from brain_act import detail, placement, unseen
+from brain_act import detail, placement, pointing, unseen
 from brain_act.neural import text_input
 from evaluate import evaluate
 from library_series import FRUITS, REGISTERED, UNSEEN, cases
@@ -42,7 +42,7 @@ def test_scene_without_private_kits(tmp_path):
 
 
 def test_no_geometry_or_external_measurements():
-    for mod in (unseen, placement, detail):
+    for mod in (unseen, placement, detail, pointing):
         for node in ast.walk(ast.parse(inspect.getsource(mod))):
             if isinstance(node, ast.Attribute):
                 assert node.attr not in {
@@ -60,7 +60,7 @@ def test_no_geometry_or_external_measurements():
                 assert all(n.name in ("torch", "grip_fusion") for n in node.names)
 
 
-@pytest.mark.parametrize("version", ["u14", "u22"])
+@pytest.mark.parametrize("version", ["u14", "u22", "u43", "u44"])
 @torch.inference_mode()
 def test_register_kit_without_private_art(tmp_path, version):
     path = MODELS / f"{version}-package.pt"
@@ -77,7 +77,10 @@ def test_register_kit_without_private_art(tmp_path, version):
     ):
         state = install(data, tiles, MANIFEST)
     net = build(state)
-    assert isinstance(net.brain.view, detail.DetailView) == (version == "u22")
+    assert isinstance(net.brain.view, detail.DetailView) == (version != "u14")
+    assert isinstance(net.act.focus, pointing.ContextFocus) == (
+        version in ("u43", "u44")
+    )
     commands = [text_input(x[1]) for x in json.loads(MANIFEST.read_text())]
     assert torch.equal(
         net.brain.instruction(torch.cat(commands) / 128).argmax(-1),
@@ -120,3 +123,25 @@ def test_registered_fruit_control():
         assert len(jobs) == 10
         assert {k for k, _ in jobs} == set(range(6))
         assert all(n == 4 for _, n in jobs)
+
+
+@torch.inference_mode()
+def test_spatial_features_are_inside_act():
+    path = MODELS / "u43-package.pt"
+    if not path.is_file():
+        pytest.skip("install the contextual focus weights")
+    from reference_policy import Focus
+
+    prepare()
+    state = torch.load(path, weights_only=True, mmap=True)["core"]
+    base = Focus()
+    base.load_state_dict(state["focus"], assign=True)
+    context = pointing.ContextFocus(base, state["context_focus"]).eval()
+    query = torch.tensor([[42.0, 76.0, 0.6, 0.8], [111.0, 50.0, 0.6, 0.8]])
+    x = torch.linspace(-1, 1, 3 * 32 * 32).view(1, 3, 32, 32).expand(2, -1, -1, -1)
+    before = base(x, query)
+    torch.testing.assert_close(before, base(x, query[:, 2:]), rtol=0, atol=0)
+    result = context(x, query)
+    assert result.shape == (2, 4) and result.isfinite().all()
+    assert not torch.equal(result[0], result[1])
+    assert not torch.equal(result, context(x.flip(-2), query))

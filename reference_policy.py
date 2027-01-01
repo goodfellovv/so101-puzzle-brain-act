@@ -70,6 +70,7 @@ class Focus(nn.Module):
         )
 
     def forward(self, rgb, initial):
+        initial = initial[:, -2:]
         z = self.read(rgb)
         return self.decode(torch.cat([z, initial], 1)) + F.pad(initial, (2, 0))
 
@@ -143,7 +144,7 @@ class FocusACT(KitACT):
         query = (piece[:, None] @ att) @ torch.cat([glimpses, h[:, :, 3:]], -1)
         grid = (self.window + query[:, :, :2].unsqueeze(1) - 79.5) / 80
         patch = F.grid_sample(rgb, grid, padding_mode="zeros", align_corners=False)
-        details = self.focus(patch, query[:, 0, 2:])
+        details = self.focus(patch, query[:, 0])
         features = torch.cat(
             [
                 h[:, :, :1],
@@ -229,6 +230,10 @@ def build(state):
     act.attention.propose.load_state_dict(state["proposal"], assign=True)
     act.focus = Focus()
     act.focus.load_state_dict(state["focus"], assign=True)
+    if "context_focus" in state:
+        from brain_act.pointing import ContextFocus
+
+        act.focus = ContextFocus(act.focus, state["context_focus"])
     act.register_buffer("window", state["window"])
 
     b.adapt = ReuseGrid.from_camera(b.adapt)

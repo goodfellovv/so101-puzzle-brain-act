@@ -32,13 +32,44 @@ INPUTS = [
 ]
 
 
-def build(dest):
-    manifest = "".join(f"{checksum(Path(f))}  {f}\n" for f in INPUTS)
+FOCUS = [
+    f"data/unseen/u35-{split}.pt"
+    for split in (
+        "dev",
+        "trio-dev",
+        "neighbors",
+        "train",
+        "trio-train",
+        "procedural",
+        "synthetic-train",
+    )
+]
+GUIDE = """# Наведение кисти и обучение оценки действий
+
+Признаки U35 и U37 извлечены из учебных и отладочных изображений без кадров приёмки. В каждом файле находятся четыре тензора PyTorch. Они содержат 576 выходов замороженных свёрток, четыре числа запроса внимания, прогноз первого блока и цель обучения наведения. Файлы train и trio-train — две группы обучающих сцен, dev и trio-dev — контроль выбора шага. В synthetic-train находятся 16 семейств процедурных узоров, первые 13 для обучения, остальные три для выбора шага. Таблицы procedural и neighbors применяются для проверки выбранных параметров.
+
+Для проверки нужна чистая копия кода с пакетами u22-package.pt и u22.pt в checkpoints/unseen. Распакуйте этот архив, SO101-skill-training.zip и SO101-visual-training.zip. Сначала воспроизведите U28 и U29 по инструкции unseen-skills.md. После этого из корня проекта в том же окружении выполните следующие команды.
+
+```bash
+python -m training.unseen_persistence
+python -m training.unseen_ensemble
+python -m training.unseen_integrate --package-only
+python -m training.unseen_variants
+```
+
+Первая команда генерирует учебные последовательности абстрактных зрительных оценок для GRU U38. Вторая обучает ветви наведения U42 на опубликованных признаках. Остальные команды собирают обе заранее зарегистрированные версии. Архив рассчитан на воспроизведение дообучения от U22. Обучение базовой руки с нуля требует более ранних наборов и симуляционных демонстраций.
+"""
+
+
+def build(dest, focus=False):
+    items = FOCUS if focus else INPUTS
+    name = "unseen-focus" if focus else "unseen-skills"
+    manifest = "".join(f"{checksum(Path(f))}  {f}\n" for f in items)
     with ZipFile(dest, "x", compression=ZIP_DEFLATED, compresslevel=3) as z:
-        for path in INPUTS:
+        for path in items:
             z.write(path, path)
-        z.writestr("unseen-skills.md", INSTRUCTIONS)
-        z.writestr("unseen-skills.sha256", manifest)
+        z.writestr(name + ".md", GUIDE if focus else INSTRUCTIONS)
+        z.writestr(name + ".sha256", manifest)
     with ZipFile(dest) as z:
         if z.testzip() is not None:
             raise ValueError("Invalid archive")
@@ -48,4 +79,6 @@ def build(dest):
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("zip", type=Path)
-    build(p.parse_args().zip)
+    p.add_argument("--focus", action="store_true")
+    args = p.parse_args()
+    build(args.zip, args.focus)

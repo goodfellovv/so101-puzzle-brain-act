@@ -25,7 +25,8 @@ def predict(act, views, target):
     patch = torch.nn.functional.grid_sample(
         frame.repeat_interleave(4, 0), grid, align_corners=False
     )
-    detail = act.focus(patch, initial[:, :, 2:].reshape(-1, 2)).view(-1, 4, 4)
+    query = torch.cat([center, initial[:, :, 2:]], -1)
+    detail = act.focus(patch, query.reshape(-1, 4)).view(-1, 4, 4)
     where = initial[:, :, :2] + detail[:, :, :2] * 0.004
     theta = torch.atan2(detail[:, :, 3], detail[:, :, 2])
     dyaw = (theta - 4 * target[:, :, 3]).cos().clamp(-1, 1).acos() * 45 / torch.pi

@@ -4,9 +4,9 @@ import argparse
 
 import numpy as np
 import torch
-from torch import nn
 from torch.nn import functional as F
 
+from brain_act.pointing import Spatial
 from evaluate import checksum
 from reference_policy import load
 from training.kit_data import OUT, dataset, prepare
@@ -119,20 +119,6 @@ def extract():
         torch.save(joint, temp)
         temp.rename(path)
         print(path, checksum(path), flush=True)
-
-
-class Spatial(nn.Module):
-    def __init__(self):
-        super().__init__()
-        self.appearance = nn.Sequential(
-            nn.LayerNorm(576), nn.Linear(576, 20), nn.SiLU()
-        )
-        self.mix = nn.Sequential(nn.Linear(28, 48), nn.SiLU(), nn.Linear(48, 4))
-
-    def forward(self, z, query, initial):
-        location = (query[:, :2] - 79.5) / 40
-        inputs = torch.cat([self.appearance(z), location, query[:, 2:], initial], 1)
-        return self.mix(inputs) + initial
 
 
 def groups(*splits):

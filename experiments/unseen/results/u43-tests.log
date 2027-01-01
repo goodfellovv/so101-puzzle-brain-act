@@ -1,0 +1,7 @@
+......s...........                                                       [100%]
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_unseen.py:68: install the portable package
+17 passed, 1 skipped in 39.71s
+real 45.30
+user 17.66
+sys 3.85

@@ -1,18 +1,13 @@
 """U42. Fit a shared wrist readout over sub-samples of the training print sets."""
 
 import torch
-from torch import nn
 from torch.nn import functional as F
 
+from brain_act.pointing import Multiple, Spatial
 from evaluate import checksum
 from training.kit_data import prepare
-from training.unseen_focus import Spatial, better, groups, score
+from training.unseen_focus import better, groups, score
 from training.unseen_grip_data import MODELS
-
-
-class Multiple(nn.ModuleList):
-    def forward(self, *args):
-        return torch.stack([head(*args) for head in self]).mean(0)
 
 
 def fit():

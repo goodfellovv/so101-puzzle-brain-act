@@ -1,0 +1,9 @@
+readout u175
+0 start 153 changed True movement mm 54.73 4.77 next [205]
+1 start 158 changed True movement mm 46.11 46.06 next [210]
+2 start 154 changed True movement mm 58.27 4.47 next [208]
+3 start 121 changed True movement mm 2.2 2.2 next [174]
+large shifts [3, 1] passed True
+real 248.68
+user 163.52
+sys 49.53

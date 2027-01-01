@@ -13,6 +13,14 @@ VARIANTS = ("u78", "u99")
 
 
 def replay(folder, cache):
+    def source(i, name):
+        with np.load(folder / f"{name}-{i}.npz") as z:
+            return z["obs"], z["hashes"], None
+
+    return render_pairs(cache, VARIANTS, source)
+
+
+def render_pairs(cache, variants, source):
     import mujoco
 
     from training.closed_mount import RandomMount
@@ -28,11 +36,9 @@ def replay(folder, cache):
         from sim import CUBES
 
         for i in range(4):
-            for name in VARIANTS:
+            for name in variants:
                 base = f"{name}-{i}"
-                with np.load(folder / (base + ".npz")) as z:
-                    rows = z["obs"]
-                    hashes = z["hashes"]
+                rows, hashes, poses = source(i, name)
                 yaw = setup(env, rig, i)
                 selected = int(rows[0, 20])
                 target = cache / (base + ".npy")
@@ -55,14 +61,52 @@ def replay(folder, cache):
                         frames[t, j] = data[key]
                         total += 1
                     env.step(r[12:18], render=False, telemetry=False)
+                    if poses is not None:
+                        np.testing.assert_array_equal(env.data.qpos, poses[t])
                 del frames
                 print(base, len(rows), "checked", total, flush=True)
     finally:
         env.close()
+    return total
+
+
+def status(j, now, t, shift, values, row):
+    state, colour = "Наблюдение и подход", TEXT
+    if t >= shift:
+        state = "Попытка захвата"
+    if values[j][now, 19] == 8:
+        state, colour = "Сеть выбрала отвод кисти", TEAL
+    elif (
+        values[j][: now + 1, 19].max() >= 8
+        and j
+        and any(v <= now for v, _ in row["next_move"])
+    ):
+        state, colour = "Мозг пересмотрел цель", TEAL
+    elif t > 190 and row["stalled"] and j == 0:
+        state, colour = "Кисть остаётся заблокированной", RED
+    elif values[j][: now + 1, 22].max() > 0.055:
+        state, colour = "Кубик поднят", TEAL
+    return state, colour
 
 
 def movie(folder, cache, out):
     info = json.loads((folder / "summary.json").read_text())
+
+    def load(i):
+        frames = [np.load(cache / f"{v}-{i}.npy", mmap_mode="r") for v in VARIANTS]
+        values = [np.load(folder / f"{v}-{i}.npz")["obs"] for v in VARIANTS]
+        return frames, values
+
+    compare(
+        info,
+        out,
+        load,
+        status,
+        ("U78     Исходная сеть", "U99     С памятью сопротивления"),
+    )
+
+
+def compare(info, out, load, describe, captions):
     shift = info["perturbation"]
     out.parent.mkdir(parents=True, exist_ok=True)
     if out.exists():
@@ -77,8 +121,7 @@ def movie(folder, cache, out):
     )
     try:
         for i, row in enumerate(info["rows"]):
-            frames = [np.load(cache / f"{v}-{i}.npy", mmap_mode="r") for v in VARIANTS]
-            values = [np.load(folder / f"{v}-{i}.npz")["obs"] for v in VARIANTS]
+            frames, values = load(i)
             length = max(map(len, frames))
             assert row["index"] == i
             for t in range(length):
@@ -111,9 +154,7 @@ def movie(folder, cache, out):
                     font=body,
                     fill="#A6D8CA",
                 )
-                for j, caption in enumerate(
-                    ("U78     Исходная сеть", "U99     С памятью сопротивления")
-                ):
+                for j, caption in enumerate(captions):
                     left = 35 + 790 * j
                     accent = (TEXT, TEAL)[j]
                     draw.text((left, 136), caption, font=head, fill=accent)
@@ -128,21 +169,7 @@ def movie(folder, cache, out):
                     z = values[j][now, 21] * 1000
                     draw.text((left + 451, 445), "Высота захвата", font=body, fill=TEXT)
                     draw.text((left + 451, 480), f"{z:.0f} мм", font=title, fill=accent)
-                    state, colour = "Наблюдение и подход", TEXT
-                    if t >= shift:
-                        state = "Попытка захвата"
-                    if values[j][now, 19] == 8:
-                        state, colour = "Сеть выбрала отвод кисти", TEAL
-                    elif (
-                        values[j][: now + 1, 19].max() >= 8
-                        and j
-                        and any(v <= now for v, _ in row["next_move"])
-                    ):
-                        state, colour = "Мозг пересмотрел цель", TEAL
-                    elif t > 190 and row["stalled"] and j == 0:
-                        state, colour = "Кисть остаётся заблокированной", RED
-                    elif values[j][: now + 1, 22].max() > 0.055:
-                        state, colour = "Кубик поднят", TEAL
+                    state, colour = describe(j, now, t, shift, values, row)
                     draw.text((left, 566), state, font=label, fill=colour)
                 gap = row["identical_prefix"]
                 draw.rounded_rectangle((36, 624, 1564, 739), radius=15, fill="#E1E9E0")

@@ -1,0 +1,16 @@
+groups 1
+groups 2
+groups 3
+groups 4
+groups 5
+groups 6
+groups 7
+groups 8
+remaining 0 n 128 initial, empty, final, empty [120, 6, 103, 103]
+remaining 1 n 64 initial, empty, final, empty [58, 0, 49, 3]
+remaining 2 n 32 initial, empty, final, empty [28, 0, 24, 0]
+remaining 3 n 32 initial, empty, final, empty [26, 0, 22, 0]
+absent 103 false 3 passed False
+real 282.36
+user 127.32
+sys 48.55

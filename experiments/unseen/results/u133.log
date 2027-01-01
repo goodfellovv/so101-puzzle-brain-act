@@ -1,0 +1,33 @@
+u133-fit 0 checked
+u133-fit 1 checked
+u133-fit 2 checked
+u133-fit 3 checked
+u133-fit 4 checked
+u133-fit 5 checked
+u133-fit 6 checked
+u133-fit 7 checked
+u133-fit 8 checked
+u133-fit 9 checked
+u133-fit 10 checked
+u133-fit 11 checked
+u133-fit 12 checked
+u133-fit 13 checked
+u133-fit 14 checked
+u133-fit 15 checked
+size 4 positive 766 negative 770
+size 3 positive 576 negative 960
+u133-fit 7e156b442eef2e7c3c7c5ed659a8991b8b2ced90394fb3b822f79a43876c5dea
+u133-dev 0 checked
+u133-dev 1 checked
+u133-dev 2 checked
+u133-dev 3 checked
+u133-dev 4 checked
+u133-dev 5 checked
+u133-dev 6 checked
+u133-dev 7 checked
+size 4 positive 381 negative 387
+size 3 positive 288 negative 480
+u133-dev bc58bb67aa07af25e055bf4cc34d85ad44640b60a8b055107a6081d3b6873daf
+real 589.11
+user 256.92
+sys 121.52

@@ -1,0 +1,27 @@
+u133-fit 48 wrist samples
+u133-fit 96 wrist samples
+u133-fit 144 wrist samples
+u133-fit 192 wrist samples
+u133-fit 240 wrist samples
+u133-fit 288 wrist samples
+u133-fit 336 wrist samples
+u133-fit 384 wrist samples
+u133-fit 432 wrist samples
+u133-fit 480 wrist samples
+u133-fit 528 wrist samples
+u133-fit 576 wrist samples
+u133-fit 624 wrist samples
+u133-fit 672 wrist samples
+u133-fit 720 wrist samples
+u133-fit 768 wrist samples
+u133-dev 48 wrist samples
+u133-dev 96 wrist samples
+u133-dev 144 wrist samples
+u133-dev 192 wrist samples
+u133-dev 240 wrist samples
+u133-dev 288 wrist samples
+u133-dev 336 wrist samples
+u133-dev 384 wrist samples
+real 156.44
+user 81.87
+sys 15.59

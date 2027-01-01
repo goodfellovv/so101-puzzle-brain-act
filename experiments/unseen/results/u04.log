@@ -1,0 +1,62 @@
+all 80 RGB pairs and predictions equal
+         503532 function calls (387840 primitive calls) in 6.438 seconds
+
+   Ordered by: internal time
+   List reduced from 406 to 18 due to restriction <18>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+      160    0.886    0.006    0.886    0.006 {built-in method mujoco._render.mjr_readPixels}
+      160    0.787    0.005    0.787    0.005 {built-in method mujoco._render.mjr_render}
+      326    0.579    0.002    0.579    0.002 {built-in method torch.grid_sampler}
+     3979    0.571    0.000    0.571    0.000 {built-in method torch._C._nn.linear}
+      903    0.342    0.000    0.342    0.000 {built-in method torch._C._nn.silu}
+      416    0.287    0.001    0.287    0.001 {built-in method torch.conv2d}
+      241    0.207    0.001    1.349    0.006 closed.py:150(sample)
+      160    0.181    0.001    0.181    0.001 {built-in method _hashlib.openssl_sha256}
+       80    0.164    0.002    2.428    0.030 closed.py:271(forward)
+123040/27440    0.115    0.000    0.124    0.000 module.py:2818(named_modules)
+      160    0.114    0.001    0.114    0.001 {built-in method mujoco._functions.mj_step}
+ 10079/80    0.084    0.000    4.267    0.053 module.py:1777(_call_impl)
+      969    0.081    0.000    0.081    0.000 {built-in method torch._C._nn.gelu}
+       80    0.070    0.001    4.263    0.053 closed.py:678(forward)
+     2590    0.069    0.000    0.069    0.000 {built-in method torch.cat}
+      804    0.068    0.000    0.068    0.000 {method 'mean' of 'torch._C.TensorBase' objects}
+     1370    0.063    0.000    0.063    0.000 {built-in method torch._C._nn.one_hot}
+      243    0.054    0.000    0.054    0.000 {built-in method torch.stack}
+
+
+         503532 function calls (387840 primitive calls) in 6.438 seconds
+
+   Ordered by: cumulative time
+   List reduced from 406 to 24 due to restriction <24>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+       80    0.008    0.000    6.218    0.078 neural_trial.py:22(control_tick)
+ 10079/80    0.051    0.000    4.269    0.053 module.py:1769(_wrapped_call_impl)
+ 10079/80    0.084    0.000    4.267    0.053 module.py:1777(_call_impl)
+       80    0.070    0.001    4.263    0.053 closed.py:678(forward)
+       80    0.002    0.000    2.796    0.035 reference_policy.py:176(forward)
+       80    0.001    0.000    2.748    0.034 functional_call.py:11(functional_call)
+       80    0.003    0.000    2.747    0.034 stateless.py:246(_functional_call)
+       80    0.164    0.002    2.428    0.030 closed.py:271(forward)
+       80    0.011    0.000    1.796    0.022 neural_trial.py:12(observe)
+       80    0.005    0.000    1.772    0.022 sim.py:119(frames)
+      160    0.032    0.000    1.737    0.011 renderer.py:145(render)
+      241    0.207    0.001    1.349    0.006 closed.py:150(sample)
+       80    0.049    0.001    1.312    0.016 kit.py:124(forward)
+     1708    0.038    0.000    1.271    0.001 container.py:242(forward)
+       80    0.021    0.000    0.955    0.012 kit.py:105(observe)
+      160    0.886    0.006    0.886    0.006 {built-in method mujoco._render.mjr_readPixels}
+      160    0.787    0.005    0.787    0.005 {built-in method mujoco._render.mjr_render}
+      326    0.003    0.000    0.582    0.002 functional.py:4948(grid_sample)
+      326    0.579    0.002    0.579    0.002 {built-in method torch.grid_sampler}
+     3895    0.011    0.000    0.579    0.000 linear.py:124(forward)
+     3979    0.571    0.000    0.571    0.000 {built-in method torch._C._nn.linear}
+       80    0.009    0.000    0.498    0.006 neural.py:330(compare)
+       80    0.040    0.000    0.477    0.006 reference_policy.py:35(forward)
+      903    0.004    0.000    0.349    0.000 activation.py:433(forward)
+
+
+real 18.37
+user 15.88
+sys 2.31

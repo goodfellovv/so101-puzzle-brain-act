@@ -4,6 +4,7 @@ import torch
 from torch import nn
 from torch.nn import functional as F
 
+from brain_act.closed import Camera
 from brain_act.kit import KitACT
 from brain_act.kit import build as kit_controller
 from brain_act.neural import hard
@@ -103,10 +104,29 @@ class GripMemory(nn.Module):
         return 48 * (self.bank @ query.unsqueeze(-1)).squeeze(-1)
 
 
+class ReuseGrid(Camera):
+    """Reuse the original tensor for a batch with no new camera codes."""
+
+    def grid(self, x, history):
+        if (1 - history[:, -1]).nonzero().numel():
+            return super().grid(x, history)
+        grid, color, _ = history.split([240 * 320 * 2, 39, 1], 1)
+        return grid.view(-1, 240, 320, 2), color, history
+
+    @classmethod
+    def from_camera(cls, camera):
+        with torch.device("meta"):
+            m = cls(camera.region, camera.reference)
+        m.load_state_dict(camera.state_dict(), assign=True)
+        return m
+
+
 class FocusACT(KitACT):
     """One more neural glimpse centred on the attended wrist features."""
 
     def pickup(self, pair, piece, face, history, collection):
+        if not len(pair):
+            return piece[:, :3], piece[:, :3], history
         rgb = (self.attention.fuse(pair) - 0.55) * 3
         attention, ix, h, identity, _ = self.attention.retrieve(rgb)
         att = (
@@ -190,6 +210,8 @@ def build(state):
     act.focus.load_state_dict(state["focus"], assign=True)
     act.register_buffer("window", state["window"])
     act.contact.read = GripMemory(state["reliability"])
+    b.adapt = ReuseGrid.from_camera(b.adapt)
+    act.adapt = ReuseGrid.from_camera(act.adapt)
     net.act = PrintedACT(act, state["grip"])
     return net.eval()
 

@@ -105,9 +105,10 @@ class KitBrain(VisualBrain):
     def observe(self, top, optics, where, active, face, ref):
         grid, white, optics = self.adapt.grid(top, optics)
         first = (1 - active).nonzero()[:, 0]
-        rgb = self.adapt.sample(top[first], grid[first], white[first])
         collection = face.unflatten(1, (face.shape[1] // 6, 6)).sum(-1)
-        where = where.index_copy(0, first, self.scan(rgb, collection[first]))
+        if first.numel():
+            rgb = self.adapt.sample(top[first], grid[first], white[first])
+            where = where.index_copy(0, first, self.scan(rgb, collection[first]))
         window = self.board.window(where[:, :2]).unflatten(1, (96, 24, 2))
         points = F.grid_sample(grid.permute(0, 3, 1, 2), window, align_corners=False)
         samples = self.adapt.sample(top, points.permute(0, 2, 3, 1), white)

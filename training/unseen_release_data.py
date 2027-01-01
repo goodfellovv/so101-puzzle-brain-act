@@ -146,6 +146,44 @@ python -m training.unseen_reselect --package-only
 """
 
 
+FRAGMENTS = [
+    f"data/unseen/u{key}-{idx:02d}.pt"
+    for key, n in (("125-fit", 16), ("125-dev", 8), ("91", 12), ("136", 8))
+    for idx in range(n)
+] + [f"data/unseen/u{key}-{i}.pt" for key, n in ((72, 4), (74, 8)) for i in range(n)]
+
+FRAGMENT_GUIDE = """# Распознавание состава по признакам внимания
+
+U74 и U125-fit служат для обучения. U72 и U125-dev служат для выбора шага.
+U91 и U136 используются только для проверки после фиксации весов.
+В тензорах U125, U91 и U136 находятся первые четыре зрительных признака, прогноз сети U20 и четыре метки принадлежности добавленному набору.
+Для запуска требуются архив visual и файл u126-package.pt.
+Параметры U20 извлекаются из замороженной модели.
+
+```bash
+sha256sum --check unseen-fragments.sha256
+python -m training.unseen_fragment
+python -m training.unseen_set_check replay
+python -m training.unseen_set_check check
+```
+"""
+
+VISIBILITY = ["data/unseen/u133-fit.pt", "data/unseen/u133-dev.pt"]
+VISIBILITY_GUIDE = """# Обнаружение отсутствующей цели в ACT
+
+Два независимых разбиения по 16 и 8 процедурных комплектов.
+Для каждого примера сохранены 26 признаков каждой пары кандидат–деталь, наличие четырёх деталей и факт снятия одной из них при подготовке учебной сцены.
+При выполнении последние два тензора в сеть не подаются.
+Дополнительно нужен архив comparison для сохранения обычных захватов.
+
+```bash
+sha256sum --check unseen-visibility.sha256
+python -m training.unseen_visibility
+python -m training.unseen_approval
+```
+"""
+
+
 def build(
     dest,
     focus=False,
@@ -153,6 +191,8 @@ def build(
     quadrants=False,
     resistance=False,
     comparison=False,
+    fragments=False,
+    visibility=False,
 ):
     items = FOCUS if focus else INPUTS
     name = "unseen-focus" if focus else "unseen-skills"
@@ -165,6 +205,10 @@ def build(
         name, items, guide = "unseen-resistance", RESISTANCE, SENSOR_GUIDE
     if comparison:
         name, items, guide = "unseen-comparison", COMPARISON, COMPARISON_GUIDE
+    if fragments:
+        name, items, guide = "unseen-fragments", FRAGMENTS, FRAGMENT_GUIDE
+    if visibility:
+        name, items, guide = "unseen-visibility", VISIBILITY, VISIBILITY_GUIDE
     manifest = "".join(f"{checksum(Path(f))}  {f}\n" for f in items)
     with ZipFile(dest, "x", compression=ZIP_DEFLATED, compresslevel=3) as z:
         for path in items:
@@ -186,6 +230,8 @@ if __name__ == "__main__":
     options.add_argument("--quadrants", action="store_true")
     options.add_argument("--resistance", action="store_true")
     options.add_argument("--comparison", action="store_true")
+    options.add_argument("--fragments", action="store_true")
+    options.add_argument("--visibility", action="store_true")
     args = p.parse_args()
     build(
         args.zip,
@@ -194,4 +240,6 @@ if __name__ == "__main__":
         args.quadrants,
         args.resistance,
         args.comparison,
+        args.fragments,
+        args.visibility,
     )

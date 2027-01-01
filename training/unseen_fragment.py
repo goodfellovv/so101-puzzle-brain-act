@@ -42,6 +42,13 @@ def draw(data, n):
     return [t[idx] for t in data]
 
 
+def baseline_weights():
+    learned = MODELS / "u20.pt"
+    if learned.exists():
+        return read(learned)
+    return read(MODELS / "u126-package.pt")["core"]["detail"]
+
+
 def fit():
     prepare()
     torch.manual_seed(854313)
@@ -49,7 +56,7 @@ def fit():
     if path.exists():
         raise FileExistsError(path)
     head = ContrastHead().eval().requires_grad_(False)
-    head.load_state_dict(read(MODELS / "u20.pt"))
+    head.load_state_dict(baseline_weights())
     train, dev = inputs(TRAIN), inputs(DEV)
     baseline = validate(head, None, dev)
     target = [cache(head, d) for d in groups(True, "u20")]

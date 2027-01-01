@@ -10,6 +10,7 @@ from brain_act.fragment import FragmentReadout
 from evaluate import checksum
 from training.kit_data import prepare
 from training.unseen_consider_check import extract, render
+from training.unseen_fragment import baseline_weights
 from training.unseen_grip_data import MODELS
 from training.unseen_membership_check import FRESH
 from training.unseen_similar import inputs, measure
@@ -24,7 +25,7 @@ def review(fresh):
     prepare()
     assert checksum(MODELS / "u132.pt") == FROZEN
     head = ContrastHead()
-    head.load_state_dict(read(MODELS / "u20.pt"))
+    head.load_state_dict(baseline_weights())
     model = FragmentReadout()
     model.load_state_dict(read(MODELS / "u132.pt"))
     group = ("u136", 0, 0, 8) if fresh else ("u91", 0, 0, 12)

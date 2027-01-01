@@ -228,6 +228,12 @@ def build(state):
     act.load_state_dict(net.act.state_dict(), assign=True)
     act.attention.appearance.keys = nn.Parameter(state["hand"])
     act.attention.propose.load_state_dict(state["proposal"], assign=True)
+    if "margin" in state:
+        from brain_act.boundary import Boundary, Margin
+
+        layer = Boundary()
+        layer.load_state_dict(state["margin"], assign=True)
+        act.attention.propose = Margin(act.attention.propose, layer)
     act.focus = Focus()
     act.focus.load_state_dict(state["focus"], assign=True)
     if "context_focus" in state:

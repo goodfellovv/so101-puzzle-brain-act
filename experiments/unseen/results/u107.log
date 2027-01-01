@@ -1,0 +1,56 @@
+acceptance-unseen-full-v1-49f76b8f107698d1
+wrong 1 / 49 [1] [1]
+miss 1 / 49 [1] [1]
+short 5 / 49 [1, 3] [1, 3]
+realign 1 / 49 [2] [2]
+displaced 2 / 49 [1, 2] [1, 2]
+other 2 / 49 [1, 2] [1, 2]
+inventory mismatch []
+{"i":1,"pass":false,"inventory":true,"step":2317,"event":"advance","span":149,"part":0,"distance":178.97,"lift":null,"wrong":false,"miss":false,"short":true,"realign":false,"displaced":[],"other":[],"residual":178.97}
+{"i":1,"pass":false,"inventory":true,"step":3054,"event":"advance","span":292,"part":0,"distance":178.97,"lift":3,"wrong":true,"miss":false,"short":false,"realign":false,"displaced":[1,3],"other":[1,3],"residual":178.97}
+{"i":1,"pass":false,"inventory":true,"step":3346,"event":"advance","span":915,"part":3,"distance":265.4,"lift":null,"wrong":false,"miss":true,"short":false,"realign":false,"displaced":[],"other":[],"residual":265.4}
+{"i":1,"pass":false,"inventory":true,"step":4261,"event":"advance","span":739,"part":1,"distance":26.77,"lift":1,"wrong":false,"miss":false,"short":false,"realign":false,"displaced":[],"other":[],"residual":19.61}
+{"i":2,"pass":false,"inventory":true,"step":3530,"event":"advance","span":936,"part":3,"distance":0.66,"lift":3,"wrong":false,"miss":false,"short":false,"realign":true,"displaced":[0,1,2,3],"other":[0,1,2],"residual":0.95}
+{"i":2,"pass":false,"inventory":true,"step":4466,"event":"advance","span":534,"part":1,"distance":48.77,"lift":1,"wrong":false,"miss":false,"short":false,"realign":false,"displaced":[],"other":[],"residual":65.0}
+{"i":3,"pass":false,"inventory":true,"step":0,"event":"start","span":1169,"part":3,"distance":75.19,"lift":3,"wrong":false,"miss":false,"short":false,"realign":false,"displaced":[],"other":[],"residual":3.27}
+{"i":3,"pass":false,"inventory":true,"step":4402,"event":"advance","span":157,"part":3,"distance":3.27,"lift":null,"wrong":false,"miss":false,"short":true,"realign":false,"displaced":[],"other":[],"residual":3.27}
+{"i":3,"pass":false,"inventory":true,"step":4559,"event":"retry","span":157,"part":3,"distance":3.27,"lift":null,"wrong":false,"miss":false,"short":true,"realign":false,"displaced":[],"other":[],"residual":3.27}
+{"i":3,"pass":false,"inventory":true,"step":4716,"event":"retry","span":157,"part":3,"distance":3.27,"lift":null,"wrong":false,"miss":false,"short":true,"realign":false,"displaced":[],"other":[],"residual":3.27}
+{"i":3,"pass":false,"inventory":true,"step":4873,"event":"retry","span":127,"part":3,"distance":3.27,"lift":null,"wrong":false,"miss":false,"short":true,"realign":false,"displaced":[],"other":[],"residual":3.27}
+acceptance-unseen-full-v1-07a1a5b7fbbf83e1
+wrong 0 / 41 [] []
+miss 2 / 41 [2, 8] [2, 8]
+short 0 / 41 [] []
+realign 0 / 41 [] []
+displaced 2 / 41 [2, 8] [2, 8]
+other 2 / 41 [2, 8] [2, 8]
+inventory mismatch []
+{"i":1,"pass":false,"inventory":true,"step":884,"event":"advance","span":1646,"part":2,"distance":120.1,"lift":2,"wrong":false,"miss":false,"short":false,"realign":false,"displaced":[],"other":[],"residual":2.23}
+{"i":2,"pass":false,"inventory":true,"step":1788,"event":"advance","span":3212,"part":0,"distance":160.91,"lift":null,"wrong":false,"miss":true,"short":false,"realign":false,"displaced":[3],"other":[3],"residual":160.91}
+{"i":8,"pass":false,"inventory":true,"step":2661,"event":"advance","span":882,"part":0,"distance":186.02,"lift":0,"wrong":false,"miss":false,"short":false,"realign":false,"displaced":[],"other":[],"residual":3.46}
+{"i":8,"pass":false,"inventory":true,"step":3543,"event":"retry","span":1457,"part":0,"distance":3.46,"lift":null,"wrong":false,"miss":true,"short":false,"realign":false,"displaced":[1],"other":[1],"residual":7.56}
+acceptance-unseen-full-v1-f312a4e3dbdc3dcd
+wrong 1 / 47 [1] [1]
+miss 5 / 47 [1, 3, 4, 8, 9] [1, 4, 8, 9]
+short 2 / 47 [4] [4]
+realign 0 / 47 [] []
+displaced 2 / 47 [1, 4] [1, 4]
+other 2 / 47 [1, 4] [1, 4]
+inventory mismatch []
+{"i":1,"pass":false,"inventory":true,"step":886,"event":"advance","span":837,"part":0,"distance":151.19,"lift":2,"wrong":true,"miss":false,"short":false,"realign":false,"displaced":[],"other":[],"residual":151.19}
+{"i":1,"pass":false,"inventory":true,"step":3221,"event":"advance","span":1269,"part":0,"distance":151.19,"lift":null,"wrong":false,"miss":true,"short":false,"realign":false,"displaced":[1,2,3],"other":[1,2,3],"residual":151.19}
+{"i":1,"pass":false,"inventory":true,"step":4490,"event":"advance","span":510,"part":1,"distance":17.51,"lift":1,"wrong":false,"miss":false,"short":false,"realign":false,"displaced":[],"other":[],"residual":152.5}
+{"i":4,"pass":false,"inventory":true,"step":2333,"event":"advance","span":1110,"part":2,"distance":180.38,"lift":null,"wrong":false,"miss":true,"short":false,"realign":false,"displaced":[],"other":[],"residual":182.69}
+{"i":4,"pass":false,"inventory":true,"step":3443,"event":"retry","span":171,"part":2,"distance":182.69,"lift":null,"wrong":false,"miss":false,"short":true,"realign":false,"displaced":[],"other":[],"residual":214.0}
+{"i":4,"pass":false,"inventory":true,"step":3614,"event":"retry","span":150,"part":2,"distance":214.0,"lift":null,"wrong":false,"miss":false,"short":true,"realign":false,"displaced":[0,1,3],"other":[0,1,3],"residual":214.0}
+{"i":4,"pass":false,"inventory":true,"step":3764,"event":"advance","span":878,"part":3,"distance":6.59,"lift":3,"wrong":false,"miss":false,"short":false,"realign":false,"displaced":[],"other":[],"residual":26.84}
+{"i":4,"pass":false,"inventory":true,"step":4642,"event":"advance","span":358,"part":1,"distance":9.75,"lift":1,"wrong":false,"miss":false,"short":false,"realign":false,"displaced":[],"other":[],"residual":268.9}
+{"i":5,"pass":false,"inventory":true,"step":2931,"event":"advance","span":605,"part":1,"distance":114.9,"lift":1,"wrong":false,"miss":false,"short":false,"realign":false,"displaced":[],"other":[],"residual":2.03}
+{"i":8,"pass":false,"inventory":true,"step":1438,"event":"advance","span":1341,"part":0,"distance":95.2,"lift":null,"wrong":false,"miss":true,"short":false,"realign":false,"displaced":[],"other":[],"residual":0.95}
+{"i":8,"pass":false,"inventory":true,"step":2779,"event":"advance","span":937,"part":1,"distance":114.36,"lift":1,"wrong":false,"miss":false,"short":false,"realign":false,"displaced":[],"other":[],"residual":3.81}
+{"i":8,"pass":false,"inventory":true,"step":3716,"event":"advance","span":1284,"part":2,"distance":167.36,"lift":2,"wrong":false,"miss":false,"short":false,"realign":false,"displaced":[],"other":[],"residual":235.72}
+{"i":9,"pass":false,"inventory":true,"step":3234,"event":"advance","span":632,"part":2,"distance":122.5,"lift":null,"wrong":false,"miss":true,"short":false,"realign":false,"displaced":[],"other":[],"residual":121.38}
+{"i":9,"pass":false,"inventory":true,"step":3866,"event":"retry","span":1134,"part":2,"distance":121.38,"lift":2,"wrong":false,"miss":false,"short":false,"realign":false,"displaced":[],"other":[],"residual":353.07}
+real 1.29
+user 0.92
+sys 0.21

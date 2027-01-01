@@ -1,0 +1,16 @@
+fit 0.028 0.49 p95 rad 0.02247
+model 0 jam, held, moved, any, incomplete, >100mm [43  0 28 28  0  0] worst return rad 0.00061
+model 1 jam, held, moved, any, incomplete, >100mm [43  0  0  0  0  0] worst return rad 0.00067
+model 2 jam, held, moved, any, incomplete, >100mm [43  0  0  0  0  0] worst return rad 0.00067
+model 3 jam, held, moved, any, incomplete, >100mm [43  0  0  0  0  0] worst return rad 0.00067
+model 4 jam, held, moved, any, incomplete, >100mm [43  0  0  0  0  0] worst return rad 0.00067
+model 0 jam, held, moved, any, incomplete, >100mm [80  0 60 60  0  0] worst return rad 0.00062
+model 1 jam, held, moved, any, incomplete, >100mm [80  0  0  0  0  0] worst return rad 0.00067
+model 2 jam, held, moved, any, incomplete, >100mm [80  0  0  0  0  0] worst return rad 0.00065
+model 3 jam, held, moved, any, incomplete, >100mm [80  0  0  0  0  0] worst return rad 0.00067
+model 4 jam, held, moved, any, incomplete, >100mm [80  0  0  0  0  0] worst return rad 0.00067
+chosen 3 5c169672d1f71d0afd6e935cea7cfb1c31ff85bfc2ddb02618b1694492438f59
+passed True
+real 194.44
+user 170.20
+sys 2.78

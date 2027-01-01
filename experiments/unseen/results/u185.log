@@ -1,0 +1,15 @@
+attempts 16 jam, held, moved, any, incomplete, >100mm [4 0 4 4 0 0]
+attempts 32 jam, held, moved, any, incomplete, >100mm [13  0 12 12  0  0]
+attempts 48 jam, held, moved, any, incomplete, >100mm [23  0 19 19  0  0]
+attempts 64 jam, held, moved, any, incomplete, >100mm [36  0 30 30  0  0]
+attempts 80 jam, held, moved, any, incomplete, >100mm [40  0 34 34  0  0]
+attempts 96 jam, held, moved, any, incomplete, >100mm [50  0 38 38  0  0]
+attempts 112 jam, held, moved, any, incomplete, >100mm [60  0 45 45  0  0]
+attempts 128 jam, held, moved, any, incomplete, >100mm [70  0 53 53  0  0]
+attempts 144 jam, held, moved, any, incomplete, >100mm [73  0 55 55  0  0]
+attempts 160 jam, held, moved, any, incomplete, >100mm [80  0 60 60  0  0]
+new range [ True  True  True  True  True] groups [23 16 17 24]
+passed True
+real 174.14
+user 152.42
+sys 2.21

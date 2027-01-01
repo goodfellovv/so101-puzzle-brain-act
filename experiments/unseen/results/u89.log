@@ -1,0 +1,8 @@
+n 576 signal 0 auc 0.57178 quartiles [0.0625     0.09027778 0.07638889 0.11111111]
+n 576 signal 1 auc 0.53658 quartiles [0.05555556 0.11111111 0.07638889 0.09722222]
+n 384 signal 0 auc 0.51206 quartiles [0.02083333 0.04166667 0.03125    0.02083333]
+n 384 signal 1 auc 0.60517 quartiles [0.01041667 0.03125    0.03125    0.04166667]
+actionable [False False]
+real 0.65
+user 0.35
+sys 0.15

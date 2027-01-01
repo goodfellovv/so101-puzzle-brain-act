@@ -1,0 +1,13 @@
+data/unseen/u18-train-0.pt 96
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/root/so101-puzzle-brain-act/training/unseen_pairs.py", line 81, in <module>
+    collect()
+  File "/root/so101-puzzle-brain-act/training/unseen_pairs.py", line 64, in collect
+    y[:, hidden] = 0
+    ~^^^^^^^^^^^
+RuntimeError: Inplace update to inference tensor outside InferenceMode is not allowed.You can make a clone to get a normal tensor before doing inplace update.See https://github.com/pytorch/rfcs/pull/17 for more details.
+real 32.91
+user 13.04
+sys 2.63

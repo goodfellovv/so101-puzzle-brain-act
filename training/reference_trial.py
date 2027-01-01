@@ -22,6 +22,7 @@ def run(
     seed=SEED,
     output=OUTPUT,
     metadata=None,
+    loader=None,
 ):
     import torch
 
@@ -32,7 +33,7 @@ def run(
     from training.kit_data import prepare
 
     prepare()
-    net = load(weights)
+    net = (loader or load)(weights)
     env = scene()
     rows = []
     calls = []

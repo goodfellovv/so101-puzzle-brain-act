@@ -1,0 +1,88 @@
+Fri Jan  1 17:35:21 UTC 2027
+51e53f92633cca277e2d8e5a7fcde41949210eb7
+fragments created 58 verified 0
+visual created 68 verified 0
+real 4.55
+user 2.02
+sys 0.75
+data/unseen/u125-fit-00.pt: OK
+data/unseen/u125-fit-01.pt: OK
+data/unseen/u125-fit-02.pt: OK
+data/unseen/u125-fit-03.pt: OK
+data/unseen/u125-fit-04.pt: OK
+data/unseen/u125-fit-05.pt: OK
+data/unseen/u125-fit-06.pt: OK
+data/unseen/u125-fit-07.pt: OK
+data/unseen/u125-fit-08.pt: OK
+data/unseen/u125-fit-09.pt: OK
+data/unseen/u125-fit-10.pt: OK
+data/unseen/u125-fit-11.pt: OK
+data/unseen/u125-fit-12.pt: OK
+data/unseen/u125-fit-13.pt: OK
+data/unseen/u125-fit-14.pt: OK
+data/unseen/u125-fit-15.pt: OK
+data/unseen/u125-dev-00.pt: OK
+data/unseen/u125-dev-01.pt: OK
+data/unseen/u125-dev-02.pt: OK
+data/unseen/u125-dev-03.pt: OK
+data/unseen/u125-dev-04.pt: OK
+data/unseen/u125-dev-05.pt: OK
+data/unseen/u125-dev-06.pt: OK
+data/unseen/u125-dev-07.pt: OK
+data/unseen/u91-00.pt: OK
+data/unseen/u91-01.pt: OK
+data/unseen/u91-02.pt: OK
+data/unseen/u91-03.pt: OK
+data/unseen/u91-04.pt: OK
+data/unseen/u91-05.pt: OK
+data/unseen/u91-06.pt: OK
+data/unseen/u91-07.pt: OK
+data/unseen/u91-08.pt: OK
+data/unseen/u91-09.pt: OK
+data/unseen/u91-10.pt: OK
+data/unseen/u91-11.pt: OK
+data/unseen/u136-00.pt: OK
+data/unseen/u136-01.pt: OK
+data/unseen/u136-02.pt: OK
+data/unseen/u136-03.pt: OK
+data/unseen/u136-04.pt: OK
+data/unseen/u136-05.pt: OK
+data/unseen/u136-06.pt: OK
+data/unseen/u136-07.pt: OK
+data/unseen/u72-0.pt: OK
+data/unseen/u72-1.pt: OK
+data/unseen/u72-2.pt: OK
+data/unseen/u72-3.pt: OK
+data/unseen/u74-0.pt: OK
+data/unseen/u74-1.pt: OK
+data/unseen/u74-2.pt: OK
+data/unseen/u74-3.pt: OK
+data/unseen/u74-4.pt: OK
+data/unseen/u74-5.pt: OK
+data/unseen/u74-6.pt: OK
+data/unseen/u74-7.pt: OK
+0 (1774, 214, 504, 32, 84) (56, [0, 6, 15, 12, 23], 1, 51) best 0 passed False
+25 (1774, 214, 504, 32, 84) (55, [0, 6, 15, 11, 23], 1, 50) best 25 passed False
+50 (1775, 214, 505, 29, 79) (44, [0, 7, 14, 9, 14], 1, 38) best 50 passed True
+chosen 50 f1724bdb02978e251847b948a3f90e7c220297202d5c3a4cf789b33b79439edb passed True
+real 43.83
+user 20.15
+sys 6.18
+errors, by count, false full, missing (67, [3, 14, 19, 18, 13], 6, 44) (57, [2, 14, 16, 15, 10], 4, 37)
+passed True
+real 11.71
+user 5.93
+sys 1.64
+errors, by count, false full, missing (96, [1, 9, 23, 22, 41], 4, 85) (77, [1, 10, 22, 20, 24], 4, 65)
+passed True
+real 9.18
+user 5.13
+sys 0.83
+sealed checkpoints/unseen/u137-package.pt 8f809387b4cb0c3b632397d397f5757a5da5bf4183bf410ab4fc7151274834ed using ['fragment']
+real 10.20
+user 5.38
+sys 1.19
+f1724bdb02978e251847b948a3f90e7c220297202d5c3a4cf789b33b79439edb  checkpoints/unseen/u132.pt
+8f809387b4cb0c3b632397d397f5757a5da5bf4183bf410ab4fc7151274834ed  checkpoints/unseen/u137-package.pt
+Byte-identical results
+Fri Jan  1 17:36:43 UTC 2027

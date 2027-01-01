@@ -1,6 +1,6 @@
 import torch
 
-from brain_act.availability import Approval, Visibility
+from brain_act.availability import AnyVisible, Approval, Visibility
 from training.unseen_approval import examples
 from training.unseen_disappearance import DEV, TRAIN, labels
 from training.unseen_grip_data import MODELS
@@ -38,3 +38,28 @@ def test_pairs():
         net = Approval()
         net.load_state_dict(read(MODELS / "u135.pt"))
         assert torch.equal(net(a, b).argmax(-1), t)
+
+
+def test_whole_set():
+    net = AnyVisible().eval()
+    x = torch.randn(6, 4, 4, 26)
+    p = [3, 0, 1, 2]
+    torch.testing.assert_close(net(x), net(x[:, p]))
+    torch.testing.assert_close(net(x), net(x[:, :, p]))
+    torch.testing.assert_close(net(x), net(x)[:, :1].expand(-1, 4, -1))
+
+
+def test_visual_review_empty_batch():
+    from reference_policy import ConfirmingACT
+
+    empty = torch.zeros(0, 4)
+    collection = torch.zeros(0, 3)
+    b = torch.empty(0, 3, 4, 2)
+    extra = ConfirmingACT.confirmation(None, b, collection, empty)
+    assert extra[0].shape == (0, 2)
+    net = torch.nn.Module()
+    net.approval = Approval()
+    option = torch.randn(3, 10)
+    ids = torch.empty(0, dtype=torch.long)
+    actual = ConfirmingACT.review(net, option, ids, *extra)
+    assert torch.equal(actual, option)

@@ -303,9 +303,11 @@ def build(state):
         vote.load_state_dict(state["comparison"], assign=True)
         act.attention = ComparativeView(act.attention, vote, state["field"])
     if "visibility" in state:
-        from brain_act.availability import Approval, Visibility
+        from brain_act.availability import AnyVisible, Approval, Visibility
 
-        act.attention.visibility = Visibility()
+        act.attention.visibility = (
+            AnyVisible() if state.get("whole_set") else Visibility()
+        )
         act.attention.visibility.load_state_dict(state["visibility"], assign=True)
         act.approval = Approval()
         act.approval.load_state_dict(state["approval"], assign=True)

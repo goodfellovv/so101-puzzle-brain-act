@@ -6,7 +6,7 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from brain_act.availability import Visibility
+from brain_act.availability import AnyVisible, Visibility
 from brain_act.fragment import FragmentReadout
 from brain_act.neural import text_input
 from evaluate import checksum
@@ -19,6 +19,10 @@ from unseen_catalogue import compile_cards
 
 BASE = "a728b83133e1ced6a627422e3226b0e523fc999b598674d621942e50c766c368"
 LAYERS = {
+    "approval": (
+        "u135",
+        "7cdd7a8aac66a35087183e167f2f779f99400db7013e68db63f886ccbb4b814c",
+    ),
     "fragment": (
         "u132",
         "f1724bdb02978e251847b948a3f90e7c220297202d5c3a4cf789b33b79439edb",
@@ -41,6 +45,8 @@ def seal(layers, path):
         if checksum(src) != digest:
             raise ValueError("Layer changed " + key)
         bundle["core"][layer] = read(src)
+        if key == "u134c":
+            bundle["core"]["whole_set"] = True
     torch.save(bundle, path)
     print("sealed", path, checksum(path), "using", layers, flush=True)
 
@@ -71,7 +77,7 @@ def verify(path):
     print("all old weights identical", flush=True)
     activation = []
     if "visibility" in new:
-        check = Visibility()
+        check = AnyVisible() if "whole_set" in new else Visibility()
         check.load_state_dict(read(MODELS / (LAYERS["visibility"][0] + ".pt")))
 
         def verify_presence(m, args, output):

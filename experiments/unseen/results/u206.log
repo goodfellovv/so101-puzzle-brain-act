@@ -1,0 +1,22 @@
+cccbefb9781e3c889d91ad3ef8889370ee3025b8
+{'wrist': False} /mnt/data/SO101-pool-training.zip 38838 d54de6b600d0004176010098cead3aa0941496cdd1a04832fdb41bcad6cb7926
+real 2.27
+user 0.91
+sys 0.22
+data/unseen/u205.json: OK
+data/unseen/u200.pt: OK
+data/unseen/u201.pt: OK
+checkpoints/unseen/u22.pt: OK
+checkpoints/unseen/u58-package.pt: OK
+checkpoints/unseen/u132.pt: OK
+checkpoints/unseen/u191-package.pt: OK
+10 (13, 6, 0, 0)
+selected 10 4e053f2d15617b6c013be96efd85451e22bf5aa0a58bbe8a9980e3adcd6a3efc passed True
+package f125e4ca35bd17007757a361e813d9de6e32b2678d8e1dc30ca0f357222aee6c wrist False
+identical 2 passed True
+real 38.63
+user 16.49
+sys 3.31
+checkpoints/unseen/u200.pt: OK
+checkpoints/unseen/u205-package.pt: OK
+all weights identical

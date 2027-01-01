@@ -1,0 +1,14 @@
+same tensors 373 additional 7
+matched motor outputs for 60 equal live wrist, joint and goal inputs
+matched inventory 20
+matched inventory 40
+matched inventory 60
+matched inventory 80
+matched inventory 100
+matched inventory 120
+package f125e4ca35bd17007757a361e813d9de6e32b2678d8e1dc30ca0f357222aee6c wrist False
+same tensors 373 additional 7
+passed True
+real 140.29
+user 62.42
+sys 19.49

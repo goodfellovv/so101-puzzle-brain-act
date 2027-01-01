@@ -1,0 +1,15 @@
+45 {'inventory': 0, 'tried': 40, 'aligned': 38, 'displaced': 2, 'untried': 0, 'failed': 3, 'failed_and_moved': 2, 'no_lift': 1, 'near': 1}
+61 {'inventory': 0, 'tried': 39, 'aligned': 37, 'displaced': 2, 'untried': 0, 'failed': 3, 'failed_and_moved': 2, 'near': 2, 'cut': 1}
+81 {'inventory': 0, 'tried': 39, 'aligned': 32, 'displaced': 2, 'untried': 0, 'failed': 5, 'failed_and_moved': 2, 'other': 1, 'no_lift': 4, 'near': 2, 'cut': 1}
+104 {'inventory': 3, 'tried': 35, 'aligned': 28, 'displaced': 4, 'untried': 5, 'failed': 7, 'failed_and_moved': 4, 'no_lift': 6, 'pose': 1}
+140 {'inventory': 1, 'tried': 38, 'aligned': 28, 'near': 3, 'displaced': 2, 'untried': 2, 'failed': 5, 'failed_and_moved': 2, 'no_lift': 7}
+106 {'inventory': 0, 'tried': 40, 'aligned': 39, 'displaced': 1, 'untried': 0, 'failed': 1, 'failed_and_moved': 1, 'near': 1}
+142 {'inventory': 0, 'tried': 40, 'aligned': 39, 'displaced': 1, 'untried': 0, 'failed': 1, 'failed_and_moved': 1, 'near': 1}
+unseen {'tried': 191, 'aligned': 163, 'displaced': 12, 'failed': 23, 'failed_and_moved': 12, 'no_lift': 18, 'near': 8, 'cut': 2, 'other': 1, 'inventory': 4, 'untried': 7, 'pose': 1} share 0.010471204188481676
+matched {'inventory': 4, 'tried': 73, 'aligned': 56, 'displaced': 6, 'untried': 7, 'failed': 12, 'failed_and_moved': 6, 'no_lift': 13, 'pose': 1, 'near': 3} share 0.0136986301369863
+fruits {'tried': 80, 'aligned': 78, 'displaced': 2, 'failed': 2, 'failed_and_moved': 2, 'near': 2} share 0.0
+difference 0.010471204188481676 0.0136986301369863
+passed False
+real 5.67
+user 3.41
+sys 0.66

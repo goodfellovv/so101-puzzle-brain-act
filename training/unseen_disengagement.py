@@ -29,8 +29,8 @@ COMMAND = "Собери узор."
 DEST = Path("outputs/unseen/u101")
 
 
-def net_state(print_seed=PRINT):
-    package = read(MODELS / "u99-package.pt")
+def net_state(print_seed=PRINT, package_name="u99-package"):
+    package = read(MODELS / f"{package_name}.pt")
     a, b, p = package["projections"]
     core = package["core"]
     images = printed(print_seed)

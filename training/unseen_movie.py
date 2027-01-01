@@ -14,17 +14,20 @@ from training.closed_video import PAPER, RED, TEAL, TEXT, digest, encode, font, 
 from training.vegetables import ARCHIVE, MANIFEST
 
 
-def render(folder, output):
-    paths = [folder / v / "00.npz" for v in ("u14", "u17")]
+def render(folder, output, variant="u17"):
+    paths = [folder / v / "00.npz" for v in ("u14", variant)]
     trial = [json.loads(p.with_suffix(".json").read_text()) for p in paths]
-    verified = json.loads((folder / "u17/verified.json").read_text())
-    shift = json.loads((folder / "u17/intervention.json").read_text())
+    verified = json.loads((folder / variant / "verified.json").read_text())
+    shift = json.loads((folder / variant / "intervention.json").read_text())
     assert all(
         checksum(p) == r["trace_sha256"] for p, r in zip(paths, trial, strict=True)
     )
     assert (
-        trial[0]["weights"] == trial[1]["weights"]
+        trial[0]["weights"] == shift["weights"]
+        and trial[1]["weights"] == shift.get("candidate", shift["weights"])
         and trial[0]["site"] == trial[1]["site"]
+        and trial[0]["trace_sha256"] == shift["control"]
+        and verified["matched_prefix"] == shift["at"]
     )
     records = [read(p) for p in paths]
     assert np.array_equal(records[0][1][: shift["at"]], records[1][1][: shift["at"]])
@@ -39,7 +42,9 @@ def render(folder, output):
     )
     pen.text(
         (34, 61),
-        "Одинаковые веса U14 и начальная сцена    ·    MuJoCo    ·    Вид сверху",
+        "Одинаковые веса U14 и начальная сцена    ·    MuJoCo    ·    Вид сверху"
+        if variant == "u17"
+        else "Слева U14, справа U41 с новой GRU    ·    Одинаковая сцена до вмешательства    ·    MuJoCo",
         font=font(19),
         fill="#8FE3C4",
     )
@@ -118,5 +123,6 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("folder", type=Path)
     p.add_argument("output", type=Path)
+    p.add_argument("--variant", choices=("u17", "u41"), default="u17")
     args = p.parse_args()
-    render(args.folder, args.output)
+    render(args.folder, args.output, args.variant)

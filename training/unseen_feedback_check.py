@@ -1,4 +1,4 @@
-"""U33. A single physical pass on the same held objects as U27."""
+"""U33 and U50. A single physical pass on the same held objects as U27."""
 
 import numpy as np
 import torch
@@ -15,16 +15,22 @@ from training.unseen_sensed import sample, scenes
 
 
 @torch.inference_mode()
-def run():
+def run(center=False):
     prepare()
-    dest = DATA / "u33.npy"
+    dest = DATA / ("u50.npy" if center else "u33.npy")
     if dest.exists():
         raise FileExistsError(dest)
     original = np.load(DATA / "depth-rgb.npy")[:, 0]
-    scores = np.load(DATA / "u32-depth.npy")
+    scores = (
+        original[:, 7] + original[:, 8] if center else np.load(DATA / "u32-depth.npy")
+    )
     poses = np.load(DEST / "poses.npy")
     assert len(poses) == len(scores) == len(original) == 384
     act = load(MODELS / "u14.pt").act
+    if center:
+        act.decoder.factor.load_state_dict(
+            torch.load(MODELS / "u49.pt", weights_only=True)
+        )
     keys = torch.tensor(np.load("data/closed/attention.npy")[-130:, 0]).long()
     env = Sim(render=False, light_render=True)
     remove_tape(env)
@@ -84,4 +90,8 @@ def run():
 
 
 if __name__ == "__main__":
-    run()
+    import argparse
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--center", action="store_true")
+    run(**vars(parser.parse_args()))

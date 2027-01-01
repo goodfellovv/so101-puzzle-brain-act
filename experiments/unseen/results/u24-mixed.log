@@ -1,0 +1,25 @@
+.F.                                                                      [100%]
+=================================== FAILURES ===================================
+________________________ test_registered_fruit_control _________________________
+
+    def test_registered_fruit_control():
+        assert FRUITS in REGISTERED and FRUITS not in UNSEEN
+        for seed in range(128):
+            jobs = cases(seed, FRUITS)
+            assert jobs == cases(seed, "library-fruits-v1")
+            assert len(jobs) == 10
+>           assert {k for k, _ in jobs} == set(range(6))
+E           assert {0, 1, 2, 3, 4, 5, ...} == {0, 1, 2, 3, 4, 5}
+E             
+E             Extra items in the left set:
+E             10
+E             11
+E             6
+E             7
+E             Use -v to get more diff
+
+tests/test_unseen.py:121: AssertionError
+1 failed, 2 passed in 10.11s
+real 13.33
+user 6.11
+sys 1.44

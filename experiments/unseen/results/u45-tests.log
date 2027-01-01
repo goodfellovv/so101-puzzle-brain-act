@@ -1,0 +1,11 @@
+............ssss.s...                                                    [100%]
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_reference.py:64: install the reference policy
+SKIPPED [1] tests/test_reference.py:79: install the reference policy
+SKIPPED [1] tests/test_reference.py:95: install the reference policy
+SKIPPED [1] tests/test_reference.py:114: install the reference policy
+SKIPPED [1] tests/test_reference_scene.py:41: prepare two source kits
+16 passed, 5 skipped in 34.44s
+real 38.54
+user 15.51
+sys 3.44

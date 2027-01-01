@@ -1,0 +1,115 @@
+first retry skip next
+0 [0.9922 0.0847 0.9878 1.    ] valid 0.9989 stop 1.0 repair 0.9934 of 1065
+25 [0.978  0.1599 0.9468 1.    ] valid 0.9994 stop 1.0 repair 0.9981 of 1065
+50 [0.9583 0.1672 0.9473 1.    ] valid 0.9992 stop 1.0 repair 0.9962 of 1065
+75 [0.9536 0.1682 0.9597 1.    ] valid 0.9988 stop 1.0 repair 0.9962 of 1065
+100 [0.9431 0.4209 0.8997 1.    ] valid 0.9987 stop 1.0 repair 0.9962 of 1065
+125 [0.9348 0.4536 0.917  1.    ] valid 0.9985 stop 1.0 repair 0.9981 of 1065
+150 [0.947  0.4539 0.95   1.    ] valid 0.998 stop 1.0 repair 0.9981 of 1065
+175 [0.9546 0.4514 0.9683 1.    ] valid 0.9968 stop 1.0 repair 0.9981 of 1065
+200 [0.9607 0.5137 0.9712 1.    ] valid 0.9963 stop 1.0 repair 0.9981 of 1065
+225 [0.9624 0.5852 0.9719 1.    ] valid 0.9959 stop 1.0 repair 0.9981 of 1065
+250 [0.9702 0.583  0.9863 1.    ] valid 0.9959 stop 1.0 repair 0.9981 of 1065
+275 [0.9734 0.6597 0.9849 1.    ] valid 0.9966 stop 1.0 repair 0.9981 of 1065
+300 [0.9758 0.7493 0.9771 1.    ] valid 0.9977 stop 1.0 repair 0.9981 of 1065
+325 [0.9802 0.7368 0.9888 1.    ] valid 0.9963 stop 1.0 repair 0.9981 of 1065
+350 [0.9868 0.7339 0.9939 1.    ] valid 0.9959 stop 1.0 repair 0.9972 of 1065
+375 [0.9858 0.7563 0.9939 1.    ] valid 0.9969 stop 1.0 repair 0.9981 of 1065
+400 [0.9902 0.7449 0.9954 1.    ] valid 0.9973 stop 1.0 repair 0.9981 of 1065
+425 [0.9929 0.7673 0.998  1.    ] valid 0.9969 stop 1.0 repair 0.9981 of 1065
+450 [0.9934 0.7964 0.998  1.    ] valid 0.9973 stop 1.0 repair 0.9981 of 1065
+475 [0.9937 0.7688 0.9993 1.    ] valid 0.9973 stop 1.0 repair 0.9981 of 1065
+500 [0.9961 0.7698 0.9993 1.    ] valid 0.9972 stop 1.0 repair 0.9981 of 1065
+525 [0.9946 0.7913 0.9993 1.    ] valid 0.9974 stop 1.0 repair 0.9981 of 1065
+550 [0.9961 0.8074 0.9993 1.    ] valid 0.9975 stop 1.0 repair 0.9981 of 1065
+575 [0.9956 0.7959 0.9998 1.    ] valid 0.9984 stop 1.0 repair 0.9981 of 1065
+600 [0.9966 0.802  0.9998 1.    ] valid 0.9981 stop 1.0 repair 0.9981 of 1065
+625 [0.9973 0.7935 0.9998 1.    ] valid 0.9973 stop 1.0 repair 0.9981 of 1065
+650 [0.9971 0.7961 0.9998 1.    ] valid 0.9974 stop 1.0 repair 0.9981 of 1065
+675 [0.9973 0.8364 0.9998 1.    ] valid 0.9984 stop 1.0 repair 0.9981 of 1065
+700 [0.9973 0.835  0.9998 1.    ] valid 0.9983 stop 1.0 repair 0.9981 of 1065
+725 [0.998  0.8411 0.9998 1.    ] valid 0.9984 stop 1.0 repair 0.9981 of 1065
+750 [0.9973 0.8359 0.9998 1.    ] valid 0.9983 stop 1.0 repair 0.9981 of 1065
+775 [0.998  0.8308 0.9998 1.    ] valid 0.998 stop 1.0 repair 0.9981 of 1065
+800 [0.9976 0.8403 0.9998 1.    ] valid 0.9986 stop 1.0 repair 0.9981 of 1065
+825 [0.9983 0.8389 0.9998 1.    ] valid 0.9983 stop 1.0 repair 0.9981 of 1065
+850 [0.9988 0.844  0.9998 1.    ] valid 0.9986 stop 1.0 repair 0.9981 of 1065
+875 [0.9983 0.844  0.9998 1.    ] valid 0.9986 stop 1.0 repair 0.9981 of 1065
+900 [0.9988 0.8552 0.9998 1.    ] valid 0.9985 stop 1.0 repair 0.9981 of 1065
+chosen 900 0.0 862e4e1afaa0cf70f816f05530ea77d2c41ce90c3b34a0c5663e5b8dc431ad31 passed True
+real 149.62
+user 60.33
+sys 13.70
+862e4e1afaa0cf70f816f05530ea77d2c41ce90c3b34a0c5663e5b8dc431ad31  checkpoints/unseen/u38.pt
+base n 2048 miss, gross, p95 (74, 3, 2.7424063682556152)
+new n 576 miss, gross, p95 (29, 10, 2.9979491233825684)
+excluded [6, 9]
+excluded [0, 2]
+excluded [3, 10]
+excluded [0, 1]
+25 n 2048 miss, gross, p95 (63, 3, 2.5878195762634277)
+new n 576 miss, gross, p95 (28, 10, 2.926708936691284)
+50 n 2048 miss, gross, p95 (51, 2, 2.523561477661133)
+new n 576 miss, gross, p95 (24, 10, 2.8828158378601074)
+75 n 2048 miss, gross, p95 (46, 2, 2.478797674179077)
+new n 576 miss, gross, p95 (29, 10, 2.991849660873413)
+100 n 2048 miss, gross, p95 (42, 3, 2.375091314315796)
+new n 576 miss, gross, p95 (28, 10, 2.9659106731414795)
+125 n 2048 miss, gross, p95 (39, 3, 2.3978819847106934)
+new n 576 miss, gross, p95 (27, 10, 2.978334903717041)
+150 n 2048 miss, gross, p95 (37, 3, 2.3860960006713867)
+new n 576 miss, gross, p95 (31, 10, 3.020265817642212)
+175 n 2048 miss, gross, p95 (30, 3, 2.316204786300659)
+new n 576 miss, gross, p95 (31, 10, 3.0425660610198975)
+200 n 2048 miss, gross, p95 (28, 3, 2.289304494857788)
+new n 576 miss, gross, p95 (29, 10, 2.9557347297668457)
+225 n 2048 miss, gross, p95 (28, 3, 2.301832675933838)
+new n 576 miss, gross, p95 (28, 10, 2.959885358810425)
+250 n 2048 miss, gross, p95 (25, 2, 2.290215015411377)
+new n 576 miss, gross, p95 (31, 10, 3.0304832458496094)
+275 n 2048 miss, gross, p95 (27, 3, 2.296224594116211)
+new n 576 miss, gross, p95 (30, 10, 3.034208297729492)
+300 n 2048 miss, gross, p95 (23, 3, 2.309004306793213)
+new n 576 miss, gross, p95 (29, 10, 2.9673523902893066)
+325 n 2048 miss, gross, p95 (24, 3, 2.238163948059082)
+new n 576 miss, gross, p95 (30, 10, 3.0019843578338623)
+350 n 2048 miss, gross, p95 (21, 3, 2.2574245929718018)
+new n 576 miss, gross, p95 (30, 10, 3.0453367233276367)
+375 n 2048 miss, gross, p95 (22, 3, 2.2523064613342285)
+new n 576 miss, gross, p95 (27, 10, 2.9666812419891357)
+400 n 2048 miss, gross, p95 (21, 3, 2.2803494930267334)
+new n 576 miss, gross, p95 (31, 10, 3.016324043273926)
+425 n 2048 miss, gross, p95 (22, 3, 2.2605605125427246)
+new n 576 miss, gross, p95 (31, 10, 3.0718002319335938)
+450 n 2048 miss, gross, p95 (23, 3, 2.253453254699707)
+new n 576 miss, gross, p95 (30, 10, 3.016390800476074)
+475 n 2048 miss, gross, p95 (21, 3, 2.251722812652588)
+new n 576 miss, gross, p95 (28, 10, 2.987248420715332)
+500 n 2048 miss, gross, p95 (21, 3, 2.26350736618042)
+new n 576 miss, gross, p95 (33, 10, 3.0559699535369873)
+525 n 2048 miss, gross, p95 (20, 3, 2.2607357501983643)
+new n 576 miss, gross, p95 (31, 10, 3.0804996490478516)
+chosen 375 (False, 76, 5.218987703323364) 36a8bd144054c3b6e1fdf542cb2e37bdeb8b703532bf2f75f7e8d6a9d73b2544
+dev n 2048 miss, gross, p95 (22, 3, 2.2523064613342285)
+held K53 n 576 miss, gross, p95 (27, 10, 2.9666812419891357)
+procedural n 1024 miss, gross, p95 (69, 13, 3.256582021713257)
+procedural n 1024 miss, gross, p95 (60, 13, 3.1028456687927246)
+neighbors n 960 miss, gross, p95 (41, 3, 2.8443994522094727)
+neighbors n 960 miss, gross, p95 (19, 3, 2.4350767135620117)
+passed True
+real 67.38
+user 28.56
+sys 4.72
+36a8bd144054c3b6e1fdf542cb2e37bdeb8b703532bf2f75f7e8d6a9d73b2544  checkpoints/unseen/u42.pt
+package af7be5f4ff4f8f4de00479d3e7826e621c8a8b959e3f850638d9792adc9a866a
+real 13.11
+user 5.50
+sys 1.05
+af7be5f4ff4f8f4de00479d3e7826e621c8a8b959e3f850638d9792adc9a866a  checkpoints/unseen/u43-package.pt
+changed only ['brain.outcome.cell.weight_ih_l0', 'brain.outcome.cell.weight_hh_l0', 'brain.outcome.cell.bias_ih_l0', 'brain.outcome.cell.bias_hh_l0', 'brain.outcome.gain.0.weight', 'brain.outcome.gain.0.bias', 'brain.outcome.gain.2.weight', 'brain.outcome.gain.2.bias', 'brain.outcome.finish.0.weight', 'brain.outcome.finish.0.bias', 'brain.outcome.finish.2.weight', 'brain.outcome.finish.2.bias']
+candidate checkpoints/unseen/u44-package.pt 381bee62e8c191756e37dfc92e325bf1faeef3de1b6c8941e12f690aeb200cf1
+real 12.70
+user 5.57
+sys 0.77
+381bee62e8c191756e37dfc92e325bf1faeef3de1b6c8941e12f690aeb200cf1  checkpoints/unseen/u44-package.pt
+Four byte-identical outputs

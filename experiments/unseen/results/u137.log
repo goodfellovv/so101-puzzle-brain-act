@@ -1,0 +1,8 @@
+sealed checkpoints/unseen/u137-package.pt 8f809387b4cb0c3b632397d397f5757a5da5bf4183bf410ab4fc7151274834ed using ['fragment']
+all old weights identical
+120 inventory calls matched
+wrist calls [54] visibility [] commands matched before query 54
+verified 8f809387b4cb0c3b632397d397f5757a5da5bf4183bf410ab4fc7151274834ed
+real 85.71
+user 39.43
+sys 14.67

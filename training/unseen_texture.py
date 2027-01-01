@@ -1,12 +1,11 @@
 """Fit the image verifier on correct placements and near misses in historical data."""
 
-
 import torch
 from torch.nn import functional as F
 
+from brain_act.neural import LocalBoard
 from evaluate import checksum
 from library_scene import ROOT
-from reference_policy import SharedVerifier
 from texture_policy import TextureVerifier
 from training.kit_data import prepare
 from training.trio_cells import references
@@ -28,9 +27,11 @@ def data(dev, ref):
 @torch.no_grad()
 def cache(model, group):
     images, states = group
-    return torch.cat(
-        [model.features(x.flatten(1, 2)) for x in images.split(24)]
-    ), states
+    features = []
+    for batch in images.split(24):
+        a, b = batch.unbind(1)
+        features.append(model.features(torch.cat([a, b, 4 * (a - b)], 1)))
+    return torch.cat(features), states
 
 
 @torch.no_grad()
@@ -66,7 +67,7 @@ def train():
         raise FileExistsError(dest)
     weights = read(MODELS / "u14.pt")["verifier"]
     weights["judge.0.weight"] = F.pad(weights["judge.0.weight"], (0, 50))
-    m = TextureVerifier(SharedVerifier()).eval()
+    m = TextureVerifier(LocalBoard().verify).eval()
     m.load_state_dict(weights)
     ref = references(torch.cat([prints(i) for i in range(3)]))
     held = [cache(m, group) for group in data(True, ref)]

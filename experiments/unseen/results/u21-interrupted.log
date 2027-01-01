@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/root/so101-puzzle-brain-act/training/unseen_texture.py", line 108, in <module>
+    train()
+  File "/root/so101-puzzle-brain-act/training/unseen_texture.py", line 70, in train
+    m.load_state_dict(weights)
+  File "/root/so101-puzzle-brain-act/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 2624, in load_state_dict
+    raise RuntimeError(
+RuntimeError: Error(s) in loading state_dict for TextureVerifier:
+	Missing key(s) in state_dict: "encoder.encode.0.weight", "encoder.encode.0.bias", "encoder.encode.1.weight", "encoder.encode.1.bias", "encoder.encode.3.weight", "encoder.encode.3.bias", "encoder.classify.0.weight", "encoder.classify.0.bias", "encoder.classify.2.weight", "encoder.classify.2.bias", "encoder.classify.4.weight", "encoder.classify.4.bias", "encoder.classify.7.weight", "encoder.classify.7.bias", "encoder.classify.9.weight", "encoder.classify.9.bias". 
+	Unexpected key(s) in state_dict: "encoder.0.weight", "encoder.0.bias", "encoder.2.weight", "encoder.2.bias", "encoder.4.weight", "encoder.4.bias", "encoder.7.0.weight", "encoder.7.0.bias", "encoder.7.2.weight", "encoder.7.2.bias". 
+real 10.01
+user 4.77
+sys 1.07

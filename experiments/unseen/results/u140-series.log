@@ -1,0 +1,34 @@
+/root/so101-puzzle-brain-act/outputs/unseen/u140/acceptance-unseen-full-v1-5d2fed8b93a65e55 seed 260889545721733098772691749819734042375
+trial 260889545721733098772691749819734042375 1 Собери парусник.
+trial 260889545721733098772691749819734042375 0 Собери парусник.
+Собери парусник. [0, 1, 2, 3] [0, 1, 2, 3] [0, 1, 3] False
+tasks 0 inventory 1 full assemblies 0 of 1
+trial 260889545721733098772691749819734042375 2 Собери маяк.
+Собери парусник. [0, 1, 2, 3] [0, 1, 2, 3] [3] False
+tasks 0 inventory 2 full assemblies 0 of 2
+trial 260889545721733098772691749819734042375 3 Собери краба.
+Собери краба. [0, 1, 2, 3] [0, 1, 2, 3] [0, 1, 2, 3] True
+trial 260889545721733098772691749819734042375 4 Собери пальму.
+Собери маяк. [0, 1, 2, 3] [0, 1, 2, 3] [0, 1, 2, 3] True
+tasks 1 inventory 3 full assemblies 1 of 3
+tasks 2 inventory 4 full assemblies 2 of 4
+trial 260889545721733098772691749819734042375 5 Собери краба.
+Собери краба. [0, 1, 2, 3] [0, 1, 2, 3] [0, 1, 2, 3] True
+trial 260889545721733098772691749819734042375 6 Собери чайку.
+Собери пальму. [0, 1, 2, 3] [0, 1, 2, 3] [0, 1, 2, 3] True
+tasks 3 inventory 5 full assemblies 3 of 5
+tasks 4 inventory 6 full assemblies 4 of 6
+trial 260889545721733098772691749819734042375 7 Собери пальму.
+Собери чайку. [0, 1, 2, 3] [0, 2, 3] [0, 2, 3] False
+tasks 4 inventory 6 full assemblies 4 of 7
+trial 260889545721733098772691749819734042375 8 Собери маяк.
+Собери пальму. [0, 1, 2, 3] [0, 1, 2, 3] [1, 2, 3] False
+tasks 4 inventory 7 full assemblies 4 of 8
+trial 260889545721733098772691749819734042375 9 Собери сундук.
+Собери маяк. [0, 1, 2, 3] [0, 1, 2, 3] [0, 1, 2, 3] True
+tasks 5 inventory 8 full assemblies 5 of 9
+Собери сундук. [0, 1, 2, 3] [0, 1, 2, 3] [1, 2] False
+tasks 5 inventory 9 full assemblies 5 of 10
+real 4328.37
+user 1.58
+sys 0.43

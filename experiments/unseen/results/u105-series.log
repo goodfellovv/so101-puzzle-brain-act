@@ -1,0 +1,34 @@
+/root/so101-puzzle-brain-act/outputs/unseen/u105/acceptance-unseen-partial-v1-8af5b2ecb4eff85a seed 271054066519690274458883095905396742542
+trial 271054066519690274458883095905396742542 0 Собери ирис.
+trial 271054066519690274458883095905396742542 1 Собери мак.
+Собери ирис. [0, 2] [0, 2] [0, 2] True
+tasks 1 inventory 1 full assemblies 0 of 1
+trial 271054066519690274458883095905396742542 2 Собери розу.
+Собери мак. [0, 1, 2] [0, 1, 2] [0, 1, 2] True
+tasks 2 inventory 2 full assemblies 0 of 2
+trial 271054066519690274458883095905396742542 3 Собери ромашку.
+Собери розу. [0] [0] [0] False
+tasks 2 inventory 3 full assemblies 0 of 3
+Собери ромашку. [] [] [] True
+tasks 3 inventory 4 full assemblies 0 of 4
+trial 271054066519690274458883095905396742542 4 Собери ирис.
+trial 271054066519690274458883095905396742542 5 Собери тюльпан.
+Собери ирис. [2] [2] [2] True
+tasks 4 inventory 5 full assemblies 0 of 5
+trial 271054066519690274458883095905396742542 6 Собери тюльпан.
+Собери тюльпан. [] [] [] True
+trial 271054066519690274458883095905396742542 7 Собери мак.
+Собери тюльпан. [0, 1] [0, 1] [0, 1] True
+tasks 5 inventory 6 full assemblies 0 of 6
+tasks 6 inventory 7 full assemblies 0 of 7
+trial 271054066519690274458883095905396742542 8 Собери подсолнух.
+Собери мак. [0, 1, 2] [1, 2] [1, 2] False
+tasks 6 inventory 7 full assemblies 0 of 8
+trial 271054066519690274458883095905396742542 9 Собери ромашку.
+Собери подсолнух. [1, 2] [1, 2] [1, 2] True
+tasks 7 inventory 8 full assemblies 0 of 9
+Собери ромашку. [0, 1, 3] [0, 1, 3] [0, 1, 3] True
+tasks 8 inventory 9 full assemblies 0 of 10
+real 1631.61
+user 1.77
+sys 0.54

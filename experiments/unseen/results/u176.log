@@ -1,0 +1,16 @@
+fit 43 of 43 queries 28
+same query rows on 8054 demonstration steps
+attempts 16 jam, held, moved, any, incomplete, >100mm [4 0 2 2 0 0]
+attempts 32 jam, held, moved, any, incomplete, >100mm [11  0  4  4  0  0]
+attempts 48 jam, held, moved, any, incomplete, >100mm [18  0  9  9  0  0]
+attempts 64 jam, held, moved, any, incomplete, >100mm [23  0 11 11  0  0]
+attempts 80 jam, held, moved, any, incomplete, >100mm [30  0 17 17  0  0]
+attempts 96 jam, held, moved, any, incomplete, >100mm [37  0 20 20  0  0]
+attempts 112 jam, held, moved, any, incomplete, >100mm [45  0 26 26  0  0]
+attempts 128 jam, held, moved, any, incomplete, >100mm [52  0 30 30  0  0]
+model 0 jam, held, moved, any, incomplete, >100mm [52  0 30 30  0  0]
+model 1 jam, held, moved, any, incomplete, >100mm [52  0 18 18  0  0]
+passed True
+real 165.80
+user 139.83
+sys 2.41

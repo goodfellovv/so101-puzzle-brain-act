@@ -90,21 +90,41 @@ def make():
 
 
 @torch.inference_mode()
-def compare(cfg, dev):
+def compare(cfg, dev, wide=False):
     prepare()
     brain, head, project = make()
     view = brain.view
     old = view.field
-    path = MODELS / "u179.pt"
-    fname = DATA / ("u180.npy" if dev else "u179.npy")
+    trial = 189 if wide else 179
+    path = MODELS / f"u{trial}.pt"
+    fname = DATA / f"u{trial + int(dev)}.npy"
+    options = fields(old)
+    if wide:
+        base = read(MODELS / "u179.pt")
+        assert torch.equal(base, torch.cat([old, options[1]], 1))
+        offsets = torch.tensor(
+            [
+                [4.25, 0],
+                [-4.25, 0],
+                [0, 4.25],
+                [0, -4.25],
+                [2.25, 2.25],
+                [-2.25, 2.25],
+                [2.25, -2.25],
+                [-2.25, -2.25],
+            ]
+        )
+        points = old.reshape(4, 15, 5, 81, 2)[:, :, :1]
+        options = [(points + offsets[:, None, :]).flatten(1, 2)]
+        old = base
     assert not fname.exists()
     if dev:
         selected = read(path)
-        assert any(torch.equal(selected, torch.cat([old, k], 1)) for k in fields(old))
+        assert any(torch.equal(selected, torch.cat([old, k], 1)) for k in options)
         extra = [selected[:, old.shape[1] :]]
     else:
         assert not path.exists()
-        extra = fields(old)
+        extra = options
     records = []
     for g in range(cfg["groups"]):
         images = reference(cfg["first"] + g, cfg["painter"])
@@ -144,12 +164,19 @@ def compare(cfg, dev):
                 )
         np.save(fname.with_suffix(".tmp.npy"), np.concatenate(records))
         stats, preds = results(records, g + 1 == cfg["groups"])
-        if not dev and g == 1 and np.all(preds == preds[:, :1]):
+        if not dev and not wide and g == 1 and np.all(preds == preds[:, :1]):
             print("no changed answers, passed False", flush=True)
             return
     fname.with_suffix(".tmp.npy").rename(fname)
     n, m, f, e = stats[0]
-    if dev:
+    if wide:
+        if not dev:
+            assert (n, m, f, e) == (34, 14, 1, 0)
+        passed = all(stats[1] <= np.array([0.90 * n, m, f, e]))
+        if passed and not dev:
+            torch.save(torch.cat([old, extra[0]], 1), path)
+            print("selected", 1, checksum(path))
+    elif dev:
         assert (n, m, f, e) == (77, 24, 4, 1)
         passed = all(stats[1] <= np.array([0.95 * n, m, f, e]))
     else:
@@ -170,13 +197,18 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("task", choices=["render", "compare"])
     p.add_argument("--dev", action="store_true")
+    p.add_argument("--wide", action="store_true")
     args = p.parse_args()
     settings = (CONFIG if args.dev else config(TRAIN)).copy()
     settings.update(
         groups=8 if args.dev else 6,
         dest=Path("outputs/unseen/u180" if args.dev else "outputs/unseen/u179"),
     )
+    if args.wide and args.dev:
+        settings.update(
+            groups=6, seed=19227436, first=4010142, dest=Path("outputs/unseen/u190")
+        )
     if args.task == "render":
         render(**settings)
     else:
-        compare(settings, args.dev)
+        compare(settings, args.dev, args.wide)

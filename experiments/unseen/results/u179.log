@@ -1,0 +1,15 @@
+100 scenes, errors [6, 4, 6, 6]
+200 scenes, errors [11, 5, 7, 10]
+300 scenes, errors [22, 12, 13, 21]
+400 scenes, errors [25, 14, 16, 24]
+500 scenes, errors [37, 25, 28, 36]
+errors, full errors, false full, empty errors [[51, 22, 1, 0], [35, 14, 1, 0], [34, 14, 1, 0], [50, 21, 1, 0]]
+focus farther than 2 scenes 185 errors [46, 28, 26, 43]
+focus farther than 4 scenes 28 errors [18, 17, 16, 18]
+focus farther than 8 scenes 5 errors [2, 2, 2, 2]
+600 scenes, errors [51, 35, 34, 50]
+selected 2 a7808a2a19127707e04bcca9a1f9fe1861654ff858c2a850cd2f06fadee338df
+passed True
+real 428.63
+user 261.56
+sys 130.70

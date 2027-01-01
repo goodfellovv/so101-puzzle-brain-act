@@ -13,17 +13,19 @@
 | SO101-boundary-training.zip | Соседние свёрточные признаки на краю рабочей зоны и метки, контрольные выходы и признаки проверки постановки | Дообучение U55, сборка U58, диагностика STOP |
 | SO101-quadrants-training.zip | Признаки 12 процедурных коллекций с целыми и смещёнными частями | Обучение U69 и калибровка проверки U73 |
 | SO101-resistance-training.zip | Цели и показания энкодеров в штатных и нарушенных захватах U94, U97 и в демонстрациях | Обучение обратной связи U96 и U98 |
+| SO101-comparison-training.zip | Сравнения фрагментов в сценах с частично собранным квадратом, метки дальности и поворота на независимых процедурных наборах | Обучение и проверка выбора детали U109 в ACT |
 
-Для повтора от U22 используйте Python 3.12 и чистый клон с установленным requirements-neural.txt. Поместите u22.pt и u22-package.pt в checkpoints/unseen. Скачайте архивы visual, skill, focus, boundary, quadrants и resistance в папку downloads. Установщик сверит SHA-256 и сохранит исходный README. Архив print нужен для более ранних опытов с перехватами. При несовпадении содержимого локальных файлов установка остановится.
+Для повтора от U22 используйте Python 3.12 и чистый клон с установленным requirements-neural.txt. Поместите u22.pt и u22-package.pt в checkpoints/unseen. Скачайте архивы visual, skill, focus, boundary, quadrants, resistance и comparison в папку downloads. Установщик сверит SHA-256 и сохранит исходный README. Архив print нужен для более ранних опытов с перехватами. При несовпадении содержимого локальных файлов установка остановится.
 
 ```bash
 export MUJOCO_GL=osmesa LP_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
-python -m training.unseen_dataset downloads --sets visual skill focus boundary quadrants resistance
+python -m training.unseen_dataset downloads --sets visual skill focus boundary quadrants resistance comparison
 sha256sum --check unseen-skills.sha256
 sha256sum --check unseen-focus.sha256
 sha256sum --check unseen-boundary.sha256
 sha256sum --check unseen-quadrants.sha256
 sha256sum --check unseen-resistance.sha256
+sha256sum --check unseen-comparison.sha256
 python -m training.unseen_destination
 python -m training.unseen_overlap
 python -m training.unseen_persistence
@@ -38,11 +40,16 @@ python -m training.unseen_calibrated_package --package-only
 python -m training.unseen_stall_memory
 python -m training.unseen_disengage --fit-only
 python -m training.unseen_responsive --package-only
+python -m training.unseen_compare
+python -m training.unseen_cached_comparison
+python -m training.unseen_reselect --package-only
 ```
 
 Контрольные суммы сборки U43 и U44 приведены в experiments/unseen/results/learning-variants.log. Для U55 и U58 используйте experiments/unseen/results/learning-boundary.log. Побайтовое совпадение U69, U73 и U78 проверено в [журнале повторного обучения](results/learning-reproduce78.log). В приёмках U45 и U61 эта версия проверки постановки не использовалась. Файлы с dev в названии служат для контроля. Учебные истории действий мозга U38 генерируются в training.unseen_persistence. Архивы позволяют повторить дообучение от опубликованных весов. Для повторения всего проекта с нуля потребуются более ранние демонстрации и оригиналы иллюстраций. Исходные ZIP владельца со сказками и собаками сюда не включены. В моделях сохраняются производные зрительные представления.
 
 [Повтор обучения U96, U98 и сборки пакета U99](results/learning-reproduce99.log) дал побайтно одинаковые файлы в отдельном каталоге. Базовые зрительные представления и моторные навыки взяты из U22. Эти архивы позволяют повторить дообучение от U22. Исходные частные комплекты сказок и собак в них не входят.
+
+[Проверка U109 и U120](results/u124.log) воспроизвела оба файла из U99 и архива comparison. Новая сеть сравнивает признаки исходного внимания с четырьмя наиболее выраженными альтернативами на кадре кисти. Метки расстояния и поворота доступны только при обучении и измерении ошибки.
 
 ## Проверочные данные
 

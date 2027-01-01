@@ -1,0 +1,64 @@
+{
+  "seed": 38321641,
+  "print": 940813,
+  "perturbation": 66,
+  "rows": [
+    {
+      "index": 0,
+      "identical_prefix": 153,
+      "stalled": true,
+      "lifted": false,
+      "unchanged": false,
+      "escaped": true,
+      "next_move": [
+        [
+          205,
+          "advance"
+        ]
+      ]
+    },
+    {
+      "index": 1,
+      "identical_prefix": 158,
+      "stalled": true,
+      "lifted": false,
+      "unchanged": false,
+      "escaped": true,
+      "next_move": [
+        [
+          210,
+          "advance"
+        ]
+      ]
+    },
+    {
+      "index": 2,
+      "identical_prefix": 154,
+      "stalled": true,
+      "lifted": false,
+      "unchanged": false,
+      "escaped": true,
+      "next_move": [
+        [
+          208,
+          "advance"
+        ]
+      ]
+    },
+    {
+      "index": 3,
+      "identical_prefix": 235,
+      "stalled": false,
+      "lifted": false,
+      "unchanged": true,
+      "escaped": true,
+      "next_move": [
+        [
+          174,
+          "advance"
+        ]
+      ]
+    }
+  ],
+  "passed": true
+}

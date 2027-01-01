@@ -1,0 +1,16 @@
+u78 0 235 1.0 [0.49060541 1.         0.03637553 0.01757847]
+u99 0 235 1.0 [0.32000351 0.         0.30082701 0.0199388 ]
+{'index': 0, 'identical_prefix': 153, 'stalled': True, 'lifted': False, 'unchanged': False, 'escaped': True, 'next_move': [(205, 'advance')]}
+u78 1 235 0.0 [0.48998362 1.         0.04309308 0.01740044]
+u99 1 235 0.0 [0.31999937 0.         0.30097987 0.0199388 ]
+{'index': 1, 'identical_prefix': 158, 'stalled': True, 'lifted': False, 'unchanged': False, 'escaped': True, 'next_move': [(210, 'advance')]}
+u78 2 235 1.0 [0.49072877 1.         0.03590014 0.01886469]
+u99 2 235 1.0 [0.31999865 0.         0.30102381 0.0199388 ]
+{'index': 2, 'identical_prefix': 154, 'stalled': True, 'lifted': False, 'unchanged': False, 'escaped': True, 'next_move': [(208, 'advance')]}
+u78 3 235 1.0 [0.49046281 1.         0.25063489 0.0199388 ]
+u99 3 235 1.0 [0.49046281 1.         0.25063489 0.0199388 ]
+{'index': 3, 'identical_prefix': 235, 'stalled': False, 'lifted': False, 'unchanged': True, 'escaped': True, 'next_move': [(174, 'advance')]}
+passed True
+real 494.01
+user 188.58
+sys 56.65

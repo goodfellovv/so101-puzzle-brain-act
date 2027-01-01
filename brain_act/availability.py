@@ -1,0 +1,19 @@
+"""ACT visual evidence for a retrieval or an empty-hand withdrawal."""
+
+import torch
+from torch import nn
+
+
+class Visibility(nn.Module):
+    def __init__(self):
+        super().__init__()
+        self.encode = nn.Sequential(nn.Linear(26, 32), nn.SiLU(), nn.Linear(32, 16))
+        self.pool = nn.Sequential(nn.Linear(48, 24), nn.SiLU(), nn.Linear(24, 12))
+        self.head = nn.Sequential(nn.Linear(24, 16), nn.SiLU(), nn.Linear(16, 2))
+
+    def forward(self, signals):
+        x = self.encode(signals)
+        rivals = x.amax(1, True).expand_as(x)
+        alternatives = x.amax(2, True).expand_as(x)
+        h = self.pool(torch.cat([x, rivals, alternatives], -1))
+        return self.head(torch.cat([h.amax(2), h.mean(2)], -1))

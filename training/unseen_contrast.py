@@ -12,13 +12,13 @@ from training.unseen_pairs import DATA, read
 MODELS = Path("checkpoints/unseen")
 
 
-def groups(dev):
+def groups(dev, key="u18"):
     split = "dev" if dev else "train"
     data = []
     for group, n in zip(
         ("trio-", "", "blind-"), ((2, 4, 4) if dev else (6, 8, 8)), strict=True
     ):
-        tensors = [read(DATA / f"u18-{group}{split}-{j}.pt") for j in range(n)]
+        tensors = [read(DATA / f"{key}-{group}{split}-{j}.pt") for j in range(n)]
         data.append(tuple(torch.cat(v) for v in zip(*tensors, strict=True)))
     return data
 

@@ -73,14 +73,24 @@ def pilot():
 
 
 @torch.inference_mode()
-def encode(view, x, y):
+def encode(view, x, y, hidden=None):
     ids = y[:, :, 4].long()
     target = torch.nn.functional.one_hot(ids, 12).amax(1).reshape(-1, 3, 4).float()
-    signals = []
+    signals, blind = [], []
     for images in x.split(3):
         _, _, h, a, _ = view.retrieve((images.float() / 255 - 0.55) * 3)
-        signals.append(ContrastHead.signals(h, a).half())
-    return torch.cat(signals), target
+        signals.append(ContrastHead.signals(h, a[:, :, :12]).half())
+        if hidden is not None:
+            # One batched projection covers both registries. Renormalise the
+            # logits and compute membership independently in each registry.
+            alternate = a[:, :, :12].clone()
+            alternate[:, :, hidden * 4 : (hidden + 1) * 4] = a[:, :, 12:]
+            blind.append(ContrastHead.signals(h, alternate).half())
+    if hidden is None:
+        return torch.cat(signals), target
+    excluded = target.clone()
+    excluded[:, hidden] = 0
+    return (torch.cat(signals), target), (torch.cat(blind), excluded)
 
 
 def save(name, group, values):
@@ -100,15 +110,14 @@ def collect():
                 return read(ROOT / f"k54-{dev}-{idx}.pt")
 
             x, t, keys = get(group)
-            view.appearance.keys.copy_(keys)
-            save(split, group, encode(view, x, t))
             hidden = 1 + group % 2
             sl = slice(24 * hidden, 24 * (hidden + 1))
-            view.appearance.keys[sl].copy_(get((group + 1) % n)[2][sl])
-            sig, y = encode(view, x, t)
-            y[:, hidden] = 0
-            save("blind-" + split, group, (sig, y))
-        view.appearance.keys.copy_(top)
+            expanded = torch.cat([keys, get((group + 1) % n)[2][sl]])
+            view.appearance.keys = torch.nn.Parameter(expanded)
+            normal, blind = encode(view, x, t, hidden)
+            save(split, group, normal)
+            save("blind-" + split, group, blind)
+        view.appearance.keys = torch.nn.Parameter(top)
         label = "trio-" + split
         labels = torch.tensor(
             np.load(ROOT / f"{label}-labels.npy"), dtype=torch.float32

@@ -1,0 +1,26 @@
+45 1 0 move - close 103 z 27.9 rel [   7.99   85.36 -230.65]
+81 3 2 move 94 close - z 42.4 rel [22.38 -0.5  -3.13]
+81 4 2 move 93 close - z 44.6 rel [ 24.56   5.79 -12.17]
+81 8 0 move 93 close - z 44.3 rel [24.26 -0.67 -0.45]
+81 9 2 move 93 close - z 46.1 rel [25.84  3.91  1.54]
+104 1 2 move 95 close 159 z 40.9 rel [21.59  0.41 15.27]
+104 2 0 move - close 103 z 27.8 rel [ 7.83 66.94 34.07]
+104 3 1 move 92 close 155 z 46.6 rel [ 26.62  -6.66 -11.53]
+104 7 1 move 101 close 103 z 29.3 rel [  7.52   8.78 -51.83]
+104 8 3 move 95 close 148 z 42.0 rel [21.71  3.86  0.24]
+104 9 0 move 93 close 152 z 47.6 rel [27.05  1.19 -5.52]
+140 1 2 move 94 close 151 z 45.5 rel [25.13  2.52 -4.08]
+140 2 2 move 91 close 151 z 51.1 rel [30.5   1.67 -6.27]
+140 4 0 move 93 close 153 z 47.5 rel [26.94 -2.41 -5.14]
+140 4 2 move 93 close 153 z 44.6 rel [24.63  1.38 -3.99]
+140 5 2 move 94 close 150 z 44.8 rel [25.27  2.04 -4.97]
+140 6 3 move 93 close 151 z 47.4 rel [26.98  1.56 -5.02]
+140 8 2 move 93 close 151 z 47.5 rel [26.91 -4.02 -4.31]
+far misses 11 early 11 closed 10 z [35.08 46.12 49.36]
+far lifted 64 early 23 closed 64 z [27.71 27.84 48.64]
+remaining misses 7 early 5 closed 4 z [27.83 44.26 46.02]
+remaining lifted 189 early 53 closed 189 z [27.78 27.89 44.37]
+passed True
+real 17.29
+user 3.82
+sys 1.97

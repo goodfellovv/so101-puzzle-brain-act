@@ -76,12 +76,13 @@ class FragmentHead(ContrastHead):
 
 
 class DetailView(ContrastView):
-    def refine(self, frame, attention):
+    def refine(self, frame, attention, field=None):
+        field = self.field if field is None else field
         bank = self.appearance
-        offsets = self.field[None, None] + attention[:, :4, None, None, None, :]
+        offsets = field[None, None] + attention[:, :4, None, None, None, :]
         grid = (offsets.flatten(2, 4) - 79.5) / 80
         rgb = F.grid_sample(frame, grid, align_corners=False)
-        z = rgb.unflatten(-1, (4, self.field.size(1), 81)).permute(0, 2, 3, 4, 1, 5)
+        z = rgb.unflatten(-1, (4, field.size(1), 81)).permute(0, 2, 3, 4, 1, 5)
         vectors = bank.encode(z.flatten(-2))
         color = bank.classify(vectors)
         match = (
@@ -105,11 +106,33 @@ class DetailView(ContrastView):
         return a, ix, h, self.merge(ident, detail), belief
 
 
+class ParallelView(DetailView):
+    def retrieve(self, frame):
+        a, ix, h, close, belief = super().retrieve(frame)
+        attention = self.positions[ix] + 4 * h[:, :, 1:3]
+        extra = self.refine(frame, attention, self.second_field)
+        wide = self.merge(close, torch.maximum(close[:, :4], extra))
+        return a, ix, h, (close, wide), belief
+
+
+class JointHead(FragmentHead):
+    def forward(self, vision, identity):
+        a, b = identity
+        small, _ = super().forward(vision, a)
+        large, _ = super().forward(vision, b)
+        logits = self.pool(torch.stack([small, large], -1))
+        return logits, self.count(logits.sigmoid().sort(-1).values)
+
+
 def upgrade(model, state):
     kits = state["grip"].size(0)
     with torch.device("meta"):
-        view = DetailView(kits)
-        head = FragmentHead() if "fragment" in state else ContrastHead()
+        if "pool" in state:
+            view = ParallelView(kits)
+            head = JointHead()
+        else:
+            view = DetailView(kits)
+            head = FragmentHead() if "fragment" in state else ContrastHead()
     view.load_state_dict(model.brain.view.state_dict(), assign=True)
     # The wrist comparison and the overhead inventory may learn different
     # attention support. Old packages share the original field.
@@ -120,6 +143,12 @@ def upgrade(model, state):
 
         head.fragment = FragmentReadout()
         head.fragment.load_state_dict(state["fragment"], assign=True)
+    if "pool" in state:
+        from brain_act.evidence_pool import EvidencePool
+
+        view.register_buffer("second_field", state["second_field"])
+        head.pool = EvidencePool()
+        head.pool.load_state_dict(state["pool"], assign=True)
     if "utility" in state:
         from brain_act.utility import CalibratedValue
 

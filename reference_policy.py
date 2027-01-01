@@ -317,6 +317,10 @@ def build(state):
         from brain_act.pointing import ContextFocus
 
         act.focus = ContextFocus(act.focus, state["context_focus"])
+    if "modulation" in state:
+        from brain_act.modulation import ModulatedFocus
+
+        act.focus = ModulatedFocus(act.focus, state["modulation"])
     act.register_buffer("window", state["window"])
 
     b.adapt = ReuseGrid.from_camera(b.adapt)

@@ -1,0 +1,10 @@
+0 errors [3, 2]
+1 errors [14, 10]
+2 errors [19, 15]
+3 errors [18, 16]
+4 errors [13, 16]
+errors, false full, empty errors, missing, full errors [67, 6, 3, 44, 13] [59, 1, 2, 51, 16]
+passed False
+real 12.73
+user 5.51
+sys 1.27

@@ -1,0 +1,13 @@
+7073910 temporary base [4012, 0, 0] new [4031, 0, 0] meets True
+7073910 blocked base [141, 0, 3928] new [4077, 0, 1] meets True
+7073910 bump base [4026, 0, 0] new [4063, 0, 0] meets True
+7073910 late base [3990, 0, 0] new [3915, 0, 0] meets True
+94117224 temporary base [4048, 0, 0] new [4049, 0, 0] meets True
+94117224 blocked base [102, 0, 3974] new [4076, 0, 0] meets True
+94117224 bump base [4041, 0, 0] new [4073, 0, 0] meets True
+94117224 late base [4044, 0, 0] new [3927, 0, 0] meets True
+first and vicinity [[0, 56], [0, 56]]
+passed True
+real 58.94
+user 29.64
+sys 6.12

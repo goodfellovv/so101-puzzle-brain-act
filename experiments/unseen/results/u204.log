@@ -1,0 +1,22 @@
+Cloning into '/root/so101-puzzle-brain-act/outputs/unseen/public204'...
+Updating files: 100% (2031/2031), done.
+e5dcfc2e97bc8e5fc2cbd778f82e2d2614fd4fd0
+59502f967874aa00391231f63d69fe68c7d98a3e43ae004246d3289479f189ce  checkpoints/unseen/u140.pt
+e675d9194a30911fa7d5b10338986e664dd0befb8813ff37619c43690bfd1178  downloads/SO101-u140-traces.zip
+65e3c986b3abba7614d5470078c9e62bdbdb0abc6005ffd9c59c19f2ff6e6c05  downloads/SO101-u142.mp4
+04346faf7a333835604320f9089be86e08fa521190fb63cfeb64e2a84cb2ea75  downloads/SO101-u153.mp4
+a33407911fd3438a55dbf4680e8c42432b4f72d32e0b45a1bde33ba8089c2471  downloads/SO101-unseen-kits-u140.zip
+0 Собери парусник. matched
+1 Собери парусник. matched
+2 Собери маяк. matched
+3 Собери краба. matched
+4 Собери пальму. matched
+5 Собери краба. matched
+6 Собери чайку. matched
+7 Собери пальму. matched
+8 Собери маяк. matched
+9 Собери сундук. matched
+u140 first observations 10 sent 10 seed 260889545721733098772691749819734042375
+real 196.08
+user 95.82
+sys 17.59

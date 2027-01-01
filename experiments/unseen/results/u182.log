@@ -1,0 +1,12 @@
+baseline failures, full, empty, foreign 224 75 0 25
+25 (219, 70, 0, 25) deficit 10
+50 (233, 75, 0, 25) deficit 29
+75 (220, 70, 0, 25) deficit 11
+100 (230, 70, 0, 25) deficit 21
+125 (234, 70, 0, 25) deficit 25
+150 (220, 70, 0, 25) deficit 11
+175 (229, 70, 0, 25) deficit 20
+selected 25 900457ca839eed71e066a7159bbf5d9433562113adde35fd0ca5b2ffa7bd3083 passed False
+real 42.60
+user 30.19
+sys 4.71

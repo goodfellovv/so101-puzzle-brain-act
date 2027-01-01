@@ -1,0 +1,6 @@
+trials, incorrect, skipped, foreign, unfinished 8000 432 412 25 5
+scenes 1600 correct inventory but skipped 15 uncertain skips 27
+passed True
+real 11.82
+user 5.73
+sys 1.53

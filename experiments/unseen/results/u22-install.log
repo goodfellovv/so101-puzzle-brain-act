@@ -1,0 +1,4 @@
+model checkpoints/unseen/u22.pt 799488351c01732896cfc7ef358b596b41b9845c70ea2dfeae017f0f9c1aaaa7
+real 12.10
+user 5.47
+sys 1.27

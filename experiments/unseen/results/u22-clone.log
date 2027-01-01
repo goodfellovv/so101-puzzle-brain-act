@@ -1,0 +1,8 @@
+Cloning into '/root/so101-puzzle-brain-act/outputs/unseen/public22'...
+746bb39ed3ac9514b755c48dc019ca347858f285
+checkpoints/unseen/u22-package.pt: OK
+data/unseen/zoo.zip 8af82f6ee19cd5ade471f4137649606a3bf8c813ba9729e841a302ad5310d2f4
+real 0.72
+user 0.30
+sys 0.09
+data/unseen/zoo.zip: OK

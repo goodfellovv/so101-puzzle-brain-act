@@ -1,0 +1,33 @@
+steady, regular, held out blocked, held out regular 204 12988 18 8324
+25 detected, false dev, false demonstrations, premature (18, 48, 52, 0) passed False
+50 detected, false dev, false demonstrations, premature (18, 38, 48, 0) passed False
+75 detected, false dev, false demonstrations, premature (18, 38, 48, 0) passed False
+100 detected, false dev, false demonstrations, premature (18, 38, 48, 0) passed False
+125 detected, false dev, false demonstrations, premature (18, 39, 48, 0) passed False
+150 detected, false dev, false demonstrations, premature (18, 38, 48, 0) passed False
+175 detected, false dev, false demonstrations, premature (18, 38, 48, 0) passed False
+200 detected, false dev, false demonstrations, premature (18, 38, 48, 0) passed False
+225 detected, false dev, false demonstrations, premature (18, 34, 48, 0) passed False
+250 detected, false dev, false demonstrations, premature (18, 35, 48, 0) passed False
+275 detected, false dev, false demonstrations, premature (18, 35, 48, 0) passed False
+300 detected, false dev, false demonstrations, premature (18, 38, 48, 0) passed False
+325 detected, false dev, false demonstrations, premature (18, 32, 48, 0) passed False
+350 detected, false dev, false demonstrations, premature (18, 35, 48, 0) passed False
+375 detected, false dev, false demonstrations, premature (18, 38, 48, 0) passed False
+400 detected, false dev, false demonstrations, premature (18, 34, 48, 0) passed False
+425 detected, false dev, false demonstrations, premature (18, 32, 48, 0) passed False
+450 detected, false dev, false demonstrations, premature (18, 6, 48, 0) passed False
+475 detected, false dev, false demonstrations, premature (18, 26, 48, 0) passed False
+500 detected, false dev, false demonstrations, premature (18, 10, 48, 0) passed False
+525 detected, false dev, false demonstrations, premature (18, 36, 48, 0) passed False
+550 detected, false dev, false demonstrations, premature (18, 33, 48, 0) passed False
+575 detected, false dev, false demonstrations, premature (18, 32, 48, 0) passed False
+600 detected, false dev, false demonstrations, premature (18, 34, 48, 0) passed False
+625 detected, false dev, false demonstrations, premature (18, 6, 48, 0) passed False
+650 detected, false dev, false demonstrations, premature (18, 32, 48, 0) passed False
+675 detected, false dev, false demonstrations, premature (18, 6, 48, 0) passed False
+700 detected, false dev, false demonstrations, premature (18, 32, 48, 0) passed False
+chosen 450 834cb4fe0df9f1a4566bb6b9ae5f25d1a2f7bb4eda8b303bd0b3fe1b1cc317a2 passed False
+real 32.05
+user 13.39
+sys 2.01

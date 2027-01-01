@@ -1,0 +1,18 @@
+train 8 pairs
+train 16 pairs
+train 24 pairs
+train 32 pairs
+train 40 pairs
+train 48 pairs
+train held and jam by group [[47, 0], [23, 17]] passed True
+dev 8 pairs
+dev 16 pairs
+dev 24 pairs
+dev 32 pairs
+dev 40 pairs
+dev 48 pairs
+dev held and jam by group [[48, 0], [19, 18]] passed True
+both passed True
+real 330.66
+user 161.82
+sys 2.46

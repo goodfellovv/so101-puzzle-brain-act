@@ -1,0 +1,9 @@
+positive, negative 221 4977
+25 detected, false dev, false demonstrations, premature (18, 48, 48, 0) passed False
+50 detected, false dev, false demonstrations, premature (18, 0, 4, 0) passed False
+75 detected, false dev, false demonstrations, premature (18, 33, 0, 0) passed False
+100 detected, false dev, false demonstrations, premature (18, 0, 0, 0) passed True
+chosen 100 c982a2a56d5a0efd47d744a9c835945bc8d28620449d71c2fcc99a15fc3199ba passed True
+real 32.06
+user 13.22
+sys 2.44

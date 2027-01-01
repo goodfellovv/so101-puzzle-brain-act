@@ -1,0 +1,16 @@
+0 clean, full, blind, faded errors (1774, 214, 504, 42) passed False
+25 clean, full, blind, faded errors (1774, 214, 505, 42) passed False
+50 clean, full, blind, faded errors (1774, 214, 504, 41) passed False
+75 clean, full, blind, faded errors (1771, 214, 501, 38) passed False
+100 clean, full, blind, faded errors (1772, 212, 503, 40) passed False
+125 clean, full, blind, faded errors (1774, 214, 504, 36) passed False
+150 clean, full, blind, faded errors (1773, 214, 504, 36) passed False
+175 clean, full, blind, faded errors (1772, 214, 502, 45) passed False
+200 clean, full, blind, faded errors (1773, 214, 502, 40) passed False
+225 clean, full, blind, faded errors (1772, 214, 503, 44) passed False
+250 clean, full, blind, faded errors (1774, 214, 504, 38) passed False
+275 clean, full, blind, faded errors (1768, 214, 499, 48) passed False
+best 125 (1, -36, 214, 1774) 8ad3bd94e15889f3697fe4364a758c2e7b6bb9d20277bb6dd739373853e09b29 passed False
+real 66.78
+user 37.90
+sys 12.97

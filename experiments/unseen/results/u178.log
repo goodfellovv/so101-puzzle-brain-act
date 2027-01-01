@@ -1,0 +1,14 @@
+attempts 16 jam, held, moved, any, incomplete, >100mm [5 0 1 1 0 0]
+attempts 32 jam, held, moved, any, incomplete, >100mm [12  0  7  7  0  0]
+attempts 48 jam, held, moved, any, incomplete, >100mm [21  0 14 14  0  0]
+attempts 64 jam, held, moved, any, incomplete, >100mm [30  0 22 22  0  0]
+attempts 80 jam, held, moved, any, incomplete, >100mm [35  0 25 25  0  0]
+attempts 96 jam, held, moved, any, incomplete, >100mm [44  0 31 31  0  0]
+attempts 112 jam, held, moved, any, incomplete, >100mm [53  0 35 35  0  0]
+attempts 128 jam, held, moved, any, incomplete, >100mm [61  0 41 41  0  0]
+model 0 jam, held, moved, any, incomplete, >100mm [61  0 41 41  0  0] worst return rad 0.00061
+model 1 jam, held, moved, any, incomplete, >100mm [61  0  0  0  1  0] worst return rad 2.35226
+passed False
+real 161.91
+user 150.83
+sys 2.52

@@ -1,0 +1,7 @@
+usable 951 minor 64 rate 0.0673 shift 59 yaw 6 p95 before mm, after mm, yaw deg [4.105763912200928, 3.202340602874756, 5.692251205444336]
+usable 762 minor 30 rate 0.03937 shift 28 yaw 3 p95 before mm, after mm, yaw deg [4.045782566070557, 2.7976861000061035, 5.445721626281738]
+usable 189 minor 34 rate 0.17989 shift 31 yaw 3 p95 before mm, after mm, yaw deg [4.491804599761963, 4.0847320556640625, 7.466033458709717]
+actionable True
+real 0.49
+user 0.26
+sys 0.08

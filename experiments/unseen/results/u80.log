@@ -1,0 +1,21 @@
+48 evaluated
+96 evaluated
+144 evaluated
+192 evaluated
+240 evaluated
+288 evaluated
+336 evaluated
+384 evaluated
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/root/so101-puzzle-brain-act/training/unseen_coherence.py", line 196, in <module>
+    render() if p.parse_args().job == "render" else test()
+                                                    ^^^^^^
+  File "/root/so101-puzzle-brain-act/training/unseen_coherence.py", line 176, in test
+    hit = (chosen.squeeze(-1) > 0) & free
+          ~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~
+RuntimeError: The size of tensor a (3) must match the size of tensor b (4) at non-singleton dimension 2
+real 341.64
+user 130.52
+sys 59.30

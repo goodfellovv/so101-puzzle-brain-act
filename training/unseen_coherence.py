@@ -171,9 +171,15 @@ def test():
     np.savez(
         DATA / "u80.npz", scores=d.numpy(), labels=truth.numpy(), chosen=chosen.numpy()
     )
+    report()
+
+
+def report():
+    with np.load("data/unseen/u80.npz") as results:
+        d, truth, chosen = (results[k] for k in ("scores", "labels", "chosen"))
     free = truth[:, :, 5] == 0
-    edge = (torch.arange(len(truth)) % 8 >= 4)[:, None] & (torch.arange(4) == 3)
-    hit = (chosen.squeeze(-1) > 0) & free
+    edge = (np.arange(len(truth)) % 8 >= 4)[:, None] & (np.arange(4) == 3)
+    hit = (chosen[..., 0] > 0) & free
     gross = d[..., 1] > 10
     for mask in (free, edge):
         print(
@@ -192,5 +198,5 @@ def test():
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
-    p.add_argument("job", choices=("render", "check"))
-    render() if p.parse_args().job == "render" else test()
+    p.add_argument("job", choices=("render", "check", "report"))
+    {"render": render, "check": test, "report": report}[p.parse_args().job]()

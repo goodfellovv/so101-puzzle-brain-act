@@ -11,8 +11,9 @@ import torch
 
 from brain_act.kit import load
 from evaluate import checksum, write
-from library_trial import arrange
+from library_trial import KitTask
 from sim import CUBES
+from training.closed_mount import RandomMount
 from training.float_route import incidence
 from training.kit_data import OUT, prepare
 from training.train_brain import ALL
@@ -46,10 +47,11 @@ def probes(q, options):
     return sorted(points.items())
 
 
-def episode(sim, act, row, log):
-    command, spec, delta = arrange(
-        sim, row["seed"], row["index"], row["label"], row["count"]
-    )
+def episode(sim, rig, act, row, log, *, memory=None):
+    command = KitTask(row["label"], [entry["identity"] for entry in row["cards"]])
+    sim.bind(command.ids)
+    spec, shift = rig.vary(row["seed"], row["index"], shifted=True)
+    delta = shift.tolist()
     assert (
         command.command == row["command"]
         and spec == row["conditions"]
@@ -88,8 +90,10 @@ def episode(sim, act, row, log):
         score = np.einsum("ijk,jk->i", np.asarray(ALL), rotation)
         true = int(score.argmax())
         tilt = float(np.rad2deg(np.arccos(np.clip((score[true] - 1) / 2, -1, 1))))
-        recognized = int(act.contact.vision(rgb)[0].argmax(1))
         piece, face = map(int, goal[t, :2])
+        if memory is not None:
+            act.contact.read.bank = memory[command.kit, piece][None]
+        recognized = int(act.contact.vision(rgb)[0].argmax(1))
         held = int(command.ids[nearest])
         valid = held == 4 * command.kit + piece and d[nearest] < 0.025 and tilt < 20
         old = torch.eye(10)[options[t - 1]][None]
@@ -141,13 +145,14 @@ def run(folder, dest):
     assert plan["distribution"] == "library-dogs-v1"
     model = load(weights)
     sim = TrioSim()
+    rig = RandomMount(sim)
     cases = []
     try:
         for i, row in enumerate(summary["trials"]):
             file = folder / f"{i:02}.npz"
             assert checksum(file) == row["trace_sha256"]
             with np.load(file) as log:
-                points = episode(sim, model.act, row, log)
+                points = episode(sim, rig, model.act, row, log)
             valid = [p for p in points if p["valid"]]
             miss = [p for p in valid if p["pose"] != p["read"]]
             wrong = [

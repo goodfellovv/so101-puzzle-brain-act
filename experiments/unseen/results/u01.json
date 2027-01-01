@@ -1,0 +1,1980 @@
+[
+  {
+    "set": 57,
+    "index": 0,
+    "command": "Собери корги.",
+    "steps": [
+      {
+        "tick": 0,
+        "event": "start",
+        "goal": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "placed": [],
+        "prior": {}
+      },
+      {
+        "tick": 880,
+        "event": "advance",
+        "goal": [
+          3,
+          0,
+          0,
+          3
+        ],
+        "placed": [
+          0
+        ],
+        "prior": {
+          "body": 0,
+          "identity": 8,
+          "part": 0,
+          "wanted": true,
+          "face": 0,
+          "center_mm": 1.6190424026418204,
+          "yaw_deg": 0.006639494316682994,
+          "lift_mm": 103.20569798205203,
+          "shift_mm": 128.1607732850996,
+          "success": true
+        }
+      },
+      {
+        "tick": 1751,
+        "event": "advance",
+        "goal": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "placed": [
+          0,
+          3
+        ],
+        "prior": {
+          "body": 2,
+          "identity": 11,
+          "part": 3,
+          "wanted": true,
+          "face": 0,
+          "center_mm": 0.8488493177059132,
+          "yaw_deg": 0.24786324406383753,
+          "lift_mm": 98.59152593636986,
+          "shift_mm": 143.29021713554488,
+          "success": true
+        }
+      },
+      {
+        "tick": 2908,
+        "event": "advance",
+        "goal": [
+          2,
+          0,
+          0,
+          2
+        ],
+        "placed": [
+          0,
+          3
+        ],
+        "prior": {
+          "body": 1,
+          "identity": 9,
+          "part": 1,
+          "wanted": true,
+          "face": 0,
+          "center_mm": 3.1365556641005687,
+          "yaw_deg": 0.19141134281564898,
+          "lift_mm": 103.82656308903319,
+          "shift_mm": 194.51869227228676,
+          "success": false
+        }
+      },
+      {
+        "tick": 4056,
+        "event": "advance",
+        "goal": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "placed": [
+          0,
+          2,
+          3
+        ],
+        "prior": {
+          "body": 3,
+          "identity": 10,
+          "part": 2,
+          "wanted": true,
+          "face": 0,
+          "center_mm": 1.403221829147187,
+          "yaw_deg": 0.17909821144497587,
+          "lift_mm": 102.91521270501917,
+          "shift_mm": 116.7371205660684,
+          "success": true
+        }
+      },
+      {
+        "tick": 5030,
+        "event": "end",
+        "goal": null,
+        "placed": [],
+        "prior": {
+          "body": 0,
+          "identity": 8,
+          "part": 0,
+          "wanted": true,
+          "face": 2,
+          "center_mm": 252.64047000249167,
+          "yaw_deg": 81.8771133747358,
+          "lift_mm": 105.28524967063414,
+          "shift_mm": 355.59266605745717,
+          "success": false
+        }
+      }
+    ],
+    "readings": [
+      {
+        "tick": 177,
+        "probe": "change",
+        "attempt": 0,
+        "part": 0,
+        "held": 8,
+        "distance_mm": 10.89,
+        "residual_deg": 1.85,
+        "valid": true,
+        "pose": 5,
+        "read": 5,
+        "mode": 2,
+        "candidate": 2,
+        "expected": null
+      },
+      {
+        "tick": 461,
+        "probe": "change",
+        "attempt": 0,
+        "part": 0,
+        "held": 8,
+        "distance_mm": 9.62,
+        "residual_deg": 2.78,
+        "valid": true,
+        "pose": 12,
+        "read": 12,
+        "mode": 4,
+        "candidate": 4,
+        "expected": 12
+      },
+      {
+        "tick": 748,
+        "probe": "change",
+        "attempt": 0,
+        "part": 0,
+        "held": 8,
+        "distance_mm": 9.55,
+        "residual_deg": 2.55,
+        "valid": true,
+        "pose": 3,
+        "read": 3,
+        "mode": 7,
+        "candidate": 7,
+        "expected": 3
+      },
+      {
+        "tick": 1057,
+        "probe": "change",
+        "attempt": 880,
+        "part": 3,
+        "held": 11,
+        "distance_mm": 10.85,
+        "residual_deg": 0.9,
+        "valid": true,
+        "pose": 17,
+        "read": 17,
+        "mode": 3,
+        "candidate": 3,
+        "expected": null
+      },
+      {
+        "tick": 1388,
+        "probe": "sample",
+        "attempt": 880,
+        "part": 3,
+        "held": 11,
+        "distance_mm": 11.77,
+        "residual_deg": 0.5,
+        "valid": true,
+        "pose": 12,
+        "read": 12,
+        "mode": 3,
+        "candidate": 3,
+        "expected": 12
+      },
+      {
+        "tick": 1619,
+        "probe": "change",
+        "attempt": 880,
+        "part": 3,
+        "held": 11,
+        "distance_mm": 10.8,
+        "residual_deg": 1.15,
+        "valid": true,
+        "pose": 0,
+        "read": 0,
+        "mode": 6,
+        "candidate": 6,
+        "expected": 0
+      },
+      {
+        "tick": 1928,
+        "probe": "change",
+        "attempt": 1751,
+        "part": 1,
+        "held": 9,
+        "distance_mm": 11.48,
+        "residual_deg": 3.48,
+        "valid": true,
+        "pose": 22,
+        "read": 22,
+        "mode": 4,
+        "candidate": 4,
+        "expected": null
+      },
+      {
+        "tick": 1977,
+        "probe": "sample",
+        "attempt": 1751,
+        "part": 1,
+        "held": 9,
+        "distance_mm": 12.52,
+        "residual_deg": 3.44,
+        "valid": true,
+        "pose": 22,
+        "read": 20,
+        "mode": 4,
+        "candidate": 3,
+        "expected": 6
+      },
+      {
+        "tick": 2217,
+        "probe": "change",
+        "attempt": 1751,
+        "part": 1,
+        "held": 9,
+        "distance_mm": 9.66,
+        "residual_deg": 2.58,
+        "valid": true,
+        "pose": 6,
+        "read": 6,
+        "mode": 2,
+        "candidate": 2,
+        "expected": 6
+      },
+      {
+        "tick": 2501,
+        "probe": "change",
+        "attempt": 1751,
+        "part": 1,
+        "held": 9,
+        "distance_mm": 9.36,
+        "residual_deg": 2.57,
+        "valid": true,
+        "pose": 20,
+        "read": 20,
+        "mode": 3,
+        "candidate": 3,
+        "expected": 20
+      },
+      {
+        "tick": 2785,
+        "probe": "change",
+        "attempt": 1751,
+        "part": 1,
+        "held": 9,
+        "distance_mm": 10.16,
+        "residual_deg": 1.28,
+        "valid": true,
+        "pose": 3,
+        "read": 3,
+        "mode": 7,
+        "candidate": 7,
+        "expected": 3
+      },
+      {
+        "tick": 3085,
+        "probe": "change",
+        "attempt": 2908,
+        "part": 2,
+        "held": 10,
+        "distance_mm": 11.43,
+        "residual_deg": 3.02,
+        "valid": true,
+        "pose": 22,
+        "read": 22,
+        "mode": 3,
+        "candidate": 3,
+        "expected": null
+      },
+      {
+        "tick": 3366,
+        "probe": "change",
+        "attempt": 2908,
+        "part": 2,
+        "held": 10,
+        "distance_mm": 11.33,
+        "residual_deg": 1.56,
+        "valid": true,
+        "pose": 7,
+        "read": 7,
+        "mode": 2,
+        "candidate": 2,
+        "expected": 7
+      },
+      {
+        "tick": 3646,
+        "probe": "change",
+        "attempt": 2908,
+        "part": 2,
+        "held": 10,
+        "distance_mm": 9.25,
+        "residual_deg": 2.54,
+        "valid": true,
+        "pose": 8,
+        "read": 8,
+        "mode": 4,
+        "candidate": 4,
+        "expected": 8
+      },
+      {
+        "tick": 3933,
+        "probe": "change",
+        "attempt": 2908,
+        "part": 2,
+        "held": 10,
+        "distance_mm": 9.25,
+        "residual_deg": 2.49,
+        "valid": true,
+        "pose": 1,
+        "read": 1,
+        "mode": 5,
+        "candidate": 5,
+        "expected": 1
+      },
+      {
+        "tick": 4300,
+        "probe": "change",
+        "attempt": 4056,
+        "part": 0,
+        "held": 8,
+        "distance_mm": 11.27,
+        "residual_deg": 3.54,
+        "valid": true,
+        "pose": 3,
+        "read": 3,
+        "mode": 4,
+        "candidate": 4,
+        "expected": null
+      },
+      {
+        "tick": 4586,
+        "probe": "change",
+        "attempt": 4056,
+        "part": 0,
+        "held": 8,
+        "distance_mm": 10.44,
+        "residual_deg": 2.48,
+        "valid": true,
+        "pose": 12,
+        "read": 14,
+        "mode": 2,
+        "candidate": 2,
+        "expected": 12
+      },
+      {
+        "tick": 4870,
+        "probe": "change",
+        "attempt": 4056,
+        "part": 0,
+        "held": 8,
+        "distance_mm": 10.21,
+        "residual_deg": 2.5,
+        "valid": true,
+        "pose": 1,
+        "read": 1,
+        "mode": 4,
+        "candidate": 4,
+        "expected": 1
+      }
+    ]
+  },
+  {
+    "set": 57,
+    "index": 1,
+    "command": "Собери хаски.",
+    "steps": [
+      {
+        "tick": 0,
+        "event": "start",
+        "goal": [
+          2,
+          5,
+          0,
+          2
+        ],
+        "placed": [],
+        "prior": {}
+      },
+      {
+        "tick": 604,
+        "event": "advance",
+        "goal": [
+          1,
+          5,
+          0,
+          1
+        ],
+        "placed": [
+          2
+        ],
+        "prior": {
+          "body": 2,
+          "identity": 10,
+          "part": 2,
+          "wanted": true,
+          "face": 5,
+          "center_mm": 0.3955664873097965,
+          "yaw_deg": 0.12702066699766398,
+          "lift_mm": 95.98471385009024,
+          "shift_mm": 97.42872757272933,
+          "success": true
+        }
+      },
+      {
+        "tick": 1560,
+        "event": "stop",
+        "goal": null,
+        "placed": [
+          1,
+          2
+        ],
+        "prior": {
+          "body": 0,
+          "identity": 9,
+          "part": 1,
+          "wanted": true,
+          "face": 5,
+          "center_mm": 1.1380843310089772,
+          "yaw_deg": 0.9327353846123865,
+          "lift_mm": 100.39741312287873,
+          "shift_mm": 125.37826064324686,
+          "success": true
+        }
+      },
+      {
+        "tick": 1590,
+        "event": "end",
+        "goal": null,
+        "placed": [
+          1,
+          2
+        ],
+        "prior": {}
+      }
+    ],
+    "readings": [
+      {
+        "tick": 177,
+        "probe": "change",
+        "attempt": 0,
+        "part": 2,
+        "held": 10,
+        "distance_mm": 10.8,
+        "residual_deg": 2.62,
+        "valid": true,
+        "pose": 11,
+        "read": 11,
+        "mode": 4,
+        "candidate": 4,
+        "expected": null
+      },
+      {
+        "tick": 462,
+        "probe": "change",
+        "attempt": 0,
+        "part": 2,
+        "held": 10,
+        "distance_mm": 9.56,
+        "residual_deg": 2.49,
+        "valid": true,
+        "pose": 21,
+        "read": 21,
+        "mode": 5,
+        "candidate": 5,
+        "expected": 21
+      },
+      {
+        "tick": 854,
+        "probe": "change",
+        "attempt": 604,
+        "part": 1,
+        "held": 9,
+        "distance_mm": 12.69,
+        "residual_deg": 1.04,
+        "valid": true,
+        "pose": 3,
+        "read": 1,
+        "mode": 3,
+        "candidate": 3,
+        "expected": null
+      },
+      {
+        "tick": 1136,
+        "probe": "change",
+        "attempt": 604,
+        "part": 1,
+        "held": 9,
+        "distance_mm": 10.78,
+        "residual_deg": 1.97,
+        "valid": true,
+        "pose": 13,
+        "read": 13,
+        "mode": 4,
+        "candidate": 4,
+        "expected": 13
+      },
+      {
+        "tick": 1420,
+        "probe": "change",
+        "attempt": 604,
+        "part": 1,
+        "held": 9,
+        "distance_mm": 9.22,
+        "residual_deg": 2.54,
+        "valid": true,
+        "pose": 23,
+        "read": 23,
+        "mode": 7,
+        "candidate": 7,
+        "expected": 23
+      }
+    ]
+  },
+  {
+    "set": 57,
+    "index": 2,
+    "command": "Собери терьера.",
+    "steps": [
+      {
+        "tick": 0,
+        "event": "start",
+        "goal": [
+          3,
+          2,
+          0,
+          3
+        ],
+        "placed": [],
+        "prior": {}
+      },
+      {
+        "tick": 1165,
+        "event": "advance",
+        "goal": [
+          2,
+          2,
+          0,
+          2
+        ],
+        "placed": [
+          3
+        ],
+        "prior": {
+          "body": 1,
+          "identity": 11,
+          "part": 3,
+          "wanted": true,
+          "face": 2,
+          "center_mm": 0.4629299207837713,
+          "yaw_deg": 0.3722161440208778,
+          "lift_mm": 105.67412767143402,
+          "shift_mm": 75.319160816301,
+          "success": true
+        }
+      },
+      {
+        "tick": 2052,
+        "event": "advance",
+        "goal": [
+          0,
+          2,
+          0,
+          0
+        ],
+        "placed": [
+          2,
+          3
+        ],
+        "prior": {
+          "body": 2,
+          "identity": 10,
+          "part": 2,
+          "wanted": true,
+          "face": 2,
+          "center_mm": 0.29581504133041775,
+          "yaw_deg": 0.32965373073722937,
+          "lift_mm": 104.87947094738267,
+          "shift_mm": 167.3869586185005,
+          "success": true
+        }
+      },
+      {
+        "tick": 3510,
+        "event": "stop",
+        "goal": null,
+        "placed": [
+          0,
+          2,
+          3
+        ],
+        "prior": {
+          "body": 0,
+          "identity": 8,
+          "part": 0,
+          "wanted": true,
+          "face": 2,
+          "center_mm": 0.8050455284011002,
+          "yaw_deg": 0.03585050798639572,
+          "lift_mm": 100.4550158808633,
+          "shift_mm": 141.77094946938794,
+          "success": true
+        }
+      },
+      {
+        "tick": 3540,
+        "event": "end",
+        "goal": null,
+        "placed": [
+          0,
+          2,
+          3
+        ],
+        "prior": {}
+      }
+    ],
+    "readings": [
+      {
+        "tick": 176,
+        "probe": "change",
+        "attempt": 0,
+        "part": 3,
+        "held": 11,
+        "distance_mm": 11.18,
+        "residual_deg": 3.38,
+        "valid": true,
+        "pose": 17,
+        "read": 17,
+        "mode": 2,
+        "candidate": 2,
+        "expected": null
+      },
+      {
+        "tick": 505,
+        "probe": "sample",
+        "attempt": 0,
+        "part": 3,
+        "held": 11,
+        "distance_mm": 11.93,
+        "residual_deg": 3.43,
+        "valid": true,
+        "pose": 13,
+        "read": 13,
+        "mode": 2,
+        "candidate": 2,
+        "expected": 13
+      },
+      {
+        "tick": 740,
+        "probe": "change",
+        "attempt": 0,
+        "part": 3,
+        "held": 11,
+        "distance_mm": 9.53,
+        "residual_deg": 2.77,
+        "valid": true,
+        "pose": 21,
+        "read": 21,
+        "mode": 3,
+        "candidate": 3,
+        "expected": 21
+      },
+      {
+        "tick": 1024,
+        "probe": "change",
+        "attempt": 0,
+        "part": 3,
+        "held": 11,
+        "distance_mm": 10.63,
+        "residual_deg": 1.07,
+        "valid": true,
+        "pose": 8,
+        "read": 8,
+        "mode": 6,
+        "candidate": 6,
+        "expected": 8
+      },
+      {
+        "tick": 1342,
+        "probe": "change",
+        "attempt": 1165,
+        "part": 2,
+        "held": 10,
+        "distance_mm": 12.0,
+        "residual_deg": 1.79,
+        "valid": true,
+        "pose": 15,
+        "read": 15,
+        "mode": 2,
+        "candidate": 2,
+        "expected": null
+      },
+      {
+        "tick": 1623,
+        "probe": "change",
+        "attempt": 1165,
+        "part": 2,
+        "held": 10,
+        "distance_mm": 9.76,
+        "residual_deg": 2.77,
+        "valid": true,
+        "pose": 19,
+        "read": 19,
+        "mode": 4,
+        "candidate": 4,
+        "expected": 19
+      },
+      {
+        "tick": 1910,
+        "probe": "change",
+        "attempt": 1165,
+        "part": 2,
+        "held": 10,
+        "distance_mm": 9.56,
+        "residual_deg": 2.6,
+        "valid": true,
+        "pose": 9,
+        "read": 9,
+        "mode": 5,
+        "candidate": 5,
+        "expected": 9
+      },
+      {
+        "tick": 2230,
+        "probe": "change",
+        "attempt": 2052,
+        "part": 0,
+        "held": 8,
+        "distance_mm": 12.48,
+        "residual_deg": 3.91,
+        "valid": true,
+        "pose": 8,
+        "read": 11,
+        "mode": 4,
+        "candidate": 4,
+        "expected": null
+      },
+      {
+        "tick": 2279,
+        "probe": "sample",
+        "attempt": 2052,
+        "part": 0,
+        "held": 8,
+        "distance_mm": 12.68,
+        "residual_deg": 3.5,
+        "valid": true,
+        "pose": 8,
+        "read": 11,
+        "mode": 4,
+        "candidate": 7,
+        "expected": 1
+      },
+      {
+        "tick": 2519,
+        "probe": "change",
+        "attempt": 2052,
+        "part": 0,
+        "held": 8,
+        "distance_mm": 9.84,
+        "residual_deg": 2.37,
+        "valid": true,
+        "pose": 1,
+        "read": 1,
+        "mode": 3,
+        "candidate": 3,
+        "expected": 1
+      },
+      {
+        "tick": 2803,
+        "probe": "change",
+        "attempt": 2052,
+        "part": 0,
+        "held": 8,
+        "distance_mm": 11.01,
+        "residual_deg": 1.34,
+        "valid": true,
+        "pose": 9,
+        "read": 9,
+        "mode": 4,
+        "candidate": 4,
+        "expected": 9
+      },
+      {
+        "tick": 3087,
+        "probe": "change",
+        "attempt": 2052,
+        "part": 0,
+        "held": 8,
+        "distance_mm": 9.29,
+        "residual_deg": 2.63,
+        "valid": true,
+        "pose": 19,
+        "read": 19,
+        "mode": 2,
+        "candidate": 2,
+        "expected": 19
+      },
+      {
+        "tick": 3371,
+        "probe": "change",
+        "attempt": 2052,
+        "part": 0,
+        "held": 8,
+        "distance_mm": 9.2,
+        "residual_deg": 2.55,
+        "valid": true,
+        "pose": 11,
+        "read": 11,
+        "mode": 7,
+        "candidate": 7,
+        "expected": 11
+      }
+    ]
+  },
+  {
+    "set": 59,
+    "index": 0,
+    "command": "Собери морковь.",
+    "steps": [
+      {
+        "tick": 0,
+        "event": "start",
+        "goal": [
+          3,
+          0,
+          0,
+          3
+        ],
+        "placed": [],
+        "prior": {}
+      },
+      {
+        "tick": 884,
+        "event": "advance",
+        "goal": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "placed": [
+          3
+        ],
+        "prior": {
+          "body": 2,
+          "identity": 11,
+          "part": 3,
+          "wanted": true,
+          "face": 0,
+          "center_mm": 0.8207275416561745,
+          "yaw_deg": 0.29738553001082985,
+          "lift_mm": 102.87534127086019,
+          "shift_mm": 100.25712448684703,
+          "success": true
+        }
+      },
+      {
+        "tick": 2054,
+        "event": "advance",
+        "goal": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "placed": [
+          3
+        ],
+        "prior": {
+          "body": 1,
+          "identity": 9,
+          "part": 1,
+          "wanted": true,
+          "face": 0,
+          "center_mm": 3.2746847968558375,
+          "yaw_deg": 0.06445132092447559,
+          "lift_mm": 98.80146952256187,
+          "shift_mm": 129.7988971528596,
+          "success": false
+        }
+      },
+      {
+        "tick": 2659,
+        "event": "advance",
+        "goal": [
+          2,
+          0,
+          0,
+          2
+        ],
+        "placed": [
+          0,
+          3
+        ],
+        "prior": {
+          "body": 0,
+          "identity": 8,
+          "part": 0,
+          "wanted": true,
+          "face": 0,
+          "center_mm": 0.9976184495571895,
+          "yaw_deg": 0.9338889923675435,
+          "lift_mm": 97.63142702430498,
+          "shift_mm": 106.12958293277943,
+          "success": true
+        }
+      },
+      {
+        "tick": 3831,
+        "event": "advance",
+        "goal": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "placed": [
+          0,
+          2,
+          3
+        ],
+        "prior": {
+          "body": 3,
+          "identity": 10,
+          "part": 2,
+          "wanted": true,
+          "face": 0,
+          "center_mm": 0.770400444166475,
+          "yaw_deg": 0.18519091382531025,
+          "lift_mm": 102.26049076092087,
+          "shift_mm": 115.49336473452956,
+          "success": true
+        }
+      },
+      {
+        "tick": 4807,
+        "event": "advance",
+        "goal": [
+          3,
+          0,
+          0,
+          3
+        ],
+        "placed": [
+          0,
+          2
+        ],
+        "prior": {
+          "body": 1,
+          "identity": 9,
+          "part": 1,
+          "wanted": true,
+          "face": 0,
+          "center_mm": 2.7107076589407844,
+          "yaw_deg": 0.8517076632677866,
+          "lift_mm": 98.80146952256187,
+          "shift_mm": 127.30393007856824,
+          "success": false
+        }
+      },
+      {
+        "tick": 5030,
+        "event": "end",
+        "goal": null,
+        "placed": [
+          0
+        ],
+        "prior": {
+          "body": 2,
+          "identity": 11,
+          "part": 3,
+          "wanted": true,
+          "face": 0,
+          "center_mm": 80.50965381798243,
+          "yaw_deg": 28.420624209678536,
+          "lift_mm": 102.87534127086019,
+          "shift_mm": 81.98007426468253,
+          "success": false
+        }
+      }
+    ],
+    "readings": [
+      {
+        "tick": 177,
+        "probe": "change",
+        "attempt": 0,
+        "part": 3,
+        "held": 11,
+        "distance_mm": 11.27,
+        "residual_deg": 0.94,
+        "valid": true,
+        "pose": 5,
+        "read": 5,
+        "mode": 2,
+        "candidate": 2,
+        "expected": null
+      },
+      {
+        "tick": 459,
+        "probe": "change",
+        "attempt": 0,
+        "part": 3,
+        "held": 11,
+        "distance_mm": 9.21,
+        "residual_deg": 2.54,
+        "valid": true,
+        "pose": 12,
+        "read": 12,
+        "mode": 3,
+        "candidate": 3,
+        "expected": 12
+      },
+      {
+        "tick": 742,
+        "probe": "change",
+        "attempt": 0,
+        "part": 3,
+        "held": 11,
+        "distance_mm": 10.62,
+        "residual_deg": 1.1,
+        "valid": true,
+        "pose": 0,
+        "read": 0,
+        "mode": 6,
+        "candidate": 6,
+        "expected": 0
+      },
+      {
+        "tick": 1061,
+        "probe": "change",
+        "attempt": 884,
+        "part": 1,
+        "held": 9,
+        "distance_mm": 10.7,
+        "residual_deg": 1.47,
+        "valid": true,
+        "pose": 8,
+        "read": 8,
+        "mode": 3,
+        "candidate": 3,
+        "expected": null
+      },
+      {
+        "tick": 1343,
+        "probe": "change",
+        "attempt": 884,
+        "part": 1,
+        "held": 9,
+        "distance_mm": 10.61,
+        "residual_deg": 0.99,
+        "valid": true,
+        "pose": 2,
+        "read": 2,
+        "mode": 4,
+        "candidate": 4,
+        "expected": 2
+      },
+      {
+        "tick": 1627,
+        "probe": "change",
+        "attempt": 884,
+        "part": 1,
+        "held": 9,
+        "distance_mm": 9.17,
+        "residual_deg": 2.56,
+        "valid": true,
+        "pose": 20,
+        "read": 20,
+        "mode": 3,
+        "candidate": 3,
+        "expected": 20
+      },
+      {
+        "tick": 1911,
+        "probe": "change",
+        "attempt": 884,
+        "part": 1,
+        "held": 9,
+        "distance_mm": 10.65,
+        "residual_deg": 1.31,
+        "valid": true,
+        "pose": 3,
+        "read": 3,
+        "mode": 7,
+        "candidate": 7,
+        "expected": 3
+      },
+      {
+        "tick": 2231,
+        "probe": "change",
+        "attempt": 2054,
+        "part": 0,
+        "held": 8,
+        "distance_mm": 10.85,
+        "residual_deg": 1.97,
+        "valid": true,
+        "pose": 12,
+        "read": 12,
+        "mode": 4,
+        "candidate": 4,
+        "expected": null
+      },
+      {
+        "tick": 2517,
+        "probe": "change",
+        "attempt": 2054,
+        "part": 0,
+        "held": 8,
+        "distance_mm": 9.28,
+        "residual_deg": 2.37,
+        "valid": true,
+        "pose": 3,
+        "read": 3,
+        "mode": 7,
+        "candidate": 7,
+        "expected": 3
+      },
+      {
+        "tick": 2836,
+        "probe": "change",
+        "attempt": 2659,
+        "part": 2,
+        "held": 10,
+        "distance_mm": 11.97,
+        "residual_deg": 2.54,
+        "valid": true,
+        "pose": 22,
+        "read": 21,
+        "mode": 3,
+        "candidate": 3,
+        "expected": null
+      },
+      {
+        "tick": 3121,
+        "probe": "change",
+        "attempt": 2659,
+        "part": 2,
+        "held": 10,
+        "distance_mm": 10.67,
+        "residual_deg": 1.1,
+        "valid": true,
+        "pose": 7,
+        "read": 7,
+        "mode": 2,
+        "candidate": 2,
+        "expected": 7
+      },
+      {
+        "tick": 3401,
+        "probe": "change",
+        "attempt": 2659,
+        "part": 2,
+        "held": 10,
+        "distance_mm": 9.27,
+        "residual_deg": 2.54,
+        "valid": true,
+        "pose": 8,
+        "read": 8,
+        "mode": 4,
+        "candidate": 4,
+        "expected": 8
+      },
+      {
+        "tick": 3688,
+        "probe": "change",
+        "attempt": 2659,
+        "part": 2,
+        "held": 10,
+        "distance_mm": 9.56,
+        "residual_deg": 2.65,
+        "valid": true,
+        "pose": 1,
+        "read": 1,
+        "mode": 5,
+        "candidate": 5,
+        "expected": 1
+      },
+      {
+        "tick": 4086,
+        "probe": "change",
+        "attempt": 3831,
+        "part": 1,
+        "held": 9,
+        "distance_mm": 11.57,
+        "residual_deg": 2.02,
+        "valid": true,
+        "pose": 3,
+        "read": 3,
+        "mode": 4,
+        "candidate": 4,
+        "expected": null
+      },
+      {
+        "tick": 4425,
+        "probe": "sample",
+        "attempt": 3831,
+        "part": 1,
+        "held": 9,
+        "distance_mm": 12.72,
+        "residual_deg": 3.12,
+        "valid": true,
+        "pose": 12,
+        "read": 12,
+        "mode": 4,
+        "candidate": 4,
+        "expected": 12
+      },
+      {
+        "tick": 4665,
+        "probe": "change",
+        "attempt": 3831,
+        "part": 1,
+        "held": 9,
+        "distance_mm": 10.06,
+        "residual_deg": 2.45,
+        "valid": true,
+        "pose": 3,
+        "read": 3,
+        "mode": 7,
+        "candidate": 7,
+        "expected": 3
+      },
+      {
+        "tick": 4992,
+        "probe": "change",
+        "attempt": 4807,
+        "part": 3,
+        "held": 11,
+        "distance_mm": 12.16,
+        "residual_deg": 1.19,
+        "valid": true,
+        "pose": 0,
+        "read": 0,
+        "mode": 4,
+        "candidate": 4,
+        "expected": null
+      }
+    ]
+  },
+  {
+    "set": 59,
+    "index": 1,
+    "command": "Собери помидор.",
+    "steps": [
+      {
+        "tick": 0,
+        "event": "start",
+        "goal": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "placed": [],
+        "prior": {}
+      },
+      {
+        "tick": 1479,
+        "event": "advance",
+        "goal": [
+          3,
+          1,
+          0,
+          3
+        ],
+        "placed": [
+          0
+        ],
+        "prior": {
+          "body": 0,
+          "identity": 8,
+          "part": 0,
+          "wanted": true,
+          "face": 1,
+          "center_mm": 1.5119789504802847,
+          "yaw_deg": 0.25337470844754695,
+          "lift_mm": 98.21623606670201,
+          "shift_mm": 109.6454403943777,
+          "success": true
+        }
+      },
+      {
+        "tick": 2646,
+        "event": "advance",
+        "goal": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "placed": [
+          0,
+          3
+        ],
+        "prior": {
+          "body": 3,
+          "identity": 11,
+          "part": 3,
+          "wanted": true,
+          "face": 1,
+          "center_mm": 0.4267024696218236,
+          "yaw_deg": 0.6163491100886452,
+          "lift_mm": 99.01402143459104,
+          "shift_mm": 81.64706269306461,
+          "success": true
+        }
+      },
+      {
+        "tick": 4260,
+        "event": "retry",
+        "goal": [
+          0,
+          1,
+          0,
+          0
+        ],
+        "placed": [
+          0,
+          3
+        ],
+        "prior": {
+          "body": 0,
+          "identity": 8,
+          "part": 0,
+          "wanted": true,
+          "face": 1,
+          "center_mm": 1.484159244941391,
+          "yaw_deg": 0.24815413788427762,
+          "lift_mm": 100.0808728552211,
+          "shift_mm": 109.61839140987288,
+          "success": true
+        }
+      },
+      {
+        "tick": 5030,
+        "event": "end",
+        "goal": null,
+        "placed": [
+          3
+        ],
+        "prior": {
+          "body": 0,
+          "identity": 8,
+          "part": 0,
+          "wanted": true,
+          "face": 1,
+          "center_mm": 276.3044002106915,
+          "yaw_deg": 99.83280071685941,
+          "lift_mm": 100.08716019483906,
+          "shift_mm": 305.9773747542432,
+          "success": false
+        }
+      }
+    ],
+    "readings": [
+      {
+        "tick": 177,
+        "probe": "change",
+        "attempt": 0,
+        "part": 0,
+        "held": 8,
+        "distance_mm": 10.98,
+        "residual_deg": 3.81,
+        "valid": true,
+        "pose": 5,
+        "read": 5,
+        "mode": 4,
+        "candidate": 4,
+        "expected": null
+      },
+      {
+        "tick": 487,
+        "probe": "change",
+        "attempt": 0,
+        "part": 0,
+        "held": 8,
+        "distance_mm": 11.66,
+        "residual_deg": 2.71,
+        "valid": true,
+        "pose": 14,
+        "read": 22,
+        "mode": 3,
+        "candidate": 3,
+        "expected": 14
+      },
+      {
+        "tick": 771,
+        "probe": "change",
+        "attempt": 0,
+        "part": 0,
+        "held": 8,
+        "distance_mm": 11.42,
+        "residual_deg": 1.7,
+        "valid": true,
+        "pose": 6,
+        "read": 6,
+        "mode": 4,
+        "candidate": 4,
+        "expected": 6
+      },
+      {
+        "tick": 1055,
+        "probe": "change",
+        "attempt": 0,
+        "part": 0,
+        "held": 8,
+        "distance_mm": 9.48,
+        "residual_deg": 2.73,
+        "valid": true,
+        "pose": 22,
+        "read": 22,
+        "mode": 3,
+        "candidate": 3,
+        "expected": 22
+      },
+      {
+        "tick": 1339,
+        "probe": "change",
+        "attempt": 0,
+        "part": 0,
+        "held": 8,
+        "distance_mm": 10.62,
+        "residual_deg": 1.22,
+        "valid": true,
+        "pose": 7,
+        "read": 7,
+        "mode": 7,
+        "candidate": 7,
+        "expected": 7
+      },
+      {
+        "tick": 1656,
+        "probe": "change",
+        "attempt": 1479,
+        "part": 3,
+        "held": 11,
+        "distance_mm": 10.46,
+        "residual_deg": 1.6,
+        "valid": true,
+        "pose": 22,
+        "read": 22,
+        "mode": 3,
+        "candidate": 3,
+        "expected": null
+      },
+      {
+        "tick": 1938,
+        "probe": "change",
+        "attempt": 1479,
+        "part": 3,
+        "held": 11,
+        "distance_mm": 10.25,
+        "residual_deg": 1.3,
+        "valid": true,
+        "pose": 7,
+        "read": 7,
+        "mode": 4,
+        "candidate": 4,
+        "expected": 7
+      },
+      {
+        "tick": 2223,
+        "probe": "change",
+        "attempt": 1479,
+        "part": 3,
+        "held": 11,
+        "distance_mm": 9.09,
+        "residual_deg": 2.43,
+        "valid": true,
+        "pose": 10,
+        "read": 10,
+        "mode": 3,
+        "candidate": 3,
+        "expected": 10
+      },
+      {
+        "tick": 2507,
+        "probe": "change",
+        "attempt": 1479,
+        "part": 3,
+        "held": 11,
+        "distance_mm": 10.85,
+        "residual_deg": 1.24,
+        "valid": true,
+        "pose": 4,
+        "read": 4,
+        "mode": 6,
+        "candidate": 6,
+        "expected": 4
+      },
+      {
+        "tick": 2822,
+        "probe": "change",
+        "attempt": 2646,
+        "part": 0,
+        "held": 8,
+        "distance_mm": 11.33,
+        "residual_deg": 3.64,
+        "valid": true,
+        "pose": 5,
+        "read": 5,
+        "mode": 4,
+        "candidate": 4,
+        "expected": null
+      },
+      {
+        "tick": 3268,
+        "probe": "change",
+        "attempt": 2646,
+        "part": 0,
+        "held": 8,
+        "distance_mm": 11.39,
+        "residual_deg": 2.57,
+        "valid": true,
+        "pose": 14,
+        "read": 22,
+        "mode": 3,
+        "candidate": 3,
+        "expected": 14
+      },
+      {
+        "tick": 3552,
+        "probe": "change",
+        "attempt": 2646,
+        "part": 0,
+        "held": 8,
+        "distance_mm": 11.26,
+        "residual_deg": 2.2,
+        "valid": true,
+        "pose": 6,
+        "read": 6,
+        "mode": 4,
+        "candidate": 4,
+        "expected": 6
+      },
+      {
+        "tick": 3836,
+        "probe": "change",
+        "attempt": 2646,
+        "part": 0,
+        "held": 8,
+        "distance_mm": 9.19,
+        "residual_deg": 2.52,
+        "valid": true,
+        "pose": 22,
+        "read": 22,
+        "mode": 3,
+        "candidate": 3,
+        "expected": 22
+      },
+      {
+        "tick": 4120,
+        "probe": "change",
+        "attempt": 2646,
+        "part": 0,
+        "held": 8,
+        "distance_mm": 10.44,
+        "residual_deg": 1.19,
+        "valid": true,
+        "pose": 7,
+        "read": 7,
+        "mode": 7,
+        "candidate": 7,
+        "expected": 7
+      },
+      {
+        "tick": 4436,
+        "probe": "change",
+        "attempt": 4260,
+        "part": 0,
+        "held": 8,
+        "distance_mm": 11.32,
+        "residual_deg": 3.62,
+        "valid": true,
+        "pose": 5,
+        "read": 5,
+        "mode": 4,
+        "candidate": 4,
+        "expected": null
+      },
+      {
+        "tick": 4880,
+        "probe": "change",
+        "attempt": 4260,
+        "part": 0,
+        "held": 8,
+        "distance_mm": 11.39,
+        "residual_deg": 2.58,
+        "valid": true,
+        "pose": 14,
+        "read": 22,
+        "mode": 3,
+        "candidate": 3,
+        "expected": 14
+      }
+    ]
+  },
+  {
+    "set": 59,
+    "index": 2,
+    "command": "Собери баклажан.",
+    "steps": [
+      {
+        "tick": 0,
+        "event": "start",
+        "goal": [
+          2,
+          2,
+          0,
+          2
+        ],
+        "placed": [],
+        "prior": {}
+      },
+      {
+        "tick": 2534,
+        "event": "advance",
+        "goal": [
+          1,
+          2,
+          0,
+          1
+        ],
+        "placed": [
+          2
+        ],
+        "prior": {
+          "body": 3,
+          "identity": 10,
+          "part": 2,
+          "wanted": true,
+          "face": 2,
+          "center_mm": 1.0723847609861532,
+          "yaw_deg": 0.17727880609826335,
+          "lift_mm": 107.25461311186888,
+          "shift_mm": 102.61255965098115,
+          "success": true
+        }
+      },
+      {
+        "tick": 3684,
+        "event": "advance",
+        "goal": [
+          0,
+          2,
+          0,
+          0
+        ],
+        "placed": [
+          1,
+          2
+        ],
+        "prior": {
+          "body": 0,
+          "identity": 9,
+          "part": 1,
+          "wanted": true,
+          "face": 2,
+          "center_mm": 0.4562597211496699,
+          "yaw_deg": 0.9533254144881383,
+          "lift_mm": 98.34632121692341,
+          "shift_mm": 168.22121567367935,
+          "success": true
+        }
+      },
+      {
+        "tick": 4843,
+        "event": "stop",
+        "goal": null,
+        "placed": [
+          0,
+          1,
+          2
+        ],
+        "prior": {
+          "body": 1,
+          "identity": 8,
+          "part": 0,
+          "wanted": true,
+          "face": 2,
+          "center_mm": 0.8861036591697733,
+          "yaw_deg": 0.12234972142868292,
+          "lift_mm": 105.50035909843513,
+          "shift_mm": 148.74070598537762,
+          "success": true
+        }
+      },
+      {
+        "tick": 4873,
+        "event": "end",
+        "goal": null,
+        "placed": [
+          0,
+          1,
+          2
+        ],
+        "prior": {}
+      }
+    ],
+    "readings": [
+      {
+        "tick": 177,
+        "probe": "change",
+        "attempt": 0,
+        "part": 2,
+        "held": 10,
+        "distance_mm": 11.26,
+        "residual_deg": 2.17,
+        "valid": true,
+        "pose": 9,
+        "read": 9,
+        "mode": 4,
+        "candidate": 4,
+        "expected": null
+      },
+      {
+        "tick": 514,
+        "probe": "sample",
+        "attempt": 0,
+        "part": 2,
+        "held": 10,
+        "distance_mm": 12.91,
+        "residual_deg": 3.04,
+        "valid": true,
+        "pose": 19,
+        "read": 19,
+        "mode": 4,
+        "candidate": 4,
+        "expected": 19
+      },
+      {
+        "tick": 927,
+        "probe": "sample",
+        "attempt": 0,
+        "part": 2,
+        "held": 10,
+        "distance_mm": 14.41,
+        "residual_deg": 2.91,
+        "valid": true,
+        "pose": 9,
+        "read": 9,
+        "mode": 4,
+        "candidate": 5,
+        "expected": 9
+      },
+      {
+        "tick": 1355,
+        "probe": "change",
+        "attempt": 0,
+        "part": 2,
+        "held": 10,
+        "distance_mm": 13.09,
+        "residual_deg": 2.95,
+        "valid": true,
+        "pose": 19,
+        "read": 17,
+        "mode": 2,
+        "candidate": 2,
+        "expected": 19
+      },
+      {
+        "tick": 1639,
+        "probe": "change",
+        "attempt": 0,
+        "part": 2,
+        "held": 10,
+        "distance_mm": 11.72,
+        "residual_deg": 2.59,
+        "valid": true,
+        "pose": 11,
+        "read": 11,
+        "mode": 4,
+        "candidate": 4,
+        "expected": 11
+      },
+      {
+        "tick": 2110,
+        "probe": "change",
+        "attempt": 0,
+        "part": 2,
+        "held": 10,
+        "distance_mm": 11.42,
+        "residual_deg": 3.66,
+        "valid": true,
+        "pose": 21,
+        "read": 21,
+        "mode": 2,
+        "candidate": 2,
+        "expected": 21
+      },
+      {
+        "tick": 2394,
+        "probe": "change",
+        "attempt": 0,
+        "part": 2,
+        "held": 10,
+        "distance_mm": 9.57,
+        "residual_deg": 3.56,
+        "valid": true,
+        "pose": 9,
+        "read": 9,
+        "mode": 5,
+        "candidate": 5,
+        "expected": 9
+      },
+      {
+        "tick": 2711,
+        "probe": "change",
+        "attempt": 2534,
+        "part": 1,
+        "held": 9,
+        "distance_mm": 11.67,
+        "residual_deg": 2.15,
+        "valid": true,
+        "pose": 8,
+        "read": 8,
+        "mode": 3,
+        "candidate": 3,
+        "expected": null
+      },
+      {
+        "tick": 3041,
+        "probe": "sample",
+        "attempt": 2534,
+        "part": 1,
+        "held": 9,
+        "distance_mm": 11.99,
+        "residual_deg": 0.9,
+        "valid": true,
+        "pose": 2,
+        "read": 2,
+        "mode": 3,
+        "candidate": 3,
+        "expected": 2
+      },
+      {
+        "tick": 3272,
+        "probe": "change",
+        "attempt": 2534,
+        "part": 1,
+        "held": 9,
+        "distance_mm": 10.85,
+        "residual_deg": 1.21,
+        "valid": true,
+        "pose": 21,
+        "read": 21,
+        "mode": 4,
+        "candidate": 4,
+        "expected": 21
+      },
+      {
+        "tick": 3556,
+        "probe": "change",
+        "attempt": 2534,
+        "part": 1,
+        "held": 9,
+        "distance_mm": 9.23,
+        "residual_deg": 2.51,
+        "valid": true,
+        "pose": 11,
+        "read": 11,
+        "mode": 7,
+        "candidate": 7,
+        "expected": 11
+      },
+      {
+        "tick": 3861,
+        "probe": "change",
+        "attempt": 3684,
+        "part": 0,
+        "held": 8,
+        "distance_mm": 11.43,
+        "residual_deg": 4.4,
+        "valid": true,
+        "pose": 20,
+        "read": 21,
+        "mode": 4,
+        "candidate": 4,
+        "expected": null
+      },
+      {
+        "tick": 4152,
+        "probe": "change",
+        "attempt": 3684,
+        "part": 0,
+        "held": 8,
+        "distance_mm": 9.3,
+        "residual_deg": 2.47,
+        "valid": true,
+        "pose": 2,
+        "read": 2,
+        "mode": 3,
+        "candidate": 3,
+        "expected": 2
+      },
+      {
+        "tick": 4436,
+        "probe": "change",
+        "attempt": 3684,
+        "part": 0,
+        "held": 8,
+        "distance_mm": 10.45,
+        "residual_deg": 1.19,
+        "valid": true,
+        "pose": 21,
+        "read": 21,
+        "mode": 4,
+        "candidate": 4,
+        "expected": 21
+      },
+      {
+        "tick": 4720,
+        "probe": "change",
+        "attempt": 3684,
+        "part": 0,
+        "held": 8,
+        "distance_mm": 9.81,
+        "residual_deg": 2.45,
+        "valid": true,
+        "pose": 11,
+        "read": 11,
+        "mode": 7,
+        "candidate": 7,
+        "expected": 11
+      }
+    ]
+  }
+]

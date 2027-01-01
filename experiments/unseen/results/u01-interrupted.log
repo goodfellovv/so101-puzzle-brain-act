@@ -1,0 +1,27 @@
+Собери корги. False
+0 start 0 ok [] prior None error -1 -1 None want 0
+880 advance 3 ok [0] prior 0 error 1.62 0.01 0 want 0
+1751 advance 1 ok [0, 3] prior 3 error 0.85 0.25 0 want 0
+2908 advance 2 ok [0, 3] prior 1 error 3.14 0.19 0 want 0
+4056 advance 0 ok [0, 2, 3] prior 2 error 1.4 0.18 0 want 0
+5030 end None ok [] prior 0 error 252.64 81.88 2 want 0
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/root/so101-puzzle-brain-act/training/unseen_audit.py", line 124, in <module>
+    inspect()
+  File "/root/so101-puzzle-brain-act/.venv/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/root/so101-puzzle-brain-act/training/unseen_audit.py", line 84, in inspect
+    points = episode(
+             ^^^^^^^^
+  File "/root/so101-puzzle-brain-act/training/kit_turn_audit.py", line 76, in episode
+    grid, white, _ = act.adapt.grid(view(0), act.adapt.initial())
+                                    ^^^^^^^
+  File "/root/so101-puzzle-brain-act/training/kit_turn_audit.py", line 73, in view
+    raise ValueError(f"Wrist mismatch at {tick}")
+ValueError: Wrist mismatch at 0
+real 14.30
+user 10.08
+sys 2.54

@@ -1,0 +1,29 @@
+train 1 192
+train 2 192
+train 3 192
+train 4 192
+train 5 192
+train 6 192
+train 7 192
+train 8 192
+train 9 192
+train 10 192
+train 11 192
+train 12 192
+train 13 192
+train 14 192
+train 15 192
+train 16 192
+train 17 192
+train 18 192
+train 19 192
+train 20 192
+dev 1 192
+dev 2 192
+dev 3 192
+dev 4 192
+dev 5 192
+dev 6 192
+real 186.68
+user 182.37
+sys 3.25

@@ -21,3 +21,24 @@ class Modulation(nn.Module):
         scale, shift = self.context(ctx).chunk(2, dim=-1)
         features = self.appearance(x) * (1 + scale.tanh()) + shift
         return base + F.pad(self.mix(torch.cat([features, ctx], 1)), (0, 2))
+
+
+class ModulatedFocus(nn.Module):
+    """Refine the original ACT visual tokens with a learned image-dependent gate."""
+
+    def __init__(self, base, state):
+        from brain_act.pointing import Multiple
+
+        super().__init__()
+        self.read = base.read
+        self.decode = base.decode
+        self.branches = base.branches
+        self.experts = Multiple([Modulation() for _ in range(3)])
+        self.experts.load_state_dict(state, assign=True)
+
+    def forward(self, rgb, query):
+        x = self.read(rgb)
+        axis = query[:, 2:]
+        decoded = self.decode(torch.cat([x, axis], 1)) + F.pad(axis, (2, 0))
+        base = self.branches(x, query, decoded)
+        return self.experts(x, query, decoded, base)

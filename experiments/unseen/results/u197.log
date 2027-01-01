@@ -1,0 +1,17 @@
+u137-0 235 checked 470
+u175-0 235 checked 940
+u137-1 235 checked 1410
+u175-1 235 checked 1880
+u137-2 235 checked 2350
+u175-2 235 checked 2820
+u137-3 235 checked 3290
+u175-3 235 checked 3760
+real 113.70
+user 60.02
+sys 8.58
+/mnt/data/SO101-u184.mp4 5786525
+real 187.28
+user 95.09
+sys 30.42
+stream|codec_name=h264|codec_type=video|width=1600|height=790|duration=53.800000|nb_frames=1076
+b0ba96ff1c81f1e2b488d4f40859f8189ba2dbe275be1d71265565977112f7b7  /mnt/data/SO101-u184.mp4

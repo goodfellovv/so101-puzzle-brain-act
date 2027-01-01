@@ -122,7 +122,38 @@ python -m training.unseen_responsive --package-only
 """
 
 
-def build(dest, focus=False, boundary=False, quadrants=False, resistance=False):
+COMPARISON = [
+    "data/unseen/u108train.pt",
+    "data/unseen/u108.pt",
+    "data/unseen/u80.pt",
+    "data/unseen/u112.pt",
+]
+COMPARISON_GUIDE = """# Сравнение кандидатов внутри ACT
+
+U108train содержит 864 независимые сцены, U108 и U80 по 384, U112 ещё 768.
+Входы обучения — численные признаки зрительного внимания к четырём деталям, яркости и структуры для нескольких поворотов.
+Команда обучения использует только U108train и проверяет U108 для выбора шага.
+U80 и U112 служат для повторной независимой проверки.
+Требуется исходный пакет U99 в checkpoints/unseen.
+
+```bash
+export MUJOCO_GL=osmesa LP_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+sha256sum --check unseen-comparison.sha256
+python -m training.unseen_compare
+python -m training.unseen_cached_comparison
+python -m training.unseen_reselect --package-only
+```
+"""
+
+
+def build(
+    dest,
+    focus=False,
+    boundary=False,
+    quadrants=False,
+    resistance=False,
+    comparison=False,
+):
     items = FOCUS if focus else INPUTS
     name = "unseen-focus" if focus else "unseen-skills"
     guide = GUIDE if focus else INSTRUCTIONS
@@ -132,6 +163,8 @@ def build(dest, focus=False, boundary=False, quadrants=False, resistance=False):
         name, items, guide = "unseen-quadrants", QUADRANTS, QUADRANT_GUIDE
     if resistance:
         name, items, guide = "unseen-resistance", RESISTANCE, SENSOR_GUIDE
+    if comparison:
+        name, items, guide = "unseen-comparison", COMPARISON, COMPARISON_GUIDE
     manifest = "".join(f"{checksum(Path(f))}  {f}\n" for f in items)
     with ZipFile(dest, "x", compression=ZIP_DEFLATED, compresslevel=3) as z:
         for path in items:
@@ -152,5 +185,13 @@ if __name__ == "__main__":
     options.add_argument("--boundary", action="store_true")
     options.add_argument("--quadrants", action="store_true")
     options.add_argument("--resistance", action="store_true")
+    options.add_argument("--comparison", action="store_true")
     args = p.parse_args()
-    build(args.zip, args.focus, args.boundary, args.quadrants, args.resistance)
+    build(
+        args.zip,
+        args.focus,
+        args.boundary,
+        args.quadrants,
+        args.resistance,
+        args.comparison,
+    )

@@ -15,7 +15,7 @@ N = 4096
 
 
 @torch.inference_mode()
-def measure(net, kind, rng):
+def measure(net, kind, rng, *, alternate=False):
     order = torch.rand(N, 4, generator=rng).argsort(1)
     n = torch.randint(2, 5, (N, 1), generator=rng)
     mask = order < n
@@ -23,6 +23,12 @@ def measure(net, kind, rng):
     visible = (mask.float() + torch.randn(N, 4, generator=rng) * 0.079).clamp(0, 1)
     offset = torch.randn(N, 4, generator=rng) * 0.082
     fail = torch.randint(3, (N, 4), generator=rng)
+    if alternate:
+        # A fresh mix of availability, heterogeneous delay and calibration biases.
+        withheld = (torch.rand(N, 1, generator=rng) * n).long()
+        blocked = (order == withheld) & (kind == "blocked")
+        offset = (torch.rand(N, 4, generator=rng) - 0.5) * 0.27
+        fail = (torch.rand(N, 4, generator=rng).square() * 3).long()
     if kind == "late":
         fail[order == 0] = 3
     if kind == "bump":

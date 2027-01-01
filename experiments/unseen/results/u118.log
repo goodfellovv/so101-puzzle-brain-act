@@ -1,0 +1,16 @@
+{'index': 0, 'shifted': False, 'continuous': 81, 'end': True, 'peak_held_mm': 65.4167799699892}
+{'index': 0, 'shifted': True, 'continuous': 81, 'end': True, 'peak_held_mm': 65.2864588169141}
+{'index': 1, 'shifted': False, 'continuous': 80, 'end': True, 'peak_held_mm': 64.22656862140457}
+{'index': 1, 'shifted': True, 'continuous': 80, 'end': True, 'peak_held_mm': 64.67956453076906}
+{'index': 2, 'shifted': False, 'continuous': 48, 'end': False, 'peak_held_mm': 239.06652602078478}
+{'index': 2, 'shifted': True, 'continuous': 99, 'end': True, 'peak_held_mm': 85.74750408192827}
+{'index': 3, 'shifted': False, 'continuous': 82, 'end': True, 'peak_held_mm': 65.70711120923374}
+{'index': 3, 'shifted': True, 'continuous': 82, 'end': True, 'peak_held_mm': 65.94572904130955}
+{'index': 4, 'shifted': False, 'continuous': 0, 'end': False, 'peak_held_mm': 0.0}
+{'index': 4, 'shifted': True, 'continuous': 99, 'end': True, 'peak_held_mm': 85.09843798681973}
+{'index': 5, 'shifted': False, 'continuous': 81, 'end': True, 'peak_held_mm': 65.25696546953141}
+{'index': 5, 'shifted': True, 'continuous': 81, 'end': True, 'peak_held_mm': 65.42840091768642}
+at least three 11 at end 10 passed True
+real 32.51
+user 17.68
+sys 2.04

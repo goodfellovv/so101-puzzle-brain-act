@@ -1,0 +1,23 @@
+0 (1774, 214, 504, 32, 84) best 0 passed False
+25 (1773, 212, 504, 25, 95) best 0 passed False
+50 (1772, 214, 503, 31, 97) best 0 passed False
+75 (1774, 214, 504, 27, 83) best 75 passed False
+100 (1775, 214, 505, 23, 82) best 100 passed False
+125 (1774, 214, 504, 27, 83) best 100 passed False
+150 (1773, 214, 504, 22, 83) best 100 passed False
+175 (1774, 214, 504, 25, 83) best 100 passed False
+200 (1774, 214, 504, 23, 83) best 100 passed False
+225 (1774, 214, 504, 24, 83) best 100 passed False
+250 (1772, 214, 504, 22, 78) best 100 passed False
+275 (1768, 214, 497, 25, 158) best 100 passed False
+300 (1773, 214, 505, 18, 80) best 100 passed False
+325 (1774, 214, 506, 14, 78) best 325 passed False
+350 (1774, 214, 504, 22, 87) best 325 passed False
+375 (1773, 214, 505, 19, 87) best 325 passed False
+400 (1775, 214, 505, 21, 88) best 325 passed False
+425 (1774, 214, 504, 18, 90) best 325 passed False
+450 (1774, 214, 506, 14, 74) best 450 passed True
+chosen 450 4919bf4afb57c35895662b7cd97be9b4e1192cab5717ae7f3e34382c5fb71295 passed True
+real 86.09
+user 45.18
+sys 10.86

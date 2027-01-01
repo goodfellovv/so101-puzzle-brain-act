@@ -36,9 +36,15 @@ class ModulatedFocus(nn.Module):
         self.experts = Multiple([Modulation() for _ in range(3)])
         self.experts.load_state_dict(state, assign=True)
 
+    def refine(self, x, query, decoded, base):
+        # The ensemble predicts translation only. Keep the original rotation
+        # features bitwise, avoiding the rounding in mean([a, a, a]).
+        features = self.experts(x, query, decoded, base)
+        return torch.cat([features[:, :2], base[:, 2:]], -1)
+
     def forward(self, rgb, query):
         x = self.read(rgb)
         axis = query[:, 2:]
         decoded = self.decode(torch.cat([x, axis], 1)) + F.pad(axis, (2, 0))
         base = self.branches(x, query, decoded)
-        return self.experts(x, query, decoded, base)
+        return self.refine(x, query, decoded, base)

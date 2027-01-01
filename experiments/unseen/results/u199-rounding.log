@@ -1,0 +1,20 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/root/so101-puzzle-brain-act/training/unseen_modulation_check.py", line 107, in <module>
+    check()
+  File "/root/so101-puzzle-brain-act/.venv/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/root/so101-puzzle-brain-act/training/unseen_modulation_check.py", line 67, in check
+    torch.testing.assert_close(proposed[:, 2:], prior[:, 2:], rtol=0, atol=0)
+  File "/root/so101-puzzle-brain-act/.venv/lib/python3.12/site-packages/torch/testing/_comparison.py", line 1587, in assert_close
+    raise error_metas[0].to_error(msg)
+AssertionError: Tensor-likes are not equal!
+
+Mismatched elements: 4 / 16 (25.0%)
+Greatest absolute difference: 5.960464477539063e-08 at index (3, 0)
+Greatest relative difference: 8.224247949328856e-08 at index (1, 0)
+real 16.62
+user 8.18
+sys 1.73

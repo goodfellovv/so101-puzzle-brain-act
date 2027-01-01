@@ -63,7 +63,7 @@ def check():
         scene = (act.attention.fuse(pair) - 0.55) * 3
         z, q, d, truth = features(act, scene, y)
         prior = base.branches(z, q, d)
-        proposed = new.experts(z, q, d, prior)
+        proposed = new.refine(z, q, d, prior)
         torch.testing.assert_close(proposed[:, 2:], prior[:, 2:], rtol=0, atol=0)
         estimates = []
         for detail, module in [(prior, base), (proposed, new)]:

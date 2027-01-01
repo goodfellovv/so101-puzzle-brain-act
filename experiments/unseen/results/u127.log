@@ -1,0 +1,22 @@
+u120 [0, 'start', 0]
+u120 [159, 'retry', 0]
+u120 [319, 'retry', 0]
+u120 [479, 'retry', 0]
+u120 [639, 'retry', 0]
+u120 [799, 'retry', 0]
+u120 [959, 'retry', 0]
+u120 [1119, 'retry', 0]
+u120 [1279, 'retry', 0]
+u120 [1439, 'retry', 0]
+u120 [1599, 'retry', 0]
+u126 [0, 'start', 0]
+u126 [159, 'retry', 0]
+u126 [319, 'retry', 0]
+u126 [479, 'retry', 0]
+u126 [639, 'retry', 0]
+u126 [799, 'retry', 0]
+u126 [959, 'stop', None]
+{'seed': 30189132, 'prints': [713241, 326714], 'removed': 3, 'rows': [{'variant': 'u120', 'steps': 1600, 'stopped': False, 'predicted': [0], 'count': 1, 'started': True, 'decisions': [[0, 'start', 0], [159, 'retry', 0], [319, 'retry', 0], [479, 'retry', 0], [639, 'retry', 0], [799, 'retry', 0], [959, 'retry', 0], [1119, 'retry', 0], [1279, 'retry', 0], [1439, 'retry', 0], [1599, 'retry', 0]], 'shift_mm': [7.640937631571769, 44.35373259004747, 3.1494549998290814e-08], 'lift_mm': [1.3330596783436046, 8.63510324251738, 0.0], 'untouched': False}, {'variant': 'u126', 'steps': 960, 'stopped': True, 'predicted': [0], 'count': 1, 'started': True, 'decisions': [[0, 'start', 0], [159, 'retry', 0], [319, 'retry', 0], [479, 'retry', 0], [639, 'retry', 0], [799, 'retry', 0], [959, 'stop', None]], 'shift_mm': [7.640937631571769, 44.35373259004747, 3.149411270722464e-08], 'lift_mm': [1.3330596783436046, 8.63510324251738, 0.0], 'untouched': False}], 'passed': False}
+real 501.77
+user 242.10
+sys 76.98

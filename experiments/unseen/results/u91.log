@@ -1,0 +1,12 @@
+0 errors [3, 2]
+1 errors [14, 11]
+2 errors [19, 18]
+3 errors [18, 19]
+4 errors [13, 11]
+style 0 [[26, 3, 3, 11], [21, 2, 2, 12]]
+style 1 [[41, 3, 0, 33], [40, 5, 0, 33]]
+errors, false full, empty errors, missing [67, 6, 3, 44] [61, 7, 2, 45]
+passed False
+real 14.49
+user 7.77
+sys 1.53

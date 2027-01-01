@@ -1,0 +1,23 @@
+edge 48
+edge 96
+edge 144
+edge 192
+edge 240
+edge 288
+edge (21, 3, 3.327740430831909) passed True
+neighbors 32
+neighbors 64
+neighbors 96
+neighbors 128
+neighbors 160
+neighbors 192
+neighbors 224
+neighbors 256
+neighbors 288
+neighbors 320
+neighbors 352
+neighbors 384
+neighbors (17, 1, 2.405128002166748) passed True
+real 304.46
+user 105.33
+sys 46.24

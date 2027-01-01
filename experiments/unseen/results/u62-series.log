@@ -1,0 +1,34 @@
+/root/so101-puzzle-brain-act/outputs/unseen/u62/acceptance-unseen-partial-v1-587654c1c53c5d40 seed 240957808607008480414554793317179631568
+trial 240957808607008480414554793317179631568 1 Собери черепаху.
+trial 240957808607008480414554793317179631568 0 Собери краба.
+Собери черепаху. [] [] [] True
+trial 240957808607008480414554793317179631568 2 Собери осьминога.
+Собери краба. [3] [3] [3] True
+tasks 1 inventory 1 full assemblies 0 of 1
+tasks 2 inventory 2 full assemblies 0 of 2
+trial 240957808607008480414554793317179631568 3 Собери черепаху.
+Собери черепаху. [] [] [] True
+trial 240957808607008480414554793317179631568 4 Собери кита.
+Собери осьминога. [0, 2, 3] [0, 2, 3] [0, 2, 3] True
+tasks 3 inventory 3 full assemblies 0 of 3
+tasks 4 inventory 4 full assemblies 0 of 4
+Собери кита. [0, 2, 3] [2, 3] [2, 3] False
+tasks 4 inventory 4 full assemblies 0 of 5
+trial 240957808607008480414554793317179631568 6 Собери краба.
+trial 240957808607008480414554793317179631568 5 Собери морского конька.
+Собери краба. [0, 2] [0, 2] [0, 2] True
+trial 240957808607008480414554793317179631568 7 Собери дельфина.
+Собери морского конька. [1, 2, 3] [1, 2, 3] [1, 2, 3] True
+tasks 5 inventory 5 full assemblies 0 of 6
+tasks 6 inventory 6 full assemblies 0 of 7
+trial 240957808607008480414554793317179631568 8 Собери дельфина.
+Собери дельфина. [0, 3] [0, 3] [0, 3] True
+tasks 7 inventory 7 full assemblies 0 of 8
+trial 240957808607008480414554793317179631568 9 Собери осьминога.
+Собери осьминога. [2] [2] [2] True
+Собери дельфина. [1, 2] [1, 2] [1, 2] True
+tasks 8 inventory 8 full assemblies 0 of 9
+tasks 9 inventory 9 full assemblies 0 of 10
+real 1355.39
+user 1.67
+sys 0.54

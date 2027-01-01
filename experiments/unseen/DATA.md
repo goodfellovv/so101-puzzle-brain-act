@@ -14,18 +14,20 @@
 | SO101-quadrants-training.zip | Признаки 12 процедурных коллекций с целыми и смещёнными частями | Обучение U69 и калибровка проверки U73 |
 | SO101-resistance-training.zip | Цели и показания энкодеров в штатных и нарушенных захватах U94, U97 и в демонстрациях | Обучение обратной связи U96 и U98 |
 | SO101-comparison-training.zip | Сравнения фрагментов в сценах с частично собранным квадратом, метки дальности и поворота на независимых процедурных наборах | Обучение и проверка выбора детали U109 в ACT |
+| SO101-fragments-training.zip | Сигналы внимания, оценки U20 и метки присутствия четырёх частей, отдельные группы U72, U74, U91, U125 и U136 | Обучение соответствия фрагментов U132 и составление U137 |
 
-Для повтора от U22 используйте Python 3.12 и чистый клон с установленным requirements-neural.txt. Поместите u22.pt и u22-package.pt в checkpoints/unseen. Скачайте архивы visual, skill, focus, boundary, quadrants, resistance и comparison в папку downloads. Установщик сверит SHA-256 и сохранит исходный README. Архив print нужен для более ранних опытов с перехватами. При несовпадении содержимого локальных файлов установка остановится.
+Для повтора от U22 используйте Python 3.12 и чистый клон с установленным requirements-neural.txt. Поместите u22.pt и u22-package.pt в checkpoints/unseen. Скачайте архивы visual, skill, focus, boundary, quadrants, resistance, comparison и fragments в папку downloads. Установщик сверит SHA-256 и сохранит исходный README. Архив print нужен для более ранних опытов с перехватами. При несовпадении содержимого локальных файлов установка остановится.
 
 ```bash
 export MUJOCO_GL=osmesa LP_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
-python -m training.unseen_dataset downloads --sets visual skill focus boundary quadrants resistance comparison
+python -m training.unseen_dataset downloads --sets visual skill focus boundary quadrants resistance comparison fragments
 sha256sum --check unseen-skills.sha256
 sha256sum --check unseen-focus.sha256
 sha256sum --check unseen-boundary.sha256
 sha256sum --check unseen-quadrants.sha256
 sha256sum --check unseen-resistance.sha256
 sha256sum --check unseen-comparison.sha256
+sha256sum --check unseen-fragments.sha256
 python -m training.unseen_destination
 python -m training.unseen_overlap
 python -m training.unseen_persistence
@@ -45,6 +47,10 @@ python -m training.unseen_cached_comparison
 python -m training.unseen_reselect --package-only
 python -m training.unseen_chance
 python -m training.unseen_joint_policy --package-only
+python -m training.unseen_fragment
+python -m training.unseen_set_check replay
+python -m training.unseen_set_check check
+python -m training.unseen_combined --layers fragment --package-only
 ```
 
 Контрольные суммы сборки U43 и U44 приведены в experiments/unseen/results/learning-variants.log. Для U55 и U58 используйте experiments/unseen/results/learning-boundary.log. Побайтовое совпадение U69, U73 и U78 проверено в [журнале повторного обучения](results/learning-reproduce78.log). В приёмках U45 и U61 эта версия проверки постановки не использовалась. Файлы с dev в названии служат для контроля. Учебные истории действий мозга U38 генерируются в training.unseen_persistence. Архивы позволяют повторить дообучение от опубликованных весов. Для повторения всего проекта с нуля потребуются более ранние демонстрации и оригиналы иллюстраций. Исходные ZIP владельца со сказками и собаками сюда не включены. В моделях сохраняются производные зрительные представления.
@@ -54,6 +60,8 @@ python -m training.unseen_joint_policy --package-only
 [Проверка U109 и U120](results/u124.log) воспроизвела оба файла из U99 и архива comparison. Новая сеть сравнивает признаки исходного внимания с четырьмя наиболее выраженными альтернативами на кадре кисти. Метки расстояния и поворота доступны только при обучении и измерении ошибки.
 
 [В проверке U130](results/u130.log) отдельно повторено обучение памяти решений U116 по синтетическим историям из training.unseen_chance. При объединении с U120 контрольные суммы U116 и U126 совпали. При исчезновении цели одна только память повторов не защитила от контакта с чужой деталью в [U127](u127/summary.json).
+
+[В проверке U139](results/u139.log) из U126 и двух архивов fragments и visual повторены обучение U132, проверки U91 и U136 и объединение U137. Получены в точности те же веса. При обучении используется вероятность множества деталей по всем согласованным перестановкам. Во время движения модель выдаёт оценки наличия деталей напрямую.
 
 ## Проверочные данные
 

@@ -12,7 +12,7 @@
 
 ## Запуск
 
-В чистом клоне Linux с Python 3.12, OSMesa и весами u99-package.pt в checkpoints/unseen выполните команды из корня проекта. Для рендера видео дополнительно нужны ffmpeg и шрифт DejaVu Sans.
+В чистом клоне Linux с Python 3.12, OSMesa и весами u137-package.pt в checkpoints/unseen выполните команды из корня проекта. Для рендера видео дополнительно нужны ffmpeg и шрифт DejaVu Sans.
 
 ```bash
 python3.12 -m venv .venv
@@ -20,19 +20,21 @@ source .venv/bin/activate
 python -m pip install -r requirements-neural.txt
 export MUJOCO_GL=osmesa LP_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
 mkdir -p data/unseen checkpoints/unseen
-python -m training.unseen_card experiments/unseen/cards/garden.json data/unseen/garden.zip
-kit=(data/unseen/garden.zip experiments/unseen/cards/garden.json)
-weights=checkpoints/unseen/u104.pt
-python unseen_setup.py --package checkpoints/unseen/u99-package.pt --kit "${kit[@]}" --output "$weights"
-python -m pytest -q tests/test_unseen.py tests/test_unseen_catalogue.py tests/test_unseen_dataset.py
-python evaluate.py --distribution unseen-full-v1 --factory reference_policy:load --kit "${kit[@]}" --checkpoint "$weights" --out outputs/unseen/u104 --workers 2
-python evaluate.py --distribution unseen-partial-v1 --factory reference_policy:load --kit "${kit[@]}" --checkpoint "$weights" --out outputs/unseen/u105 --workers 2
-python evaluate.py --distribution reference-fruits-v1 --factory reference_policy:load --kit "${kit[@]}" --checkpoint "$weights" --out outputs/unseen/u106 --workers 2
+python -m training.unseen_card experiments/unseen/cards/islands.json data/unseen/islands.zip
+kit=(data/unseen/islands.zip experiments/unseen/cards/islands.json)
+weights=checkpoints/unseen/u140.pt
+python unseen_setup.py --package checkpoints/unseen/u137-package.pt --kit "${kit[@]}" --output "$weights"
+python -m pytest -q tests/test_unseen.py tests/test_unseen_availability.py tests/test_unseen_fragment.py tests/test_unseen_catalogue.py tests/test_unseen_dataset.py
+python evaluate.py --distribution unseen-full-v1 --factory reference_policy:load --kit "${kit[@]}" --checkpoint "$weights" --out outputs/unseen/u140 --workers 2
+python evaluate.py --distribution unseen-partial-v1 --factory reference_policy:load --kit "${kit[@]}" --checkpoint "$weights" --out outputs/unseen/u141 --workers 2
+python evaluate.py --distribution reference-fruits-v1 --factory reference_policy:load --kit "${kit[@]}" --checkpoint "$weights" --out outputs/unseen/u142 --workers 2
 ```
 
-Установленная U104 включает фрукты, сказки и цветы. Пакет U99 позволяет подключить свой набор. SHA-256 пакета `8e2a7020fe60786198e57a5aa8d531a13b59f53b728f05ee37151a1c367df07f`. Для установки цветов с именем u104.pt ожидаемая сумма равна `280114deeb47932c7d4a6032c66cd97db8efe61fbd7f2113c141a54635a5c4c5`. Если уже скачан u104.pt, пропустите вызов unseen_setup.py. Если есть ZIP и соответствующий JSON, можно пропустить упаковку рисунков. При наличии только U99 тесты прежних пакетов пропускаются.
+Установленная U140 включает фрукты, сказки и островные рисунки. Для подключения собственного комплекта вместо островных укажите в массиве kit пути к своим ZIP и JSON и новый путь для weights. Контрольная сумма SHA-256 исходного пакета U137 равна `8f809387b4cb0c3b632397d397f5757a5da5bf4183bf410ab4fc7151274834ed`. При регистрации островов в файл u140.pt ожидаемая сумма `59502f967874aa00391231f63d69fe68c7d98a3e43ae004246d3289479f189ce`. Если уже скачан u140.pt, пропустите вызов unseen_setup.py. Если есть ZIP и соответствующий JSON, можно пропустить упаковку рисунков. При наличии только U137 тесты прежних пакетов пропускаются.
 
 ### Повтор регистрации предыдущих наборов
+
+Установленная U104 включает фрукты, сказки и цветы. Пакет U99 с SHA-256 `8e2a7020fe60786198e57a5aa8d531a13b59f53b728f05ee37151a1c367df07f` и garden.json дают u104.pt с хешем `280114deeb47932c7d4a6032c66cd97db8efe61fbd7f2113c141a54635a5c4c5`.
 
 Установленная U81 включает фрукты, сказки и лесных животных. Пакет U78 позволяет подключить собственный набор вместо лесных животных. Контрольная сумма SHA-256 пакета `e1fefdc3e560a40510be7dd2f6fa864f0bfc092a14257b45d5236a81b4445440`. Контрольная сумма u81.pt после установки лесного комплекта `5ec659a61859164cb99cbb41af92ff6f5f8bf5e89cce0354f17024506c25350c`. Для вычисления одинакового хеша файла PyTorch сохраняйте имя u81.pt. Если установлен только U78, часть тестов прежних версий будет пропущена.
 

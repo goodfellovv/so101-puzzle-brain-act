@@ -1,0 +1,4 @@
+model checkpoints/unseen/u140.pt 59502f967874aa00391231f63d69fe68c7d98a3e43ae004246d3289479f189ce
+real 12.27
+user 5.72
+sys 1.43

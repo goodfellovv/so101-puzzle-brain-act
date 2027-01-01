@@ -1,0 +1,34 @@
+/root/so101-puzzle-brain-act/outputs/unseen/u22/acceptance-unseen-full-v1-098f7106704437c9 seed 173420125200018366802311334476885556591
+trial 173420125200018366802311334476885556591 0 Собери тигра.
+trial 173420125200018366802311334476885556591 1 Собери лису.
+Собери лису. [0, 1, 2, 3] [0, 1, 2, 3] [0, 1, 2, 3] True
+Собери тигра. [0, 1, 2, 3] [0, 1, 2, 3] [0, 1, 2, 3] True
+tasks 1 inventory 1 full assemblies 1 of 1
+tasks 2 inventory 2 full assemblies 2 of 2
+trial 173420125200018366802311334476885556591 3 Собери слона.
+trial 173420125200018366802311334476885556591 2 Собери жирафа.
+Собери слона. [0, 1, 2, 3] [0, 1, 2, 3] [0, 1, 2, 3] True
+trial 173420125200018366802311334476885556591 4 Собери панду.
+Собери жирафа. [0, 1, 2, 3] [0, 1, 2, 3] [] False
+tasks 2 inventory 3 full assemblies 2 of 3
+tasks 3 inventory 4 full assemblies 3 of 4
+trial 173420125200018366802311334476885556591 5 Собери слона.
+Собери слона. [0, 1, 2, 3] [0, 1, 2, 3] [0, 1, 2, 3] True
+trial 173420125200018366802311334476885556591 6 Собери лису.
+Собери панду. [0, 1, 2, 3] [0, 1, 3] [3] False
+tasks 3 inventory 4 full assemblies 3 of 5
+tasks 4 inventory 5 full assemblies 4 of 6
+trial 173420125200018366802311334476885556591 7 Собери панду.
+Собери лису. [0, 1, 2, 3] [0, 1, 2, 3] [0, 1, 2, 3] True
+tasks 5 inventory 6 full assemblies 5 of 7
+trial 173420125200018366802311334476885556591 8 Собери зебру.
+Собери панду. [0, 1, 2, 3] [0, 1, 2, 3] [2, 3] False
+tasks 5 inventory 7 full assemblies 5 of 8
+trial 173420125200018366802311334476885556591 9 Собери жирафа.
+Собери зебру. [0, 1, 2, 3] [0, 1, 2, 3] [0, 2] False
+tasks 5 inventory 8 full assemblies 5 of 9
+Собери жирафа. [0, 1, 2, 3] [0, 1, 2, 3] [] False
+tasks 5 inventory 9 full assemblies 5 of 10
+real 3225.08
+user 1.48
+sys 0.42

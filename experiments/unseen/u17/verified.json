@@ -1,0 +1,16 @@
+{
+  "seed": 83540561,
+  "matched_prefix": 934,
+  "selected_again": [
+    3837
+  ],
+  "placed": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "stopped": true,
+  "steps": 4721,
+  "recovered": true
+}

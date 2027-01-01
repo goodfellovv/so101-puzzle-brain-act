@@ -17,3 +17,12 @@ class Visibility(nn.Module):
         alternatives = x.amax(2, True).expand_as(x)
         h = self.pool(torch.cat([x, rivals, alternatives], -1))
         return self.head(torch.cat([h.amax(2), h.mean(2)], -1))
+
+
+class Approval(nn.Module):
+    def __init__(self):
+        super().__init__()
+        self.vote = nn.Sequential(nn.Linear(12, 32), nn.SiLU(), nn.Linear(32, 10))
+
+    def forward(self, candidate, evidence):
+        return self.vote(torch.cat([candidate, evidence], dim=-1))

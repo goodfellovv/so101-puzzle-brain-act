@@ -16,11 +16,11 @@ PRINT = 907131
 N = 1440
 
 
-def scene(i):
-    rng = np.random.default_rng([SEED, i, 917])
+def scene(i, seed=SEED, limits=(5, 7, 9)):
+    rng = np.random.default_rng([seed, i, 917])
     site = rng.uniform([0.188, -0.09], [0.245, 0.09])
     face = int(rng.integers(6))
-    label = int(np.searchsorted([5, 7, 9], i % 10, side="right"))
+    label = int(np.searchsorted(limits, i % 10, side="right"))
     which = int(rng.integers(4))
     faces = np.full(4, face)
     if label == 3:
@@ -44,27 +44,27 @@ def scene(i):
     raise ValueError(f"No valid final pose for {i}")
 
 
-def render():
+def render(dest=DATA, seed=SEED, base=PRINT, count=8, limits=(5, 7, 9)):
     from training.trio_sources import TrainingSim
 
-    DATA.mkdir(parents=True, exist_ok=True)
+    dest.mkdir(parents=True, exist_ok=True)
     env = TrainingSim()
     try:
         rig = RandomMount(env)
-        for group in range(8):
-            env.register(0, PRINT + group)
+        for group in range(count):
+            env.register(0, base + group)
             env.bind(np.arange(4))
             for begin in range(group * 180, (group + 1) * 180, 12):
-                path = DATA / f"views-{begin:04d}.npy"
+                path = dest / f"views-{begin:04d}.npy"
                 if path.exists():
                     continue
                 batch = []
                 for i in range(begin, begin + 12):
                     env.reset("scatter_0")
-                    rig.vary(SEED, i, shifted=True)
-                    set_cubes(env, *sample(SEED, i))
+                    rig.vary(seed, i, shifted=True)
+                    set_cubes(env, *sample(seed, i))
                     before = env.frames(["top"])["top"].copy()
-                    set_cubes(env, *scene(i)[4:])
+                    set_cubes(env, *scene(i, seed, limits)[4:])
                     for name in CUBES:
                         env.data.joint(name + "_free").qpos[2] = 0.01994
                     mujoco.mj_forward(env.model, env.data)

@@ -1,0 +1,13 @@
+checked 180
+checked 360
+checked 540
+checked 720
+checked 900
+checked 1080
+checked 1260
+checked 1440
+counts [720 288 288 144] missed STOP, false STOP x3 [[17, 8], [98, 96], [212, 255], [0, 0]]
+total errors [327 359] passed False
+real 196.15
+user 71.70
+sys 25.01

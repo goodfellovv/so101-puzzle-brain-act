@@ -8,7 +8,8 @@ import torch
 
 from evaluate import checksum
 from library_scene import COMMANDS, NAMES, ROOT
-from reference_setup import register, card
+from reference_setup import register, card, names
+from training.trio_projection import by_command, encode, rows
 from training.kit_data import prepare, OUT
 from training.trio_reference import prints
 from training.unseen_side import bank
@@ -38,14 +39,59 @@ def enroll(archive, manifest):
     )
 
 
+def portable(state):
+    """Remove all supplemental reference features. Keep shared projection weights."""
+    core = {
+        k: v
+        for k, v in state.items()
+        if k not in ("names", "top", "hand", "prototypes", "grip", "sources")
+    }
+    for k, n in (("top", 48), ("hand", 48), ("grip", 2)):
+        core[k] = state[k][:n].clone()
+    core["prototypes"] = state["prototypes"][:, :12].clone()
+    return dict(
+        core=core,
+        side=torch.load(MODELS / "u05.pt", weights_only=True),
+        projections=torch.load(OUT / "k45.pt", weights_only=True),
+    )
+
+
+@torch.no_grad()
+def install(package, archive, manifest):
+    """Add six targets by frozen linear projections, without simulator or optimizer."""
+    from torch.nn import functional as F
+
+    images, labels = card(archive, json.loads(manifest.read_text()))
+    a, b, p = package["projections"]
+    core = package["core"]
+    x = rows(images)
+    return dict(
+        core,
+        names=names(COMMANDS + labels),
+        top=torch.cat([core["top"], encode(F.linear(x, a))]),
+        hand=torch.cat([core["hand"], encode(F.linear(x, b))]),
+        prototypes=torch.cat(
+            [core["prototypes"], by_command(F.linear(x, p)).transpose(0, 1)], 1
+        ),
+        grip=torch.cat([core["grip"], bank(package["side"], images)[None]]),
+        sources={"archive": checksum(archive), "card": checksum(manifest)},
+    )
+
+
 if __name__ == "__main__":
     prepare()
     p = argparse.ArgumentParser()
     p.add_argument("--kit", type=Path, nargs=2, required=True, metavar=("ZIP", "JSON"))
+    p.add_argument("--package", type=Path, help="Frozen weights for arbitrary cards")
     p.add_argument("--output", type=Path, required=True)
     args = p.parse_args()
     args.output.parent.mkdir(exist_ok=True, parents=True)
     if args.output.exists():
         raise FileExistsError(args.output)
-    torch.save(enroll(*args.kit), args.output)
+    state = (
+        install(torch.load(args.package, weights_only=True, mmap=True), *args.kit)
+        if args.package
+        else enroll(*args.kit)
+    )
+    torch.save(state, args.output)
     print("model", args.output, checksum(args.output))

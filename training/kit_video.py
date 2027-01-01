@@ -51,8 +51,10 @@ def _render(files, output, pilots, stride, recovery, cache, kit):
     title = "SO-101    /    Сборка рисунка на столе"
     if rows[0].get("collections") == 3:
         title = "SO-101    /    Фрукты, сказки и собаки"
-    if not pilots and rows[0].get("collections") == 3 and not any(
-        6 <= r["label"] < 12 for r in rows
+    if (
+        not pilots
+        and rows[0].get("collections") == 3
+        and not any(6 <= r["label"] < 12 for r in rows)
     ):
         title = "SO-101    /    K62    /    Шесть фруктов и четыре собаки"
     if registered:
@@ -91,9 +93,13 @@ def _render(files, output, pilots, stride, recovery, cache, kit):
         from reference_scene import ReferenceSim, sources
 
         source = sources(*kit)
-        if not registered or any(r.get("sources") != source for r in rows):
+        if any(
+            r.get("sources") != source
+            or r.get("public_scene") != rows[0].get("public_scene")
+            for r in rows
+        ):
             raise ValueError("Registered art mismatch")
-        sim = ReferenceSim(*kit)
+        sim = ReferenceSim(*kit, public=rows[0].get("public_scene", False))
     elif "sources" in rows[0]:
         raise ValueError("Pass --kit ZIP JSON for the captured artwork")
     else:

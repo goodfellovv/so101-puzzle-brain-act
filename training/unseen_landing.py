@@ -13,7 +13,8 @@ from training.unseen_grip_data import DATA, MODELS
 
 
 @torch.inference_mode()
-def run():
+def run(dev=False):
+    seed = 7952106 if dev else 593872
     prepare()
     env = Sim(render=False, light_render=True)
     remove_tape(env)
@@ -21,9 +22,9 @@ def run():
     keys = torch.tensor(np.load("data/closed/attention.npy")[-130:, 0]).long()
     rows = []
     try:
-        with np.load("data/D040.npz") as archive:
+        with np.load("data/D048.npz" if dev else "data/D040.npz") as archive:
             for i in range(96):
-                rng = np.random.default_rng([593872, i])
+                rng = np.random.default_rng([seed, i])
                 code = (14, 16, 17)[i % 3]
                 site = rng.uniform(*BOUNDS)
                 face = int(rng.integers(6))
@@ -34,7 +35,7 @@ def run():
                     true = setup(
                         env,
                         archive,
-                        np.random.default_rng([593872, i, 8]),
+                        np.random.default_rng([seed, i, 8]),
                         1,
                         site,
                         code,
@@ -74,7 +75,7 @@ def run():
     finally:
         env.close()
     records = np.asarray(rows)
-    np.save(DATA / "landing.npy", records)
+    np.save(DATA / ("landing-dev.npy" if dev else "landing.npy"), records)
     for code in (14, 16, 17):
         for k in [0, 8]:
             y = records[(records[:, 1] == code) & (records[:, 2] == k)]
@@ -91,6 +92,8 @@ def run():
                 np.median(y[:, 8:10], axis=0).round(2),
                 "mm",
             )
+
+    return records
 
 
 if __name__ == "__main__":

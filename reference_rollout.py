@@ -14,7 +14,7 @@ from training.kit_data import prepare
 
 
 @torch.inference_mode()
-def episode(index, folder, protocol):
+def episode(index, folder, protocol, *, verbose=True):
     prepare()
     folder.mkdir(exist_ok=True, parents=True)
     path = folder / f"{index:02}.npz"
@@ -23,14 +23,18 @@ def episode(index, folder, protocol):
         raise ValueError("Unexpected checkpoint")
     if path.exists() or path.with_suffix(".json").exists():
         raise FileExistsError(path)
+    if protocol.public:
+        state = torch.load(weights, weights_only=True, mmap=True)
+        if state.get("sources") != protocol.metadata["sources"]:
+            raise ValueError("This checkpoint is enrolled for different pictures")
     net = load(weights)
     env = protocol.environment()
     try:
         label, count = protocol.trials[index]
         task, spec, shift = arrange(env, protocol.seed, index, label, count)
         task.command = protocol.labels[label]
-        print("diagnostic", protocol.seed, index, task.command, flush=True)
-        row = run_trial(env, net, None, path, kit_task=task, verbose=True)
+        print("trial", protocol.seed, index, task.command, flush=True)
+        row = run_trial(env, net, None, path, kit_task=task, verbose=verbose)
         row.update(
             seed=protocol.seed,
             index=index,
@@ -52,6 +56,7 @@ def episode(index, folder, protocol):
             row["success"],
             flush=True,
         )
+        return row
     finally:
         env.close()
 

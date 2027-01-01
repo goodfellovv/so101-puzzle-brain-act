@@ -22,13 +22,17 @@ class Protocol:
     labels: tuple
     trials: tuple
     kit: tuple = ()
+    public: bool = False
 
     def environment(self):
-        return ReferenceSim(*self.kit) if self.kit else TrioSim()
+        return ReferenceSim(*self.kit, public=self.public) if self.kit else TrioSim()
 
     @property
     def metadata(self):
-        return {"sources": sources(*self.kit)} if self.kit else {}
+        result = {"sources": sources(*self.kit)} if self.kit else {}
+        if self.public:
+            result["public_scene"] = True
+        return result
 
 
 def schedule(kit=None, benchmark=None):

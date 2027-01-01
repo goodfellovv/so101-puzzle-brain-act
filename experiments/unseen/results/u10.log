@@ -1,0 +1,13 @@
+24 pairs
+48 pairs
+72 pairs
+96 pairs
+14 0 success 31 / 32 safe 32 median error [0.7  0.46] mm
+14 8 success 31 / 32 safe 32 median error [0.7  0.46] mm
+16 0 success 29 / 32 safe 32 median error [0.54 0.86] mm
+16 8 success 27 / 32 safe 32 median error [0.57 1.02] mm
+17 0 success 32 / 32 safe 32 median error [0.34 0.55] mm
+17 8 success 32 / 32 safe 32 median error [0.34 0.55] mm
+real 63.94
+user 58.03
+sys 1.75

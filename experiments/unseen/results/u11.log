@@ -1,0 +1,10 @@
+identical parameters abad340d69080ac9cac68cbce2cbaf4274e94d607e69099e9a72be753d5186ba
+40 correct 38
+80 correct 75
+120 correct 110
+160 correct 147
+200 correct 184
+{'seed': 1718602, 'weights': 'b235661f515f9b3461af78d61407b53aa3ff67932fb2f9721ffb815a61af2f3d', 'per_count': [39, 32, 35, 40, 38], 'correct': 184, 'gate': False, 'reference': {'archive': '4919b0f060b27b53ef46e3d31af68ab580ef5180aad78d40cc9134c58c8476ad', 'card': '300a97e0ccc87d10626a63196ea8443b0df78b1e0ab75220105fed4ef8155356'}}
+real 77.36
+user 52.92
+sys 17.64

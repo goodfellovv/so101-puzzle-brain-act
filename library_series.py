@@ -11,6 +11,8 @@ import numpy as np
 
 from evaluate import checksum, write
 
+UNSEEN = ("unseen-full-v1", "unseen-partial-v1")
+REFERENCE = "reference_policy:load"
 CROSS = "library-cross-v1"
 TRIO_DISTRIBUTIONS = ("library-dogs-v1", "library-trio-mixed-v1", CROSS)
 DISTRIBUTIONS = (
@@ -28,6 +30,15 @@ SCENE = Path("data/library/sim/scene.xml")
 
 def cases(seed, distribution):
     rng = np.random.default_rng([seed, 5621])
+    if distribution in UNSEEN:
+        requested = np.r_[np.arange(12, 18), 12 + rng.choice(6, 4, replace=False)]
+        rng.shuffle(requested)
+        counts = (
+            np.full(10, 4)
+            if distribution == UNSEEN[0]
+            else rng.permutation([0, 0, 1, 1, 2, 2, 2, 3, 3, 3])
+        )
+        return [[int(a), int(b)] for a, b in zip(requested, counts, strict=True)]
     if distribution not in DISTRIBUTIONS:
         raise ValueError(distribution)
     if distribution == CROSS:
@@ -54,10 +65,38 @@ def cases(seed, distribution):
     return [[int(a), int(b)] for a, b in zip(labels, counts, strict=True)]
 
 
-def frozen(checkpoint, distribution=None):
-    files = [checkpoint, CATALOGUE, SCENE, *sorted(SCENE.parent.glob("textures/*.png"))]
-    if len(files) != 51:
-        raise ValueError("Prepare both kits with python -m library_scene")
+def frozen(checkpoint, distribution=None, kit=None):
+    if distribution in UNSEEN:
+        if not kit or len(kit) != 2:
+            raise ValueError("Pass --kit ZIP JSON")
+        files = [
+            checkpoint,
+            *map(Path, kit),
+            Path("scene/scene.xml"),
+            *sorted(Path("scene").glob("textures/*.png")),
+            *sorted(Path("scene").rglob("*.stl")),
+            *map(
+                Path,
+                (
+                    "trio_scene.py",
+                    "reference_setup.py",
+                    "reference_scene.py",
+                    "reference_protocol.py",
+                    "reference_rollout.py",
+                    "training/trio_sources.py",
+                    "unseen_setup.py",
+                ),
+            ),
+        ]
+    else:
+        files = [
+            checkpoint,
+            CATALOGUE,
+            SCENE,
+            *sorted(SCENE.parent.glob("textures/*.png")),
+        ]
+        if len(files) != 51:
+            raise ValueError("Prepare both kits with python -m library_scene")
     if distribution in TRIO_DISTRIBUTIONS:
         folder = Path("data/library/trio")
         textures = sorted(folder.glob("textures/*.png"))
@@ -102,11 +141,13 @@ def run(args):
     folder, checkpoint, i = args
     plan = json.loads((folder / "plan.json").read_text())
     seed = int(plan["seed"])
+    unseen = plan["distribution"] in UNSEEN
+    kit = tuple(map(Path, plan.get("kit", [])))
     jobs = cases(seed, plan["distribution"])
     if (
-        plan["frozen"] != frozen(checkpoint, plan["distribution"])
+        plan["frozen"] != frozen(checkpoint, plan["distribution"], kit)
         or jobs != plan["cases"]
-        or plan["factory"] != WEIGHTS
+        or plan["factory"] != (REFERENCE if unseen else WEIGHTS)
     ):
         raise ValueError("Frozen weights, textures or schedule differ")
     meta = folder / f"{i:02}.json"
@@ -120,6 +161,10 @@ def run(args):
         ) or saved["trace_sha256"] != checksum(trace):
             raise ValueError(f"Existing log does not match trial {i}")
         return saved
+    if unseen:
+        from reference_rollout import episode as registered
+
+        return registered(i, folder, protocol(plan, checkpoint), verbose=False)
     from library_trial import episode
 
     result = episode(
@@ -135,9 +180,32 @@ def run(args):
     return result
 
 
-def evaluate_kits(factory, checkpoint, development, out, distribution, workers):
-    if factory != WEIGHTS or not checkpoint.is_file():
-        raise ValueError(f"{WEIGHTS} and one state dictionary required")
+def protocol(plan, checkpoint):
+    from reference_protocol import Protocol
+    from reference_scene import commands
+
+    kit = tuple(map(Path, plan["kit"]))
+    labels = commands(*kit)
+    return Protocol(
+        int(plan["seed"]),
+        checkpoint,
+        plan["frozen"][str(checkpoint)],
+        labels,
+        tuple(tuple(r) for r in plan["cases"]),
+        kit,
+        public=True,
+    )
+
+
+def evaluate_kits(
+    factory, checkpoint, development, out, distribution, workers, kit=None
+):
+    expected = REFERENCE if distribution in UNSEEN else WEIGHTS
+    if factory != expected or not checkpoint.is_file():
+        raise ValueError(f"{expected} and one state dictionary required")
+    if distribution in UNSEEN and not kit:
+        raise ValueError("Pass --kit ZIP JSON")
+    files = frozen(checkpoint, distribution, kit)
     seed = 754386 if development else (1 << 127) | secrets.randbits(127)
     jobs = cases(seed, distribution)
     mode = "dev" if development else "acceptance"
@@ -148,7 +216,8 @@ def evaluate_kits(factory, checkpoint, development, out, distribution, workers):
         "factory": factory,
         "acceptance": not development,
         "cases": jobs,
-        "frozen": frozen(checkpoint, distribution),
+        "frozen": files,
+        **({"kit": list(map(str, kit))} if kit else {}),
         "ticks": 5000,
         "settle": 30,
         "required": 8,

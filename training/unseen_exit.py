@@ -17,12 +17,13 @@ from training.unseen_grip_data import DATA, MODELS
 from training.unseen_obstruction import proposal
 
 
-def setup(env, seed, i):
+def setup(env, seed, i, rank=None):
     rng = np.random.default_rng([seed, i, 174])
     points, faces, yaw = sample(seed, i)
     # Choose the outer member of the training scatter. The other three are
     # removed to isolate contact with one edge, as in the paired U98 bench.
-    j = np.linalg.norm(points - [0.0388353, 0], axis=1).argmax()
+    distance = np.linalg.norm(points - [0.0388353, 0], axis=1)
+    j = distance.argmax() if rank is None else distance.argsort()[rank]
     p, a = points[j], yaw[j]
     axis = a + (i % 2) * np.pi / 2
     delta = (
@@ -48,8 +49,8 @@ def tick(env, act, limits, q, chunk, state, pose):
     return target, next_q, follow, refresh
 
 
-def begin(env, act, limits, seed, i):
-    p, a = setup(env, seed, i)
+def begin(env, act, limits, seed, i, rank=None):
+    p, a = setup(env, seed, i, rank)
     q = angles(env)
     option, chunk = proposal(act, p, a, q)
     state, pose = act.servo.select(torch.zeros(1, 48), torch.ones(1, 1), option)
@@ -127,12 +128,13 @@ def metrics(rows):
     )
 
 
-def collect(env, act, seed, n, dest):
+def collect(env, act, seed, n, dest, ranked_from=None):
     assert not dest.exists()
     limits = env.model.actuator_ctrlrange[env._actuators].T
     cases, observed, rowids, codes = [], [], [], []
     for i in range(n):
-        trigger = begin(env, act, limits, seed, i)
+        rank = i % 4 if ranked_from is not None and i >= ranked_from else None
+        trigger = begin(env, act, limits, seed, i, rank)
         if trigger is not None:
             snap, t = trigger
             stats, record = retract(env, act, limits, snap)

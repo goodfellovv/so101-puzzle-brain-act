@@ -47,8 +47,8 @@ def winning_projection():
     return variant
 
 
-def choice():
-    name = winning_projection()
+def choice(wide=False):
+    name = "u186" if wide else winning_projection()
     assert checksum(MODELS / "u137-package.pt") == BASE
     before = net_state(PRINT, "u137-package")
     layer = read(MODELS / (name + ".pt"))
@@ -156,10 +156,11 @@ def compare(paths):
 
 
 @torch.inference_mode()
-def run():
+def run(wide=False):
     prepare()
-    OUT.mkdir(exist_ok=True, parents=True)
-    name, models = choice()
+    dest = OUT.with_name("u188") if wide else OUT
+    dest.mkdir(exist_ok=True, parents=True)
+    name, models = choice(wide)
     print("readout", name, flush=True)
     env = TrainingSim()
     results = []
@@ -169,7 +170,10 @@ def run():
         for i in range(4):
             files = []
             for kind, model in zip(["u137", name], models, strict=True):
-                path = OUT / f"{i:02}-{kind}.npz"
+                path = (OUT if kind == "u137" else dest) / f"{i:02}-{kind}.npz"
+                if wide and kind == "u137":
+                    info = json.loads((OUT / "summary.json").read_text())
+                    assert checksum(path) == info["rows"][i]["control"]["record_sha256"]
                 if not path.exists():
                     simulate(env, rig, model, i, path)
                 files.append(path)
@@ -213,7 +217,7 @@ def run():
         "large_shifts": counts,
         "passed": ok,
     }
-    (OUT / "summary.json").write_text(json.dumps(data, indent=2) + "\n")
+    (dest / "summary.json").write_text(json.dumps(data, indent=2) + "\n")
     print("large shifts", counts, "passed", ok, flush=True)
 
 

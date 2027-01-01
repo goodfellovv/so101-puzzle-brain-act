@@ -1,0 +1,11 @@
+counts [ 0  0  0  0  0 14  0  4 30] mean 2.1458333333333335 max 4
+64 pairs
+128 pairs
+192 pairs
+256 pairs
+320 pairs
+384 pairs
+errors [17.  8.] damage [0. 0.] p95 [1.86713981 1.6901382 ] passed True
+real 485.47
+user 239.42
+sys 2.35

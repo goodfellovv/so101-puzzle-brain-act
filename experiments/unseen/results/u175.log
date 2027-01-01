@@ -1,0 +1,10 @@
+fit 43 of 43 queries 28
+model 0 jam, held, moved, any, incomplete, >100mm [43  0 28 28  0  0]
+model 1 jam, held, moved, any, incomplete, >100mm [43  0 23 23  0  0]
+model 2 jam, held, moved, any, incomplete, >100mm [43  0 19 19  0  0]
+model 3 jam, held, moved, any, incomplete, >100mm [43  0 19 19  0  0]
+selected 2 97f33191891d829ced9c6a562d31e05ffbb7f738df7393c9da61043f040e8910
+passed True
+real 67.58
+user 50.92
+sys 2.19

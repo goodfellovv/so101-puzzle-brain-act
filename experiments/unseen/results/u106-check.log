@@ -1,0 +1,15 @@
+0 None 4145 True
+1 None 3824 True
+2 None 3836 True
+3 None 4368 True
+4 None 3501 True
+5 None 5000 False
+6 None 4119 True
+7 None 3530 True
+8 None 3496 True
+9 None 4385 True
+{'seed': '201418177187514051533584554730369625250', 'distribution': 'reference-fruits-v1', 'replayed': 10, 'successes': 9, 'full': 9, 'inventory': 10, 'commands': 40204, 'clipped': 17643, 'max_clip_rad': [0.0, 0.0, 0.0, 0.0, 0.0, 0.00023803703308100665], 'stopped': 9, 'network_pairs': 40213}
+Network outputs reproduced 281
+real 178.41
+user 128.79
+sys 12.63

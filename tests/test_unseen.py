@@ -8,7 +8,7 @@ from unittest.mock import patch
 import pytest
 import torch
 
-from brain_act import boundary, detail, placement, pointing, unseen
+from brain_act import boundary, detail, placement, pointing, reliability, unseen
 from brain_act.neural import text_input
 from evaluate import evaluate
 from library_series import FRUITS, REGISTERED, UNSEEN, cases
@@ -42,7 +42,7 @@ def test_scene_without_private_kits(tmp_path):
 
 
 def test_no_geometry_or_external_measurements():
-    for mod in (unseen, placement, detail, pointing, boundary):
+    for mod in (unseen, placement, detail, pointing, boundary, reliability):
         for node in ast.walk(ast.parse(inspect.getsource(mod))):
             if isinstance(node, ast.Attribute):
                 assert node.attr not in {
@@ -60,7 +60,7 @@ def test_no_geometry_or_external_measurements():
                 assert all(n.name in ("torch", "grip_fusion") for n in node.names)
 
 
-@pytest.mark.parametrize("version", ["u14", "u22", "u43", "u44", "u58"])
+@pytest.mark.parametrize("version", ["u14", "u22", "u43", "u44", "u58", "u78"])
 @torch.inference_mode()
 def test_register_kit_without_private_art(tmp_path, version):
     path = MODELS / f"{version}-package.pt"
@@ -79,9 +79,14 @@ def test_register_kit_without_private_art(tmp_path, version):
     net = build(state)
     assert isinstance(net.brain.view, detail.DetailView) == (version != "u14")
     assert isinstance(net.act.focus, pointing.ContextFocus) == (
-        version in ("u43", "u44", "u58")
+        version in ("u43", "u44", "u58", "u78")
     )
-    assert isinstance(net.act.attention.propose, boundary.Margin) == (version == "u58")
+    assert isinstance(net.act.attention.propose, boundary.Margin) == (
+        version in ("u58", "u78")
+    )
+    assert isinstance(net.brain.board.verify.judge, reliability.Mixture) == (
+        version == "u78"
+    )
     commands = [text_input(x[1]) for x in json.loads(MANIFEST.read_text())]
     assert torch.equal(
         net.brain.instruction(torch.cat(commands) / 128).argmax(-1),
@@ -171,4 +176,15 @@ def test_extended_wrist_only_changes_the_wrist():
     a, b = [torch.load(p, weights_only=True, mmap=True) for p in paths]
     margin = b["core"].pop("margin")
     boundary.Boundary().load_state_dict(margin)
+    torch.testing.assert_close(a, b, rtol=0, atol=0)
+
+
+@torch.inference_mode()
+def test_calibrated_verification_only_changes_the_judge():
+    paths = [MODELS / f"{v}-package.pt" for v in ("u58", "u78")]
+    if not all(p.is_file() for p in paths):
+        pytest.skip("install both packages for the cross-version check")
+    a, b = [torch.load(p, weights_only=True, mmap=True) for p in paths]
+    reliability.Relations().load_state_dict(b["core"].pop("relations"))
+    reliability.Reliability().load_state_dict(b["core"].pop("calibration"))
     torch.testing.assert_close(a, b, rtol=0, atol=0)

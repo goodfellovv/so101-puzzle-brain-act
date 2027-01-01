@@ -1,0 +1,6 @@
+{'seed': '111437294129969888129812541245002879842', 'weights': '5794dbd1aa84aeb390cd08b2f0856863748f0ac9d2daf73954ae4e8141aaee98'}
+kit 2 correct 29
+by kit [30, 30, 29, 30] by count [24, 24, 23, 24, 24] passed True
+real 31.52
+user 20.48
+sys 6.70

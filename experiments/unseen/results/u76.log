@@ -1,0 +1,12 @@
+0 (1774, 214, 504, 32, 84) best 0 passed False
+25 (1771, 212, 503, 8, 105) best 0 passed False
+50 (1769, 212, 503, 6, 103) best 0 passed False
+75 (1767, 212, 502, 7, 112) best 0 passed False
+100 (1771, 214, 503, 7, 106) best 0 passed False
+125 (1770, 214, 503, 6, 98) best 0 passed False
+150 (1768, 212, 501, 5, 111) best 0 passed False
+175 (1771, 214, 504, 7, 93) best 0 passed False
+chosen 0 c71b018e610940fecd227582468004e08be1850c13545421956326ce65adfe34 passed False
+real 104.66
+user 37.06
+sys 14.60

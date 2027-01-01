@@ -29,11 +29,11 @@ COMMAND = "Собери узор."
 DEST = Path("outputs/unseen/u101")
 
 
-def net_state():
+def net_state(print_seed=PRINT):
     package = read(MODELS / "u99-package.pt")
     a, b, p = package["projections"]
     core = package["core"]
-    images = printed(PRINT)
+    images = printed(print_seed)
     x = rows(images)
     cmds = (COMMAND,) + tuple(f"Собери узор {n}." for n in range(2, 7))
     return dict(

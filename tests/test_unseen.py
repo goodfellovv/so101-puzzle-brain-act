@@ -11,7 +11,7 @@ import torch
 from brain_act import detail, placement, unseen
 from brain_act.neural import text_input
 from evaluate import evaluate
-from library_series import UNSEEN, cases
+from library_series import FRUITS, REGISTERED, UNSEEN, cases
 from reference_policy import build
 from reference_scene import stage
 from training.kit_data import prepare
@@ -110,3 +110,13 @@ def test_inventory_update_keeps_act_and_verifier():
         "prototypes",
     ):
         torch.testing.assert_close(a["core"][key], b["core"][key], rtol=0, atol=0)
+
+
+def test_registered_fruit_control():
+    assert FRUITS in REGISTERED and FRUITS not in UNSEEN
+    for seed in range(128):
+        jobs = cases(seed, FRUITS)
+        assert [[k + 12, n] for k, n in jobs] == cases(seed, UNSEEN[0])
+        assert len(jobs) == 10
+        assert {k for k, _ in jobs} == set(range(6))
+        assert all(n == 4 for _, n in jobs)

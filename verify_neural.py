@@ -122,7 +122,7 @@ def repredict(folder, plan, weights, ticks, episode=0):
 
     torch.set_num_threads(1)
     torch.backends.nnpack.set_flags(False)
-    if plan["distribution"].startswith("unseen-"):
+    if plan["distribution"].startswith(("unseen-", "reference-")):
         from library_series import protocol
         from library_trial import arrange
         from reference_policy import load

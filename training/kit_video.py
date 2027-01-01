@@ -61,6 +61,8 @@ def _render(files, output, pilots, stride, recovery, cache, kit):
         title = "SO-101    /    K56    /    Подключение собак по рисункам"
     if kit:
         title = "SO-101    /    Сборка новых рисунков по карточке"
+        if all(r["label"] < 6 for r in rows):
+            title = "SO-101    /    Шесть фруктов с теми же весами"
     if recovery:
         title = "SO-101    /    K22    /    Повторная сборка после смещения детали"
     if novel:

@@ -5,10 +5,9 @@ import json
 from pathlib import Path
 
 from evaluate import write
-from library_series import UNSEEN
+from library_series import REGISTERED
 from training.kit_verify import verify
 from verify_neural import repredict
-
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
@@ -18,8 +17,8 @@ if __name__ == "__main__":
     parser.add_argument("--episode", type=int, default=0)
     args = parser.parse_args()
     plan = json.loads((args.folder / "plan.json").read_text())
-    if plan["distribution"] not in UNSEEN:
-        raise ValueError("use a registered evaluation series")
+    if plan["distribution"] not in REGISTERED:
+        raise ValueError("use a reference-policy evaluation series")
     verify(args.folder, args.weights)
     audit = repredict(args.folder, plan, args.weights, args.ticks, episode=args.episode)
     write(args.folder / "control.json", audit)

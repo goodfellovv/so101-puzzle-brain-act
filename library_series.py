@@ -12,6 +12,8 @@ import numpy as np
 from evaluate import checksum, write
 
 UNSEEN = ("unseen-full-v1", "unseen-partial-v1")
+FRUITS = "reference-fruits-v1"
+REGISTERED = (*UNSEEN, FRUITS)
 REFERENCE = "reference_policy:load"
 CROSS = "library-cross-v1"
 TRIO_DISTRIBUTIONS = ("library-dogs-v1", "library-trio-mixed-v1", CROSS)
@@ -29,6 +31,9 @@ SCENE = Path("data/library/sim/scene.xml")
 
 
 def cases(seed, distribution):
+    if distribution == FRUITS:
+        # Use the public full-kit schedule with the fruit collection.
+        return [[face - 12, n] for face, n in cases(seed, UNSEEN[0])]
     rng = np.random.default_rng([seed, 5621])
     if distribution in UNSEEN:
         requested = np.r_[np.arange(12, 18), 12 + rng.choice(6, 4, replace=False)]
@@ -66,7 +71,7 @@ def cases(seed, distribution):
 
 
 def frozen(checkpoint, distribution=None, kit=None):
-    if distribution in UNSEEN:
+    if distribution in REGISTERED:
         if not kit or len(kit) != 2:
             raise ValueError("Pass --kit ZIP JSON")
         files = [
@@ -142,13 +147,13 @@ def run(args):
     folder, checkpoint, i = args
     plan = json.loads((folder / "plan.json").read_text())
     seed = int(plan["seed"])
-    unseen = plan["distribution"] in UNSEEN
+    registered = plan["distribution"] in REGISTERED
     kit = tuple(map(Path, plan.get("kit", [])))
     jobs = cases(seed, plan["distribution"])
     if (
         plan["frozen"] != frozen(checkpoint, plan["distribution"], kit)
         or jobs != plan["cases"]
-        or plan["factory"] != (REFERENCE if unseen else WEIGHTS)
+        or plan["factory"] != (REFERENCE if registered else WEIGHTS)
     ):
         raise ValueError("Frozen weights, textures or schedule differ")
     meta = folder / f"{i:02}.json"
@@ -162,7 +167,7 @@ def run(args):
         ) or saved["trace_sha256"] != checksum(trace):
             raise ValueError(f"Existing log does not match trial {i}")
         return saved
-    if unseen:
+    if registered:
         from reference_rollout import episode as registered
 
         return registered(i, folder, protocol(plan, checkpoint), verbose=False)
@@ -201,10 +206,10 @@ def protocol(plan, checkpoint):
 def evaluate_kits(
     factory, checkpoint, development, out, distribution, workers, kit=None
 ):
-    expected = REFERENCE if distribution in UNSEEN else WEIGHTS
+    expected = REFERENCE if distribution in REGISTERED else WEIGHTS
     if factory != expected or not checkpoint.is_file():
         raise ValueError(f"{expected} and one state dictionary required")
-    if distribution in UNSEEN and not kit:
+    if distribution in REGISTERED and not kit:
         raise ValueError("Pass --kit ZIP JSON")
     files = frozen(checkpoint, distribution, kit)
     seed = 754386 if development else (1 << 127) | secrets.randbits(127)

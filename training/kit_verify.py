@@ -10,8 +10,8 @@ from evaluate import checksum, write
 from library_scene import inventory
 from library_series import (
     REFERENCE,
+    REGISTERED,
     TRIO_DISTRIBUTIONS,
-    UNSEEN,
     WEIGHTS,
     cases,
     frozen,
@@ -29,7 +29,7 @@ def verify(folder, weights):
     rows = json.loads((folder / "results.json").read_text())
     seed = int(plan["seed"])
     jobs = cases(seed, plan["distribution"])
-    registered = plan["distribution"] in UNSEEN
+    registered = plan["distribution"] in REGISTERED
     require(
         plan["factory"] == (REFERENCE if registered else WEIGHTS)
         and plan["frozen"] == frozen(weights, plan["distribution"], plan.get("kit")),

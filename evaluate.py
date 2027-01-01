@@ -305,14 +305,14 @@ def evaluate(
     workers=1,
     kit=None,
 ):
-    if distribution in ("unseen-full-v1", "unseen-partial-v1"):
+    if distribution in ("unseen-full-v1", "unseen-partial-v1", "reference-fruits-v1"):
         from library_series import evaluate_kits
 
         return evaluate_kits(
             factory, checkpoint, development, out, distribution, workers, kit=kit
         )
     if kit:
-        raise ValueError("--kit requires an unseen-kit distribution")
+        raise ValueError("--kit requires a registered distribution")
     if distribution in (
         "library-full-v1",
         "library-mixed-v1",
@@ -428,6 +428,7 @@ if __name__ == "__main__":
             "pixel-v1",
             "unseen-full-v1",
             "unseen-partial-v1",
+            "reference-fruits-v1",
             "library-full-v1",
             "library-mixed-v1",
             "library-open-v1",

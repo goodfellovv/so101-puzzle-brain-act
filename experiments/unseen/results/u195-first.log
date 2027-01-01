@@ -1,0 +1,9 @@
+40 correct 39
+80 correct 78
+120 correct 118
+160 correct 157
+200 correct 197
+{'seed': 47892513, 'weights': '8db97d339d195f26d077cd698e33683e4d6d0839ce0330aaf008559602ec788e', 'per_count': [40, 39, 39, 39, 40], 'correct': 197, 'gate': True, 'reference': {'archive': '470c78bb38647ab234baedcaa55a28615f5bedcf2fdde55ca5e78f8de282a5ca', 'card': '9414407da057b25a5d19fcf9c20d5aa6cd55642eb44e7f122b879ccd0cce2432'}}
+real 162.96
+user 95.63
+sys 33.92

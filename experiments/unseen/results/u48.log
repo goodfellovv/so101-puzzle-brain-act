@@ -1,0 +1,13 @@
+counts [ 0  0  0  0  0 14  0  4 30] mean 2.1458333333333335 max 4
+base P11, P14, risk, mean turns (0.09445529513888891, 0.0, 0.0703272559057951, 2.1458333333333335)
+distinct histograms [15, 14, 11, 8]
+candidate (0.05678530092592592, 0.0, 0.0760869774357965, 2.0625) options 391
+verified states 384/384, turns mean/max 2.0625 4
+fit [6] 384 steps 20
+fit [2] 384 steps 40
+counts [ 0  0  0  0  0 24  0 12 12] mean 2.0625 max 4
+D048 miss 0.062282986111111105 0.07682291666666667 damage 0.0 0.0
+candidate 356bbca1d052e6ad589a10932569b2181fe115ac113c1899f5b14292a3ee0702 passed False
+real 39.08
+user 17.47
+sys 1.85

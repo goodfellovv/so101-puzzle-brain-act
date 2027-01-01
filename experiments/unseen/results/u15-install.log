@@ -1,0 +1,4 @@
+model checkpoints/unseen/u15.pt 9f87d6e8b454fc19317e11d1002717860c59b0d401718da00a61c0307db9cd6b
+real 10.46
+user 5.39
+sys 1.40

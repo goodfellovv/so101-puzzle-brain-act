@@ -3,6 +3,7 @@
 import numpy as np
 import torch
 
+from brain_act.resistance import History
 from floating_scene import remove_tape
 from reference_policy import load
 from sim import Sim
@@ -10,7 +11,6 @@ from training.kit_data import prepare
 from training.rollin import diagnostics
 from training.unseen_grip_data import DATA, MODELS
 from training.unseen_obstruction import episode
-from training.unseen_stall_memory import History
 from training.unseen_texture import read
 
 SEED = 8253416

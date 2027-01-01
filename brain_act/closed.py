@@ -271,16 +271,22 @@ class SensorACT(nn.Module):
         )
         return self.decoder.factor(new)
 
+    def feedback(self, old, target, previous, q, candidate, refresh, evidence):
+        candidate, refresh = self.observer(
+            candidate, refresh, q, previous, target, evidence
+        )
+        return candidate, refresh, q
+
     def forward(self, wrist, q, goal, hidden):
         piece, face, _, cells, site = goal[:, :24].split([4, 6, 4, 8, 2], 1)
         old, state, target, previous, latent, memory, history, optics, prev = hidden
         grid, white, optics = self.adapt.grid(wrist, optics)
         rgb = self.adapt.sample(wrist, grid[:, ::2, ::2], white)
         evidence = self.wrist(rgb)
-        follow, refresh, write = self.servo(state, target, previous, q)
+        follow, refresh, write = self.servo(state, target, previous[:, :6], q)
         candidate, shift = self.choose(old, q, rgb, face, piece, goal[:, 24:])
-        candidate, refresh = self.observer(
-            candidate, refresh, q, previous, target, evidence
+        candidate, refresh, sensors = self.feedback(
+            old, target, previous, q, candidate, refresh, evidence
         )
         option = (1 - refresh) * old + refresh * candidate
         state, pose = self.servo.select(follow, refresh, option)
@@ -319,7 +325,7 @@ class SensorACT(nn.Module):
             option,
             state,
             target,
-            q,
+            sensors,
             latent,
             memory,
             history,

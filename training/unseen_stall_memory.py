@@ -2,40 +2,14 @@
 
 import numpy as np
 import torch
-from torch import nn
 from torch.nn import functional as F
 from torch.nn.utils.rnn import pad_sequence
 
+from brain_act.resistance import History
 from evaluate import checksum
 from training.kit_data import prepare
 from training.unseen_grip_data import DATA, MODELS
 from training.unseen_stall import demonstrations
-
-
-class History(nn.Module):
-    def __init__(self):
-        super().__init__()
-        self.encode = nn.Sequential(nn.Linear(6, 16), nn.SiLU())
-        self.memory = nn.GRU(16, 12, batch_first=True)
-        self.score = nn.Linear(12, 2)
-
-    def forward(self, target, previous, q, h=None):
-        error = (target - q).abs()
-        speed = (q - previous).abs()
-        channels = torch.stack(
-            [
-                error[..., :5].amax(-1),
-                speed[..., :5].amax(-1),
-                error[..., 5],
-                speed[..., 5],
-            ],
-            -1,
-        )
-        features = torch.cat(
-            [(channels * 1000).asinh(), q[..., 5:], target[..., 5:]], -1
-        )
-        state, memory = self.memory(self.encode(features), h)
-        return self.score(state), memory
 
 
 def data(kind):

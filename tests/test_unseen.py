@@ -8,7 +8,7 @@ from unittest.mock import patch
 import pytest
 import torch
 
-from brain_act import placement, unseen
+from brain_act import detail, placement, unseen
 from brain_act.neural import text_input
 from evaluate import evaluate
 from library_series import UNSEEN, cases
@@ -42,7 +42,7 @@ def test_scene_without_private_kits(tmp_path):
 
 
 def test_no_geometry_or_external_measurements():
-    for mod in (unseen, placement):
+    for mod in (unseen, placement, detail):
         for node in ast.walk(ast.parse(inspect.getsource(mod))):
             if isinstance(node, ast.Attribute):
                 assert node.attr not in {
@@ -60,9 +60,10 @@ def test_no_geometry_or_external_measurements():
                 assert all(n.name in ("torch", "grip_fusion") for n in node.names)
 
 
+@pytest.mark.parametrize("version", ["u14", "u22"])
 @torch.inference_mode()
-def test_register_kit_without_private_art(tmp_path):
-    path = MODELS / "u14-package.pt"
+def test_register_kit_without_private_art(tmp_path, version):
+    path = MODELS / f"{version}-package.pt"
     if not path.is_file():
         pytest.skip("install the portable package")
     prepare()
@@ -76,6 +77,7 @@ def test_register_kit_without_private_art(tmp_path):
     ):
         state = install(data, tiles, MANIFEST)
     net = build(state)
+    assert isinstance(net.brain.view, detail.DetailView) == (version == "u22")
     commands = [text_input(x[1]) for x in json.loads(MANIFEST.read_text())]
     assert torch.equal(
         net.brain.instruction(torch.cat(commands) / 128).argmax(-1),
@@ -85,3 +87,26 @@ def test_register_kit_without_private_art(tmp_path):
     _, goal, raw, _ = net(commands[0], rgb, rgb, torch.zeros(1, 6), net.initial())
     assert goal.shape == (1, 27) and torch.equal(goal[:, 24:], torch.eye(3)[2:])
     assert raw.shape == (1, 6) and raw.isfinite().all()
+
+
+@torch.inference_mode()
+def test_inventory_update_keeps_act_and_verifier():
+    paths = [MODELS / f"{v}-package.pt" for v in ("u14", "u22")]
+    if not all(p.is_file() for p in paths):
+        pytest.skip("install both portable packages for the cross-version check")
+    a, b = [torch.load(p, weights_only=True, mmap=True) for p in paths]
+    assert set(b["core"]) - set(a["core"]) == {"field", "detail"}
+    assert b["core"]["field"].shape == (4, 75, 81, 2)
+    for k in ("side", "projections"):
+        torch.testing.assert_close(a[k], b[k], rtol=0, atol=0)
+    for key in (
+        "base",
+        "grip",
+        "verifier",
+        "focus",
+        "reliability",
+        "hand",
+        "top",
+        "prototypes",
+    ):
+        torch.testing.assert_close(a["core"][key], b["core"][key], rtol=0, atol=0)

@@ -73,6 +73,7 @@ def frozen(checkpoint, distribution=None, kit=None):
             checkpoint,
             *map(Path, kit),
             Path("scene/scene.xml"),
+            Path("scene/assets/so101/arm.xml"),
             *sorted(Path("scene").glob("textures/*.png")),
             *sorted(Path("scene").rglob("*.stl")),
             *map(

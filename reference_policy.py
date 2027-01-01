@@ -241,6 +241,10 @@ def build(state):
     else:
         act.contact.read = GripMemory(state["reliability"])
         net.act = PrintedACT(act, state["grip"])
+    if "detail" in state:
+        from brain_act.detail import upgrade
+
+        return upgrade(net, state)
     return net.eval()
 
 

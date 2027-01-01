@@ -4,7 +4,7 @@ from pathlib import Path
 
 import torch
 
-from detail_policy import load
+from reference_policy import load
 from reference_scene import ReferenceSim, commands, sources
 from training.kit_data import prepare
 from training.reference_trial import run

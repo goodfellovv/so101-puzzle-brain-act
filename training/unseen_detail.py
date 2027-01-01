@@ -3,8 +3,7 @@
 import numpy as np
 import torch
 
-from contrast_policy import ContrastHead, ContrastView
-from detail_policy import DetailView
+from brain_act.detail import ContrastHead, ContrastView, DetailView
 from training.kit_identity import offsets
 from training.unseen_pairs import DATA, ROOT, read
 

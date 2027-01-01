@@ -1,0 +1,20 @@
+{
+  "seed": "285576953340413409228433903949444801665",
+  "distribution": "reference-fruits-v1",
+  "replayed": 10,
+  "successes": 7,
+  "full": 7,
+  "inventory": 10,
+  "commands": 42892,
+  "clipped": 17445,
+  "max_clip_rad": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0002478121948241707
+  ],
+  "stopped": 7,
+  "network_pairs": 42899
+}

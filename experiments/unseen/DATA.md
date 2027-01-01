@@ -10,25 +10,29 @@
 | SO101-visual-training.zip | Признаки внимания цветовых и текстурных каналов, разметка комплектности, параметры U13 и U18, результаты постановок | Определение состава и оценка положения деталей |
 | SO101-skill-training.zip | Признаки серий перехватов и результаты физического моделирования | Обучение выбора площадки и проверка точности удержания |
 | SO101-focus-training.zip | Признаки свёрток кисти, запросы внимания, оценки и учебные цели | Уточнение наведения на свободную деталь |
+| SO101-boundary-training.zip | Соседние свёрточные признаки на краю рабочей зоны и метки, контрольные выходы и признаки проверки постановки | Дообучение U55, сборка U58, диагностика STOP |
 
-Для проверки обучения от U22 используйте Python 3.12 и чистый клон с установленным requirements-neural.txt. Поместите u22.pt и u22-package.pt в checkpoints/unseen. Из каталога проекта выполните следующие команды для трёх производных архивов, скачанных в папку downloads. README из ZIP уже существующий файл проекта заменять не должен.
+Для проверки обучения от U22 используйте Python 3.12 и чистый клон с установленным requirements-neural.txt. Поместите u22.pt и u22-package.pt в checkpoints/unseen. Из каталога проекта выполните следующие команды для четырёх производных архивов, скачанных в папку downloads. README из ZIP уже существующий файл проекта заменять не должен.
 
 ```bash
 export MUJOCO_GL=osmesa LP_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
-for set in visual skill focus; do
+for set in visual skill focus boundary; do
   unzip -n "downloads/SO101-$set-training.zip"
 done
 sha256sum --check unseen-skills.sha256
 sha256sum --check unseen-focus.sha256
+sha256sum --check unseen-boundary.sha256
 python -m training.unseen_destination
 python -m training.unseen_overlap
 python -m training.unseen_persistence
 python -m training.unseen_ensemble
 python -m training.unseen_integrate --package-only
 python -m training.unseen_variants
+python -m training.unseen_margin train
+python -m training.unseen_margin_package --package-only
 ```
 
-Контрольные суммы сборки U43 и U44 приведены в experiments/unseen/results/learning-variants.log. Файлы с dev в названии служат для контроля. Учебные истории действий мозга U38 генерируются в training.unseen_persistence. Архивы позволяют повторить дообучение от опубликованных весов. Для повторения всего проекта с нуля потребуются более ранние демонстрации и оригиналы иллюстраций. Исходные ZIP владельца со сказками и собаками сюда не включены. В моделях сохраняются производные зрительные представления.
+Контрольные суммы сборки U43 и U44 приведены в experiments/unseen/results/learning-variants.log. Для U55 и U58 используйте experiments/unseen/results/learning-boundary.log. Файлы с dev в названии служат для контроля. Учебные истории действий мозга U38 генерируются в training.unseen_persistence. Архивы позволяют повторить дообучение от опубликованных весов. Для повторения всего проекта с нуля потребуются более ранние демонстрации и оригиналы иллюстраций. Исходные ZIP владельца со сказками и собаками сюда не включены. В моделях сохраняются производные зрительные представления.
 
 ## Проверочные данные
 

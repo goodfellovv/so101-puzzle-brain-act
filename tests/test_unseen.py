@@ -8,7 +8,7 @@ from unittest.mock import patch
 import pytest
 import torch
 
-from brain_act import detail, placement, pointing, unseen
+from brain_act import boundary, detail, placement, pointing, unseen
 from brain_act.neural import text_input
 from evaluate import evaluate
 from library_series import FRUITS, REGISTERED, UNSEEN, cases
@@ -42,7 +42,7 @@ def test_scene_without_private_kits(tmp_path):
 
 
 def test_no_geometry_or_external_measurements():
-    for mod in (unseen, placement, detail, pointing):
+    for mod in (unseen, placement, detail, pointing, boundary):
         for node in ast.walk(ast.parse(inspect.getsource(mod))):
             if isinstance(node, ast.Attribute):
                 assert node.attr not in {
@@ -60,7 +60,7 @@ def test_no_geometry_or_external_measurements():
                 assert all(n.name in ("torch", "grip_fusion") for n in node.names)
 
 
-@pytest.mark.parametrize("version", ["u14", "u22", "u43", "u44"])
+@pytest.mark.parametrize("version", ["u14", "u22", "u43", "u44", "u58"])
 @torch.inference_mode()
 def test_register_kit_without_private_art(tmp_path, version):
     path = MODELS / f"{version}-package.pt"
@@ -79,8 +79,9 @@ def test_register_kit_without_private_art(tmp_path, version):
     net = build(state)
     assert isinstance(net.brain.view, detail.DetailView) == (version != "u14")
     assert isinstance(net.act.focus, pointing.ContextFocus) == (
-        version in ("u43", "u44")
+        version in ("u43", "u44", "u58")
     )
+    assert isinstance(net.act.attention.propose, boundary.Margin) == (version == "u58")
     commands = [text_input(x[1]) for x in json.loads(MANIFEST.read_text())]
     assert torch.equal(
         net.brain.instruction(torch.cat(commands) / 128).argmax(-1),
@@ -145,3 +146,29 @@ def test_spatial_features_are_inside_act():
     assert result.shape == (2, 4) and result.isfinite().all()
     assert not torch.equal(result[0], result[1])
     assert not torch.equal(result, context(x.flip(-2), query))
+
+
+def test_overlap_retains_other_predictions_and_pixel_gradient():
+    with torch.random.fork_rng():
+        torch.manual_seed(1276)
+        encoder = torch.nn.Conv2d(3, 5, kernel_size=28, stride=4)
+        head = boundary.Margin(encoder, boundary.Boundary())
+        pixels = torch.randn(2, 3, 44, 44, requires_grad=True)
+        fused = head(pixels)
+        original = encoder(pixels)
+        assert fused.shape == original.shape
+        torch.testing.assert_close(fused[..., 1:], original[..., 1:], rtol=0, atol=1e-6)
+        fused[..., 0].sum().backward()
+        assert pixels.grad[..., :2].abs().sum() > 0
+        assert pixels.grad[..., 28:].abs().sum() == 0
+
+
+@torch.inference_mode()
+def test_extended_wrist_only_changes_the_wrist():
+    paths = [MODELS / f"{v}-package.pt" for v in ("u43", "u58")]
+    if not all(p.is_file() for p in paths):
+        pytest.skip("install both packages for the cross-version check")
+    a, b = [torch.load(p, weights_only=True, mmap=True) for p in paths]
+    margin = b["core"].pop("margin")
+    boundary.Boundary().load_state_dict(margin)
+    torch.testing.assert_close(a, b, rtol=0, atol=0)

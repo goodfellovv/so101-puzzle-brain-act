@@ -1,0 +1,23 @@
+data/unseen/u55-features.pt: OK
+data/unseen/u54.npy: OK
+data/unseen/u55.npy: OK
+data/unseen/u56.pt: OK
+af7be5f4ff4f8f4de00479d3e7826e621c8a8b959e3f850638d9792adc9a866a  checkpoints/unseen/u43-package.pt
+baseline hit, spurious, median (48, 0, 2.4132704734802246)
+50 (59, 0, 1.8829903602600098) best 50
+100 (62, 1, 1.9956283569335938) best 75
+150 (64, 3, 1.8160629272460938) best 150
+200 (62, 2, 1.7637768983840942) best 175
+250 (63, 2, 1.748602271080017) best 175
+300 (61, 2, 1.8148967027664185) best 175
+candidate 175 (63, -1.7186555862426758) ba86873cdd64777951020755102c576dfe206bafbfbf886b3f8b83ae55d435d0
+real 40.81
+user 15.99
+sys 3.39
+ba86873cdd64777951020755102c576dfe206bafbfbf886b3f8b83ae55d435d0  checkpoints/unseen/u55.pt
+sealed e9440d1fa0eb497f8b1f5a2014d3d8bf6ebec098b9f7cacdb65116af9182d3ba
+real 16.28
+user 6.24
+sys 1.35
+e9440d1fa0eb497f8b1f5a2014d3d8bf6ebec098b9f7cacdb65116af9182d3ba  checkpoints/unseen/u58-package.pt
+Two byte-identical outputs

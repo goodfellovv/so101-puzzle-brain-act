@@ -1,4 +1,4 @@
-"""Bundle the numerical features and physics labels needed for U28, U29 and U32."""
+"""Bundle the numerical features and physics labels used to retrain skill heads."""
 
 import argparse
 from pathlib import Path
@@ -61,14 +61,40 @@ python -m training.unseen_variants
 """
 
 
-def build(dest, focus=False):
+BOUNDARY = [
+    "data/unseen/u55-features.pt",
+    "data/unseen/u54.npy",
+    "data/unseen/u55.npy",
+    "data/unseen/u56.pt",
+]
+BORDER_GUIDE = """# Наведение у края стола
+
+В u55-features.pt находятся признаки зрительного слоя ACT и учебная разметка 576 наблюдений. Их первые 480 служат для обучения, остальные 96 для выбора шага. В u54.npy и u55.npy сохранено сравнение 288 наведений у края рабочей зоны до и после обучения. u56.pt содержит признаки и метки раздельных обучающих и отладочных пар для диагностики и настройки решения об остановке. Изменения этого решения в U58 не включены. В архиве отсутствуют записи приёмки.
+
+Из корня чистого проекта с установленным requirements-neural.txt и u43-package.pt в checkpoints/unseen выполните следующие команды после распаковки архива.
+
+```bash
+export MUJOCO_GL=osmesa LP_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+sha256sum --check unseen-boundary.sha256
+python -m training.unseen_margin train
+python -m training.unseen_margin_package --package-only
+```
+
+Контрольные суммы результата приведены в experiments/unseen/results/learning-boundary.log.
+"""
+
+
+def build(dest, focus=False, boundary=False):
     items = FOCUS if focus else INPUTS
     name = "unseen-focus" if focus else "unseen-skills"
+    guide = GUIDE if focus else INSTRUCTIONS
+    if boundary:
+        name, items, guide = "unseen-boundary", BOUNDARY, BORDER_GUIDE
     manifest = "".join(f"{checksum(Path(f))}  {f}\n" for f in items)
     with ZipFile(dest, "x", compression=ZIP_DEFLATED, compresslevel=3) as z:
         for path in items:
             z.write(path, path)
-        z.writestr(name + ".md", GUIDE if focus else INSTRUCTIONS)
+        z.writestr(name + ".md", guide)
         z.writestr(name + ".sha256", manifest)
     with ZipFile(dest) as z:
         if z.testzip() is not None:
@@ -79,6 +105,8 @@ def build(dest, focus=False):
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("zip", type=Path)
-    p.add_argument("--focus", action="store_true")
+    options = p.add_mutually_exclusive_group()
+    options.add_argument("--focus", action="store_true")
+    options.add_argument("--boundary", action="store_true")
     args = p.parse_args()
-    build(args.zip, args.focus)
+    build(args.zip, args.focus, args.boundary)

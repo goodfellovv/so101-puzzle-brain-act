@@ -1,0 +1,9 @@
+probed 256
+probed 512
+probed 768
+probed 1024
+K55 with U58 n 1024 miss, gross, p95 (57, 8, 3.058232069015503)
+passed True
+real 64.46
+user 23.26
+sys 8.90

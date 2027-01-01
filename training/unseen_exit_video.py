@@ -26,6 +26,8 @@ def build(folder, cache, out):
 
     def source(i, name):
         path = folder / f"{i:02}-{name}.npz"
+        if name == "u137" and not path.is_file():
+            path = folder.with_name("u184") / path.name
         row = report["rows"][i]["control" if name == "u137" else "trained"]
         assert hashlib.sha256(path.read_bytes()).hexdigest() == row["record_sha256"]
         with np.load(path) as a:

@@ -1,0 +1,9 @@
+readout u186
+0 start 153 changed True movement mm 54.73 2.29 next [205]
+1 start 158 changed True movement mm 46.11 0.52 next [210]
+2 start 154 changed True movement mm 58.27 2.88 next [208]
+3 start 121 changed True movement mm 2.2 2.2 next [174]
+large shifts [3, 0] passed True
+real 147.54
+user 95.91
+sys 29.09

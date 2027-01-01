@@ -1,0 +1,11 @@
+images 64 group 0
+images 64 group 1
+images 64 group 2
+images 64 group 3
+images 256 group 4
+n 943 under65/50, incorrect first, release risk (196, 15, 2, 0.050224389880895615) distinct mm sites 416
+n 943 under65/50, incorrect first, release risk (111, 13, 2, 0.05244404822587967) distinct mm sites 394
+passed True
+real 161.05
+user 73.35
+sys 6.99

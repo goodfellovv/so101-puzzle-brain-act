@@ -61,10 +61,8 @@ def fit(old):
     return net
 
 
-def sample_groups():
-    seed = 5179034
+def sample_groups(seed=5179034, n=2048):
     rng = np.random.default_rng(seed)
-    n = 2048
     p = np.stack([sample(seed, i)[0] for i in range(n)])
     tokens = (
         np.rint((p + rng.normal(0, 0.002, p.shape) - [0.047, -0.133]) / 0.008)

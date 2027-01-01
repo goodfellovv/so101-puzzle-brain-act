@@ -1,0 +1,7 @@
+candidate 2960323a18567c4499be1e7fc2a77ccee9c782a997cf834c7316ed112dc01086
+n 2048 under65/50, incorrect first, release risk (517, 15, 0, 0.050708647817373276) distinct mm sites 720
+n 2048 under65/50, incorrect first, release risk (185, 31, 0, 0.053020693361759186) distinct mm sites 630
+passed False
+real 40.32
+user 17.90
+sys 1.69

@@ -91,7 +91,7 @@ def distill(net, action, alt):
     assert torch.equal(net.strategy.effort(x).argmax(-1), y)
 
 
-def validation(action, alt, codes):
+def validation(action, alt, codes, max_mean=2.15):
     moves, variants, terminal = incidence()
     n, end, _, _ = evaluate(action, rates())
     for c, k, g in np.ndindex(4, 24, 4):
@@ -111,7 +111,7 @@ def validation(action, alt, codes):
     assert np.array_equal(codes, expected)
     ticks = np.where(alt, n[:, variants], n[:, None, :])
     print("verified states 384/384, turns mean/max", ticks.mean(), ticks.max())
-    assert ticks.mean() <= 2.15 and ticks.max() <= 4
+    assert ticks.mean() <= max_mean and ticks.max() <= 4
 
 
 def compare(code, previous, test):

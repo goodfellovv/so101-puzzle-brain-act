@@ -30,7 +30,7 @@ def variations(keys, layer):
         [0.08] * 3,
         [0.18] * 3,
         [0.25] * 3,
-        [-0.10, -0.04, 0.04, 0.12, 0.19, 0.25],
+        [-0.10, -0.01, 0.08, 0.17, 0.25, 0.25],
     ):
         ix = keys[72 - len(target) : 72].numpy()
         assert np.all(np.isin(ix, log[4400:, 0]))

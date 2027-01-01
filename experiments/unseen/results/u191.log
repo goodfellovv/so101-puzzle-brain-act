@@ -1,0 +1,17 @@
+verified shared tensors 371 changes ['act.decoder.queries.weight', 'brain.view.field']
+1 groups, matching inventory 20
+2 groups, matching inventory 40
+3 groups, matching inventory 60
+4 groups, matching inventory 80
+5 groups, matching inventory 100
+6 groups, matching inventory 120
+7 groups, matching inventory 140
+8 groups, matching inventory 160
+matched motor outputs for 60 equal live wrist, joint and goal inputs
+components {'field': 'u179', 'motor': 'u186', 'utility': False}
+package 9f6819ea82693544b727f066e3dcb4100d17de5a7f1c1c4433c37ac142375d18
+verified shared tensors 371 changes ['act.decoder.queries.weight', 'brain.view.field']
+passed True
+real 96.20
+user 59.05
+sys 25.35

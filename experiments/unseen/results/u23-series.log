@@ -1,0 +1,34 @@
+/root/so101-puzzle-brain-act/outputs/unseen/u23/acceptance-unseen-partial-v1-d06412526e272963 seed 251855549381341578893519848709545244996
+trial 251855549381341578893519848709545244996 1 Собери лису.
+trial 251855549381341578893519848709545244996 0 Собери тигра.
+Собери лису. [] [] [] True
+trial 251855549381341578893519848709545244996 2 Собери слона.
+Собери тигра. [2] [2] [2] True
+tasks 1 inventory 1 full assemblies 0 of 1
+tasks 2 inventory 2 full assemblies 0 of 2
+trial 251855549381341578893519848709545244996 3 Собери жирафа.
+Собери слона. [1] [1] [1] True
+tasks 3 inventory 3 full assemblies 0 of 3
+trial 251855549381341578893519848709545244996 4 Собери лису.
+Собери жирафа. [1, 2] [1] [1] False
+tasks 3 inventory 3 full assemblies 0 of 4
+trial 251855549381341578893519848709545244996 5 Собери жирафа.
+Собери лису. [0, 3] [0, 3] [0, 3] True
+tasks 4 inventory 4 full assemblies 0 of 5
+trial 251855549381341578893519848709545244996 6 Собери тигра.
+Собери тигра. [] [] [] True
+trial 251855549381341578893519848709545244996 7 Собери панду.
+Собери жирафа. [0, 2, 3] [0, 2, 3] [0, 2, 3] True
+tasks 5 inventory 5 full assemblies 0 of 6
+tasks 6 inventory 6 full assemblies 0 of 7
+trial 251855549381341578893519848709545244996 8 Собери зебру.
+Собери панду. [1, 2] [1, 2] [1] False
+tasks 6 inventory 7 full assemblies 0 of 8
+trial 251855549381341578893519848709545244996 9 Собери зебру.
+Собери зебру. [0, 1, 3] [0, 1, 3] [3] False
+tasks 6 inventory 8 full assemblies 0 of 9
+Собери зебру. [0, 1, 2] [0, 1, 2] [0, 1, 2] True
+tasks 7 inventory 9 full assemblies 0 of 10
+real 1590.71
+user 1.59
+sys 0.43

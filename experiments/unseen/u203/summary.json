@@ -1,0 +1,1527 @@
+{
+  "seed": 9431156,
+  "weights": [
+    "9f6819ea82693544b727f066e3dcb4100d17de5a7f1c1c4433c37ac142375d18",
+    "bc173563a52dd73ccbaf11b2df184ee3e2583d0cd9a8128f65fa0ec1df93e02f"
+  ],
+  "lifts": [
+    16,
+    16
+  ],
+  "untouched": [
+    16,
+    16
+  ],
+  "common": 16,
+  "median": [
+    2.8822217989187684,
+    2.770244217509874
+  ],
+  "passed": false,
+  "rows": [
+    {
+      "index": 0,
+      "art": 138800,
+      "command": "Собери узор.",
+      "prefix": 54,
+      "results": [
+        {
+          "kit": 2,
+          "face": 0,
+          "truth": [
+            2
+          ],
+          "predicted": [
+            2
+          ],
+          "number": 1,
+          "inventory": true,
+          "goal": 2,
+          "valid": true,
+          "ids": [
+            4,
+            7,
+            5,
+            2
+          ],
+          "steps": 220,
+          "longest": [
+            0,
+            0,
+            0,
+            86
+          ],
+          "height_mm": [
+            19.939999999999998,
+            19.939999999999998,
+            19.939999999999998,
+            71.75975754504319
+          ],
+          "foreign_shift_mm": [
+            0.0012015680150440455,
+            0.0012015680150406403,
+            0.0012015680150198429
+          ],
+          "untouched": true,
+          "success": true,
+          "trace_sha256": "571f1452dccbb2724d79e9b2073f883519a34766537c26995013ece84aab094f",
+          "depth_mm": 1.858834184642413,
+          "held": true
+        },
+        {
+          "kit": 2,
+          "face": 0,
+          "truth": [
+            2
+          ],
+          "predicted": [
+            2
+          ],
+          "number": 1,
+          "inventory": true,
+          "goal": 2,
+          "valid": true,
+          "ids": [
+            4,
+            7,
+            5,
+            2
+          ],
+          "steps": 220,
+          "longest": [
+            0,
+            0,
+            0,
+            86
+          ],
+          "height_mm": [
+            19.939999999999998,
+            19.939999999999998,
+            19.939999999999998,
+            71.44086450817878
+          ],
+          "foreign_shift_mm": [
+            0.0012015680150509536,
+            0.00120156801504758,
+            0.0012015680150094332
+          ],
+          "untouched": true,
+          "success": true,
+          "trace_sha256": "d09e09a7919ae3e9d3f723f63f4f4e3f80b0602f076c581e54902c270cc77c94",
+          "depth_mm": 1.6527751040869378,
+          "held": true
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "art": 138800,
+      "command": "Собери узор 2.",
+      "prefix": 54,
+      "results": [
+        {
+          "kit": 2,
+          "face": 1,
+          "truth": [
+            2
+          ],
+          "predicted": [
+            2
+          ],
+          "number": 1,
+          "inventory": true,
+          "goal": 2,
+          "valid": true,
+          "ids": [
+            4,
+            7,
+            5,
+            2
+          ],
+          "steps": 220,
+          "longest": [
+            0,
+            0,
+            0,
+            86
+          ],
+          "height_mm": [
+            19.939999999999998,
+            19.939999999999998,
+            19.939999999999998,
+            72.9732882155908
+          ],
+          "foreign_shift_mm": [
+            0.0012015680151246221,
+            0.0012015680149908559,
+            0.0012015689232272586
+          ],
+          "untouched": true,
+          "success": true,
+          "trace_sha256": "78d08205af494860148d1d08529d8b17154d001213a708e0793d31d1e6933468",
+          "depth_mm": 2.2369555153573732,
+          "held": true
+        },
+        {
+          "kit": 2,
+          "face": 1,
+          "truth": [
+            2
+          ],
+          "predicted": [
+            2
+          ],
+          "number": 1,
+          "inventory": true,
+          "goal": 2,
+          "valid": true,
+          "ids": [
+            4,
+            7,
+            5,
+            2
+          ],
+          "steps": 220,
+          "longest": [
+            0,
+            0,
+            0,
+            86
+          ],
+          "height_mm": [
+            19.939999999999998,
+            19.939999999999998,
+            19.939999999999998,
+            72.98107251917044
+          ],
+          "foreign_shift_mm": [
+            0.001201568015117687,
+            0.001201568015015146,
+            0.0012015689236435922
+          ],
+          "untouched": true,
+          "success": true,
+          "trace_sha256": "5e18955e19c6caa7d306aa13f37e1f52c8cd5e4e32bfc79867300ef19a2a5748",
+          "depth_mm": 1.9938146000235075,
+          "held": true
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "art": 138800,
+      "command": "Собери узор 3.",
+      "prefix": 54,
+      "results": [
+        {
+          "kit": 2,
+          "face": 2,
+          "truth": [
+            0
+          ],
+          "predicted": [
+            0
+          ],
+          "number": 1,
+          "inventory": true,
+          "goal": 0,
+          "valid": true,
+          "ids": [
+            5,
+            7,
+            6,
+            0
+          ],
+          "steps": 220,
+          "longest": [
+            0,
+            0,
+            0,
+            86
+          ],
+          "height_mm": [
+            19.939999999999998,
+            19.939999999999998,
+            19.939999999999998,
+            73.20368204070738
+          ],
+          "foreign_shift_mm": [
+            0.001201568015050076,
+            0.0012015680150536652,
+            0.001201568015053945
+          ],
+          "untouched": true,
+          "success": true,
+          "trace_sha256": "5fbba62f4f74793e99472d0df1a5ba96eeef9fd8b6fbc7ac1650695ab5169ff5",
+          "depth_mm": 3.85565193262603,
+          "held": true
+        },
+        {
+          "kit": 2,
+          "face": 2,
+          "truth": [
+            0
+          ],
+          "predicted": [
+            0
+          ],
+          "number": 1,
+          "inventory": true,
+          "goal": 0,
+          "valid": true,
+          "ids": [
+            5,
+            7,
+            6,
+            0
+          ],
+          "steps": 220,
+          "longest": [
+            0,
+            0,
+            0,
+            86
+          ],
+          "height_mm": [
+            19.939999999999998,
+            19.939999999999998,
+            19.939999999999998,
+            73.33708019180919
+          ],
+          "foreign_shift_mm": [
+            0.0012015680150466055,
+            0.0012015680150432569,
+            0.001201568015053945
+          ],
+          "untouched": true,
+          "success": true,
+          "trace_sha256": "cccc56cd5db08915ba64734571d405d130b3c1079b8bde7abc4538c7e7391e4a",
+          "depth_mm": 2.727226784586003,
+          "held": true
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "art": 138800,
+      "command": "Собери узор 4.",
+      "prefix": 54,
+      "results": [
+        {
+          "kit": 2,
+          "face": 3,
+          "truth": [
+            2
+          ],
+          "predicted": [
+            2
+          ],
+          "number": 1,
+          "inventory": true,
+          "goal": 2,
+          "valid": true,
+          "ids": [
+            4,
+            5,
+            7,
+            2
+          ],
+          "steps": 220,
+          "longest": [
+            0,
+            0,
+            0,
+            86
+          ],
+          "height_mm": [
+            19.939999999999998,
+            19.939999999999998,
+            19.939999999999998,
+            72.92922268468642
+          ],
+          "foreign_shift_mm": [
+            0.00120156801502116,
+            0.0012015680150527037,
+            0.001201568015097964
+          ],
+          "untouched": true,
+          "success": true,
+          "trace_sha256": "ce18715ecd7804a38e586f7be140df6fd347a5c8e3db462f165975cb84ccb9c0",
+          "depth_mm": 2.2712911999087524,
+          "held": true
+        },
+        {
+          "kit": 2,
+          "face": 3,
+          "truth": [
+            2
+          ],
+          "predicted": [
+            2
+          ],
+          "number": 1,
+          "inventory": true,
+          "goal": 2,
+          "valid": true,
+          "ids": [
+            4,
+            5,
+            7,
+            2
+          ],
+          "steps": 220,
+          "longest": [
+            0,
+            0,
+            0,
+            86
+          ],
+          "height_mm": [
+            19.939999999999998,
+            19.939999999999998,
+            19.939999999999998,
+            72.89961851370097
+          ],
+          "foreign_shift_mm": [
+            0.00120156801502116,
+            0.0012015680150527037,
+            0.001201568015097964
+          ],
+          "untouched": true,
+          "success": true,
+          "trace_sha256": "410b84fc5a9b6407931670c41b544bddc06642b7f981a80380106d74a476f4df",
+          "depth_mm": 2.2294536781354215,
+          "held": true
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "art": 138801,
+      "command": "Собери узор 5.",
+      "prefix": 54,
+      "results": [
+        {
+          "kit": 2,
+          "face": 4,
+          "truth": [
+            3
+          ],
+          "predicted": [
+            3
+          ],
+          "number": 1,
+          "inventory": true,
+          "goal": 3,
+          "valid": true,
+          "ids": [
+            4,
+            5,
+            6,
+            3
+          ],
+          "steps": 220,
+          "longest": [
+            0,
+            0,
+            0,
+            86
+          ],
+          "height_mm": [
+            19.939999999999998,
+            19.939999999999998,
+            19.939999999999998,
+            72.41064574609203
+          ],
+          "foreign_shift_mm": [
+            0.0012015680150597265,
+            0.001201568015150042,
+            0.0012015680149984821
+          ],
+          "untouched": true,
+          "success": true,
+          "trace_sha256": "b7041ccb9076298ea064d42dfdb0cac0a69bb1d38da7b210c5e878cfdd36034f",
+          "depth_mm": 3.1001424176096593,
+          "held": true
+        },
+        {
+          "kit": 2,
+          "face": 4,
+          "truth": [
+            3
+          ],
+          "predicted": [
+            3
+          ],
+          "number": 1,
+          "inventory": true,
+          "goal": 3,
+          "valid": true,
+          "ids": [
+            4,
+            5,
+            6,
+            3
+          ],
+          "steps": 220,
+          "longest": [
+            0,
+            0,
+            0,
+            86
+          ],
+          "height_mm": [
+            19.939999999999998,
+            19.939999999999998,
+            19.939999999999998,
+            72.25459100928464
+          ],
+          "foreign_shift_mm": [
+            0.0012015680150596886,
+            0.0012015680151499445,
+            0.0012015680149984635
+          ],
+          "untouched": true,
+          "success": true,
+          "trace_sha256": "2e1272cc0893ff9438a7102d886f97aa4356f1b4ec9583ffc924c5ad4fab6750",
+          "depth_mm": 3.0139911245696824,
+          "held": true
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "art": 138801,
+      "command": "Собери узор 6.",
+      "prefix": 54,
+      "results": [
+        {
+          "kit": 2,
+          "face": 5,
+          "truth": [
+            3
+          ],
+          "predicted": [
+            3
+          ],
+          "number": 1,
+          "inventory": true,
+          "goal": 3,
+          "valid": true,
+          "ids": [
+            6,
+            5,
+            4,
+            3
+          ],
+          "steps": 220,
+          "longest": [
+            0,
+            0,
+            0,
+            86
+          ],
+          "height_mm": [
+            19.939999999999998,
+            19.939999999999998,
+            19.939999999999998,
+            72.3504305934076
+          ],
+          "foreign_shift_mm": [
+            0.0012015680150474972,
+            0.0012015680149734412,
+            0.0012015680150075049
+          ],
+          "untouched": true,
+          "success": true,
+          "trace_sha256": "84a7d44ad0adb247e421ffc57e5fce812e6936d3366486502c012ec2ab8ae6db",
+          "depth_mm": 3.7091181860492215,
+          "held": true
+        },
+        {
+          "kit": 2,
+          "face": 5,
+          "truth": [
+            3
+          ],
+          "predicted": [
+            3
+          ],
+          "number": 1,
+          "inventory": true,
+          "goal": 3,
+          "valid": true,
+          "ids": [
+            6,
+            5,
+            4,
+            3
+          ],
+          "steps": 220,
+          "longest": [
+            0,
+            0,
+            0,
+            86
+          ],
+          "height_mm": [
+            19.939999999999998,
+            19.939999999999998,
+            19.939999999999998,
+            72.42710337219064
+          ],
+          "foreign_shift_mm": [
+            0.0012015680150509692,
+            0.0012015680149838623,
+            0.0012015680150040443
+          ],
+          "untouched": true,
+          "success": true,
+          "trace_sha256": "b967d922d8421cb6cd73afec88b2b1db401427cc7704b305b1e5f3988a4034bd",
+          "depth_mm": 2.813261650433745,
+          "held": true
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "art": 138801,
+      "command": "Собери узор.",
+      "prefix": 54,
+      "results": [
+        {
+          "kit": 2,
+          "face": 0,
+          "truth": [
+            1
+          ],
+          "predicted": [
+            1
+          ],
+          "number": 1,
+          "inventory": true,
+          "goal": 1,
+          "valid": true,
+          "ids": [
+            4,
+            7,
+            6,
+            1
+          ],
+          "steps": 220,
+          "longest": [
+            0,
+            0,
+            0,
+            86
+          ],
+          "height_mm": [
+            19.939999999999998,
+            19.939999999999998,
+            19.939999999999998,
+            72.58476165687699
+          ],
+          "foreign_shift_mm": [
+            0.0012015680150714806,
+            0.001201568015091968,
+            0.0012015680150292897
+          ],
+          "untouched": true,
+          "success": true,
+          "trace_sha256": "173748e2d106cd9b08ba80de03cb2deea82025363133117c9381021926f3fb51",
+          "depth_mm": 0.9353710857385915,
+          "held": true
+        },
+        {
+          "kit": 2,
+          "face": 0,
+          "truth": [
+            1
+          ],
+          "predicted": [
+            1
+          ],
+          "number": 1,
+          "inventory": true,
+          "goal": 1,
+          "valid": true,
+          "ids": [
+            4,
+            7,
+            6,
+            1
+          ],
+          "steps": 220,
+          "longest": [
+            0,
+            0,
+            0,
+            86
+          ],
+          "height_mm": [
+            19.939999999999998,
+            19.939999999999998,
+            19.939999999999998,
+            72.89081795594345
+          ],
+          "foreign_shift_mm": [
+            0.001201568015071519,
+            0.001201568015102342,
+            0.0012015680150153868
+          ],
+          "untouched": true,
+          "success": true,
+          "trace_sha256": "3d800293580a74624e4106bbd59d4f54f617192c073232039dfdd23586ba6a90",
+          "depth_mm": 1.7564819224183936,
+          "held": true
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "art": 138801,
+      "command": "Собери узор 2.",
+      "prefix": 54,
+      "results": [
+        {
+          "kit": 2,
+          "face": 1,
+          "truth": [
+            0
+          ],
+          "predicted": [
+            0
+          ],
+          "number": 1,
+          "inventory": true,
+          "goal": 0,
+          "valid": true,
+          "ids": [
+            5,
+            6,
+            7,
+            0
+          ],
+          "steps": 220,
+          "longest": [
+            0,
+            0,
+            0,
+            86
+          ],
+          "height_mm": [
+            19.939999999999998,
+            19.939999999999998,
+            19.939999999999998,
+            73.34885895446568
+          ],
+          "foreign_shift_mm": [
+            0.0012015680149956955,
+            0.0012015680150535004,
+            0.00120156801501273
+          ],
+          "untouched": true,
+          "success": true,
+          "trace_sha256": "7fd3c671902812c048376ea3354de41c77a8e0e34d3c4135649d1a760e366ab8",
+          "depth_mm": 3.9694729993738136,
+          "held": true
+        },
+        {
+          "kit": 2,
+          "face": 1,
+          "truth": [
+            0
+          ],
+          "predicted": [
+            0
+          ],
+          "number": 1,
+          "inventory": true,
+          "goal": 0,
+          "valid": true,
+          "ids": [
+            5,
+            6,
+            7,
+            0
+          ],
+          "steps": 220,
+          "longest": [
+            0,
+            0,
+            0,
+            86
+          ],
+          "height_mm": [
+            19.939999999999998,
+            19.939999999999998,
+            19.939999999999998,
+            73.19154029783877
+          ],
+          "foreign_shift_mm": [
+            0.0012015680150025852,
+            0.0012015680150604421,
+            0.0012015680149988438
+          ],
+          "untouched": true,
+          "success": true,
+          "trace_sha256": "d910186014d5f371ba15a77e77aa3be4cccd81cb3927e9844cbde6144c5753a0",
+          "depth_mm": 4.064867948199989,
+          "held": true
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "art": 138802,
+      "command": "Собери узор 3.",
+      "prefix": 54,
+      "results": [
+        {
+          "kit": 2,
+          "face": 2,
+          "truth": [
+            2
+          ],
+          "predicted": [
+            2
+          ],
+          "number": 1,
+          "inventory": true,
+          "goal": 2,
+          "valid": true,
+          "ids": [
+            4,
+            7,
+            5,
+            2
+          ],
+          "steps": 220,
+          "longest": [
+            0,
+            0,
+            0,
+            86
+          ],
+          "height_mm": [
+            19.939999999999998,
+            19.939999999999998,
+            19.939999999999998,
+            72.70829201329725
+          ],
+          "foreign_shift_mm": [
+            0.001201568014982784,
+            0.0012015680149977583,
+            0.001201568015003225
+          ],
+          "untouched": true,
+          "success": true,
+          "trace_sha256": "edd68d3d925364680ff231f85873a00f7a29230f1f4b69c646377dafca1d27b8",
+          "depth_mm": 2.8373452471300546,
+          "held": true
+        },
+        {
+          "kit": 2,
+          "face": 2,
+          "truth": [
+            2
+          ],
+          "predicted": [
+            2
+          ],
+          "number": 1,
+          "inventory": true,
+          "goal": 2,
+          "valid": true,
+          "ids": [
+            4,
+            7,
+            5,
+            2
+          ],
+          "steps": 220,
+          "longest": [
+            0,
+            0,
+            0,
+            86
+          ],
+          "height_mm": [
+            19.939999999999998,
+            19.939999999999998,
+            19.939999999999998,
+            72.73425131438738
+          ],
+          "foreign_shift_mm": [
+            0.0012015680150140008,
+            0.0012015680150047397,
+            0.0012015680150136224
+          ],
+          "untouched": true,
+          "success": true,
+          "trace_sha256": "85e196a5d11328568cc8e9541dde1e0bcdc0c808cd4b4cc0ded9e374ec80f46c",
+          "depth_mm": 2.863346628823096,
+          "held": true
+        }
+      ]
+    },
+    {
+      "index": 9,
+      "art": 138802,
+      "command": "Собери узор 4.",
+      "prefix": 54,
+      "results": [
+        {
+          "kit": 2,
+          "face": 3,
+          "truth": [
+            3
+          ],
+          "predicted": [
+            3
+          ],
+          "number": 1,
+          "inventory": true,
+          "goal": 3,
+          "valid": true,
+          "ids": [
+            4,
+            6,
+            5,
+            3
+          ],
+          "steps": 220,
+          "longest": [
+            0,
+            0,
+            0,
+            86
+          ],
+          "height_mm": [
+            19.939999999999998,
+            19.939999999999998,
+            19.939999999999998,
+            71.76474856859429
+          ],
+          "foreign_shift_mm": [
+            0.0012015680149378663,
+            0.0012015680150630485,
+            0.0012015680149954336
+          ],
+          "untouched": true,
+          "success": true,
+          "trace_sha256": "f179b39cc0aae40bd3670a6c553025395d5056173216fb9a9996ab7d5cb2ff3d",
+          "depth_mm": 3.225650195412116,
+          "held": true
+        },
+        {
+          "kit": 2,
+          "face": 3,
+          "truth": [
+            3
+          ],
+          "predicted": [
+            3
+          ],
+          "number": 1,
+          "inventory": true,
+          "goal": 3,
+          "valid": true,
+          "ids": [
+            4,
+            6,
+            5,
+            3
+          ],
+          "steps": 220,
+          "longest": [
+            0,
+            0,
+            0,
+            86
+          ],
+          "height_mm": [
+            19.939999999999998,
+            19.939999999999998,
+            19.939999999999998,
+            71.5492412308384
+          ],
+          "foreign_shift_mm": [
+            0.0012015680149587069,
+            0.0012015680150595201,
+            0.0012015680149919062
+          ],
+          "untouched": true,
+          "success": true,
+          "trace_sha256": "c9919ee76220848a7cc73324bbd535ab9a96051f4aa1c6c53ad08e13d8b8c470",
+          "depth_mm": 3.3815816935164724,
+          "held": true
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "art": 138802,
+      "command": "Собери узор 5.",
+      "prefix": 54,
+      "results": [
+        {
+          "kit": 2,
+          "face": 4,
+          "truth": [
+            0
+          ],
+          "predicted": [
+            0
+          ],
+          "number": 1,
+          "inventory": true,
+          "goal": 0,
+          "valid": true,
+          "ids": [
+            5,
+            7,
+            6,
+            0
+          ],
+          "steps": 220,
+          "longest": [
+            0,
+            0,
+            0,
+            86
+          ],
+          "height_mm": [
+            19.939999999999998,
+            19.939999999999998,
+            19.939999999999998,
+            73.50635397804017
+          ],
+          "foreign_shift_mm": [
+            0.0012015680150723386,
+            0.0012015680150109652,
+            0.0012015680151298478
+          ],
+          "untouched": true,
+          "success": true,
+          "trace_sha256": "5ee0db60fcc57a3aed3aff8b3a32fefaa5849ca4bdb2dd4521f0902bff40f6e2",
+          "depth_mm": 4.270817025726362,
+          "held": true
+        },
+        {
+          "kit": 2,
+          "face": 4,
+          "truth": [
+            0
+          ],
+          "predicted": [
+            0
+          ],
+          "number": 1,
+          "inventory": true,
+          "goal": 0,
+          "valid": true,
+          "ids": [
+            5,
+            7,
+            6,
+            0
+          ],
+          "steps": 220,
+          "longest": [
+            0,
+            0,
+            0,
+            86
+          ],
+          "height_mm": [
+            19.939999999999998,
+            19.939999999999998,
+            19.939999999999998,
+            73.56342539287353
+          ],
+          "foreign_shift_mm": [
+            0.0012015680150723386,
+            0.0012015680150109652,
+            0.0012015680151298478
+          ],
+          "untouched": true,
+          "success": true,
+          "trace_sha256": "57949e9fa9a7e025afd96e14511eba3e9c60d0523b1343877576db203e82a044",
+          "depth_mm": 4.720053853423919,
+          "held": true
+        }
+      ]
+    },
+    {
+      "index": 11,
+      "art": 138802,
+      "command": "Собери узор 6.",
+      "prefix": 54,
+      "results": [
+        {
+          "kit": 2,
+          "face": 5,
+          "truth": [
+            0
+          ],
+          "predicted": [
+            0
+          ],
+          "number": 1,
+          "inventory": true,
+          "goal": 0,
+          "valid": true,
+          "ids": [
+            7,
+            6,
+            5,
+            0
+          ],
+          "steps": 220,
+          "longest": [
+            0,
+            0,
+            0,
+            86
+          ],
+          "height_mm": [
+            19.939999999999998,
+            19.939999999999998,
+            19.939999999999998,
+            73.0823672207866
+          ],
+          "foreign_shift_mm": [
+            0.0012015680150447533,
+            0.0012015680149827488,
+            0.0012015680150445351
+          ],
+          "untouched": true,
+          "success": true,
+          "trace_sha256": "eb75b44b2ad4912798a4ddb5d4e690fdc34fff1b986b51234e625ce2e6879c08",
+          "depth_mm": 3.692671386312549,
+          "held": true
+        },
+        {
+          "kit": 2,
+          "face": 5,
+          "truth": [
+            0
+          ],
+          "predicted": [
+            0
+          ],
+          "number": 1,
+          "inventory": true,
+          "goal": 0,
+          "valid": true,
+          "ids": [
+            7,
+            6,
+            5,
+            0
+          ],
+          "steps": 220,
+          "longest": [
+            0,
+            0,
+            0,
+            86
+          ],
+          "height_mm": [
+            19.939999999999998,
+            19.939999999999998,
+            19.939999999999998,
+            72.49444690405969
+          ],
+          "foreign_shift_mm": [
+            0.0012015680150447422,
+            0.0012015680150001074,
+            0.0012015680150584337
+          ],
+          "untouched": true,
+          "success": true,
+          "trace_sha256": "e6629ab6c60e4a0f64948c3f2d9826fcfc33daa1facbb0ca13af9d9f613159d5",
+          "depth_mm": 3.6540911992710057,
+          "held": true
+        }
+      ]
+    },
+    {
+      "index": 12,
+      "art": 138803,
+      "command": "Собери узор.",
+      "prefix": 54,
+      "results": [
+        {
+          "kit": 2,
+          "face": 0,
+          "truth": [
+            3
+          ],
+          "predicted": [
+            3
+          ],
+          "number": 1,
+          "inventory": true,
+          "goal": 3,
+          "valid": true,
+          "ids": [
+            4,
+            5,
+            6,
+            3
+          ],
+          "steps": 220,
+          "longest": [
+            0,
+            0,
+            0,
+            86
+          ],
+          "height_mm": [
+            19.939999999999998,
+            19.939999999999998,
+            19.939999999999998,
+            73.37619351960089
+          ],
+          "foreign_shift_mm": [
+            0.0012015680150265307,
+            0.001201568014969514,
+            0.00120156801503331
+          ],
+          "untouched": true,
+          "success": true,
+          "trace_sha256": "bdb37faf7f6c63e805872c4ac571760086f14c8a99401f3d4e65c5ec05bc0e6c",
+          "depth_mm": 2.927098350707482,
+          "held": true
+        },
+        {
+          "kit": 2,
+          "face": 0,
+          "truth": [
+            3
+          ],
+          "predicted": [
+            3
+          ],
+          "number": 1,
+          "inventory": true,
+          "goal": 3,
+          "valid": true,
+          "ids": [
+            4,
+            5,
+            6,
+            3
+          ],
+          "steps": 220,
+          "longest": [
+            0,
+            0,
+            0,
+            86
+          ],
+          "height_mm": [
+            19.939999999999998,
+            19.939999999999998,
+            19.939999999999998,
+            73.37077624106294
+          ],
+          "foreign_shift_mm": [
+            0.0012015680150265383,
+            0.0012015680149799223,
+            0.0012015680149986153
+          ],
+          "untouched": true,
+          "success": true,
+          "trace_sha256": "260b43677c0f5401aa91e56b1749b7f7bbf7ed4a315bfe51e864b9eab4fd5a06",
+          "depth_mm": 2.390860183370314,
+          "held": true
+        }
+      ]
+    },
+    {
+      "index": 13,
+      "art": 138803,
+      "command": "Собери узор 2.",
+      "prefix": 54,
+      "results": [
+        {
+          "kit": 2,
+          "face": 1,
+          "truth": [
+            2
+          ],
+          "predicted": [
+            2
+          ],
+          "number": 1,
+          "inventory": true,
+          "goal": 2,
+          "valid": true,
+          "ids": [
+            5,
+            7,
+            4,
+            2
+          ],
+          "steps": 220,
+          "longest": [
+            0,
+            0,
+            0,
+            86
+          ],
+          "height_mm": [
+            19.939999999999998,
+            19.939999999999998,
+            19.939999999999998,
+            72.89987710028741
+          ],
+          "foreign_shift_mm": [
+            0.0012015680150168633,
+            0.0012015680150210396,
+            0.0012015680150092092
+          ],
+          "untouched": true,
+          "success": true,
+          "trace_sha256": "b21879b749073273767498a2b15e34681c4639d1235aa869db9e748add3d7c9b",
+          "depth_mm": 2.8066471282078824,
+          "held": true
+        },
+        {
+          "kit": 2,
+          "face": 1,
+          "truth": [
+            2
+          ],
+          "predicted": [
+            2
+          ],
+          "number": 1,
+          "inventory": true,
+          "goal": 2,
+          "valid": true,
+          "ids": [
+            5,
+            7,
+            4,
+            2
+          ],
+          "steps": 220,
+          "longest": [
+            0,
+            0,
+            0,
+            86
+          ],
+          "height_mm": [
+            19.939999999999998,
+            19.939999999999998,
+            19.939999999999998,
+            73.33222249624055
+          ],
+          "foreign_shift_mm": [
+            0.0012015680149821332,
+            0.0012015680149967518,
+            0.0012015680150022506
+          ],
+          "untouched": true,
+          "success": true,
+          "trace_sha256": "b8415485894c6b87f5914d8dd68772d5ee384338694f18b46e54a61c02df5359",
+          "depth_mm": 1.6885250485518106,
+          "held": true
+        }
+      ]
+    },
+    {
+      "index": 14,
+      "art": 138803,
+      "command": "Собери узор 3.",
+      "prefix": 54,
+      "results": [
+        {
+          "kit": 2,
+          "face": 2,
+          "truth": [
+            0
+          ],
+          "predicted": [
+            0
+          ],
+          "number": 1,
+          "inventory": true,
+          "goal": 0,
+          "valid": true,
+          "ids": [
+            7,
+            6,
+            5,
+            0
+          ],
+          "steps": 220,
+          "longest": [
+            0,
+            0,
+            0,
+            86
+          ],
+          "height_mm": [
+            19.939999999999998,
+            19.939999999999998,
+            19.939999999999998,
+            72.99027357007482
+          ],
+          "foreign_shift_mm": [
+            0.001201568014981282,
+            0.0012015680150247313,
+            0.0012015680150232902
+          ],
+          "untouched": true,
+          "success": true,
+          "trace_sha256": "ee8d7e12929d7e2a1bc54ff7687e78175d1a7a5bb9883e9f6a67edbae118debe",
+          "depth_mm": 2.1265836676064565,
+          "held": true
+        },
+        {
+          "kit": 2,
+          "face": 2,
+          "truth": [
+            0
+          ],
+          "predicted": [
+            0
+          ],
+          "number": 1,
+          "inventory": true,
+          "goal": 0,
+          "valid": true,
+          "ids": [
+            7,
+            6,
+            5,
+            0
+          ],
+          "steps": 220,
+          "longest": [
+            0,
+            0,
+            0,
+            86
+          ],
+          "height_mm": [
+            19.939999999999998,
+            19.939999999999998,
+            19.939999999999998,
+            72.9813127278638
+          ],
+          "foreign_shift_mm": [
+            0.0012015680149674043,
+            0.0012015680150316778,
+            0.001201568015023293
+          ],
+          "untouched": true,
+          "success": true,
+          "trace_sha256": "4690753c47ea151fcf0cc680c8084dd0f4aef5e23268dd98848f737b417f9bfc",
+          "depth_mm": 3.233108204336302,
+          "held": true
+        }
+      ]
+    },
+    {
+      "index": 15,
+      "art": 138803,
+      "command": "Собери узор 4.",
+      "prefix": 54,
+      "results": [
+        {
+          "kit": 2,
+          "face": 3,
+          "truth": [
+            3
+          ],
+          "predicted": [
+            3
+          ],
+          "number": 1,
+          "inventory": true,
+          "goal": 3,
+          "valid": true,
+          "ids": [
+            6,
+            5,
+            4,
+            3
+          ],
+          "steps": 220,
+          "longest": [
+            0,
+            0,
+            0,
+            86
+          ],
+          "height_mm": [
+            19.939999999999998,
+            19.939999999999998,
+            19.939999999999998,
+            72.53574172330399
+          ],
+          "foreign_shift_mm": [
+            0.0012015680151801899,
+            0.0012015680150804994,
+            0.0012015680150131863
+          ],
+          "untouched": true,
+          "success": true,
+          "trace_sha256": "3cfe54901e3f76aa2204f63aa16616016ab4ff50ab681930c31477bf6b60f1a3",
+          "depth_mm": 2.3619010144654897,
+          "held": true
+        },
+        {
+          "kit": 2,
+          "face": 3,
+          "truth": [
+            3
+          ],
+          "predicted": [
+            3
+          ],
+          "number": 1,
+          "inventory": true,
+          "goal": 3,
+          "valid": true,
+          "ids": [
+            6,
+            5,
+            4,
+            3
+          ],
+          "steps": 220,
+          "longest": [
+            0,
+            0,
+            0,
+            86
+          ],
+          "height_mm": [
+            19.939999999999998,
+            19.939999999999998,
+            19.939999999999998,
+            72.72144291070225
+          ],
+          "foreign_shift_mm": [
+            0.0012015680151594005,
+            0.001201568015090947,
+            0.001201568015027087
+          ],
+          "untouched": true,
+          "success": true,
+          "trace_sha256": "eb849e354f5a6ad536143e18d67cbfada596af955b047c2c3c756b1deb3a6902",
+          "depth_mm": 1.9621468466936445,
+          "held": true
+        }
+      ]
+    }
+  ]
+}

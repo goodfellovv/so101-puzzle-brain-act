@@ -1,0 +1,53 @@
+00-u191.npz 220 done
+00-u193.npz 220 done
+0 prefix 54 held [True, True]
+01-u191.npz 220 done
+01-u193.npz 220 done
+1 prefix 54 held [True, True]
+02-u191.npz 220 done
+02-u193.npz 220 done
+2 prefix 54 held [True, True]
+03-u191.npz 220 done
+03-u193.npz 220 done
+3 prefix 54 held [True, True]
+04-u191.npz 220 done
+04-u193.npz 220 done
+4 prefix 54 held [True, True]
+05-u191.npz 220 done
+05-u193.npz 220 done
+5 prefix 54 held [True, True]
+06-u191.npz 220 done
+06-u193.npz 220 done
+6 prefix 54 held [True, True]
+07-u191.npz 220 done
+07-u193.npz 220 done
+7 prefix 54 held [True, True]
+08-u191.npz 220 done
+08-u193.npz 220 done
+8 prefix 54 held [True, True]
+09-u191.npz 220 done
+09-u193.npz 220 done
+9 prefix 54 held [True, True]
+10-u191.npz 220 done
+10-u193.npz 220 done
+10 prefix 54 held [True, True]
+11-u191.npz 220 done
+11-u193.npz 220 done
+11 prefix 54 held [True, True]
+12-u191.npz 220 done
+12-u193.npz 220 done
+12 prefix 54 held [True, True]
+13-u191.npz 220 done
+13-u193.npz 220 done
+13 prefix 54 held [True, True]
+14-u191.npz 220 done
+14-u193.npz 220 done
+14 prefix 54 held [True, True]
+15-u191.npz 220 done
+15-u193.npz 220 done
+15 prefix 54 held [True, True]
+{'seed': 9431156, 'weights': ['9f6819ea82693544b727f066e3dcb4100d17de5a7f1c1c4433c37ac142375d18', 'bc173563a52dd73ccbaf11b2df184ee3e2583d0cd9a8128f65fa0ec1df93e02f'], 'lifts': [16, 16], 'untouched': [16, 16], 'common': 16, 'median': [2.8822217989187684, 2.770244217509874], 'passed': False}
+passed False
+real 1266.66
+user 657.53
+sys 142.03

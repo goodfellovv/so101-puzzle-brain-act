@@ -45,6 +45,21 @@ def variations(keys, layer):
         yield updated
 
 
+def relax(keys, layer):
+    log = np.load("data/closed/attention.npy", mmap_mode="r")
+    original = layer.weight.detach().clone()
+    yield original
+    code = int(keys[72])
+    examples = log[log[:, 0] == code, 6]
+    assert not np.any(log[:4400, 0] == code)
+    assert np.allclose(examples, 0.285, atol=0.00005)
+    for requested in (0.294, 0.296, 0.298, 0.300):
+        updated = original.clone()
+        gain = float((examples * requested).sum() / (examples**2).sum())
+        updated[6 * code + 5] *= gain
+        yield updated
+
+
 def uniform(env, archive, act, keys):
     for i, code, c, site, face, mask, truth, err, motion in cases(env, archive, act):
         yield (
@@ -134,15 +149,18 @@ def assess(array, dev):
 
 
 @torch.inference_mode()
-def run(dev):
+def run(dev, opening=False):
     prepare()
-    dest = DATA / ("u152.npy" if dev else "u151.npy")
-    saved = MODELS / "u151.pt"
+    label = "u155" if opening else "u151"
+    dest = DATA / (
+        ("u155-dev.npy" if opening else "u152.npy") if dev else label + ".npy"
+    )
+    saved = MODELS / (label + ".pt")
     assert not dest.exists() and (dev or not saved.exists())
     act = load(MODELS / "u146.pt").act
     layer = act.decoder.queries
     keys = torch.tensor(np.load("data/closed/attention.npy")[-130:, 0]).long()
-    models = list(variations(keys, layer))
+    models = list((relax if opening else variations)(keys, layer))
     if dev:
         stored = torch.load(saved, weights_only=True)
         assert any(torch.equal(stored, v) for v in models[1:])
@@ -166,8 +184,13 @@ def run(dev):
                     layer.weight.copy_(weight)
                     y = proposal(act, code, site, shift, keys)
                     np.testing.assert_array_equal(y[:, :5], base[:, :5])
-                    np.testing.assert_array_equal(y[:66], base[:66])
-                    np.testing.assert_array_equal(y[72:], base[72:])
+                    first, last = (72, 73) if opening else (66, 72)
+                    np.testing.assert_array_equal(y[:first], base[:first])
+                    np.testing.assert_array_equal(y[last:], base[last:])
+                    if j > 0:
+                        assert (
+                            np.abs(y[first:last, 5] - base[first:last, 5]) > 0.006
+                        ).any()
                     if j == 0:
                         np.testing.assert_array_equal(y, base)
                     set_state(env, snap)
@@ -186,6 +209,10 @@ def run(dev):
         env.close()
     assert len(records) == (384 if dev else 192)
     dest.with_suffix(".tmp.npy").rename(dest)
+    scores = np.array(records)[:, :, 9:]
+    print(
+        "different", np.any(scores[:, 1:] != scores[:, :1], axis=2).sum(0), flush=True
+    )
     best = assess(np.array(records), dev)
     if not dev and best is not None:
         torch.save(models[best], saved)
@@ -196,4 +223,5 @@ def run(dev):
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--dev", action="store_true")
-    run(p.parse_args().dev)
+    p.add_argument("--opening", action="store_true")
+    run(**vars(p.parse_args()))

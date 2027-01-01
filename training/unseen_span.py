@@ -33,6 +33,33 @@ def fields(original):
     ]
 
 
+def wider_field(old):
+    offsets = torch.tensor(
+        [
+            [4.25, 0],
+            [-4.25, 0],
+            [0, 4.25],
+            [0, -4.25],
+            [2.25, 2.25],
+            [-2.25, 2.25],
+            [2.25, -2.25],
+            [-2.25, -2.25],
+        ]
+    )
+    points = old.reshape(4, 15, 5, 81, 2)[:, :, :1]
+    return (points + offsets[:, None, :]).flatten(1, 2)
+
+
+def select_field(stats):
+    n, m, f, _ = stats[0]
+    choices = [
+        j
+        for j in range(1, len(stats))
+        if all(stats[j, :3] <= np.array([0.90 * n, m, f + 1]))
+    ]
+    return min(choices, key=lambda j: tuple(stats[j, :3]), default=None)
+
+
 def predict(head, h, a):
     logits, n = head(h, a)
     return torch.cat([(logits[:, 2] > 0).long(), n[:, 2].argmax(1, True)], 1)
@@ -102,20 +129,7 @@ def compare(cfg, dev, wide=False):
     if wide:
         base = read(MODELS / "u179.pt")
         assert torch.equal(base, torch.cat([old, options[1]], 1))
-        offsets = torch.tensor(
-            [
-                [4.25, 0],
-                [-4.25, 0],
-                [0, 4.25],
-                [0, -4.25],
-                [2.25, 2.25],
-                [-2.25, 2.25],
-                [2.25, -2.25],
-                [-2.25, -2.25],
-            ]
-        )
-        points = old.reshape(4, 15, 5, 81, 2)[:, :, :1]
-        options = [(points + offsets[:, None, :]).flatten(1, 2)]
+        options = [wider_field(old)]
         old = base
     assert not fname.exists()
     if dev:
@@ -180,14 +194,9 @@ def compare(cfg, dev, wide=False):
         assert (n, m, f, e) == (77, 24, 4, 1)
         passed = all(stats[1] <= np.array([0.95 * n, m, f, e]))
     else:
-        choices = [
-            j
-            for j in range(1, len(stats))
-            if all(stats[j, :3] <= np.array([0.90 * n, m, f + 1]))
-        ]
-        passed = bool(choices)
+        winner = select_field(stats)
+        passed = winner is not None
         if passed:
-            winner = min(choices, key=lambda j: tuple(stats[j, :3]))
             torch.save(torch.cat([old, extra[winner - 1]], 1), path)
             print("selected", winner, checksum(path))
     print("passed", bool(passed), flush=True)

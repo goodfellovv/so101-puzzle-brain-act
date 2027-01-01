@@ -10,7 +10,37 @@
 
 Можно также передать лист PNG, где шесть квадратных рисунков стоят вплотную в два ряда по три. Порядок чтения слева направо, начиная с верхнего ряда. [Пример листа](cards/transport.png). Положите PNG рядом с одноимённым JSON. Упаковка создаёт новый ZIP без перезаписи имеющегося.
 
-## Запуск
+## Как запустить контроль U106 на фруктах
+
+Для этой версии используется один файл [u104.pt](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-fruits-u106/unseen/u104.pt?download=true) с фруктами, сказками и цветами. В [архиве кода с весами](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-fruits-u106/unseen/SO101-unseen-fruits-u106.zip?download=true) есть и u104.pt, и garden.zip. При распаковке архива выполните команды создания окружения и пропустите загрузку u104.pt и создание garden.zip. Для запуска из Git выполните весь блок в Linux с Python 3.12 и OSMesa.
+
+```bash
+git clone --branch unseen-fruits-u106 --single-branch https://github.com/goodfellovv/so101-puzzle-brain-act.git so101-u106
+cd so101-u106
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-neural.txt
+export MUJOCO_GL=osmesa LP_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+mkdir -p data/unseen checkpoints/unseen
+weights=checkpoints/unseen/u104.pt
+curl --fail --location --retry 3 https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-fruits-u106/unseen/u104.pt -o "$weights"
+echo "280114deeb47932c7d4a6032c66cd97db8efe61fbd7f2113c141a54635a5c4c5  $weights" | sha256sum --check
+python -m training.unseen_card experiments/unseen/cards/garden.json data/unseen/garden.zip
+kit=(data/unseen/garden.zip experiments/unseen/cards/garden.json)
+python evaluate.py --distribution reference-fruits-v1 --factory reference_policy:load --kit "${kit[@]}" --checkpoint "$weights" --out outputs/unseen/u106 --workers 2
+```
+
+Команда создаёт новую проверку со случайным seed. Для сверки записанной серии U106 используйте [исходный код стенда](https://github.com/goodfellovv/so101-puzzle-brain-act/tree/70149207a6aad6988afb065316d86c728cbcc06b) и [записи всех десяти запусков](https://huggingface.co/datasets/goodfellovv/so101-puzzle-brain-act-data/resolve/unseen-fruits-u106/unseen/SO101-u106-traces.zip?download=true). Контроль архивных хешей требует именно сохранённой ревизии. На той же установке для U104 и U105 задайте соответственно `unseen-full-v1` и `unseen-partial-v1` и пустой выходной каталог. Счёт на фруктах нельзя переносить на новые рисунки.
+
+Для быстрой проверки десяти первых решений в клоне тега после установки весов выполните следующий блок. Проверка использует реальные пары RGB и углы из записи и сверяет оба сетевых выхода с журналом.
+
+```bash
+mkdir -p downloads
+curl --fail --location --retry 3 https://huggingface.co/datasets/goodfellovv/so101-puzzle-brain-act-data/resolve/unseen-fruits-u106/unseen/SO101-u106-traces.zip -o downloads/SO101-u106-traces.zip
+python -m training.unseen_smoke downloads/SO101-u106-traces.zip checkpoints/unseen/u104.pt u106
+```
+
+## Запуск с пакетом U137
 
 В чистом клоне Linux с Python 3.12, OSMesa и весами u137-package.pt в checkpoints/unseen выполните команды из корня проекта. Для рендера видео дополнительно нужны ffmpeg и шрифт DejaVu Sans.
 

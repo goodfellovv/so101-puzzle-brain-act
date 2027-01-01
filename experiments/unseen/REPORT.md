@@ -8,17 +8,20 @@
 
 | Опыт | Пакет | Набор | Доступно | Успех | Детали | Состав | Проверка |
 |---|---|---|---:|---:|---:|---:|---|
-| [U15](u15/results.json) | U14 | Транспорт | 4 | **[6/10](u15/verified.json)** | 33/40 | 8/10 | [Такт](u15/tick-54.md) |
-| [U16](u16/results.json) | U14 | Транспорт | 0–3 | **[9/10](u16/verified.json)** | 17/17 | 10/10 | [Такт](u16/tick-54.md) |
-| [U22](u22/results.json) | U22 | Зоопарк | 4 | **[5/10](u22/verified.json)** | 25/40 | 9/10 | [Такт](u22/tick-54.md) |
-| [U23](u23/results.json) | U22 | Зоопарк | 0–3 | **[7/10](u23/verified.json)** | 13/17 | 9/10 | [Такт](u23/tick-54.md) |
-| [U24](u24/results.json) | U22 | Фрукты | 4 | **[7/10](u24/verified.json)** | 32/40 | 10/10 | [Такт](u24/tick-54.md) |
-| [U45](u45/results.json) | U43 | Птицы | 4 | **[7/10](u45/verified.json)** | 33/40 | 10/10 | [Такт](u45/tick-54.md) |
-| [U46](u46/results.json) | U43 | Птицы | 0–3 | **[10/10](u46/verified.json)** | 17/17 | 10/10 | [Такт](u46/tick-54.md) |
-| [U61](u61/results.json) | U58 | Морские животные | 4 | **[7/10](u61/verified.json)** | 34/40 | 10/10 | [Такт](u61/tick-54.md) |
-| [U62](u62/results.json) | U58 | Морские животные | 0–3 | **[9/10](u62/verified.json)** | 16/17 | 9/10 | [Такт](u62/tick-54.md) |
-| [U81](u81/results.json) | U78 | Лесные животные | 4 | **[5/10](u81/verified.json)** | 28/40 | 10/10 | [Такт](u81/tick-54.md) |
-| [U82](u82/results.json) | U78 | Лесные животные | 0–3 | **[7/10](u82/verified.json)** | 13/17 | 10/10 | [Такт](u82/tick-54.md) |
+| [U15](u15/results.json) | U14 | Транспорт | 4 | **[6/10](u15/verified.json)** | 33/40 | 8/10 | [Такт](u15/tick-54.md) · [Видео](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-fruits-u106/unseen/SO101-u15.mp4?download=true) · [Кадры](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-fruits-u106/unseen/SO101-u15.html?download=true) |
+| [U16](u16/results.json) | U14 | Транспорт | 0–3 | **[9/10](u16/verified.json)** | 17/17 | 10/10 | [Такт](u16/tick-54.md) · [Видео](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-fruits-u106/unseen/SO101-u16.mp4?download=true) · [Кадры](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-fruits-u106/unseen/SO101-u16.html?download=true) |
+| [U22](u22/results.json) | U22 | Зоопарк | 4 | **[5/10](u22/verified.json)** | 25/40 | 9/10 | [Такт](u22/tick-54.md) · [Видео](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-fruits-u106/unseen/SO101-u22.mp4?download=true) · [Кадры](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-fruits-u106/unseen/SO101-u22.html?download=true) |
+| [U23](u23/results.json) | U22 | Зоопарк | 0–3 | **[7/10](u23/verified.json)** | 13/17 | 9/10 | [Такт](u23/tick-54.md) · [Видео](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-fruits-u106/unseen/SO101-u23.mp4?download=true) · [Кадры](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-fruits-u106/unseen/SO101-u23.html?download=true) |
+| [U24](u24/results.json) | U22 | Фрукты | 4 | **[7/10](u24/verified.json)** | 32/40 | 10/10 | [Такт](u24/tick-54.md) · [Видео](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-fruits-u106/unseen/SO101-u24.mp4?download=true) · [Кадры](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-fruits-u106/unseen/SO101-u24.html?download=true) |
+| [U45](u45/results.json) | U43 | Птицы | 4 | **[7/10](u45/verified.json)** | 33/40 | 10/10 | [Такт](u45/tick-54.md) · [Видео](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-fruits-u106/unseen/SO101-u45.mp4?download=true) · [Кадры](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-fruits-u106/unseen/SO101-u45.html?download=true) |
+| [U46](u46/results.json) | U43 | Птицы | 0–3 | **[10/10](u46/verified.json)** | 17/17 | 10/10 | [Такт](u46/tick-54.md) · [Видео](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-fruits-u106/unseen/SO101-u46.mp4?download=true) · [Кадры](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-fruits-u106/unseen/SO101-u46.html?download=true) |
+| [U61](u61/results.json) | U58 | Морские животные | 4 | **[7/10](u61/verified.json)** | 34/40 | 10/10 | [Такт](u61/tick-54.md) · [Видео](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-fruits-u106/unseen/SO101-u61.mp4?download=true) · [Кадры](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-fruits-u106/unseen/SO101-u61.html?download=true) |
+| [U62](u62/results.json) | U58 | Морские животные | 0–3 | **[9/10](u62/verified.json)** | 16/17 | 9/10 | [Такт](u62/tick-54.md) · [Видео](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-fruits-u106/unseen/SO101-u62.mp4?download=true) · [Кадры](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-fruits-u106/unseen/SO101-u62.html?download=true) |
+| [U81](u81/results.json) | U78 | Лесные животные | 4 | **[5/10](u81/verified.json)** | 28/40 | 10/10 | [Такт](u81/tick-54.md) · [Видео](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-fruits-u106/unseen/SO101-u81.mp4?download=true) · [Кадры](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-fruits-u106/unseen/SO101-u81.html?download=true) |
+| [U82](u82/results.json) | U78 | Лесные животные | 0–3 | **[7/10](u82/verified.json)** | 13/17 | 10/10 | [Такт](u82/tick-54.md) · [Видео](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-fruits-u106/unseen/SO101-u82.mp4?download=true) · [Кадры](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-fruits-u106/unseen/SO101-u82.html?download=true) |
+| [U104](u104/results.json) | U99 | Цветы | 4 | **[3/10](u104/verified.json)** | 22/40 | 7/10 | [Такт](u104/tick-54.md) · [Видео](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-fruits-u106/unseen/SO101-u104.mp4?download=true) · [Кадры](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-fruits-u106/unseen/SO101-u104.html?download=true) |
+| [U105](u105/results.json) | U99 | Цветы | 0–3 | **[8/10](u105/verified.json)** | 16/17 | 9/10 | [Такт](u105/tick-54.md) · [Видео](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-fruits-u106/unseen/SO101-u105.mp4?download=true) · [Кадры](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-fruits-u106/unseen/SO101-u105.html?download=true) |
+| [U106](u106/results.json) | U99 | Фрукты | 4 | **[9/10](u106/verified.json)** | 36/40 | 10/10 | [Такт](u106/tick-54.md) · [Видео](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-fruits-u106/unseen/SO101-u106.mp4?download=true) · [Кадры](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-fruits-u106/unseen/SO101-u106.html?download=true) |
 
 [Как запустить и подключить свой набор](USAGE.md) · [Обучающие данные](DATA.md) · [Журнал гипотез, ограничений и расходов](LOG.md)
 
@@ -27,6 +30,8 @@
 В U146 к пакету U137 добавлены овощи и собаки. Вместе с фруктами и сказками доступно 24 команды. По [120 первым наблюдениям](results/u146-first.json) сеть выбрала правильный комплект 120 раз и верно оценила всю задачу 115 раз. При отсутствии подходящих частей все 24 решения верны.
 
 В [24 физических захватах U147](results/u147-check.json) одна и та же пара сетей получила каждую команду по одному разу. Фрукты, сказки, овощи и собаки дали по шесть правильных первых захватов. Во всех пробах нужный предмет поднят выше 55 мм в контакте с обеими губками. Чужие кубики остались в допуске в 23 из 24 случаев. При запросе кукурузы чужая деталь сдвинулась на 2,385 мм. В [плане](results/u147-plan.json) зафиксирован seed `214287154236238837217300056554973421427`. Здесь проверены первые 220 тактов каждой команды. Наклейки каждого набора уменьшены до 128×128 для внутреннего хранения в симуляторе. Камеры те же, что в основной проверке.
+
+[24 первых захвата](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-fruits-u106/unseen/SO101-u147.mp4?download=true)
 
 ## Как проходит управление
 
@@ -42,6 +47,10 @@
 
 Код исполнения получает наблюдения, запускает сети, ограничивает выход допустимыми углами, передаёт команды и записывает журнал. При STOP приводам ничего не посылается. Колонки «Такт» содержат запись от исходных кадров до приводов с перечислением вызовов. Контрольная замена изображения кисти оценивает влияние пикселей при неизменных углах и памяти. Влияние меняется от такта к такту. Успешная подмена на одном такте не доказывает одинаковой чувствительности на всей траектории.
 
+В [U106 на фруктах](u106/verified.json) выполнено 40 213 пар вызовов сетей, из них девять раз мозг ответил STOP. Пять суставов во всех 40 204 отправленных командах получили выход ACT без изменений. Только у захвата сработало ограничение диапазона на 17 643 тактах, максимальное изменение 0,00023804 рад. На [такте 54](u106/tick-54.md) замена снимка кисти первым кадром при неизменных углах и памяти изменила один из выходов на 0,00662965 рад. Все шесть исходных и фактических команд для каждого такта находятся в журнале NPZ.
+
+Сеть ошиблась на яблоке. Перед повторным захватом в такте 4381 расстояния от центров клеток составляли 0,54, 0,36, 0,42 и 3,07 мм. Мозг выбрал четвёртую часть снова. Перехват сместил соседей, и к 5000 команд весь квадрат был за пределами допуска.
+
 ## Проверка и ограничения
 
 [Генератор](../../pixel_layout.py) выбирает верхнюю грань из шести и поворот по всему кругу. Допустимая область ограничена видимостью, отсутствием пересечений и расстоянием центра кубика 96–280 мм от основания. [Разброс камер и света](../../training/closed_mount.py) применяется заново в каждом эпизоде. В основных сериях крепление основания и начальное состояние суставов фиксированы. В [отдельных шести парах U110](u110/summary.json) проверялся первый подъём с помощью U99. Для каждой пары выбраны сдвиг основания до ±3 мм по осям стола, поворот до ±0,7° и начальные углы с отклонением до ±1,2°. В пределах первых 220 тактов нужная деталь поднята выше 55 мм в 5/6 исходных и 6/6 изменённых сцен. [Контакт обеих губок](u110/contacts.json) в конце сохранялся в 4/6 и 6/6 соответственно. Такой малый тест первого подъёма не доказывает устойчивость всей сборки. Перенос на реальный стол остаётся открытым.
@@ -55,6 +64,8 @@
 В [парном опыте U17](u17/verified.json) на овощах кубик сдвинули на 100,26 мм и изменили его ориентацию после 934 команд. До вмешательства обе траектории совпали. На такте 3837 мозг вернулся к изменённой детали, робот собрал все четыре и остановился на 4721. В [другой версии U41](u41/verified.json) мозг сразу выбрал повтор, но к концу лимита были готовы три части. Это два отдельных опыта за пределами приёмки. Один успешный возврат не даёт оценки надёжности восстановления.
 
 В [U101](u101/summary.json) проверяли реакцию на сдвиг на 19 мм до смыкания захвата. U78 застряла в трёх из четырёх случаев. С дополнительной памятью сопротивления U99 отвела кисть и вернула выбор мозгу во всех трёх. В четвёртом случае обе сети одинаково отреагировали на пустой захват. Все 3 760 кадров [сверены](results/u102-verify.log). В [контроле без сдвига](results/u103.log) за 820 тактов команды и решения совпали, рука подняла все четыре детали. Проверялся выход из блокировки. Дальнейшая сборка в U101 не проверялась.
+
+Видео испытаний со сдвигом — [U17](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-fruits-u106/unseen/SO101-u17.mp4?download=true) · [U41](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-fruits-u106/unseen/SO101-u41.mp4?download=true) · [U101](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-fruits-u106/unseen/SO101-u101.mp4?download=true)
 
 В [U127](u127/summary.json) после третьей команды убрали единственный подходящий кубик. Обе версии успели задеть посторонние предметы при первой попытке. Новая память U126 завершила попытки на такте 959, старая U120 дошла до лимита 1600. В U137 изменено распознавание состава первого кадра. Защита при внезапном исчезновении цели не подтверждена.
 
@@ -75,3 +86,6 @@
 | [U62](u62/plan.json) | `240957808607008480414554793317179631568` | 15237 | 10 |
 | [U81](u81/plan.json) | `233496914535259607277857969559558850287` | 43342 | 6 |
 | [U82](u82/plan.json) | `333300959222757935786609391195207214842` | 22480 | 8 |
+| [U104](u104/plan.json) | `270088324549024044412616320659013090703` | 41528 | 6 |
+| [U105](u105/plan.json) | `271054066519690274458883095905396742542` | 15666 | 10 |
+| [U106](u106/plan.json) | `201418177187514051533584554730369625250` | 40204 | 9 |

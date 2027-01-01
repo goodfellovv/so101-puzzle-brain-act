@@ -1,4 +1,12 @@
-# SO-101 · Сборка новых рисунков по карточке
+# SO-101 · 9/10 полных сборок фруктов в MuJoCo
+
+**[Приёмка U106](experiments/unseen/u106/verified.json)** охватывает все шесть фруктов. На десяти новых раскладках робот сам собрал девять квадратов 2×2 и остановился. Состав верен в 10/10. В опыте с яблоком перехват ради исправления сдвига 3,07 мм разрушил квадрат. [План](experiments/unseen/u106/plan.json) с seed `201418177187514051533584554730369625250`. Все 40 204 отправленные команды повторно исполнены в физике.
+
+[Видео десяти раскладок](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-fruits-u106/unseen/SO101-u106.mp4?download=true) · [Такт от двух RGB до приводов](experiments/unseen/u106/tick-54.md) · [Код с весами](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-fruits-u106/unseen/SO101-unseen-fruits-u106.zip?download=true) · [Модели](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/tree/unseen-fruits-u106/unseen) · [Данные](https://huggingface.co/datasets/goodfellovv/so101-puzzle-brain-act-data/tree/unseen-fruits-u106/unseen)
+
+## Перенос на новые рисунки
+
+В U106 фрукты знакомы сети. Один файл весов u104.pt на новых цветах дал [3/10 полных](experiments/unseen/u104/verified.json) и [8/10 частичных сборок](experiments/unseen/u105/verified.json). Файл подготовлен один раз до всех трёх серий. В [отдельной конфигурации с 24 названиями](experiments/unseen/results/u147-check.json) сеть подняла нужную деталь в 24/24 первых захватах. В одной пробе посторонний кубик сдвинулся на 2,385 мм. Первые захваты не входят в счёт сборки.
 
 Ветка `feature/unseen-kits` проверяет перенос на новые иллюстрации для четырёх кубиков 40 мм. Мозг получает текст и верхний RGB, выбирает площадку, цель и момент остановки. ACT получает RGB кисти, углы и цель, выдаёт шесть команд. Набор подключается из 24 JPEG без нового обучения. Нужна известная расклейка сторон. Работа за реальным столом пока не проверялась.
 

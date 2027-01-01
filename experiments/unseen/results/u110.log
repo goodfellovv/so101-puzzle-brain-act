@@ -1,0 +1,16 @@
+0 False part 2 side 0 peak mm 65.42 lifted True
+0 True part 2 side 0 peak mm 65.29 lifted True
+1 False part 3 side 1 peak mm 64.23 lifted True
+1 True part 3 side 1 peak mm 64.68 lifted True
+2 False part 1 side 2 peak mm 245.91 lifted True
+2 True part 0 side 2 peak mm 85.75 lifted True
+3 False part 0 side 3 peak mm 65.71 lifted True
+3 True part 0 side 3 peak mm 65.95 lifted True
+4 False part 1 side 4 peak mm 29.06 lifted False
+4 True part 1 side 4 peak mm 85.1 lifted True
+5 False part 0 side 5 peak mm 65.26 lifted True
+5 True part 0 side 5 peak mm 65.43 lifted True
+original 5 shifted 6 lost 0 passed True
+real 638.72
+user 242.08
+sys 73.59

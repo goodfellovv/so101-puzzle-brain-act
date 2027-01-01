@@ -22,8 +22,8 @@ SEED = 492167331
 OUT = Path("outputs/unseen/u110")
 
 
-def configure(env, rig, i, shifted):
-    rng = np.random.default_rng([SEED, i, 5565])
+def configure(env, rig, i, shifted, *, seed=SEED, slots=None):
+    rng = np.random.default_rng([seed, i, 5565])
     xy = rng.uniform(-0.003, 0.003, 2) * shifted
     angle = np.deg2rad(rng.uniform(-0.7, 0.7)) * shifted
     delta = np.deg2rad(rng.uniform(-1.2, 1.2, 6)) * shifted
@@ -31,10 +31,11 @@ def configure(env, rig, i, shifted):
     base.pos[:] = [*xy, 0]
     base.quat[:] = [np.cos(angle / 2), 0, 0, np.sin(angle / 2)]
     mujoco.mj_setConst(env.model, env.data)
-    env.bind(np.arange(4))
+    if hasattr(env, "bind"):
+        env.bind(np.arange(4) if slots is None else slots)
     env.reset("scatter_0")
-    rig.vary(SEED, i, shifted=True)
-    pos, side, turn = sample(SEED, i)
+    rig.vary(seed, i, shifted=True)
+    pos, side, turn = sample(seed, i)
     set_cubes(env, pos, side, turn)
     for name in CUBES:
         env.data.joint(name + "_free").qpos[2] = 0.01994

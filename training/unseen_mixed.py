@@ -31,7 +31,7 @@ from unseen_catalogue import compile_cards
 DIGEST = "8f809387b4cb0c3b632397d397f5757a5da5bf4183bf410ab4fc7151274834ed"
 
 
-def tiles(kit):
+def tiles(kit, cards=CARDS):
     def resize(image):
         return np.asarray(image.convert("RGB").resize((128, 128)))[::-1]
 
@@ -44,7 +44,7 @@ def tiles(kit):
     elif kit == 1:
         result.extend(resize(im) for im in tales())
     else:
-        archive, manifest = CARDS[kit - 2]
+        archive, manifest = cards[kit - 2]
         with ZipFile(archive) as z:
             for n in range(1, 5):
                 for label, _ in json.loads(manifest.read_text()):

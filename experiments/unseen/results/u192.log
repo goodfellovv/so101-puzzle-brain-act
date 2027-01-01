@@ -1,0 +1,38 @@
+7d361eb3b1009514f31a461efb63d2bc8687b21c
+{'field': 'u179', 'motor': 'u186', 'utility': False} /mnt/data/SO101-extension-training.zip 504404 2739151feefdf8f8fdc2ad7d3de12806ba5071d80c8c06a36fd86fdf0bf86d6e
+real 2.28
+user 0.97
+sys 0.18
+data/unseen/u191.json: OK
+data/unseen/u179.npy: OK
+data/unseen/u180.npy: OK
+data/unseen/u174.npz: OK
+data/closed/attention.npy: OK
+data/unseen/u185.npz: OK
+checkpoints/unseen/u137-package.pt: OK
+checkpoints/unseen/u146.pt: OK
+600 scenes, errors [51, 35, 34, 50]
+800 scenes, errors [77, 46]
+fit 0.028 0.49 p95 rad 0.02247
+model 0 jam, held, moved, any, incomplete, >100mm [43  0 28 28  0  0] worst return rad 0.00061
+model 1 jam, held, moved, any, incomplete, >100mm [43  0  0  0  0  0] worst return rad 0.00067
+model 2 jam, held, moved, any, incomplete, >100mm [43  0  0  0  0  0] worst return rad 0.00067
+model 3 jam, held, moved, any, incomplete, >100mm [43  0  0  0  0  0] worst return rad 0.00067
+model 4 jam, held, moved, any, incomplete, >100mm [43  0  0  0  0  0] worst return rad 0.00067
+model 0 jam, held, moved, any, incomplete, >100mm [80  0 60 60  0  0] worst return rad 0.00062
+model 1 jam, held, moved, any, incomplete, >100mm [80  0  0  0  0  0] worst return rad 0.00067
+model 2 jam, held, moved, any, incomplete, >100mm [80  0  0  0  0  0] worst return rad 0.00065
+model 3 jam, held, moved, any, incomplete, >100mm [80  0  0  0  0  0] worst return rad 0.00067
+model 4 jam, held, moved, any, incomplete, >100mm [80  0  0  0  0  0] worst return rad 0.00067
+chosen 3 5c169672d1f71d0afd6e935cea7cfb1c31ff85bfc2ddb02618b1694492438f59
+passed True
+components {'field': 'u179', 'motor': 'u186', 'utility': False}
+package 9f6819ea82693544b727f066e3dcb4100d17de5a7f1c1c4433c37ac142375d18
+identical 3 passed True
+real 276.60
+user 184.40
+sys 3.08
+checkpoints/unseen/u179.pt: OK
+checkpoints/unseen/u191-package.pt: OK
+checkpoints/unseen/u186.pt: OK
+all weights identical

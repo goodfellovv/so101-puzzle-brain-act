@@ -68,6 +68,13 @@ class ContrastHead(ContextInventory):
         )
 
 
+class FragmentHead(ContrastHead):
+    def decode(self, signals):
+        prior, _ = super().decode(signals)
+        logits = self.fragment(signals, prior)
+        return logits, self.count(logits.sigmoid().sort(-1).values)
+
+
 class DetailView(ContrastView):
     def refine(self, frame, attention):
         bank = self.appearance
@@ -102,10 +109,15 @@ def upgrade(model, state):
     kits = state["grip"].size(0)
     with torch.device("meta"):
         view = DetailView(kits)
-        head = ContrastHead()
+        head = FragmentHead() if "fragment" in state else ContrastHead()
     view.load_state_dict(model.brain.view.state_dict(), assign=True)
     view.register_buffer("field", state["field"])
     head.load_state_dict(state["detail"], assign=True)
+    if "fragment" in state:
+        from brain_act.fragment import FragmentReadout
+
+        head.fragment = FragmentReadout()
+        head.fragment.load_state_dict(state["fragment"], assign=True)
     model.brain.view = view
     model.brain.inventory = head
     return model.eval()

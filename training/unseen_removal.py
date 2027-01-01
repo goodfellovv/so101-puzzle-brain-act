@@ -22,11 +22,11 @@ PRINT, FOREIGN, SEED, STEP = 713241, 326714, 30189132, 3
 OUT = Path("outputs/unseen/u127")
 
 
-def setup(env, rig):
+def setup(env, rig, seed=SEED):
     env.bind(np.array([0, 5, 6, 7]))
     env.reset("scatter_0")
-    rig.vary(SEED, 0, shifted=True)
-    set_cubes(env, *sample(SEED, 0))
+    rig.vary(seed, 0, shifted=True)
+    set_cubes(env, *sample(seed, 0))
     for k in CUBES:
         env.data.joint(k + "_free").qpos[2] = 0.01994
     mujoco.mj_forward(env.model, env.data)
@@ -43,9 +43,11 @@ def measure(trace):
     }
 
 
-def trial(env, rig, variant):
-    net = build(net_state(PRINT, variant + "-package"))
-    setup(env, rig)
+def trial(
+    env, rig, variant, *, seed=SEED, artwork=PRINT, remove=True, ticks=1600, dest=OUT
+):
+    net = build(net_state(artwork, variant + "-package"))
+    setup(env, rig, seed)
     cmd = text_input(COMMAND)
     bounds = env.model.actuator_ctrlrange[env._actuators].T
     state = net.initial()
@@ -55,8 +57,8 @@ def trial(env, rig, variant):
 
     poses = [positions()]
     hashes, observations, events = [], [], []
-    for t in range(1600):
-        if t == STEP:
+    for t in range(ticks):
+        if remove and t == STEP:
             # Put on the floor under the table, out of sight of both cameras.
             env.data.joint(CUBES[0] + "_free").qpos[2] = -0.730
             mujoco.mj_forward(env.model, env.data)
@@ -98,7 +100,7 @@ def trial(env, rig, variant):
         **measure(np.stack(poses)),
     )
     np.savez_compressed(
-        OUT / (variant + ".npz"),
+        dest / (variant + ".npz"),
         row=json.dumps(row),
         hashes=hashes,
         obs=observations,

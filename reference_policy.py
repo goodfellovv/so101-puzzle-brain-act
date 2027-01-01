@@ -125,11 +125,20 @@ class ReuseGrid(Camera):
 class FocusACT(KitACT):
     """One more neural glimpse centred on the attended wrist features."""
 
+    def confirmation(self, belief, collection, piece):
+        return ()
+
     def pickup(self, pair, piece, face, history, collection):
         if not len(pair):
-            return piece[:, :3], piece[:, :3], history
+            empty = collection.new_empty((0, collection.size(1), 4, 2))
+            return (
+                piece[:, :3],
+                piece[:, :3],
+                history,
+                *self.confirmation(empty, collection, piece),
+            )
         rgb = (self.attention.fuse(pair) - 0.55) * 3
-        attention, ix, h, identity, _ = self.attention.retrieve(rgb)
+        attention, ix, h, identity, belief = self.attention.retrieve(rgb)
         att = (
             collection[:, None]
             @ attention.unflatten(1, (collection.shape[-1], 4)).flatten(2)
@@ -159,7 +168,7 @@ class FocusACT(KitACT):
         z, style = self.strategy(
             piece, torch.zeros_like(piece), history, mode, z, codes, intent, piece
         )
-        return mode, z, style
+        return mode, z, style, *self.confirmation(belief, collection, piece)
 
 
 class MultiViewACT(FocusACT):
@@ -198,6 +207,18 @@ class ResponsiveACT(MultiViewACT):
             old, candidate, refresh, hard(signal[:, 0])[:, 1:]
         )
         return hard(scores), hard(update)[:, 1:], torch.cat([q, h[0]], 1)
+
+
+class ConfirmingACT(ResponsiveACT):
+    """Consult the wrist retrieval evidence before accepting the next proposal."""
+
+    def confirmation(self, belief, collection, piece):
+        by_kit = (collection[:, :, None, None] * belief).sum(1)
+        return (hard((piece[:, :, None] * by_kit).sum(1)),)
+
+    def review(self, option, indices, evidence):
+        scores = self.approval(option[indices], evidence)
+        return option.index_copy(0, indices, hard(scores))
 
 
 class PrintedACT(nn.Module):
@@ -251,6 +272,8 @@ def build(state):
         actuator = MultiViewACT if "multi" in state else FocusACT
         if "resistance" in state:
             actuator = ResponsiveACT
+        if "visibility" in state:
+            actuator = ConfirmingACT
         act = actuator(
             net.act.decoder.queries.weight.size(0) // 6,
             net.act.decoder.factor.weight.size(0),
@@ -279,6 +302,13 @@ def build(state):
         vote = Comparison()
         vote.load_state_dict(state["comparison"], assign=True)
         act.attention = ComparativeView(act.attention, vote, state["field"])
+    if "visibility" in state:
+        from brain_act.availability import Approval, Visibility
+
+        act.attention.visibility = Visibility()
+        act.attention.visibility.load_state_dict(state["visibility"], assign=True)
+        act.approval = Approval()
+        act.approval.load_state_dict(state["approval"], assign=True)
     act.focus = Focus()
     act.focus.load_state_dict(state["focus"], assign=True)
     if "context_focus" in state:

@@ -90,12 +90,12 @@ class ComparativeView(nn.Module):
     def split_kits(x):
         return x.unflatten(2, (-1, 4)).transpose(1, 2).flatten(0, 1)
 
-    def revise(self, prior, coarse, fine, h, tokens):
+    def readings(self, prior, coarse, fine, h, tokens):
         n = len(prior)
         groups = prior.shape[1] // 4
         by_kit = prior.reshape(n * groups, 4, -1)
         nearby = torch.cdist(prior @ tokens, tokens[:, :4])
-        scores = self.vote.signals(
+        return self.vote.signals(
             self.split_kits(coarse[:, :4]),
             self.split_kits(fine),
             h[:, :4].repeat_interleave(groups, dim=0),
@@ -103,16 +103,24 @@ class ComparativeView(nn.Module):
             by_kit.amax(-1),
             nearby.reshape(n * groups, 4, 4),
         )
-        output = hard(self.vote(scores)).reshape(n, -1, 5)
+
+    def attend(self, prior, scores):
+        output = hard(self.vote(scores)).reshape(len(prior), -1, 5)
         return prior * output[:, :, :1] + F.pad(
             output[:, :, 1:], (0, prior.shape[-1] - 4)
         )
+
+    def revise(self, prior, coarse, fine, h, tokens):
+        return self.attend(prior, self.readings(prior, coarse, fine, h, tokens))
 
     def retrieve(self, frame):
         prior, ix, h, coarse, belief = self.encoder.retrieve(frame)
         tokens = self.positions[ix] + 4 * h[:, :, 1:3]
         fine = DetailView.refine(self, frame, tokens)
-        return self.revise(prior, coarse, fine, h, tokens), ix, h, coarse, belief
+        scores = self.readings(prior, coarse, fine, h, tokens)
+        if hasattr(self, "visibility"):
+            belief = self.visibility(scores).reshape(len(frame), -1, 4, 2)
+        return self.attend(prior, scores), ix, h, coarse, belief
 
     def forward(self, pair):
         return self.retrieve((self.fuse(pair) - 0.55) * 3)

@@ -277,6 +277,9 @@ class SensorACT(nn.Module):
         )
         return candidate, refresh, q
 
+    def review(self, option, indices, *evidence):
+        return option
+
     def forward(self, wrist, q, goal, hidden):
         piece, face, _, cells, site = goal[:, :24].split([4, 6, 4, 8, 2], 1)
         old, state, target, previous, latent, memory, history, optics, prev = hidden
@@ -289,7 +292,6 @@ class SensorACT(nn.Module):
             old, target, previous, q, candidate, refresh, evidence
         )
         option = (1 - refresh) * old + refresh * candidate
-        state, pose = self.servo.select(follow, refresh, option)
         # Sparse visual memory. Only the learned read/write gates allocate full
         # resolution tokens. All frames feed the live wrist and contact encoders.
         read = candidate[:, 1:2] * refresh
@@ -299,9 +301,11 @@ class SensorACT(nn.Module):
         pair = torch.stack([memory, frame], 1)
         memory = memory + write[:, :, None, None] * (frame - memory)
         ids = read.nonzero()[:, 0]
-        mode, z, style = self.pickup(
+        mode, z, style, *evidence_review = self.pickup(
             pair[ids], piece[ids], face[ids], history[ids], goal[ids, 24:]
         )
+        option = self.review(option, ids, *evidence_review)
+        state, pose = self.servo.select(follow, refresh, option)
         history = history.index_copy(0, ids, style)
         # Mode and latent are written by visual attention. The other proposals
         # need the previous grasp mode when selecting a regrasp.

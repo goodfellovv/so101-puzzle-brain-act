@@ -1,0 +1,16 @@
+b6015a2088b241ad49aed9d65988a5517021252c
+No broken requirements found.
+data/unseen/transport.zip befc36fc09398d2bb70e97bef32c5d97f3ae8b9a41acc9781472eddc85ecc173
+real 0.41
+user 0.28
+sys 0.08
+model checkpoints/unseen/u15.pt 9f87d6e8b454fc19317e11d1002717860c59b0d401718da00a61c0307db9cd6b
+real 8.54
+user 5.30
+sys 1.19
+byte match
+.....s.                                                                  [100%]
+6 passed, 1 skipped in 11.68s
+real 13.97
+user 10.19
+sys 2.17

@@ -1,0 +1,21 @@
+trials, miss, short, lifted, off, neighbor, miss rate after excluding short
+all (154, 7, 6, 141, 7, 0, 0.0472972972972973)
+close (33, 1, 1, 31, 0, 0, 0.03125) (121, 6, 5, 110, 7, 0, 0.05172413793103448) condition False
+edge (11, 1, 1, 9, 0, 0, 0.1) (143, 6, 5, 132, 7, 0, 0.043478260869565216) condition False
+far (18, 2, 1, 15, 0, 0, 0.11764705882352941) (136, 5, 5, 126, 7, 0, 0.03816793893129771) condition False
+('u45', 1, 0) ['edge', 'short']
+('u61', 2, 0) ['edge', 'miss']
+('u81', 1, 0) ['miss']
+('u81', 3, 2) ['miss']
+('u81', 4, 2) ['miss']
+('u81', 8, 0) ['close', 'miss']
+('u81', 9, 2) ['far', 'miss']
+('u104', 1, 2) ['far', 'miss']
+('u104', 2, 0) ['short']
+('u104', 3, 1) ['short']
+('u104', 7, 1) ['short']
+('u104', 8, 3) ['close', 'short']
+('u104', 9, 0) ['far', 'short']
+real 3.03
+user 1.72
+sys 0.32

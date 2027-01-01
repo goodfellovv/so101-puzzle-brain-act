@@ -4,7 +4,7 @@
 
 [Результаты повторной проверки](experiments/unseen/REPORT.md) · [Инструкция для своего комплекта](experiments/unseen/USAGE.md) · [Состав данных](experiments/unseen/DATA.md) · [Журнал всех опытов](experiments/unseen/LOG.md)
 
-У птиц [7/10 полных сборок](experiments/unseen/u45/verified.json) и [10/10 при наличии 0–3 подходящих кубиков](experiments/unseen/u46/verified.json). Порог для новой печати составляет 8/10 полных сборок одной версией. Прежняя серия K62 ниже относится к знакомым рисункам.
+У птиц [7/10 полных сборок](experiments/unseen/u45/verified.json) и [10/10 при наличии 0–3 подходящих кубиков](experiments/unseen/u46/verified.json). У морских животных [7/10 полных сборок](experiments/unseen/u61/verified.json) и [9/10 на неполных комплектах](experiments/unseen/u62/verified.json). Порог для новой печати составляет 8/10 полных сборок одной версией. Прежняя серия K62 ниже относится к знакомым рисункам.
 
 ---
 

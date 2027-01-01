@@ -194,10 +194,21 @@ def test_extended_wrist_only_changes_the_wrist():
 
 @torch.inference_mode()
 def test_calibrated_verification_only_changes_the_judge():
-    paths = [MODELS / f"{v}-package.pt" for v in ("u58", "u78", "u99")]
+    paths = [MODELS / f"{v}-package.pt" for v in ("u58", "u78")]
     if not all(p.is_file() for p in paths):
         pytest.skip("install both packages for the cross-version check")
     a, b = [torch.load(p, weights_only=True, mmap=True) for p in paths]
     reliability.Relations().load_state_dict(b["core"].pop("relations"))
     reliability.Reliability().load_state_dict(b["core"].pop("calibration"))
+    torch.testing.assert_close(a, b, rtol=0, atol=0)
+
+
+@torch.inference_mode()
+def test_resistance_only_changes_act_feedback():
+    paths = [MODELS / f"{v}-package.pt" for v in ("u78", "u99")]
+    if not all(p.is_file() for p in paths):
+        pytest.skip("install both packages for the cross-version check")
+    a, b = [torch.load(p, weights_only=True, mmap=True) for p in paths]
+    resistance.History().load_state_dict(b["core"].pop("resistance"))
+    resistance.Revision().load_state_dict(b["core"].pop("revision"))
     torch.testing.assert_close(a, b, rtol=0, atol=0)

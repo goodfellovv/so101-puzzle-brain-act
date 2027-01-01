@@ -35,9 +35,10 @@ def source(act, split):
                     [act.adapt.sample(x / 255, grid, color) for x in (b, c)], 1
                 )
                 yield (v.fuse(pair) - 0.55) * 3, truth[i + j : i + j + 2]
-    elif split == "procedural":
-        _, count, block, seed, first = config(True)
-        x, y = data(True)
+    elif split in {"procedural", "synthetic-train"}:
+        dev = split == "procedural"
+        _, count, block, seed, first = config(dev)
+        x, y = data(dev)
         projection = torch.load(OUT / "k45.pt", weights_only=True)[1]
         for i in range(count):
             ids = np.random.default_rng([seed, i, 640]).permutation(4)

@@ -1,0 +1,29 @@
+dev 192
+dev n 1024 miss, gross, p95 (11, 3, 2.196988105773926)
+data/unseen/u35-dev.pt 775934dd00c3c6a289b2a386df3790fcf4043bb9fcde71f80e8dbbfdafb65b2d
+trio-dev 192
+trio-dev n 1024 miss, gross, p95 (63, 0, 3.1557812690734863)
+data/unseen/u35-trio-dev.pt 40690f5848a98e9ffb855048cae193b69199ab1028ba6280cc2688b6d59a88cc
+neighbors 192
+neighbors 384
+neighbors n 960 miss, gross, p95 (41, 3, 2.8443994522094727)
+data/unseen/u35-neighbors.pt 071f21a281a4df63f8729f46499f618aa9859cd43d7c5d860761b13b4e75cf35
+train 192
+train 384
+train 576
+train 768
+train 960
+train n 4096 miss, gross, p95 (80, 13, 2.3354291915893555)
+data/unseen/u35-train.pt d0509ae1c0149c8a3d6ba40f2488b7b19e6a8ea6bd5456818523191d07296d0b
+trio-train 192
+trio-train 384
+trio-train 576
+trio-train 768
+trio-train n 3072 miss, gross, p95 (218, 9, 3.448941946029663)
+data/unseen/u35-trio-train.pt 53948fe8b77e36560792cee39c3af16ad684d4341224bea8590f92a4b42e8da2
+procedural 192
+procedural n 1024 miss, gross, p95 (69, 13, 3.256582021713257)
+data/unseen/u35-procedural.pt 3f43ad4759322474f42687acba4ff16a95f67fac3cd43d1610366dec9c8ccb2a
+real 450.16
+user 156.44
+sys 68.18

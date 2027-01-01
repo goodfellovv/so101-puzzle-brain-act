@@ -1,0 +1,8 @@
+counts [ 0  0  0  0  0 14  0  4 30] mean 2.1458333333333335 max 4
+minimum command change [0.25451833 0.35451443 0.4245117  0.4245117 ] max torque change [0. 0. 0. 0.] max qpos change [0. 0. 0. 0.]
+pre-release limits -2.94 torque -2.94 -2.94 jaw 0.29451987431741483 0.29794491056529715
+first opening 0.28500205278396606 0.2850072383880615 torque -2.94 -2.94
+saturation verified True
+real 35.84
+user 17.34
+sys 2.74

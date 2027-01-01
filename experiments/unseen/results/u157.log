@@ -1,0 +1,8 @@
+axis 0 0 24 reachable hit damaged [24 24  0] median mm deg [0.162 0.01  0.28 ]
+axis 0 1 24 reachable hit damaged [23  2 21] median mm deg [-7.035  0.127  0.462]
+axis 1 0 24 reachable hit damaged [24 24  0] median mm deg [-0.057  0.519  0.285]
+axis 1 1 24 reachable hit damaged [24 24  0] median mm deg [0.001 0.426 0.162]
+total 96 95 74 21 passed False
+real 29.95
+user 17.18
+sys 0.89

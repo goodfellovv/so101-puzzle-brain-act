@@ -37,11 +37,14 @@ def target(site, c, axis):
     return direction, point, yaw
 
 
-def demonstration(env, site, c, axis):
+def demonstration(env, site, c, axis, *, back=False):
     outward, point, yaw = target(site, c, axis)
     q = env.data.qpos[:6].copy()
     out = []
     initial = point + outward * 0.012
+    if back and outward[0] > 0:
+        point = point + 0.007 * outward
+        initial = point + 0.009 * outward
     for p, z, n in [
         (initial, 0.051, 1),
         (initial, 0.021, 13),

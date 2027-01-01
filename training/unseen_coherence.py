@@ -25,10 +25,10 @@ def cloth(seed, face, side):
     return (base * alpha + (1 - alpha) * base[:1]).astype(np.uint8)
 
 
-def reference(seed):
+def reference(seed, painter=cloth):
     import torch
 
-    pics = np.stack([cloth(seed, f, 128)[:, ::-1] for f in range(6)], axis=1)
+    pics = np.stack([painter(seed, f, 128)[:, ::-1] for f in range(6)], axis=1)
     small = [
         np.asarray(Image.fromarray(x).resize((16, 16)))
         for x in pics.reshape(-1, 128, 128, 3)
@@ -63,7 +63,7 @@ def layout(seed, i):
     raise RuntimeError(i)
 
 
-def render(config=DEV):
+def render(config=DEV, painter=cloth, *, train=None):
     from training.kit_unseen import substitute
     from training.trio_sources import TrainingSim
 
@@ -75,7 +75,7 @@ def render(config=DEV):
     try:
         rig = RandomMount(env)
         for group in range(count):
-            substitute(env, 0, base + group, cloth)
+            substitute(env, 0, base + group, painter)
             for start in range(SIZE * group, SIZE * (group + 1), 16):
                 path = dest / f"views-{start:04d}.npy"
                 if path.exists():
@@ -85,7 +85,12 @@ def render(config=DEV):
                     target = layout(seed, i)
                     env.bind(target[:, 4].astype(int) % 4)
                     env.reset("scatter_0")
-                    rig.vary(seed, i, shifted=True, train=config != DEV)
+                    rig.vary(
+                        seed,
+                        i,
+                        shifted=True,
+                        train=config != DEV if train is None else train,
+                    )
                     set_cubes(
                         env, target[:, :2], target[:, 2].astype(int), target[:, 3]
                     )
@@ -104,7 +109,7 @@ def render(config=DEV):
         env.close()
 
 
-def batches(act, config=DEV):
+def batches(act, config=DEV, painter=cloth):
     import torch
     from torch.nn import functional as F
 
@@ -116,7 +121,7 @@ def batches(act, config=DEV):
     mat = read(MODELS / "u58-package.pt")["projections"][1]
     dest = Path("outputs/unseen") / label
     for group in range(count):
-        raw = rows(reference(base + group))
+        raw = rows(reference(base + group, painter))
         act.attention.appearance.keys[48:].copy_(encode(F.linear(raw, mat)))
         for start in range(SIZE * group, SIZE * (group + 1), 16):
             path = dest / f"views-{start:04d}.npy"

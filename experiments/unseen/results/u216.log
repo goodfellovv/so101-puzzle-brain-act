@@ -1,0 +1,12 @@
+active keys 27 only 5-axis approach
+dev 1021 excluded 3 counterpart fixed [[8, 7], [3, 3]]
+trio-dev 1024 excluded 0 counterpart fixed [[12, 9], [0, 0]]
+procedural 1011 excluded 13 counterpart fixed [[43, 31], [5, 5]]
+neighbors 957 excluded 3 counterpart fixed [[16, 11], [3, 2]]
+u80 951 excluded 9 counterpart fixed [[47, 40], [7, 6]]
+counts 4964 over fixed [[126, 98], [18, 16]] over moving [[9, 7], [21, 20]]
+saved 0c3b1dece9bbacb48c132ddaf34ef2274e363307d53241bf996635bf456b8df1
+passed True
+real 26.72
+user 13.00
+sys 2.57

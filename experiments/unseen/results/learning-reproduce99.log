@@ -1,0 +1,32 @@
+git archive 0a9b528e6fd4cc2f03dbcbd2894922e382d9e2cf
+/mnt/data/SO101-resistance-training.zip 1502609 7d9774052b12337e05d657d3f225adcb97edeea809033a60125473172ccfcee1
+real 2.99
+user 1.03
+sys 0.28
+data/closed/attention.npy: OK
+data/unseen/u94-train.npz: OK
+data/unseen/u94-dev.npz: OK
+data/unseen/u97.npz: OK
+positive, negative 221 4977
+25 detected, false dev, false demonstrations, premature (18, 48, 48, 0) passed False
+50 detected, false dev, false demonstrations, premature (18, 0, 4, 0) passed False
+75 detected, false dev, false demonstrations, premature (18, 33, 0, 0) passed False
+100 detected, false dev, false demonstrations, premature (18, 0, 0, 0) passed True
+chosen 100 c982a2a56d5a0efd47d744a9c835945bc8d28620449d71c2fcc99a15fc3199ba passed True
+real 29.41
+user 11.70
+sys 1.94
+10 correct 416
+20 correct 440
+22122134b5a7d3e740730eca5419e63e3c537e939d395dfadb4dfb7688f20d20
+real 15.64
+user 6.58
+sys 1.20
+sealed 8e2a7020fe60786198e57a5aa8d531a13b59f53b728f05ee37151a1c367df07f
+real 11.70
+user 5.08
+sys 0.77
+c982a2a56d5a0efd47d744a9c835945bc8d28620449d71c2fcc99a15fc3199ba  checkpoints/unseen/u96.pt
+22122134b5a7d3e740730eca5419e63e3c537e939d395dfadb4dfb7688f20d20  checkpoints/unseen/u98.pt
+8e2a7020fe60786198e57a5aa8d531a13b59f53b728f05ee37151a1c367df07f  checkpoints/unseen/u99-package.pt
+Byte-identical training results

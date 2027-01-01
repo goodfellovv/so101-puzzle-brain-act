@@ -1,0 +1,20 @@
+...............F.                                                        [100%]
+=================================== FAILURES ===================================
+_____________ test_calibrated_verification_only_changes_the_judge ______________
+
+    @torch.inference_mode()
+    def test_calibrated_verification_only_changes_the_judge():
+        paths = [MODELS / f"{v}-package.pt" for v in ("u58", "u78", "u99")]
+        if not all(p.is_file() for p in paths):
+            pytest.skip("install both packages for the cross-version check")
+>       a, b = [torch.load(p, weights_only=True, mmap=True) for p in paths]
+        ^^^^
+E       ValueError: too many values to unpack (expected 2)
+
+tests/test_unseen.py:200: ValueError
+=========================== short test summary info ============================
+FAILED tests/test_unseen.py::test_calibrated_verification_only_changes_the_judge
+1 failed, 16 passed in 46.68s
+real 52.06
+user 19.86
+sys 4.75

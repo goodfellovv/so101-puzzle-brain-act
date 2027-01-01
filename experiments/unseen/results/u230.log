@@ -1,0 +1,16 @@
+u105 2 1 shift 42.23 tick 141 elapsed 141 latent 1 distance, lift height (np.float64(73.4), np.float64(58.9)) initial xy [176.9 -66. ]
+u105 7 2 shift 106.56 tick 706 elapsed 105 latent 1 distance, lift height (np.float64(65.2), np.float64(19.9)) initial xy [290.6  26.4]
+u141 7 2 shift 210.65 tick 4614 elapsed 105 latent 1 distance, lift height (np.float64(425.9), np.float64(19.9)) initial xy [267.3 120.5]
+u141 8 3 shift 10.63 tick 1937 elapsed 166 latent 8 distance, lift height (np.float64(81.0), np.float64(24.9)) initial xy [224.7  57.3]
+u153 0 0 shift 231.48 tick 1200 elapsed 106 latent 1 distance, lift height (np.float64(389.9), np.float64(19.9)) initial xy [285.8  98.4]
+u153 0 1 shift 33.13 tick 984 elapsed 93 latent 1 distance, lift height (np.float64(53.7), np.float64(19.9)) initial xy [275.  -86.2]
+u153 2 2 shift 37.64 tick 2602 elapsed 837 latent 5 distance, lift height (np.float64(149.0), np.float64(118.5)) initial xy [195.1 -44.1]
+u153 7 3 shift 5.84 tick 141 elapsed 141 latent 1 distance, lift height (np.float64(54.4), np.float64(56.4)) initial xy [203.   14.6]
+u153 9 1 shift 9.61 tick 94 elapsed 94 latent 1 distance, lift height (np.float64(50.1), np.float64(19.9)) initial xy [185.5 122.5]
+u195 1 0 shift 4.67 tick 141 elapsed 141 latent 1 distance, lift height (np.float64(106.8), np.float64(58.5)) initial xy [149.8 -22.6]
+u195 6 2 shift 10.69 tick 2133 elapsed 98 latent 1 distance, lift height (np.float64(55.4), np.float64(19.9)) initial xy [184.  -98.1]
+u195 7 0 shift 5.69 tick 1412 elapsed 327 latent 4 distance, lift height (np.float64(242.2), np.float64(122.9)) initial xy [ 85.6 118.4]
+near and early 6 of 12 passed False
+real 1.10
+user 0.59
+sys 0.13

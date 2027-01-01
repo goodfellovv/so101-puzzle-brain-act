@@ -1,0 +1,34 @@
+/root/so101-puzzle-brain-act/outputs/unseen/u195/acceptance-unseen-partial-v1-a89d93c5510e7ced seed 207592403949536754140017726908761951549
+trial 207592403949536754140017726908761951549 1 Собери барабан.
+trial 207592403949536754140017726908761951549 0 Собери лошадку.
+Собери лошадку. [] [] [] True
+tasks 1 inventory 1 full assemblies 0 of 1
+trial 207592403949536754140017726908761951549 2 Собери юлу.
+Собери барабан. [1, 3] [1, 3] [1, 3] False
+tasks 1 inventory 2 full assemblies 0 of 2
+trial 207592403949536754140017726908761951549 3 Собери мяч.
+Собери мяч. [0, 1, 2] [0, 1, 2] [0, 1, 2] True
+trial 207592403949536754140017726908761951549 4 Собери робота.
+Собери юлу. [0, 2, 3] [0, 2, 3] [3] False
+tasks 1 inventory 3 full assemblies 0 of 3
+tasks 2 inventory 4 full assemblies 0 of 4
+trial 207592403949536754140017726908761951549 5 Собери мяч.
+Собери робота. [1, 2] [1, 2] [1, 2] True
+tasks 3 inventory 5 full assemblies 0 of 5
+trial 207592403949536754140017726908761951549 6 Собери лошадку.
+Собери мяч. [1] [1] [1] True
+tasks 4 inventory 6 full assemblies 0 of 6
+trial 207592403949536754140017726908761951549 7 Собери барабан.
+Собери барабан. [2, 3] [2, 3] [2, 3] False
+trial 207592403949536754140017726908761951549 8 Собери воздушного змея.
+Собери воздушного змея. [] [] [] True
+trial 207592403949536754140017726908761951549 9 Собери робота.
+Собери лошадку. [0, 1, 3] [0, 1, 3] [0, 1, 3] False
+tasks 4 inventory 7 full assemblies 0 of 7
+tasks 4 inventory 8 full assemblies 0 of 8
+tasks 5 inventory 9 full assemblies 0 of 9
+Собери робота. [2] [2] [2] True
+tasks 6 inventory 10 full assemblies 0 of 10
+real 2093.70
+user 1.39
+sys 0.52

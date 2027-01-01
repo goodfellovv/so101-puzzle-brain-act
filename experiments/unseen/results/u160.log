@@ -1,0 +1,10 @@
+by corner, reach, correct, other damage, early contact, return
+0 [20 20  0  0 20]
+1 [17 14  0  0 17]
+2 [19 19  0  0 19]
+3 [19 14  0  0 19]
+total 80 [75 67  0  0 75]
+U160 8128437 passed False
+real 66.35
+user 42.16
+sys 0.72

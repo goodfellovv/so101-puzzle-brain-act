@@ -103,7 +103,9 @@ def benchmark():
             flush=True,
         )
         if name == "u80":
-            torch.save((x, y, idx, records), DATA / "u216-physical.pt")
+            np.savez(
+                DATA / "u216-physical.npz", x=x.numpy(), y=y, idx=idx, records=records
+            )
         recordings.append(records)
     values = np.concatenate(recordings)
     np.save(DATA / "u216.npy", values)
@@ -145,9 +147,9 @@ def physical():
     path = DATA / "u217.npz"
     assert not path.exists()
     # Read only our own cached training-time arrays. No test rollout is used.
-    x, y, index, measures = torch.load(
-        DATA / "u216-physical.pt", weights_only=False, map_location="cpu"
-    )
+    with np.load(DATA / "u216-physical.npz") as cached:
+        x = torch.from_numpy(cached["x"])
+        y, index, measures = cached["y"], cached["idx"], cached["records"]
     ids, n = indices(measures)
     act = load_base()
     prior, variant = act.decoder.queries.weight, read(MODEL)

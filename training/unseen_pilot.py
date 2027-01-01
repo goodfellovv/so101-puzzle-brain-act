@@ -10,7 +10,6 @@ from reference_rollout import episode
 from training.unseen_grip_data import MODELS
 from training.vegetables import ARCHIVE, MANIFEST
 
-
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("version")

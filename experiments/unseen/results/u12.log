@@ -1,0 +1,21 @@
+counts [ 0  0  0  0  0 26  0  4 18] mean 2.1458333333333335 max 4
+train 0.02734375 (np.float64(0.01953125), 412)
+verified states 384/384, turns mean/max 2.1458333333333335 4
+fit [6] 384 steps 20
+fit [2] 384 steps 40
+counts [ 0  0  0  0  0 14  0  4 30] mean 2.1458333333333335 max 4
+saved b703d78d78a75dbf11e8faa4df235b7e50327668f3ae549c5a537916bc8e718f
+24 pairs
+48 pairs
+72 pairs
+96 pairs
+14 0 success 25 / 32 safe 32 median error [0.98 0.43] mm
+14 8 success 25 / 32 safe 32 median error [0.98 0.43] mm
+16 0 success 28 / 32 safe 32 median error [0.57 0.51] mm
+16 8 success 25 / 32 safe 32 median error [0.63 1.02] mm
+17 0 success 32 / 32 safe 32 median error [0.29 0.53] mm
+17 8 success 32 / 32 safe 32 median error [0.29 0.53] mm
+error 0.1328125 0.078125 neighbor 0.0 0.0 passed True
+real 68.02
+user 60.87
+sys 1.70

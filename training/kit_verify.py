@@ -8,7 +8,15 @@ import numpy as np
 
 from evaluate import checksum, write
 from library_scene import inventory
-from library_series import TRIO_DISTRIBUTIONS, WEIGHTS, cases, frozen
+from library_series import (
+    REFERENCE,
+    TRIO_DISTRIBUTIONS,
+    UNSEEN,
+    WEIGHTS,
+    cases,
+    frozen,
+    protocol,
+)
 from library_trial import KitTask
 from pixel_layout import NAME, layout
 from sim import Sim
@@ -21,9 +29,10 @@ def verify(folder, weights):
     rows = json.loads((folder / "results.json").read_text())
     seed = int(plan["seed"])
     jobs = cases(seed, plan["distribution"])
+    registered = plan["distribution"] in UNSEEN
     require(
-        plan["factory"] == WEIGHTS
-        and plan["frozen"] == frozen(weights, plan["distribution"]),
+        plan["factory"] == (REFERENCE if registered else WEIGHTS)
+        and plan["frozen"] == frozen(weights, plan["distribution"], plan.get("kit")),
         "implementation or data changed",
     )
     require(
@@ -38,6 +47,7 @@ def verify(folder, weights):
     )
     hits, number, full, corrected, total = 0, 0, 0, 0, 0
     delta = np.zeros(6)
+    ref = protocol(plan, weights) if registered else None
     env = Sim(render=False)
     try:
         for i, (row, (label, count)) in enumerate(
@@ -66,9 +76,17 @@ def verify(folder, weights):
             else:
                 require("foreign_art" not in row, "unexpected alternate artwork")
             rng = np.random.default_rng([seed, i, 6513])
-            trio = plan["distribution"] in TRIO_DISTRIBUTIONS
+            trio = registered or plan["distribution"] in TRIO_DISTRIBUTIONS
             require(row.get("collections", 2) == (3 if trio else 2), "collection count")
             task = KitTask(label, (mix if trio else inventory)(rng, label // 6, count))
+            if registered:
+                task.command = ref.labels[label]
+                require(
+                    row["weights"] == ref.digest
+                    and row.get("public_scene")
+                    and row["sources"] == ref.metadata["sources"],
+                    "registered pictures mismatch",
+                )
             with np.load(path) as log:
                 hit = replay(
                     env, layout, seed, None, i, dict(row, key=NAME), log, kit_task=task

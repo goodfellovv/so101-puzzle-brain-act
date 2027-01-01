@@ -9,7 +9,8 @@ from brain_act.unseen import DepthEncoder
 from evaluate import write
 from library_scene import ROOT
 from reference_policy import feature
-from reference_setup import MANIFEST as DOGS, card
+from reference_setup import MANIFEST as DOGS
+from reference_setup import card
 from training.unseen_audit import inspect
 from training.unseen_grip_data import MODELS
 from training.unseen_grip_fit import quantiles

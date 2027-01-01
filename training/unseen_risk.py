@@ -5,7 +5,7 @@ import torch
 
 from evaluate import checksum
 from reference_policy import build
-from training.closed_risk import solve, distill, validation
+from training.closed_risk import distill, solve, validation
 from training.float_route import evaluate, incidence, rates
 from training.kit_data import prepare
 from training.neural_core import hot

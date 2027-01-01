@@ -1,6 +1,7 @@
 """Check portable enrollment and count exact decisions in a public simulator."""
 
 from pathlib import Path
+
 import torch
 
 from evaluate import checksum

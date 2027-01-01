@@ -1,0 +1,87 @@
+"""A kit new to optimization can be installed and audited using only public assets."""
+
+import ast
+import inspect
+import json
+from unittest.mock import patch
+
+import pytest
+import torch
+
+from brain_act import placement, unseen
+from brain_act.neural import text_input
+from evaluate import evaluate
+from library_series import UNSEEN, cases
+from reference_policy import build
+from reference_scene import stage
+from training.kit_data import prepare
+from training.unseen_grip_data import MODELS
+from training.vegetables import MANIFEST, pack
+from unseen_setup import install
+
+
+def test_new_schedules(tmp_path):
+    for d in UNSEEN:
+        jobs = cases(3773, d)
+        assert len(jobs) == 10 and jobs != cases(3774, d)
+        assert jobs == cases(3773, d)
+        assert {k for k, _ in jobs} == set(range(12, 18))
+        assert {n for _, n in jobs} == ({4} if d == UNSEEN[0] else {0, 1, 2, 3})
+    wrong = tmp_path / "checkpoint"
+    wrong.write_text("invalid")
+    with pytest.raises(ValueError, match="--kit"):
+        evaluate("reference_policy:load", wrong, distribution=UNSEEN[0])
+
+
+def test_scene_without_private_kits(tmp_path):
+    archive = tmp_path / "tiles.zip"
+    pack(archive)
+    with patch("reference_scene.ROOT", tmp_path / "absent"):
+        xml = stage(tmp_path, archive, MANIFEST, public=True)
+    assert xml.is_file() and len(list((tmp_path / "textures").glob("*.png"))) == 72
+
+
+def test_no_geometry_or_external_measurements():
+    for mod in (unseen, placement):
+        for node in ast.walk(ast.parse(inspect.getsource(mod))):
+            if isinstance(node, ast.Attribute):
+                assert node.attr not in {
+                    "qpos",
+                    "sim",
+                    "IK",
+                    "atan2",
+                    "numpy",
+                    "tolist",
+                    "phase",
+                    "time",
+                    "step",
+                }
+            if isinstance(node, ast.Import):
+                assert all(n.name in ("torch", "grip_fusion") for n in node.names)
+
+
+@torch.inference_mode()
+def test_register_kit_without_private_art(tmp_path):
+    path = MODELS / "u14-package.pt"
+    if not path.is_file():
+        pytest.skip("install the portable package")
+    prepare()
+    tiles = tmp_path / "tiles.zip"
+    pack(tiles)
+    data = torch.load(path, weights_only=True, mmap=True)
+    assert data["core"]["grip"].size(0) == 2
+    with (
+        patch("torch.optim.AdamW", side_effect=AssertionError),
+        patch("unseen_setup.ROOT", tmp_path / "absent"),
+    ):
+        state = install(data, tiles, MANIFEST)
+    net = build(state)
+    commands = [text_input(x[1]) for x in json.loads(MANIFEST.read_text())]
+    assert torch.equal(
+        net.brain.instruction(torch.cat(commands) / 128).argmax(-1),
+        torch.arange(12, 18),
+    )
+    rgb = torch.zeros(240, 320, 3, dtype=torch.uint8)
+    _, goal, raw, _ = net(commands[0], rgb, rgb, torch.zeros(1, 6), net.initial())
+    assert goal.shape == (1, 27) and torch.equal(goal[:, 24:], torch.eye(3)[2:])
+    assert raw.shape == (1, 6) and raw.isfinite().all()

@@ -61,6 +61,8 @@ def traced_tick(tick, sim, net, *args):
             "grip_fusion",
             "reference_policy",
             "brain_act.catalogue",
+            "brain_act.placement",
+            "brain_act.unseen",
             "pixel_render",
         } and not key.startswith("<"):
             calls.append(f"{module}.{code.co_qualname}")
@@ -120,7 +122,18 @@ def repredict(folder, plan, weights, ticks, episode=0):
 
     torch.set_num_threads(1)
     torch.backends.nnpack.set_flags(False)
-    if plan["distribution"].startswith("library-"):
+    if plan["distribution"].startswith("unseen-"):
+        from library_series import protocol
+        from library_trial import arrange
+        from reference_policy import load
+
+        spec = protocol(plan, weights)
+        require(checksum(weights) == spec.digest, "checkpoint mismatch")
+        net = load(weights)
+        sim = spec.environment()
+        task, _, _ = arrange(sim, spec.seed, episode, *spec.trials[episode])
+        instruction = spec.labels[plan["cases"][episode][0]]
+    elif plan["distribution"].startswith("library-"):
         from brain_act.kit import load
         from library_scene import LibrarySim, configure_foreign
         from library_series import TRIO_DISTRIBUTIONS

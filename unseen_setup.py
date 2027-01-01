@@ -8,12 +8,12 @@ import torch
 
 from evaluate import checksum
 from library_scene import COMMANDS, NAMES, ROOT
-from reference_setup import register, card, names
+from reference_setup import card, names, register
+from training.kit_data import OUT, prepare
 from training.trio_projection import by_command, encode, rows
-from training.kit_data import prepare, OUT
 from training.trio_reference import prints
-from training.unseen_side import bank
 from training.unseen_grip_data import MODELS
+from training.unseen_side import bank
 
 
 @torch.no_grad()
@@ -49,11 +49,11 @@ def portable(state):
     for k, n in (("top", 48), ("hand", 48), ("grip", 2)):
         core[k] = state[k][:n].clone()
     core["prototypes"] = state["prototypes"][:, :12].clone()
-    return dict(
-        core=core,
-        side=torch.load(MODELS / "u05.pt", weights_only=True),
-        projections=torch.load(OUT / "k45.pt", weights_only=True),
-    )
+    return {
+        "core": core,
+        "side": torch.load(MODELS / "u05.pt", weights_only=True),
+        "projections": torch.load(OUT / "k45.pt", weights_only=True),
+    }
 
 
 @torch.no_grad()

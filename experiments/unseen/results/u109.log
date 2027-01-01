@@ -1,0 +1,11 @@
+gross, misses, new, aligned gross, aligned new, proposals
+initial train (57, 187, 0, 51, 0, 0) dev (20, 84, 0, 20, 0, 0)
+recoverable 60 scenes 55
+25 (20, 84, 0, 20, 0, 0)
+50 (20, 84, 0, 20, 0, 0)
+75 (20, 84, 0, 20, 0, 0)
+100 (14, 80, 0, 17, 0, 11)
+best (100, (14, 80, 0, 17, 0, 11)) passed True 8ecc00b534e9cb662e0b8f06bc5f907ac04d6b91acfffed7faa1c450c2bc095e
+real 25.40
+user 9.98
+sys 2.32

@@ -1,0 +1,10 @@
+attempts 16 jam, held, moved, any, incomplete, >100mm [9 0 7 7 0 0]
+attempts 32 jam, held, moved, any, incomplete, >100mm [18  0 14 14  0  0]
+attempts 48 jam, held, moved, any, incomplete, >100mm [23  0 17 17  0  0]
+attempts 64 jam, held, moved, any, incomplete, >100mm [30  0 20 20  0  0]
+attempts 80 jam, held, moved, any, incomplete, >100mm [37  0 25 25  0  0]
+attempts 96 jam, held, moved, any, incomplete, >100mm [43  0 28 28  0  0]
+passed True
+real 110.95
+user 90.34
+sys 2.53

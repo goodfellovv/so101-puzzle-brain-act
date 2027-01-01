@@ -1,0 +1,4 @@
+model checkpoints/unseen/u61.pt d67c52cfd58e652bac1cb694c5a85699e5b3cf104f51f0c4d733baa5ec48863d
+real 8.42
+user 4.76
+sys 1.19

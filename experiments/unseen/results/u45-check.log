@@ -1,0 +1,15 @@
+0 None 2977 True
+1 None 5000 False
+2 None 5000 False
+3 None 5000 False
+4 None 4665 True
+5 None 3201 True
+6 None 4075 True
+7 None 3825 True
+8 None 3814 True
+9 None 4368 True
+{'seed': '305211699731523979658232764867464078348', 'distribution': 'unseen-full-v1', 'replayed': 10, 'successes': 7, 'full': 7, 'inventory': 10, 'commands': 41925, 'clipped': 17065, 'max_clip_rad': [0.0, 0.0, 0.0, 0.0, 0.0, 0.00018391601562495197], 'stopped': 7, 'network_pairs': 41932}
+Network outputs reproduced 281
+real 151.11
+user 121.04
+sys 12.62

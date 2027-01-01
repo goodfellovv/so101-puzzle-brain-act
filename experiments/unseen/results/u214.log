@@ -1,0 +1,12 @@
+sample 7864389 3072 modes [1022.0, 1284.0, 766.0]
+reachable samples 3072 of 3072
+active keys 27 only 5-axis approach
+sample 5284153 1024 modes [320.0, 439.0, 265.0]
+probe 35 below [0 0] above [0 0] p95 z 0.18943500792323933 p50 mm [0.92624691 2.70152515]
+probe 40 below [0 0] above [0 0] p95 z 0.1925164396465964 p50 mm [0.88279107 2.66519986]
+probe 43 below [0 0] above [0 0] p95 z 0.18860719034882242 p50 mm [1.05985858 2.85504605]
+probe 46 below [0 0] above [0 0] p95 z 0.13193710670888822 p50 mm [1.20929471 2.46040884]
+passed False
+real 30.65
+user 14.45
+sys 2.51

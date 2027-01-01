@@ -4,6 +4,14 @@
 
 [Видео десяти раскладок](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-fruits-u106/unseen/SO101-u106.mp4?download=true) · [Такт от двух RGB до приводов](experiments/unseen/u106/tick-54.md) · [Код с весами](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-fruits-u106/unseen/SO101-unseen-fruits-u106.zip?download=true) · [Модели](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/tree/unseen-fruits-u106/unseen) · [Данные](https://huggingface.co/datasets/goodfellovv/so101-puzzle-brain-act-data/tree/unseen-fruits-u106/unseen)
 
+## Одна модель с разными рисунками
+
+С новым [островным набором](experiments/unseen/cards/islands.png) сеть получила [5/10 полных](experiments/unseen/u140/verified.json) и [8/10 частичных сборок](experiments/unseen/u141/verified.json). С теми же весами на [всех шести фруктах](experiments/unseen/u142/verified.json) получено **9/10**. В одном успешном эпизоде U140 во время повторного захвата рука подняла кубик примерно на 295 мм. На оборудовании этот режим не проверялся.
+
+[Код, веса и установка](experiments/unseen/USAGE.md) · [Видео всех десяти фруктовых попыток](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-kits-u140/unseen/SO101-u142.mp4?download=true) · [Один такт U142](experiments/unseen/u142/tick-54.md)
+
+В дополнительном опыте [на четырёх комплектах](experiments/unseen/u153/verified.json) одна модель распознала состав в 11 из 12 случаев, правильно завершила 7 из 12 частичных сборок. [Видео всех двенадцати](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-kits-u140/unseen/SO101-u153.mp4?download=true) включает фрукты, сказки, собак и овощи.
+
 ## Перенос на новые рисунки
 
 В U106 фрукты знакомы сети. Один файл весов u104.pt на новых цветах дал [3/10 полных](experiments/unseen/u104/verified.json) и [8/10 частичных сборок](experiments/unseen/u105/verified.json). Файл подготовлен один раз до всех трёх серий. В [отдельной конфигурации с 24 названиями](experiments/unseen/results/u147-check.json) сеть подняла нужную деталь в 24/24 первых захватах. В одной пробе посторонний кубик сдвинулся на 2,385 мм. Первые захваты не входят в счёт сборки.

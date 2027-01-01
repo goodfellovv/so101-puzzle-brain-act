@@ -2,6 +2,64 @@
 
 Проверяем перенос между разными рисунками четырёх одинаковых 40-миллиметровых кубиков. Участник опыта приносит карточку набора, затем даёт одну команду. Карта стола, исходные положения кубиков, верхние грани и повороты в карточку не входят.
 
+## Релиз unseen-kits-u140
+
+[Скачать код и веса одним ZIP](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-kits-u140/unseen/SO101-unseen-kits-u140.zip?download=true) · [Базовая модель](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-kits-u140/unseen/u137-package.pt?download=true) · [С установленным набором](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-kits-u140/unseen/u140.pt?download=true) · [Результаты](REPORT.md)
+
+| Задание | Успех | Поставлено | Состав | Остановка | Повтор |
+|---|---:|---:|---:|---:|---|
+| [Острова](u140/results.json) | 5/10 | 32/40 | 9/10 | 8/10 | [U140](u140/verified.json) |
+| [Неполные наборы](u141/results.json) | 8/10 | 16/17 | 10/10 | 9/10 | [U141](u141/verified.json) |
+| [Фрукты](u142/results.json) | 9/10 | 37/40 | 10/10 | 9/10 | [U142](u142/verified.json) |
+
+Видеозаписи всех десяти попыток в каждой серии — [Острова](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-kits-u140/unseen/SO101-u140.mp4?download=true) · [Неполные наборы](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-kits-u140/unseen/SO101-u141.mp4?download=true) · [Фрукты](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-kits-u140/unseen/SO101-u142.mp4?download=true).
+
+Клонируйте [тег на GitHub](https://github.com/goodfellovv/so101-puzzle-brain-act/tree/unseen-kits-u140) либо распакуйте ZIP и перейдите в его корень. Нужны Linux, Python 3.12 и OSMesa. Для скачанного ZIP пропустите команды клонирования и оба скачивания файлов из раздела моделей.
+
+```bash
+git clone --branch unseen-kits-u140 --single-branch https://github.com/goodfellovv/so101-puzzle-brain-act.git so101-u140
+cd so101-u140
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-neural.txt
+export MUJOCO_GL=osmesa LP_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+mkdir -p data/unseen checkpoints/unseen downloads
+package=checkpoints/unseen/u137-package.pt
+weights=checkpoints/unseen/u140.pt
+curl --fail --location --retry 3 https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-kits-u140/unseen/u137-package.pt -o "$package"
+curl --fail --location --retry 3 https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-kits-u140/unseen/u140.pt -o "$weights"
+echo "8f809387b4cb0c3b632397d397f5757a5da5bf4183bf410ab4fc7151274834ed  $package" | sha256sum --check
+echo "59502f967874aa00391231f63d69fe68c7d98a3e43ae004246d3289479f189ce  $weights" | sha256sum --check
+kit=(data/unseen/islands.zip experiments/unseen/cards/islands.json)
+test -s "${kit[0]}" || python -m training.unseen_card "${kit[1]}" "${kit[0]}"
+curl --fail --location --retry 3 https://huggingface.co/datasets/goodfellovv/so101-puzzle-brain-act-data/resolve/unseen-kits-u140/unseen/SO101-u140-traces.zip -o downloads/u140.zip
+python -m training.unseen_smoke downloads/u140.zip "$weights" u140
+```
+
+Команда проверки десять раз подаёт на вход сохранённые первые кадры. Она сопоставляет с записью состав набора, выбор цели, место сборки и шесть команд ACT. Для новых случайных раскладок выполните следующие команды в той же среде.
+
+```bash
+python evaluate.py --distribution unseen-full-v1 --factory reference_policy:load --kit "${kit[@]}" --checkpoint "$weights" --out outputs/unseen/u140 --workers 2
+python evaluate.py --distribution unseen-partial-v1 --factory reference_policy:load --kit "${kit[@]}" --checkpoint "$weights" --out outputs/unseen/u141 --workers 2
+python evaluate.py --distribution reference-fruits-v1 --factory reference_policy:load --kit "${kit[@]}" --checkpoint "$weights" --out outputs/unseen/u142 --workers 2
+
+```
+
+Для своей карточки укажите другие ZIP и JSON. Установщик извлекает зрительные признаки, добавляет текстовые ключи и записывает отдельный файл модели. Существующий файл он не перезаписывает.
+
+```bash
+kit=(data/unseen/custom.zip data/unseen/custom.json)
+weights=checkpoints/unseen/custom.pt
+python unseen_setup.py --package "$package" --kit "${kit[@]}" --output "$weights"
+python evaluate.py --distribution unseen-full-v1 --factory reference_policy:load --kit "${kit[@]}" --checkpoint "$weights" --out outputs/unseen/custom --workers 2
+```
+
+### Общая память для четырёх комплектов
+
+[Скачать u146.pt](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-kits-u140/unseen/u146.pt?download=true) · [Видео всех 24 захватов](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-kits-u140/unseen/SO101-u147.mp4?download=true) · [Видео 12 частичных сборок](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-kits-u140/unseen/SO101-u153.mp4?download=true)
+
+Один файл поддерживает фрукты, сказки, овощи и собак. В 24 коротких проверках первый подъём удался 24 раза. В [12 более длинных проверках](u153/verified.json) прошли только 7 заданий. Три попытки завершились с недостающими частями, ещё в двух при верной постановке сдвинуты чужие кубики. Для повторного рендера сцен с частными наклейками нужны архивы владельца.
+
 ## Как подготовить рисунки
 
 Укажите в JSON шесть пар из префикса файла и команды. [Пример карточки](cards/transport.json). Команды должны различаться. Допустимы исходная строка, та же строка без конечной точки и обе формы в нижнем регистре. Размер команды до 96 байт UTF-8. Префикс определяет только имя файла в архиве.

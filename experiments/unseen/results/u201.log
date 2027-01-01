@@ -1,0 +1,13 @@
+frozen 4e053f2d15617b6c013be96efd85451e22bf5aa0a58bbe8a9980e3adcd6a3efc
+groups collected 1
+groups collected 2
+groups collected 3
+groups collected 4
+groups collected 5
+groups collected 6
+narrow (28, 8, 0, 3) wide (14, 2, 0, 2)
+data 7534c879d92e4004d5e605708b9043ee8b0ceb8fd209ac3fb240633498483bf0
+pooled (12, 4, 0, 1) passed True
+real 463.07
+user 195.45
+sys 103.23

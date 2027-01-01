@@ -1,0 +1,13 @@
+{'seed': '111437294129969888129812541245002879842', 'weights': '5794dbd1aa84aeb390cd08b2f0856863748f0ac9d2daf73954ae4e8141aaee98'}
+kit 0 correct 30
+kit 1 correct 30
+real 43.73
+user 27.76
+sys 10.41
+{'seed': '111437294129969888129812541245002879842', 'weights': '5794dbd1aa84aeb390cd08b2f0856863748f0ac9d2daf73954ae4e8141aaee98'}
+kit 2 correct 6
+kit 3 correct 30
+by kit [30, 30, 6, 30] by count [24, 18, 18, 18, 18] passed False
+real 42.25
+user 28.03
+sys 9.29

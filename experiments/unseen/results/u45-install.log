@@ -1,0 +1,4 @@
+model checkpoints/unseen/u45.pt 068abfd31dee7b06608774d6b19c4fecb5b2ac58cbfc34d2ed683275afd6c159
+real 8.23
+user 4.78
+sys 1.38

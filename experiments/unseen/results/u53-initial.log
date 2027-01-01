@@ -1,0 +1,6 @@
+{'seed': '111437294129969888129812541245002879842', 'weights': '5794dbd1aa84aeb390cd08b2f0856863748f0ac9d2daf73954ae4e8141aaee98'}
+kit 0 correct 30
+kit 1 correct 30
+Jan 01 11:29:31 142825 systemd[1]: so101-many-u53.service: A process of this unit has been killed by the OOM killer.
+Jan 01 11:29:31 142825 systemd[1]: so101-many-u53.service: Failed with result 'oom-kill'.
+Jan 01 11:29:31 142825 systemd[1]: so101-many-u53.service: Consumed 44.114s CPU time, 642.2M memory peak, 0B memory swap peak.

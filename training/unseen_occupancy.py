@@ -70,7 +70,20 @@ def datasets(head, held):
     return [*control, tuple(torch.cat(t) for t in zip(*extra, strict=True))]
 
 
-def loss_on(head, model, data, novel):
+def rank_complete(logits, truth):
+    # A missing target makes the whole arrangement incomplete. Only the training
+    # loss uses the count labels or constructs pairs across scenes.
+    score = -torch.logsumexp(-2 * logits.flatten(0, 1), -1) / 2
+    full = truth == 4
+    near = truth == 3
+    risk = F.binary_cross_entropy_with_logits(
+        score, full.float(), weight=1 + 4 * (~full).float()
+    )
+    pair = F.softplus(1.5 + score[near, None] - score[full][None])
+    return risk + 0.4 * pair.sum() / max(1, pair.numel())
+
+
+def loss_on(head, model, data, novel, rank):
     x, old, y = data
     logits, number, change = model.estimate(x, old)
     if novel:
@@ -87,15 +100,16 @@ def loss_on(head, model, data, novel):
     c = F.binary_cross_entropy_with_logits(
         logits, y.float(), pos_weight=torch.tensor(1.45)
     )
-    return c + 0.4 * b + 0.18 * a + 0.0007 * change.square().mean()
+    loss = c + 0.4 * b + 0.18 * a + 0.0007 * change.square().mean()
+    return loss + 0.21 * rank_complete(logits, truth) if rank else loss
 
 
-def train():
+def train(rank=False):
     from brain_act.occupancy import Occupancy
 
     head, resolver = frozen()
     torch.manual_seed(2357731)
-    dest = MODELS / "u166.pt"
+    dest = MODELS / ("u170.pt" if rank else "u166.pt")
     if dest.exists():
         raise FileExistsError(dest)
     train, dev = inputs(TRAIN), inputs(DEV)
@@ -134,8 +148,8 @@ def train():
             draw(d, size) for d, size in zip(familiar, (8, 10, 10, 24), strict=True)
         ]
         batch = [torch.cat(t) for t in zip(*samples, strict=True)]
-        loss = 0.65 * loss_on(head, model, batch, False)
-        loss = loss + loss_on(head, model, draw(train, 80), True)
+        loss = 0.65 * loss_on(head, model, batch, False, rank)
+        loss = loss + loss_on(head, model, draw(train, 80), True, rank)
         opt.zero_grad()
         loss.backward()
         torch.nn.utils.clip_grad_norm_(model.module.parameters(), 2)
@@ -144,12 +158,12 @@ def train():
 
 
 @torch.inference_mode()
-def transfer():
+def transfer(rank=False):
     from brain_act.occupancy import Occupancy
 
     head, base = frozen()
     variant = Occupancy(base)
-    variant.module.load_state_dict(read(MODELS / "u166.pt"))
+    variant.module.load_state_dict(read(MODELS / ("u170.pt" if rank else "u166.pt")))
     ok = True
     total, changed = 0, 0
     for name, n in [("u91", 12), ("u136", 8)]:
@@ -171,4 +185,11 @@ def transfer():
 if __name__ == "__main__":
     p = ArgumentParser()
     p.add_argument("task", choices=["diagnose", "train", "transfer"])
-    globals()[p.parse_args().task]()
+    p.add_argument("--rank", action="store_true")
+    args = p.parse_args()
+    if args.task == "diagnose":
+        diagnose()
+    elif args.task == "train":
+        train(args.rank)
+    else:
+        transfer(args.rank)

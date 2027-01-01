@@ -1,11 +1,13 @@
 """Fit ACT's revision head and bench-test retraction from physical obstructions."""
 
+import argparse
+
 import numpy as np
 import torch
-from torch import nn
 from torch.nn import functional as F
 
 from brain_act.neural import hard
+from brain_act.resistance import History, Revision
 from evaluate import checksum
 from expert.kinematics import has_grasp
 from floating_scene import remove_tape
@@ -16,18 +18,7 @@ from training.kit_data import prepare
 from training.unseen_grip_data import DATA, MODELS
 from training.unseen_obstruction import start
 from training.unseen_stall_check import SEED
-from training.unseen_stall_memory import History
 from training.unseen_texture import read
-
-
-class Revision(nn.Module):
-    def __init__(self):
-        super().__init__()
-        self.vote = nn.Sequential(nn.Linear(22, 48), nn.SiLU(), nn.Linear(48, 12))
-
-    def forward(self, previous, candidate, refresh, resistance):
-        x = torch.cat([previous, candidate, refresh, resistance], 1)
-        return self.vote(x).split([10, 2], 1)
 
 
 def fit():
@@ -160,4 +151,10 @@ def run():
 
 
 if __name__ == "__main__":
-    run()
+    p = argparse.ArgumentParser()
+    p.add_argument("--fit-only", action="store_true")
+    if p.parse_args().fit_only:
+        prepare()
+        fit()
+    else:
+        run()

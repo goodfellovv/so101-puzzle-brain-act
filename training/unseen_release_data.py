@@ -102,7 +102,27 @@ python -m training.unseen_quadrants
 """
 
 
-def build(dest, focus=False, boundary=False, quadrants=False):
+RESISTANCE = [
+    "data/closed/attention.npy",
+    "data/unseen/u94-train.npz",
+    "data/unseen/u94-dev.npz",
+    "data/unseen/u97.npz",
+]
+SENSOR_GUIDE = """# Обучение обратной связи захвата
+
+Численные наблюдения ACT из отдельных физических проб. В строке каждой записи NPZ по шесть углов внутреннего запроса, предыдущего и текущего показания энкодеров. Метки в result описывают удержание, блокировку и длину последовательности. U94 train используется для обучения, U94 dev для выбора шага, U97 для проверки. Первая колонка attention.npy содержит индекс учебного запроса, остальные 18 — те же сенсорные признаки. Веса U78 должны быть в checkpoints/unseen. Отдельные запуски проверки U81–U83 не содержат этого наблюдателя.
+
+```bash
+export MUJOCO_GL=osmesa LP_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+sha256sum --check unseen-resistance.sha256
+python -m training.unseen_stall_memory
+python -m training.unseen_disengage --fit-only
+python -m training.unseen_responsive --package-only
+```
+"""
+
+
+def build(dest, focus=False, boundary=False, quadrants=False, resistance=False):
     items = FOCUS if focus else INPUTS
     name = "unseen-focus" if focus else "unseen-skills"
     guide = GUIDE if focus else INSTRUCTIONS
@@ -110,6 +130,8 @@ def build(dest, focus=False, boundary=False, quadrants=False):
         name, items, guide = "unseen-boundary", BOUNDARY, BORDER_GUIDE
     if quadrants:
         name, items, guide = "unseen-quadrants", QUADRANTS, QUADRANT_GUIDE
+    if resistance:
+        name, items, guide = "unseen-resistance", RESISTANCE, SENSOR_GUIDE
     manifest = "".join(f"{checksum(Path(f))}  {f}\n" for f in items)
     with ZipFile(dest, "x", compression=ZIP_DEFLATED, compresslevel=3) as z:
         for path in items:
@@ -129,5 +151,6 @@ if __name__ == "__main__":
     options.add_argument("--focus", action="store_true")
     options.add_argument("--boundary", action="store_true")
     options.add_argument("--quadrants", action="store_true")
+    options.add_argument("--resistance", action="store_true")
     args = p.parse_args()
-    build(args.zip, args.focus, args.boundary, args.quadrants)
+    build(args.zip, args.focus, args.boundary, args.quadrants, args.resistance)

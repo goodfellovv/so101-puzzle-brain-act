@@ -177,6 +177,29 @@ class MultiViewACT(FocusACT):
         return self.contact.shift((contact - 0.4).flatten(1))
 
 
+class ResponsiveACT(MultiViewACT):
+    """Extend joint memory with the hidden state of a resistance observer."""
+
+    def initial(self):
+        old = super().initial()
+        return (
+            old[:3] + (F.pad(old[3], (0, self.history.memory.hidden_size)),) + old[4:]
+        )
+
+    def feedback(self, old, target, previous, q, candidate, refresh, evidence):
+        prior, memory = previous[:, :6], previous[:, 6:]
+        candidate, refresh = self.observer(
+            candidate, refresh, q, prior, target, evidence
+        )
+        signal, h = self.history(
+            target[:, None], prior[:, None], q[:, None], memory[None]
+        )
+        scores, update = self.revision(
+            old, candidate, refresh, hard(signal[:, 0])[:, 1:]
+        )
+        return hard(scores), hard(update)[:, 1:], torch.cat([q, h[0]], 1)
+
+
 class PrintedACT(nn.Module):
     def __init__(self, core, memory):
         super().__init__()
@@ -226,6 +249,8 @@ def build(state):
     b.inventory.load_state_dict(state["inventory"], assign=True)
     with torch.device("meta"):
         actuator = MultiViewACT if "multi" in state else FocusACT
+        if "resistance" in state:
+            actuator = ResponsiveACT
         act = actuator(
             net.act.decoder.queries.weight.size(0) // 6,
             net.act.decoder.factor.weight.size(0),
@@ -233,6 +258,13 @@ def build(state):
         )
     act.attention = net.act.attention
     act.load_state_dict(net.act.state_dict(), assign=True)
+    if "resistance" in state:
+        from brain_act.resistance import History, Revision
+
+        act.history = History()
+        act.revision = Revision()
+        act.history.load_state_dict(state["resistance"], assign=True)
+        act.revision.load_state_dict(state["revision"], assign=True)
     act.attention.appearance.keys = nn.Parameter(state["hand"])
     act.attention.propose.load_state_dict(state["proposal"], assign=True)
     if "margin" in state:

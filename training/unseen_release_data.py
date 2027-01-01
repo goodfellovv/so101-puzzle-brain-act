@@ -84,12 +84,32 @@ python -m training.unseen_margin_package --package-only
 """
 
 
-def build(dest, focus=False, boundary=False):
+QUADRANTS = [f"data/unseen/u68-{i:02d}.pt" for i in range(12)]
+QUADRANT_GUIDE = """# Решение об окончании по локальным признакам
+
+12 групп новых процедурных рисунков содержат по 180 сцен. Каждая группа содержит тензоры признаков четырёх деталей с четырьмя поворотами внутренних карт внимания, порядок размещения и метки четырёх деталей. Метки 0, 1, 2 и 3 означают правильную постановку, сдвиг, поворот и другую сторону. Первые восемь групп использованы для обучения, остальные четыре для выбора шага. Данные оценки U67 и U70 не использованы.
+
+Для повторного дообучения нужны чистый клон с установленным requirements-neural.txt и u22.pt в checkpoints/unseen. Распакуйте этот архив и SO101-boundary-training.zip из корня проекта и выполните команды.
+
+```bash
+export MUJOCO_GL=osmesa LP_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+sha256sum --check unseen-boundary.sha256
+sha256sum --check unseen-quadrants.sha256
+python -m training.unseen_quadrants
+```
+
+Контрольную сумму сверьте по experiments/unseen/results/u69.log. Эта проверка воспроизводит обучение оценки постановки. Официальные прогоны птиц и морских животных проходили без этой ветви.
+"""
+
+
+def build(dest, focus=False, boundary=False, quadrants=False):
     items = FOCUS if focus else INPUTS
     name = "unseen-focus" if focus else "unseen-skills"
     guide = GUIDE if focus else INSTRUCTIONS
     if boundary:
         name, items, guide = "unseen-boundary", BOUNDARY, BORDER_GUIDE
+    if quadrants:
+        name, items, guide = "unseen-quadrants", QUADRANTS, QUADRANT_GUIDE
     manifest = "".join(f"{checksum(Path(f))}  {f}\n" for f in items)
     with ZipFile(dest, "x", compression=ZIP_DEFLATED, compresslevel=3) as z:
         for path in items:
@@ -108,5 +128,6 @@ if __name__ == "__main__":
     options = p.add_mutually_exclusive_group()
     options.add_argument("--focus", action="store_true")
     options.add_argument("--boundary", action="store_true")
+    options.add_argument("--quadrants", action="store_true")
     args = p.parse_args()
-    build(args.zip, args.focus, args.boundary)
+    build(args.zip, args.focus, args.boundary, args.quadrants)

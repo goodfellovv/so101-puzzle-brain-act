@@ -4,6 +4,7 @@ import torch
 from torch import nn
 from torch.nn import functional as F
 
+from brain_act.reliability import Relations
 from evaluate import checksum
 from reference_policy import load
 from training.kit_data import prepare
@@ -11,25 +12,6 @@ from training.unseen_grip_data import DATA, MODELS
 from training.unseen_terminal import rates
 from training.unseen_terminal_check import choose
 from training.unseen_texture import read
-
-
-class Relations(nn.Module):
-    def __init__(self):
-        super().__init__()
-        self.encode = nn.Sequential(
-            nn.LayerNorm(25), nn.Linear(25, 12), nn.SiLU(), nn.Linear(12, 10)
-        )
-        self.mix = nn.Sequential(
-            nn.Linear(6 * 10, 48), nn.SiLU(), nn.Linear(48, 24), nn.SiLU()
-        )
-        self.quality = nn.Linear(24, 1)
-        self.classify = nn.Linear(24, 4)
-        self.weight = nn.Parameter(torch.tensor([0.75]))
-
-    def forward(self, x, history):
-        z = self.encode(x[..., :150].unflatten(-1, (6, 25))).flatten(-2)
-        h = self.mix(z)
-        return self.weight * history + self.quality(h), h
 
 
 class Compare(nn.Module):

@@ -216,6 +216,13 @@ def build(state):
     else:
         b.board.verify = SharedVerifier()
     b.board.verify.load_state_dict(state["verifier"], assign=True)
+    if "relations" in state:
+        from brain_act.reliability import Mixture, Relations, Reliability
+
+        branch, gate = Relations(), Reliability()
+        branch.load_state_dict(state["relations"], assign=True)
+        gate.load_state_dict(state["calibration"], assign=True)
+        b.board.verify.judge = Mixture(b.board.verify.judge, branch, gate)
     b.inventory.load_state_dict(state["inventory"], assign=True)
     with torch.device("meta"):
         actuator = MultiViewACT if "multi" in state else FocusACT

@@ -1,43 +1,16 @@
 """Estimate the reliability of complementary image checks using training groups."""
 
 import torch
-from torch import nn
 from torch.nn import functional as F
 
+from brain_act.reliability import Mixture, Relations, Reliability
 from evaluate import checksum
 from reference_policy import load
 from training.kit_data import prepare
 from training.unseen_grip_data import DATA, MODELS
-from training.unseen_quadrants import Relations, common, decisions
+from training.unseen_quadrants import common, decisions
 from training.unseen_terminal import compare, rates
 from training.unseen_texture import read
-
-
-class Reliability(nn.Module):
-    def __init__(self):
-        super().__init__()
-        self.gate = nn.Sequential(nn.Linear(6, 16), nn.SiLU(), nn.Linear(16, 2))
-
-    def forward(self, code):
-        vote = self.gate((code * 0.25).tanh())
-        adjusted = torch.lerp(code[..., 0:1], code[..., 1:2], vote[..., 0:1].sigmoid())
-        return adjusted + vote[..., 1:2]
-
-
-class Mixture(nn.Module):
-    def __init__(self, base, student, fuse):
-        super().__init__()
-        self.base = base
-        self.student = student
-        self.fuse = fuse
-
-    def evidence(self, x):
-        old = self.base(x)
-        new, h = self.student(x, old)
-        return torch.cat([old, new, self.student.classify(h)], -1)
-
-    def forward(self, x):
-        return self.fuse(self.evidence(x))
 
 
 @torch.no_grad()

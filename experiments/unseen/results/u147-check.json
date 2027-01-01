@@ -1,0 +1,1175 @@
+{
+  "seed": "214287154236238837217300056554973421427",
+  "weights": "72bf17f5aa9906dc308baf8fc5e38c449692258ccc506a8b311978df711e2b25",
+  "cases": [
+    [
+      0,
+      1,
+      5,
+      2
+    ],
+    [
+      0,
+      1,
+      4,
+      2
+    ],
+    [
+      0,
+      3,
+      2,
+      3
+    ],
+    [
+      0,
+      3,
+      3,
+      4
+    ],
+    [
+      0,
+      2,
+      0,
+      3
+    ],
+    [
+      0,
+      2,
+      1,
+      1
+    ],
+    [
+      1,
+      2,
+      1,
+      4
+    ],
+    [
+      1,
+      2,
+      2,
+      2
+    ],
+    [
+      1,
+      0,
+      5,
+      3
+    ],
+    [
+      1,
+      0,
+      0,
+      2
+    ],
+    [
+      1,
+      3,
+      3,
+      3
+    ],
+    [
+      1,
+      3,
+      4,
+      1
+    ],
+    [
+      2,
+      1,
+      0,
+      3
+    ],
+    [
+      2,
+      1,
+      4,
+      1
+    ],
+    [
+      2,
+      3,
+      5,
+      2
+    ],
+    [
+      2,
+      3,
+      2,
+      2
+    ],
+    [
+      2,
+      0,
+      1,
+      4
+    ],
+    [
+      2,
+      0,
+      3,
+      3
+    ],
+    [
+      3,
+      0,
+      0,
+      1
+    ],
+    [
+      3,
+      0,
+      2,
+      4
+    ],
+    [
+      3,
+      1,
+      4,
+      2
+    ],
+    [
+      3,
+      1,
+      5,
+      3
+    ],
+    [
+      3,
+      2,
+      1,
+      2
+    ],
+    [
+      3,
+      2,
+      3,
+      3
+    ]
+  ],
+  "passed": true,
+  "scores": [
+    6,
+    6,
+    6,
+    6
+  ],
+  "trials": [
+    {
+      "kit": 0,
+      "face": 5,
+      "truth": [
+        0,
+        2
+      ],
+      "predicted": [
+        0,
+        2
+      ],
+      "number": 2,
+      "inventory": true,
+      "goal": 0,
+      "valid": true,
+      "ids": [
+        0,
+        2,
+        7,
+        5
+      ],
+      "steps": 220,
+      "longest": [
+        81,
+        0,
+        0,
+        0
+      ],
+      "height_mm": [
+        65.36216273627238,
+        19.9387984322609,
+        19.938798432379517,
+        19.938798432379535
+      ],
+      "foreign_shift_mm": [
+        4.728191758107736e-06,
+        4.728216063775644e-06
+      ],
+      "untouched": true,
+      "success": true,
+      "trace_sha256": "e0bff68e89f8b4650f7704b7fb7bddbc9d06182703820d3125f530d2c97f4480"
+    },
+    {
+      "kit": 0,
+      "face": 4,
+      "truth": [
+        0,
+        3
+      ],
+      "predicted": [
+        0,
+        3
+      ],
+      "number": 2,
+      "inventory": true,
+      "goal": 3,
+      "valid": true,
+      "ids": [
+        0,
+        6,
+        3,
+        5
+      ],
+      "steps": 220,
+      "longest": [
+        0,
+        0,
+        80,
+        0
+      ],
+      "height_mm": [
+        19.93879843226089,
+        19.93879843223185,
+        64.76461027706014,
+        19.938798432231852
+      ],
+      "foreign_shift_mm": [
+        4.72819945825604e-06,
+        4.7281882651012585e-06
+      ],
+      "untouched": true,
+      "success": true,
+      "trace_sha256": "691ac0c4edcb64d687ecc88c622a0b707666ed60c200bf528db4dc00acd87d93"
+    },
+    {
+      "kit": 0,
+      "face": 2,
+      "truth": [
+        0,
+        1,
+        3
+      ],
+      "predicted": [
+        0,
+        1,
+        3
+      ],
+      "number": 3,
+      "inventory": true,
+      "goal": 1,
+      "valid": true,
+      "ids": [
+        1,
+        4,
+        3,
+        0
+      ],
+      "steps": 220,
+      "longest": [
+        86,
+        0,
+        0,
+        0
+      ],
+      "height_mm": [
+        72.50667562340513,
+        19.938798432260896,
+        19.93879843252779,
+        19.938798432260928
+      ],
+      "foreign_shift_mm": [
+        4.72821095538035e-06
+      ],
+      "untouched": true,
+      "success": true,
+      "trace_sha256": "7a573913cef799e3f26fdd28fc217349ec3b8380a2392254a418a63a89d4769c"
+    },
+    {
+      "kit": 0,
+      "face": 3,
+      "truth": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "predicted": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "number": 4,
+      "inventory": true,
+      "goal": 0,
+      "valid": true,
+      "ids": [
+        3,
+        0,
+        2,
+        1
+      ],
+      "steps": 220,
+      "longest": [
+        0,
+        80,
+        0,
+        0
+      ],
+      "height_mm": [
+        19.938798432260874,
+        64.9335421969579,
+        19.93879843229342,
+        19.938798433030232
+      ],
+      "foreign_shift_mm": [],
+      "untouched": true,
+      "success": true,
+      "trace_sha256": "d8c8a252c256ef5d4633eb97ae5787089ca52868839a49fbda9b0c6cca4247f1"
+    },
+    {
+      "kit": 0,
+      "face": 0,
+      "truth": [
+        0,
+        2,
+        3
+      ],
+      "predicted": [
+        0,
+        2,
+        3
+      ],
+      "number": 3,
+      "inventory": true,
+      "goal": 3,
+      "valid": true,
+      "ids": [
+        6,
+        0,
+        3,
+        2
+      ],
+      "steps": 220,
+      "longest": [
+        0,
+        0,
+        80,
+        0
+      ],
+      "height_mm": [
+        19.938798432316457,
+        19.93879843231644,
+        64.70622297053269,
+        19.938798432231867
+      ],
+      "foreign_shift_mm": [
+        4.728193349754071e-06
+      ],
+      "untouched": true,
+      "success": true,
+      "trace_sha256": "d31cd26a1e1021949a5f3061c99dae7623677638eb3dfe13913bd480aab6b3d1"
+    },
+    {
+      "kit": 0,
+      "face": 1,
+      "truth": [
+        0
+      ],
+      "predicted": [
+        0
+      ],
+      "number": 1,
+      "inventory": true,
+      "goal": 0,
+      "valid": true,
+      "ids": [
+        4,
+        7,
+        6,
+        0
+      ],
+      "steps": 220,
+      "longest": [
+        0,
+        0,
+        0,
+        99
+      ],
+      "height_mm": [
+        19.93879843223184,
+        19.938798432293463,
+        19.93879843231637,
+        85.55610123021289
+      ],
+      "foreign_shift_mm": [
+        4.728207547204017e-06,
+        4.7282038286516045e-06,
+        4.728189996085691e-06
+      ],
+      "untouched": true,
+      "success": true,
+      "trace_sha256": "1997e7323422fca5431ba58a3334b9a81824129fd1fa7c8d3fa3e30908b11b73"
+    },
+    {
+      "kit": 1,
+      "face": 1,
+      "truth": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "predicted": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "number": 4,
+      "inventory": true,
+      "goal": 2,
+      "valid": true,
+      "ids": [
+        0,
+        2,
+        3,
+        1
+      ],
+      "steps": 220,
+      "longest": [
+        0,
+        80,
+        0,
+        0
+      ],
+      "height_mm": [
+        19.938798432231888,
+        64.70036943996409,
+        19.938798432260896,
+        19.938798432316453
+      ],
+      "foreign_shift_mm": [],
+      "untouched": true,
+      "success": true,
+      "trace_sha256": "232d92d2e9e84bad1df12f3a8f4bfddb0f560d811e83241a3ba2e7ed3f94f820"
+    },
+    {
+      "kit": 1,
+      "face": 2,
+      "truth": [
+        0,
+        3
+      ],
+      "predicted": [
+        0,
+        3
+      ],
+      "number": 2,
+      "inventory": true,
+      "goal": 3,
+      "valid": true,
+      "ids": [
+        0,
+        5,
+        7,
+        3
+      ],
+      "steps": 220,
+      "longest": [
+        0,
+        0,
+        0,
+        83
+      ],
+      "height_mm": [
+        19.938798432316396,
+        19.938798433072314,
+        19.938798432379528,
+        66.01027209913333
+      ],
+      "foreign_shift_mm": [
+        4.729056365254669e-06,
+        4.728182264214436e-06
+      ],
+      "untouched": true,
+      "success": true,
+      "trace_sha256": "b2fde96113459b273b41d49fb75b7e82d4e5c3485ec8f4876caa07abee774c44"
+    },
+    {
+      "kit": 1,
+      "face": 5,
+      "truth": [
+        0,
+        1,
+        2
+      ],
+      "predicted": [
+        0,
+        1,
+        2
+      ],
+      "number": 3,
+      "inventory": true,
+      "goal": 0,
+      "valid": true,
+      "ids": [
+        1,
+        5,
+        2,
+        0
+      ],
+      "steps": 220,
+      "longest": [
+        0,
+        0,
+        0,
+        86
+      ],
+      "height_mm": [
+        19.93879843226086,
+        19.938798432379503,
+        19.93879843223186,
+        71.6456443256157
+      ],
+      "foreign_shift_mm": [
+        4.728196920459701e-06
+      ],
+      "untouched": true,
+      "success": true,
+      "trace_sha256": "f8c3ace36c9184bd92a1b32c65e3e704ae689ec5fae7a650cd7e9fb13fc3e9de"
+    },
+    {
+      "kit": 1,
+      "face": 0,
+      "truth": [
+        1,
+        2
+      ],
+      "predicted": [
+        1,
+        2
+      ],
+      "number": 2,
+      "inventory": true,
+      "goal": 2,
+      "valid": true,
+      "ids": [
+        2,
+        1,
+        5,
+        6
+      ],
+      "steps": 220,
+      "longest": [
+        80,
+        0,
+        0,
+        0
+      ],
+      "height_mm": [
+        64.92996681551665,
+        19.93879843223185,
+        19.938798432260885,
+        19.938798432379517
+      ],
+      "foreign_shift_mm": [
+        4.7281921407745885e-06,
+        4.728202470275393e-06
+      ],
+      "untouched": true,
+      "success": true,
+      "trace_sha256": "99d284fb62f7ef73801b746e76aaaa3652be56ebb5acc33d161714188f26299c"
+    },
+    {
+      "kit": 1,
+      "face": 3,
+      "truth": [
+        0,
+        2,
+        3
+      ],
+      "predicted": [
+        0,
+        2,
+        3
+      ],
+      "number": 3,
+      "inventory": true,
+      "goal": 0,
+      "valid": true,
+      "ids": [
+        3,
+        7,
+        0,
+        2
+      ],
+      "steps": 220,
+      "longest": [
+        0,
+        0,
+        87,
+        0
+      ],
+      "height_mm": [
+        19.938798432231874,
+        19.938798432231867,
+        72.57945590700751,
+        19.938798432260857
+      ],
+      "foreign_shift_mm": [
+        4.728200067024689e-06
+      ],
+      "untouched": true,
+      "success": true,
+      "trace_sha256": "2789abe29eb24a417a6969d7ec88317159b94bcb6c85f8cb0564e0cbdb40010a"
+    },
+    {
+      "kit": 1,
+      "face": 4,
+      "truth": [
+        1
+      ],
+      "predicted": [
+        1
+      ],
+      "number": 1,
+      "inventory": true,
+      "goal": 1,
+      "valid": true,
+      "ids": [
+        7,
+        4,
+        5,
+        1
+      ],
+      "steps": 220,
+      "longest": [
+        0,
+        0,
+        0,
+        86
+      ],
+      "height_mm": [
+        19.938798432231867,
+        19.93879843231645,
+        19.938798432293435,
+        72.83554829302273
+      ],
+      "foreign_shift_mm": [
+        4.7281953824673516e-06,
+        4.7281765240343276e-06,
+        4.72819178910254e-06
+      ],
+      "untouched": true,
+      "success": true,
+      "trace_sha256": "e138144203617c90cfeff71ed4a74376145f2d7961a4e73f2fa6678bcdf7d2a2"
+    },
+    {
+      "kit": 2,
+      "face": 0,
+      "truth": [
+        0,
+        1,
+        3
+      ],
+      "predicted": [
+        0,
+        1,
+        3
+      ],
+      "number": 3,
+      "inventory": true,
+      "goal": 0,
+      "valid": true,
+      "ids": [
+        0,
+        3,
+        6,
+        1
+      ],
+      "steps": 220,
+      "longest": [
+        81,
+        0,
+        0,
+        0
+      ],
+      "height_mm": [
+        65.43942241204272,
+        19.938798432316382,
+        19.938798432316425,
+        19.938798432231867
+      ],
+      "foreign_shift_mm": [
+        4.728184811661785e-06
+      ],
+      "untouched": true,
+      "success": true,
+      "trace_sha256": "4df40c9d8fb1221af079841e4fd43226439c094d9edaeff93760c4794491670f"
+    },
+    {
+      "kit": 2,
+      "face": 4,
+      "truth": [
+        1
+      ],
+      "predicted": [
+        1
+      ],
+      "number": 1,
+      "inventory": true,
+      "goal": 1,
+      "valid": true,
+      "ids": [
+        1,
+        5,
+        6,
+        4
+      ],
+      "steps": 220,
+      "longest": [
+        86,
+        0,
+        0,
+        0
+      ],
+      "height_mm": [
+        73.05767821296638,
+        21.685122253705284,
+        19.93879843223187,
+        19.938798432293453
+      ],
+      "foreign_shift_mm": [
+        2.385366068035922,
+        4.728188187351548e-06,
+        4.728201628843983e-06
+      ],
+      "untouched": false,
+      "success": true,
+      "trace_sha256": "82784c0c6961fab4b2e5ffbe5fdb96a6f3be29f9c352ab019093d7cac69bab8c"
+    },
+    {
+      "kit": 2,
+      "face": 5,
+      "truth": [
+        2,
+        3
+      ],
+      "predicted": [
+        2,
+        3
+      ],
+      "number": 2,
+      "inventory": true,
+      "goal": 3,
+      "valid": true,
+      "ids": [
+        2,
+        7,
+        5,
+        3
+      ],
+      "steps": 220,
+      "longest": [
+        0,
+        0,
+        0,
+        80
+      ],
+      "height_mm": [
+        19.938798432316414,
+        19.938798432316453,
+        19.93879843223185,
+        65.1096165618214
+      ],
+      "foreign_shift_mm": [
+        4.7281975432062466e-06,
+        4.728207749429217e-06
+      ],
+      "untouched": true,
+      "success": true,
+      "trace_sha256": "a54c9a1cbfe33d8dd78c431ff19e03c2dbedbf704fd2163a41931660528e65bf"
+    },
+    {
+      "kit": 2,
+      "face": 2,
+      "truth": [
+        2,
+        3
+      ],
+      "predicted": [
+        2,
+        3
+      ],
+      "number": 2,
+      "inventory": true,
+      "goal": 3,
+      "valid": true,
+      "ids": [
+        2,
+        5,
+        3,
+        7
+      ],
+      "steps": 220,
+      "longest": [
+        0,
+        0,
+        81,
+        0
+      ],
+      "height_mm": [
+        19.938798432421,
+        19.93879843231642,
+        65.56371603279457,
+        19.93879843237953
+      ],
+      "foreign_shift_mm": [
+        4.7281811332154335e-06,
+        4.728218190911442e-06
+      ],
+      "untouched": true,
+      "success": true,
+      "trace_sha256": "0553b567bb1e11a793e8933768bd3612d9b55667f275595fe412c737339f08b1"
+    },
+    {
+      "kit": 2,
+      "face": 1,
+      "truth": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "predicted": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "number": 4,
+      "inventory": true,
+      "goal": 2,
+      "valid": true,
+      "ids": [
+        3,
+        1,
+        2,
+        0
+      ],
+      "steps": 220,
+      "longest": [
+        0,
+        0,
+        82,
+        0
+      ],
+      "height_mm": [
+        19.938798432231856,
+        19.93879843231644,
+        65.24605904339334,
+        19.938798432231845
+      ],
+      "foreign_shift_mm": [],
+      "untouched": true,
+      "success": true,
+      "trace_sha256": "5fb0f3afdfdf55097b1fb3efde456094894bb3d27e1088cf15c538fab4bd855a"
+    },
+    {
+      "kit": 2,
+      "face": 3,
+      "truth": [
+        1,
+        2,
+        3
+      ],
+      "predicted": [
+        1,
+        2,
+        3
+      ],
+      "number": 3,
+      "inventory": true,
+      "goal": 3,
+      "valid": true,
+      "ids": [
+        2,
+        3,
+        7,
+        1
+      ],
+      "steps": 220,
+      "longest": [
+        0,
+        81,
+        0,
+        0
+      ],
+      "height_mm": [
+        19.938798432316375,
+        65.55798011563981,
+        19.93879843223184,
+        19.938798432231863
+      ],
+      "foreign_shift_mm": [
+        4.728191761933411e-06
+      ],
+      "untouched": true,
+      "success": true,
+      "trace_sha256": "91c143685fc63a32612087ee5fa23d29007a16ad719c7dfc35ce791780b7b133"
+    },
+    {
+      "kit": 3,
+      "face": 0,
+      "truth": [
+        0
+      ],
+      "predicted": [
+        0
+      ],
+      "number": 1,
+      "inventory": true,
+      "goal": 0,
+      "valid": true,
+      "ids": [
+        4,
+        5,
+        7,
+        0
+      ],
+      "steps": 220,
+      "longest": [
+        0,
+        0,
+        0,
+        86
+      ],
+      "height_mm": [
+        19.93879843223189,
+        19.938798432231838,
+        19.938798432260853,
+        72.34898374568665
+      ],
+      "foreign_shift_mm": [
+        4.728182007849661e-06,
+        4.728198634624964e-06,
+        4.728207634731289e-06
+      ],
+      "untouched": true,
+      "success": true,
+      "trace_sha256": "cfdd86e7984b658a6604f706ed87a5bb3436b0081b172b284d98c7d4c00dea89"
+    },
+    {
+      "kit": 3,
+      "face": 2,
+      "truth": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "predicted": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "number": 4,
+      "inventory": true,
+      "goal": 1,
+      "valid": true,
+      "ids": [
+        1,
+        3,
+        0,
+        2
+      ],
+      "steps": 220,
+      "longest": [
+        80,
+        0,
+        0,
+        0
+      ],
+      "height_mm": [
+        64.87402274087529,
+        19.938798432231867,
+        19.938798432316414,
+        19.938798432316418
+      ],
+      "foreign_shift_mm": [],
+      "untouched": true,
+      "success": true,
+      "trace_sha256": "ab2d0db1cbe37b7feb811bac26492c1a00314abcbdf19c6a0d2e144013164c78"
+    },
+    {
+      "kit": 3,
+      "face": 4,
+      "truth": [
+        1,
+        2
+      ],
+      "predicted": [
+        1,
+        2
+      ],
+      "number": 2,
+      "inventory": true,
+      "goal": 2,
+      "valid": true,
+      "ids": [
+        6,
+        2,
+        7,
+        1
+      ],
+      "steps": 220,
+      "longest": [
+        0,
+        80,
+        0,
+        0
+      ],
+      "height_mm": [
+        19.93879843242094,
+        64.38413768317152,
+        19.93879843226092,
+        19.938798432379567
+      ],
+      "foreign_shift_mm": [
+        4.728196732280379e-06,
+        4.728222483988824e-06
+      ],
+      "untouched": true,
+      "success": true,
+      "trace_sha256": "4c0426ec1f62bc198c5a4cab19136b8f11a9a3930bc3b5f66d6779686cefe670"
+    },
+    {
+      "kit": 3,
+      "face": 5,
+      "truth": [
+        0,
+        2,
+        3
+      ],
+      "predicted": [
+        0,
+        2,
+        3
+      ],
+      "number": 3,
+      "inventory": true,
+      "goal": 3,
+      "valid": true,
+      "ids": [
+        6,
+        3,
+        2,
+        0
+      ],
+      "steps": 220,
+      "longest": [
+        0,
+        81,
+        0,
+        0
+      ],
+      "height_mm": [
+        19.938798432316396,
+        65.20252421760286,
+        19.938798432316425,
+        19.93879843223187
+      ],
+      "foreign_shift_mm": [
+        4.728185600116374e-06
+      ],
+      "untouched": true,
+      "success": true,
+      "trace_sha256": "e090e204de3f48e045069c325cb942310897ae5333b69ea44d67b04824326208"
+    },
+    {
+      "kit": 3,
+      "face": 1,
+      "truth": [
+        1,
+        3
+      ],
+      "predicted": [
+        1,
+        3
+      ],
+      "number": 2,
+      "inventory": true,
+      "goal": 3,
+      "valid": true,
+      "ids": [
+        5,
+        1,
+        3,
+        4
+      ],
+      "steps": 220,
+      "longest": [
+        0,
+        0,
+        86,
+        0
+      ],
+      "height_mm": [
+        19.938798432293456,
+        19.9387984322319,
+        72.24122848050354,
+        19.938798432260885
+      ],
+      "foreign_shift_mm": [
+        4.728192477786503e-06,
+        4.728208403675389e-06
+      ],
+      "untouched": true,
+      "success": true,
+      "trace_sha256": "81824db2516c4ba4912872ba4376be00cd922b642c5feaffee0910607f9116ef"
+    },
+    {
+      "kit": 3,
+      "face": 3,
+      "truth": [
+        1,
+        2,
+        3
+      ],
+      "predicted": [
+        1,
+        2,
+        3
+      ],
+      "number": 3,
+      "inventory": true,
+      "goal": 1,
+      "valid": true,
+      "ids": [
+        2,
+        3,
+        1,
+        7
+      ],
+      "steps": 220,
+      "longest": [
+        0,
+        0,
+        80,
+        0
+      ],
+      "height_mm": [
+        19.938798432420928,
+        19.938798432260906,
+        65.08493684980908,
+        19.93879843223186
+      ],
+      "foreign_shift_mm": [
+        4.728206570768971e-06
+      ],
+      "untouched": true,
+      "success": true,
+      "trace_sha256": "ccfc236f450c8941326d80429728ec0249312c2c4ce8ed81774bd1cf00aa9b0d"
+    }
+  ]
+}

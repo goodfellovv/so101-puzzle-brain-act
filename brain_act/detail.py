@@ -111,13 +111,20 @@ def upgrade(model, state):
         view = DetailView(kits)
         head = FragmentHead() if "fragment" in state else ContrastHead()
     view.load_state_dict(model.brain.view.state_dict(), assign=True)
-    view.register_buffer("field", state["field"])
+    # The wrist comparison and the overhead inventory may learn different
+    # attention support. Old packages share the original field.
+    view.register_buffer("field", state.get("top_field", state["field"]))
     head.load_state_dict(state["detail"], assign=True)
     if "fragment" in state:
         from brain_act.fragment import FragmentReadout
 
         head.fragment = FragmentReadout()
         head.fragment.load_state_dict(state["fragment"], assign=True)
+    if "utility" in state:
+        from brain_act.utility import CalibratedValue
+
+        model.brain.outcome = CalibratedValue(model.brain.outcome)
+        model.brain.outcome.confidence.load_state_dict(state["utility"], assign=True)
     model.brain.view = view
     model.brain.inventory = head
     return model.eval()

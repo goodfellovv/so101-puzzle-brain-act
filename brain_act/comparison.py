@@ -4,6 +4,9 @@ import torch
 from torch import nn
 from torch.nn import functional as F
 
+from brain_act.detail import DetailView
+from brain_act.neural import hard
+
 
 class Comparison(nn.Module):
     def __init__(self):
@@ -55,3 +58,57 @@ class Comparison(nn.Module):
         col = tokens.amax(1, keepdim=True).expand_as(tokens)
         logits = self.vote(torch.cat([tokens, row, col], -1))
         return torch.cat([logits[:, :, :, 1].amax(-1, True), logits[:, :, :, 0]], -1)
+
+
+class ComparativeView(nn.Module):
+    """Compare within every kit at once. No part or collection ordering is preferred."""
+
+    def __init__(self, encoder, vote, field):
+        super().__init__()
+        self.encoder = encoder
+        self.vote = vote
+        self.register_buffer("field", field)
+
+    @property
+    def appearance(self):
+        return self.encoder.appearance
+
+    @property
+    def positions(self):
+        return self.encoder.positions
+
+    def fuse(self, pair):
+        return self.encoder.fuse(pair)
+
+    unit = staticmethod(DetailView.unit)
+
+    @staticmethod
+    def split_kits(x):
+        return x.unflatten(2, (-1, 4)).transpose(1, 2).flatten(0, 1)
+
+    def revise(self, prior, coarse, fine, h, tokens):
+        n = len(prior)
+        groups = prior.shape[1] // 4
+        by_kit = prior.reshape(n * groups, 4, -1)
+        nearby = torch.cdist(prior @ tokens, tokens[:, :4])
+        scores = self.vote.signals(
+            self.split_kits(coarse[:, :4]),
+            self.split_kits(fine),
+            h[:, :4].repeat_interleave(groups, dim=0),
+            by_kit[:, :, :4],
+            by_kit.amax(-1),
+            nearby.reshape(n * groups, 4, 4),
+        )
+        output = hard(self.vote(scores)).reshape(n, -1, 5)
+        return prior * output[:, :, :1] + F.pad(
+            output[:, :, 1:], (0, prior.shape[-1] - 4)
+        )
+
+    def retrieve(self, frame):
+        prior, ix, h, coarse, belief = self.encoder.retrieve(frame)
+        tokens = self.positions[ix] + 4 * h[:, :, 1:3]
+        fine = DetailView.refine(self, frame, tokens)
+        return self.revise(prior, coarse, fine, h, tokens), ix, h, coarse, belief
+
+    def forward(self, pair):
+        return self.retrieve((self.fuse(pair) - 0.55) * 3)

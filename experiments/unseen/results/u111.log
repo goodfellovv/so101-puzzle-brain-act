@@ -1,0 +1,14 @@
+48 images
+96 images
+144 images
+192 images
+240 images
+288 images
+336 images
+384 images
+free 960 miss 73 gross 9 reachable 8 four 4
+criterion False
+original (9, 73, 0, 17, 0, 0) comparison (6, 71, 0, 11, 1, 3) passed True
+real 175.38
+user 91.85
+sys 39.43

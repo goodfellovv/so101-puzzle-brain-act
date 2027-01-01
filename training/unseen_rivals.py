@@ -113,7 +113,7 @@ def describe(items):
 
 
 @torch.inference_mode()
-def collect(config):
+def collect(config, artwork=painter):
     from brain_act.detail import DetailView
 
     act = prepare_actor()
@@ -121,7 +121,7 @@ def collect(config):
     zoom.appearance = act.attention.appearance
     zoom.register_buffer("field", read(MODELS / "u99-package.pt")["core"]["field"])
     all_items = []
-    for frames, labels in batches(act, config, painter):
+    for frames, labels in batches(act, config, artwork):
         all_items.append(inspect(act, zoom, frames, labels))
         if len(all_items) % 24 == 0:
             print(2 * len(all_items), "images", flush=True)

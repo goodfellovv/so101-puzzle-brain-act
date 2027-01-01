@@ -47,7 +47,7 @@ def probes(q, options):
     return sorted(points.items())
 
 
-def episode(sim, rig, act, row, log, *, memory=None):
+def episode(sim, rig, act, row, log, *, memory=None, observer=None):
     command = KitTask(row["label"], [entry["identity"] for entry in row["cards"]])
     sim.bind(command.ids)
     spec, shift = rig.vary(row["seed"], row["index"], shifted=True)
@@ -131,6 +131,9 @@ def episode(sim, rig, act, row, log, *, memory=None):
                 "expected": expected,
             }
         )
+        if observer is not None:
+            depth = 1000 * (bases[nearest].xpos - tip.xpos) @ hand[:, 1]
+            observer(data[-1], rgb, float(depth), act)
     return data
 
 

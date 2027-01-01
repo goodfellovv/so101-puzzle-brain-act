@@ -18,7 +18,7 @@ from training.vegetables import ARCHIVE, MANIFEST
 
 
 @torch.inference_mode()
-def inspect():
+def inspect(probe=None):
     prepare()
     out = []
     for mode in (57, 59):
@@ -30,6 +30,7 @@ def inspect():
         )
         assert checksum(protocol.weights) == protocol.digest
         net = load(protocol.weights)
+        observer = probe(mode) if probe else None
         sim = protocol.environment()
         rig = RandomMount(sim)
         try:
@@ -94,6 +95,7 @@ def inspect():
                         dict(row, command=task.command),
                         log,
                         memory=net.act.memory,
+                        observer=observer,
                     )
                     print(
                         "probes",
@@ -124,7 +126,9 @@ def inspect():
                     )
         finally:
             sim.close()
-    write(Path("experiments/unseen/results/u01.json"), out)
+    if not probe:
+        write(Path("experiments/unseen/results/u01.json"), out)
+    return out
 
 
 if __name__ == "__main__":

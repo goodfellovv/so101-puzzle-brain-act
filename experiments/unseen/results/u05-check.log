@@ -1,0 +1,57 @@
+Собери корги. False
+0 start 0 ok [] prior None error -1 -1 None want 0
+880 advance 3 ok [0] prior 0 error 1.62 0.01 0 want 0
+1751 advance 1 ok [0, 3] prior 3 error 0.85 0.25 0 want 0
+2908 advance 2 ok [0, 3] prior 1 error 3.14 0.19 0 want 0
+4056 advance 0 ok [0, 2, 3] prior 2 error 1.4 0.18 0 want 0
+5030 end None ok [] prior 0 error 252.64 81.88 2 want 0
+probes 18 errors [(1977, 1, 9, 22, 20, 4), (4586, 0, 8, 12, 14, 2)]
+Собери хаски. True
+0 start 2 ok [] prior None error -1 -1 None want 5
+604 advance 1 ok [2] prior 2 error 0.4 0.13 5 want 5
+1560 stop None ok [1, 2] prior 1 error 1.14 0.93 5 want 5
+1590 end None ok [1, 2] prior None error -1 -1 None want 5
+probes 5 errors [(854, 1, 9, 3, 1, 3)]
+Собери терьера. True
+0 start 3 ok [] prior None error -1 -1 None want 2
+1165 advance 2 ok [3] prior 3 error 0.46 0.37 2 want 2
+2052 advance 0 ok [2, 3] prior 2 error 0.3 0.33 2 want 2
+3510 stop None ok [0, 2, 3] prior 0 error 0.81 0.04 2 want 2
+3540 end None ok [0, 2, 3] prior None error -1 -1 None want 2
+probes 13 errors [(2230, 0, 8, 8, 11, 4), (2279, 0, 8, 8, 11, 4)]
+Собери морковь. False
+0 start 3 ok [] prior None error -1 -1 None want 0
+884 advance 1 ok [3] prior 3 error 0.82 0.3 0 want 0
+2054 advance 0 ok [3] prior 1 error 3.27 0.06 0 want 0
+2659 advance 2 ok [0, 3] prior 0 error 1.0 0.93 0 want 0
+3831 advance 1 ok [0, 2, 3] prior 2 error 0.77 0.19 0 want 0
+4807 advance 3 ok [0, 2] prior 1 error 2.71 0.85 0 want 0
+5030 end None ok [0] prior 3 error 80.51 28.42 0 want 0
+probes 17 errors [(2836, 2, 10, 22, 21, 3)]
+Собери помидор. False
+0 start 0 ok [] prior None error -1 -1 None want 1
+1479 advance 3 ok [0] prior 0 error 1.51 0.25 1 want 1
+2646 advance 0 ok [0, 3] prior 3 error 0.43 0.62 1 want 1
+4260 retry 0 ok [0, 3] prior 0 error 1.48 0.25 1 want 1
+5030 end None ok [3] prior 0 error 276.3 99.83 1 want 1
+probes 16 errors [(487, 0, 8, 14, 22, 3), (3268, 0, 8, 14, 22, 3), (4880, 0, 8, 14, 22, 3)]
+Собери баклажан. True
+0 start 2 ok [] prior None error -1 -1 None want 2
+2534 advance 1 ok [2] prior 2 error 1.07 0.18 2 want 2
+3684 advance 0 ok [1, 2] prior 1 error 0.46 0.95 2 want 2
+4843 stop None ok [0, 1, 2] prior 0 error 0.89 0.12 2 want 2
+4873 end None ok [0, 1, 2] prior None error -1 -1 None want 2
+probes 15 errors [(1355, 2, 10, 19, 17, 2), (3861, 0, 8, 20, 21, 4)]
+depth base 84 [0.4838905334472656, 5.009263038635254, 6.371697425842285, 6.691275119781494, 16]
+depth u03 84 [0.4921753704547882, 3.714146137237549, 5.261716842651367, 6.660545825958252, 11]
+orientation read 84 11
+orientation u05 84 2
+wrong poses [(487, 14, 22), (1639, 11, 10)]
+depth base 20 [0.4672590494155884, 1.6719571352005005, 1.7875934839248657, 1.8165026903152466, 2]
+depth u03 20 [0.4198501706123352, 1.2116926908493042, 1.4042860269546509, 1.4524344205856323, 0]
+orientation read 20 0
+orientation u05 20 0
+wrong poses []
+real 17.72
+user 14.74
+sys 2.48

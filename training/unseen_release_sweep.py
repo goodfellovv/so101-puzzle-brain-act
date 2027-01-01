@@ -83,12 +83,19 @@ def metrics(values):
     p95 = np.quantile(distances, 0.95, axis=0)
     moved = np.linalg.norm(values[..., -3:-1], axis=-1)
     print(
-        "miss", missed,
-        "damage", damage,
-        "p95", p95.round(3),
-        "displacement over 3mm", (moved > 3).sum(0),
-        "passed", (missed <= 0.85 * missed[0]) & (damage <= damage[0])
-        & (p95 <= p95[0] + 0.1) & (missed[0] > 0),
+        "miss",
+        missed,
+        "damage",
+        damage,
+        "p95",
+        p95.round(3),
+        "displacement over 3mm",
+        (moved > 3).sum(0),
+        "passed",
+        (missed <= 0.85 * missed[0])
+        & (damage <= damage[0])
+        & (p95 <= p95[0] + 0.1)
+        & (missed[0] > 0),
         flush=True,
     )
 

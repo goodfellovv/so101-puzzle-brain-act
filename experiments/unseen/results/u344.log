@@ -1,0 +1,13 @@
+answers 30
+answers 60
+answers 90
+answers 120
+{'correct': 120, 'action': 120, 'empty': 24, 'total': 120, 'passed': True}
+real 230.40
+user 75.73
+sys 34.73
+registered 576 of 576
+{'registered': 576, 'total': 576, 'passed': True}
+real 152.83
+user 42.27
+sys 29.27

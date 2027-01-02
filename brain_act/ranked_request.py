@@ -52,3 +52,21 @@ class RankedRequest(LocalPhrases):
         best, index = scores.max(1, keepdim=True)
         selected = self.prompts.index_select(0, index.flatten())
         return torch.cat([scores - best, self.classifier(text, selected)], 1)
+
+
+class GroupRequest(LocalPhrases):
+    """Match the selected target against each of its registered prompt embeddings."""
+
+    def __init__(self, encoder, examples, classifier):
+        super().__init__(encoder, examples)
+        self.register_buffer("prompts", examples.unflatten(0, (-1, 4)))
+        self.classifier = classifier
+
+    def forward(self, text):
+        scores = super().forward(text)
+        best, index = scores.max(1, keepdim=True)
+        selected = self.prompts.index_select(0, index.flatten())
+        queries = text[:, None].expand_as(selected).flatten(0, 1)
+        evidence = self.classifier(queries, selected.flatten(0, 1))
+        missing = evidence.view(len(text), 4).amin(1, True)
+        return torch.cat([scores - best, missing], 1)

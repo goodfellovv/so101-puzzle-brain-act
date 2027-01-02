@@ -49,22 +49,19 @@ def traced_tick(tick, sim, net, *args):
             return
         code = frame.f_code
         key = code.co_name
-        if module in {
-            "sim",
-            "neural_trial",
-            "brain_act.neural",
-            "brain_act.adapted",
-            "brain_act.floating",
-            "brain_act.closed",
-            "brain_act.autonomous",
-            "brain_act.kit",
-            "grip_fusion",
-            "reference_policy",
-            "brain_act.catalogue",
-            "brain_act.placement",
-            "brain_act.unseen",
-            "pixel_render",
-        } and not key.startswith("<"):
+        if (
+            module.startswith("brain_act.")
+            or module
+            in {
+                "sim",
+                "neural_trial",
+                "grip_fusion",
+                "reference_policy",
+                "corrective_policy",
+                "phrase_policy",
+                "pixel_render",
+            }
+        ) and not key.startswith("<"):
             calls.append(f"{module}.{code.co_qualname}")
         elif module.startswith("torch.nn.") and key == "forward":
             layer = names.get(id(frame.f_locals.get("self")))

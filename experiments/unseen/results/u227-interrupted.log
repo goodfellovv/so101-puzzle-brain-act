@@ -1,0 +1,8 @@
+baseline [(237, 0, 0), (174, 0, 0)]
+15 (252, 0, 0) (181, 0, 1)
+30 (255, 0, 0) (184, 0, 3)
+45 (256, 0, 0) (186, 0, 3)
+outputs/unseen/queue227.sh: line 8: 1652338 Killed                  timeout 400 python -um training.unseen_temporal
+real 232.02
+user 11.98
+sys 6.33

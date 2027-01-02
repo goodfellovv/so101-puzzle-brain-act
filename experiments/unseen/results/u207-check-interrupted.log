@@ -1,0 +1,5 @@
+0 None 5000 False
+outputs/unseen/queue207.sh: line 21: 1652321 Killed                  timeout 800 python -um training.unseen_five --verify
+real 175.71
+user 15.86
+sys 4.17

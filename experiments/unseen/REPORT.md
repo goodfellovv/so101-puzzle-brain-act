@@ -28,6 +28,9 @@
 | [U194](u194/results.json) | U191 | Игрушки | 4 | **[7/10](u194/verified.json)** | 31/40 | 10/10 | [Такт](u194/tick-54.md) · [Видео](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-kits-u194/unseen/SO101-u194.mp4?download=true) · [Кадры](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-kits-u194/unseen/SO101-u194.html?download=true) |
 | [U195](u195/results.json) | U191 | Игрушки | 0–3 | **[6/10](u195/verified.json)** | 15/17 | 10/10 | [Такт](u195/tick-54.md) · [Видео](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-kits-u194/unseen/SO101-u195.mp4?download=true) · [Кадры](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-kits-u194/unseen/SO101-u195.html?download=true) |
 | [U196](u196/results.json) | U191 | Фрукты | 4 | **[6/10](u196/verified.json)** | 30/40 | 10/10 | [Такт](u196/tick-54.md) · [Видео](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-kits-u194/unseen/SO101-u196.mp4?download=true) · [Кадры](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-kits-u194/unseen/SO101-u196.html?download=true) |
+| [U223](u223/results.json) | U205 | Инструменты | 4 | **[7/10](u223/verified.json)** | 34/40 | 10/10 | [Такт](u223/tick-54.md) · [Видео](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-kits-u223/unseen/SO101-u223.mp4?download=true) · [Кадры](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-kits-u223/unseen/SO101-u223.html?download=true) |
+| [U224](u224/results.json) | U205 | Инструменты | 0–3 | **[8/10](u224/verified.json)** | 14/17 | 10/10 | [Такт](u224/tick-54.md) · [Видео](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-kits-u223/unseen/SO101-u224.mp4?download=true) · [Кадры](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-kits-u223/unseen/SO101-u224.html?download=true) |
+| [U225](u225/results.json) | U205 | Фрукты | 4 | **[9/10](u225/verified.json)** | 37/40 | 10/10 | [Такт](u225/tick-54.md) · [Видео](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-kits-u223/unseen/SO101-u225.mp4?download=true) · [Кадры](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-kits-u223/unseen/SO101-u225.html?download=true) |
 
 [Как запустить и подключить свой набор](USAGE.md) · [Обучающие данные](DATA.md) · [Журнал гипотез, ограничений и расходов](LOG.md)
 
@@ -127,3 +130,6 @@
 | [U194](u194/plan.json) | `321878573020401509291033458165219694805` | 44034 | 7 |
 | [U195](u195/plan.json) | `207592403949536754140017726908761951549` | 21637 | 9 |
 | [U196](u196/plan.json) | `191781007402772494124719127820023047019` | 45172 | 6 |
+| [U223](u223/plan.json) | `307624147196281603053664986482307638477` | 42958 | 7 |
+| [U224](u224/plan.json) | `174865644289697447767000396970450964021` | 23092 | 8 |
+| [U225](u225/plan.json) | `239769906592263911132998346284370239058` | 40312 | 9 |

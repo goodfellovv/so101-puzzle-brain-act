@@ -2,7 +2,65 @@
 
 Проверяем перенос между разными рисунками четырёх одинаковых 40-миллиметровых кубиков. Участник опыта приносит карточку набора, затем даёт одну команду. Карта стола, исходные положения кубиков, верхние грани и повороты в карточку не входят.
 
-## Релиз unseen-kits-u194
+## Релиз unseen-kits-u223
+
+[Скачать код и веса одним ZIP](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-kits-u223/unseen/SO101-unseen-kits-u223.zip?download=true) · [Базовая модель](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-kits-u223/unseen/u205-package.pt?download=true) · [С установленным набором](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-kits-u223/unseen/u223.pt?download=true) · [Результаты](REPORT.md)
+
+| Задание | Успех | Поставлено | Состав | Остановка | Повтор |
+|---|---:|---:|---:|---:|---|
+| [Инструменты](u223/results.json) | 7/10 | 34/40 | 10/10 | 7/10 | [U223](u223/verified.json) |
+| [Неполные наборы](u224/results.json) | 8/10 | 14/17 | 10/10 | 8/10 | [U224](u224/verified.json) |
+| [Фрукты](u225/results.json) | 9/10 | 37/40 | 10/10 | 9/10 | [U225](u225/verified.json) |
+
+Видеозаписи всех десяти попыток в каждой серии — [Инструменты](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-kits-u223/unseen/SO101-u223.mp4?download=true) · [Неполные наборы](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-kits-u223/unseen/SO101-u224.mp4?download=true) · [Фрукты](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-kits-u223/unseen/SO101-u225.mp4?download=true).
+
+Клонируйте [тег на GitHub](https://github.com/goodfellovv/so101-puzzle-brain-act/tree/unseen-kits-u223) либо распакуйте ZIP и перейдите в его корень. Нужны Linux, Python 3.12 и OSMesa. Для скачанного ZIP пропустите команды клонирования и оба скачивания файлов из раздела моделей.
+
+```bash
+git clone --branch unseen-kits-u223 --single-branch https://github.com/goodfellovv/so101-puzzle-brain-act.git so101-u223
+cd so101-u223
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-neural.txt
+export MUJOCO_GL=osmesa LP_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+mkdir -p data/unseen checkpoints/unseen downloads
+package=checkpoints/unseen/u205-package.pt
+weights=checkpoints/unseen/u223.pt
+curl --fail --location --retry 3 https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-kits-u223/unseen/u205-package.pt -o "$package"
+curl --fail --location --retry 3 https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-kits-u223/unseen/u223.pt -o "$weights"
+echo "f125e4ca35bd17007757a361e813d9de6e32b2678d8e1dc30ca0f357222aee6c  $package" | sha256sum --check
+echo "68d0a41ccf83efb799a88a0d419a19970b5812538579cb052e10709b1d48b77f  $weights" | sha256sum --check
+kit=(data/unseen/music.zip experiments/unseen/cards/music.json)
+test -s "${kit[0]}" || python -m training.unseen_card "${kit[1]}" "${kit[0]}"
+curl --fail --location --retry 3 https://huggingface.co/datasets/goodfellovv/so101-puzzle-brain-act-data/resolve/unseen-kits-u223/unseen/SO101-u223-traces.zip -o downloads/u223.zip
+python -m training.unseen_smoke downloads/u223.zip "$weights" u223
+```
+
+Команда проверки десять раз подаёт на вход сохранённые первые кадры. Она сопоставляет с записью состав набора, выбор цели, место сборки и шесть команд ACT. Для новых случайных раскладок выполните следующие команды в той же среде.
+
+```bash
+python evaluate.py --distribution unseen-full-v1 --factory reference_policy:load --kit "${kit[@]}" --checkpoint "$weights" --out outputs/unseen/u223 --workers 2
+python evaluate.py --distribution unseen-partial-v1 --factory reference_policy:load --kit "${kit[@]}" --checkpoint "$weights" --out outputs/unseen/u224 --workers 2
+python evaluate.py --distribution reference-fruits-v1 --factory reference_policy:load --kit "${kit[@]}" --checkpoint "$weights" --out outputs/unseen/u225 --workers 2
+
+```
+
+Для своей карточки укажите другие ZIP и JSON. Установщик извлекает зрительные признаки, добавляет текстовые ключи и записывает отдельный файл модели. Существующий файл он не перезаписывает.
+
+```bash
+kit=(data/unseen/custom.zip data/unseen/custom.json)
+weights=checkpoints/unseen/custom.pt
+python unseen_setup.py --package "$package" --kit "${kit[@]}" --output "$weights"
+python evaluate.py --distribution unseen-full-v1 --factory reference_policy:load --kit "${kit[@]}" --checkpoint "$weights" --out outputs/unseen/custom --workers 2
+```
+
+### Что изменилось в U205
+
+Обученный механизм внимания объединяет признаки нескольких фрагментов изображения для оценки количества и состава кубиков. В [независимой выборке](results/u201.log) из 600 сцен ошибок стало 12 вместо 28. Проверка [выбора цели](results/u202.log) охватывает 3000 последовательностей наблюдений. Веса ACT в U205 совпадают с U191. Регистрация иллюстраций не меняет механизм движения.
+
+[Повторный захват в двух камерах](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-kits-u223/unseen/SO101-u223-retry.mp4?download=true). В эпизоде U223/02 после установки трёх деталей скрипки сеть четыре раза повторила запрос на оставшуюся деталь. Состояние захвата видно на кадрах кисти. Под видео показаны исходные шесть выходов сети и фактически отправленные команды.
+
+## Предыдущий релиз unseen-kits-u194
 
 [Скачать код и веса одним ZIP](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-kits-u194/unseen/SO101-unseen-kits-u194.zip?download=true) · [Базовая модель](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-kits-u194/unseen/u191-package.pt?download=true) · [С установленным набором](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-kits-u194/unseen/u194.pt?download=true) · [Результаты](REPORT.md)
 

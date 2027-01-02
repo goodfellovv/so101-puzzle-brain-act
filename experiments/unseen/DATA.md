@@ -14,6 +14,7 @@
 | SO101-quadrants-training.zip | Признаки 12 процедурных коллекций с целыми и смещёнными частями | Обучение U69 и калибровка проверки U73 |
 | SO101-resistance-training.zip | Цели и показания энкодеров в штатных и нарушенных захватах U94, U97 и в демонстрациях | Обучение обратной связи U96 и U98 |
 | SO101-comparison-training.zip | Сравнения фрагментов в сценах с частично собранным квадратом, метки дальности и поворота на независимых процедурных наборах | Обучение и проверка выбора детали U109 в ACT |
+| SO101-pool-training.zip | Отклики двух вариантов внимания и эталонный состав сцен | Обучение U200 и сборка пакета U205 |
 | SO101-extension-training.zip | Отклики внимания на новых сценах, записи контактов при захвате и ключи демонстраций | Обучение выхода отвода ACT и воспроизведение U191 |
 | SO101-fragments-training.zip | Сигналы внимания, оценки U20 и метки присутствия четырёх частей, отдельные группы U72, U74, U91, U125 и U136 | Обучение соответствия фрагментов U132 и составление U137 |
 
@@ -76,6 +77,20 @@ python -m training.unseen_extension_data --reproduce
 sha256sum --check unseen-extension-models.sha256
 ```
 
+## Воспроизведение U205 из U191
+
+В [архиве U205](https://huggingface.co/datasets/goodfellovv/so101-puzzle-brain-act-data/resolve/unseen-kits-u223/unseen/SO101-pool-training.zip?download=true) есть признаки обучения на 600 сценах и данные независимой проверки. Параметры ACT сохраняются. Скачайте в checkpoints/unseen следующие файлы модели — [u22.pt](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-kits-u223/unseen/u22.pt?download=true), [u58-package.pt](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-kits-u223/unseen/u58-package.pt?download=true), [u132.pt](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-kits-u223/unseen/u132.pt?download=true), [u191-package.pt](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-kits-u223/unseen/u191-package.pt?download=true). Из корня чистой копии с установленными зависимостями выполните команды ниже.
+
+```bash
+export MUJOCO_GL=osmesa LP_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+python -m zipfile -e downloads/SO101-pool-training.zip .
+sha256sum --check unseen-pool.sha256
+python -m training.unseen_pooled_data --reproduce
+sha256sum --check unseen-pool-models.sha256
+```
+
+[Проверка U206](results/u206.log) подтверждает побайтовое совпадение двух файлов.
+
 ## Проверочные данные
 
 В архиве SO101-uNN-traces.zip для каждой серии evaluate.py лежат все десять записей NPZ и соответствующие JSON, план с исходным seed, контрольные суммы, журнал вызовов, повторный расчёт физики и карточка подключения комплекта. При проверке фруктов используется тот же контроллер с зарегистрированным дополнительным набором. Строки с нулём доступных деталей оцениваются по правильному отказу от движения.
@@ -97,3 +112,7 @@ sha256sum --check unseen-extension-models.sha256
 [U194](https://huggingface.co/datasets/goodfellovv/so101-puzzle-brain-act-data/resolve/unseen-kits-u194/unseen/SO101-u194-traces.zip?download=true), [U195](https://huggingface.co/datasets/goodfellovv/so101-puzzle-brain-act-data/resolve/unseen-kits-u194/unseen/SO101-u195-traces.zip?download=true) и [U196](https://huggingface.co/datasets/goodfellovv/so101-puzzle-brain-act-data/resolve/unseen-kits-u194/unseen/SO101-u196-traces.zip?download=true) выполнены с одним файлом u194.pt. Шесть изображений и метаданные содержатся в cards/toys.png и cards/toys.json. В каждой серии по десять записей. Новая регистрация использует 24 изображения граней. Для подключения этих сторон обучение не запускалось.
 
 [U207](https://huggingface.co/datasets/goodfellovv/so101-puzzle-brain-act-data/resolve/unseen-kits-u194/unseen/SO101-u207-traces.zip?download=true) содержит пять трасс на едином u207.pt при разных положениях крепления и начальных углах. [U184](https://huggingface.co/datasets/goodfellovv/so101-puzzle-brain-act-data/resolve/unseen-kits-u194/unseen/SO101-u184-paired.zip?download=true) и [U188](https://huggingface.co/datasets/goodfellovv/so101-puzzle-brain-act-data/resolve/unseen-kits-u194/unseen/SO101-u188-paired.zip?download=true) содержат парные сравнения действий после внешнего сдвига. Все архивы с записями предназначены только для проверки.
+
+### Музыкальные инструменты
+
+На тех же весах u223.pt выполнены [полная серия](https://huggingface.co/datasets/goodfellovv/so101-puzzle-brain-act-data/resolve/unseen-kits-u223/unseen/SO101-u223-traces.zip?download=true), [проверка неполных наборов](https://huggingface.co/datasets/goodfellovv/so101-puzzle-brain-act-data/resolve/unseen-kits-u223/unseen/SO101-u224-traces.zip?download=true) и [фруктовый контроль](https://huggingface.co/datasets/goodfellovv/so101-puzzle-brain-act-data/resolve/unseen-kits-u223/unseen/SO101-u225-traces.zip?download=true). В каждом архиве есть по десять траекторий, параметры сцен, команды и данные сверки. Новый лист хранится в [cards/music.png](cards/music.png). При разрезании поровну у границы рядов местами остаётся узкая полоса фона соседнего изображения. Для всех проверок используется первый лист без ретуши. Установка по [шести командам](cards/music.json) и 24 образцам выполняется без настройки весов на новых раскладках.

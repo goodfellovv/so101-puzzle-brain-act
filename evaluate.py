@@ -322,7 +322,12 @@ def evaluate(
         )
     if sticker_map is not None:
         raise ValueError("--sticker-map requires unseen-stickers-v1")
-    if distribution in ("unseen-full-v1", "unseen-partial-v1", "reference-fruits-v1"):
+    if distribution in (
+        "unseen-full-v1",
+        "unseen-partial-v1",
+        "reference-fruits-v1",
+        "unseen-variety-v1",
+    ):
         from library_series import evaluate_kits
 
         return evaluate_kits(
@@ -451,6 +456,7 @@ if __name__ == "__main__":
             "unseen-full-v1",
             "unseen-partial-v1",
             "unseen-stickers-v1",
+            "unseen-variety-v1",
             "reference-fruits-v1",
             "library-full-v1",
             "library-mixed-v1",

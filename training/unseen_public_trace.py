@@ -17,7 +17,7 @@ import torch
 
 from evaluate import checksum
 from library_scene import COMMANDS
-from library_series import REGISTERED, cases
+from library_series import REGISTERED, VARIETY, cases, kit_at
 from library_trial import KitTask
 from pixel_layout import NAME, layout
 from reference_protocol import bind_catalogue
@@ -44,10 +44,6 @@ def verify(archive, weights, series):
     require(len(results["trials"]) == 10 and results["complete"], "incomplete results")
     signature = checksum(weights)
     require(plan["frozen"][str(weights)] == signature, "unexpected model")
-    art, card, *stickers = plan["kit"]
-    require(checksum(Path(card)) == plan["frozen"][card], "command list")
-    labels = COMMANDS + tuple(x[1] for x in read(Path(card)))
-    refs = {"archive": plan["frozen"][art], "card": plan["frozen"][card]}
     state = torch.load(weights, mmap=True, weights_only=True)
     env = Sim(render=False)
     hits = sent = 0
@@ -63,6 +59,15 @@ def verify(archive, weights, series):
             for i, (row, (label, count)) in enumerate(
                 zip(results["trials"], plan["cases"], strict=True)
             ):
+                art, card, *stickers = map(str, kit_at(plan, i))
+                require(checksum(Path(card)) == plan["frozen"][card], "command list")
+                if distribution == VARIETY:
+                    require(
+                        checksum(Path(art)) == plan["frozen"][art],
+                        "registered image archive",
+                    )
+                labels = COMMANDS + tuple(x[1] for x in read(Path(card)))
+                refs = {"archive": plan["frozen"][art], "card": plan["frozen"][card]}
                 path = f"{series}/{i:02}"
                 require(json.loads(z.read(path + ".json")) == row, "changed trial")
                 require(

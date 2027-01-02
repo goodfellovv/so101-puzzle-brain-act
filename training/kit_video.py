@@ -33,6 +33,36 @@ def foreign_frames(sim, rig, rows, traces, stride, cache):
     return offsets
 
 
+def variety_frames(plan, rows, traces, stride, cache):
+    """Render one registered box at a time, checking all sampled RGB below."""
+    from library_series import kit_at
+    from reference_scene import ReferenceSim, sources
+
+    offsets = {}
+    for i, (row, (q, _)) in enumerate(zip(rows, traces, strict=True)):
+        box = kit_at(plan, i)
+        if (
+            row["sources"] != sources(*box)
+            or not row["public_scene"]
+            or row["seed"] != int(plan["seed"])
+            or row["index"] != i
+            or row["weights"] != rows[0]["weights"]
+        ):
+            raise ValueError(f"Different source, order or checkpoint in {i}")
+        sim = ReferenceSim(*box, public=True)
+        try:
+            rig = RandomMount(sim)
+            sim.bind([card["identity"] for card in row["cards"]])
+            for j in [*range(0, len(q) - 1, stride), len(q) - 1]:
+                sim.data.qpos[:] = q[j]
+                rig.vary(row["seed"], i, shifted=True)
+                offsets[i, j] = cache.tell()
+                cache.write(sim.frames(["top"])["top"].tobytes())
+        finally:
+            sim.close()
+    return offsets
+
+
 def video(files, output, pilots=False, stride=9, recovery=False, kit=None):
     with TemporaryFile() as cache:
         _render(files, output, pilots, stride, recovery, cache, kit)
@@ -41,6 +71,13 @@ def video(files, output, pilots=False, stride=9, recovery=False, kit=None):
 def _render(files, output, pilots, stride, recovery, cache, kit):
     rows = [json.loads(p.read_text()) for p in files]
     novel = "foreign_art" in rows[0]
+    plan_file = files[0].parent / "plan.json"
+    plan = (
+        json.loads(plan_file.read_text()) if plan_file.exists() and not pilots else {}
+    )
+    variety = plan.get("distribution") == "unseen-variety-v1"
+    if variety and (kit or len(rows) != 10):
+        raise ValueError("Provide the complete series without an artwork override")
     registered = pilots and rows[0].get("collections") == 3
     traces = [read(p.with_suffix(".npz")) for p in files]
     last = max(len(q) - 1 for q, _ in traces)
@@ -67,6 +104,8 @@ def _render(files, output, pilots, stride, recovery, cache, kit):
         title = "SO-101    /    K22    /    Повторная сборка после смещения детали"
     if novel:
         title = "SO-101    /    K30    /    Незнакомые рисунки на посторонних кубиках"
+    if variety:
+        title = "SO-101    /    Один контроллер, десять разных наборов кубиков"
     p.text((25, 12), title, font=font(31, True), fill="white")
     sub = (
         "Опыты с двумя камерами    •    слева вид сверху, справа вид с кисти"
@@ -91,7 +130,10 @@ def _render(files, output, pilots, stride, recovery, cache, kit):
     p.text((25, size[1] - 38), foot, font=font(18), fill=TEXT)
     head, small = font(20 if pilots else 16, True), font(17 if pilots else 15)
     compact = font(14, True)
-    if kit:
+    if variety:
+        offsets = variety_frames(plan, rows, traces, stride, cache)
+        sim = None
+    elif kit:
         from reference_scene import ReferenceSim, sources
 
         source = sources(*kit)
@@ -106,7 +148,7 @@ def _render(files, output, pilots, stride, recovery, cache, kit):
         raise ValueError("Pass --kit ZIP JSON for the captured artwork")
     else:
         sim = TrioSim() if rows[0].get("collections") == 3 else LibrarySim()
-    rig = RandomMount(sim)
+    rig = RandomMount(sim) if sim is not None else None
     process = encode(output, *size)
     checked = 0
     try:
@@ -124,7 +166,7 @@ def _render(files, output, pilots, stride, recovery, cache, kit):
                 x = 20 + (i % 2) * 768 if pilots else 24 + (i % 5) * 340
                 y = 110 + (i // 2) * 372 if pilots else 112 + (i // 5) * 322
                 names = ["top", "wrist"] if pilots else ["top"]
-                if novel:
+                if novel or variety:
                     cache.seek(offsets[i, j])
                     buffer = cache.read(240 * 320 * 3)
                     views = [np.frombuffer(buffer, dtype=np.uint8).reshape(240, 320, 3)]
@@ -194,7 +236,8 @@ def _render(files, output, pilots, stride, recovery, cache, kit):
         for _ in range(60):
             process.stdin.write(bg.tobytes())
     finally:
-        sim.close()
+        if sim is not None:
+            sim.close()
         process.stdin.close()
         if process.wait():
             raise RuntimeError("video encoder failed")

@@ -14,7 +14,21 @@ from evaluate import checksum, write
 UNSEEN = ("unseen-full-v1", "unseen-partial-v1")
 FRUITS = "reference-fruits-v1"
 STICKERS = "unseen-stickers-v1"
-REGISTERED = (*UNSEEN, FRUITS, STICKERS)
+VARIETY = "unseen-variety-v1"
+REGISTERED = (*UNSEEN, FRUITS, STICKERS, VARIETY)
+BOXES = (
+    "birds",
+    "forest",
+    "garden",
+    "islands",
+    "kitchen",
+    "music",
+    "ocean",
+    "toys",
+    "transport",
+    "zoo",
+)
+PRINTS = {"kitchen": "u334/layout.json", "islands": "u343/islands.json"}
 REFERENCE = "reference_policy:load"
 CROSS = "library-cross-v1"
 TRIO_DISTRIBUTIONS = ("library-dogs-v1", "library-trio-mixed-v1", CROSS)
@@ -31,8 +45,36 @@ CATALOGUE = Path("data/library/tales.zip")
 SCENE = Path("data/library/sim/scene.xml")
 
 
+def variety_kits(seed):
+    """Fixed ten public boxes. Only the simulator and scorer see this order."""
+    docs = Path("experiments/unseen")
+    order = np.random.default_rng([seed, 352]).permutation(len(BOXES))
+    for j in order:
+        name = BOXES[j]
+        kit = (Path(f"data/unseen/{name}.zip"), docs / f"cards/{name}.json")
+        if name in PRINTS:
+            kit += (docs / PRINTS[name],)
+        yield kit
+
+
+def variety_files(seed):
+    return [p for kit in variety_kits(seed) for p in kit]
+
+
+def kit_at(plan, index):
+    items = list(map(Path, plan["kit"]))
+    if plan["distribution"] != VARIETY:
+        return tuple(items)
+    seed = int(plan["seed"])
+    if items != variety_files(seed) or plan["cases"] != cases(seed, VARIETY):
+        raise ValueError("Mixed-box schedule does not match the recorded seed")
+    if type(index) is not int or index not in range(len(BOXES)):
+        raise ValueError("Provide the recorded episode index")
+    return list(variety_kits(seed))[index]
+
+
 def cases(seed, distribution):
-    if distribution == STICKERS:
+    if distribution in (STICKERS, VARIETY):
         return cases(seed, UNSEEN[0])
     if distribution == FRUITS:
         # Use the public full-kit schedule with the fruit collection.
@@ -75,7 +117,15 @@ def cases(seed, distribution):
 
 def frozen(checkpoint, distribution=None, kit=None):
     if distribution in REGISTERED:
-        if not kit or len(kit) != (3 if distribution == STICKERS else 2):
+        if distribution == VARIETY:
+            from sticker_registration import validate
+
+            if not kit or sorted(map(Path, kit)) != sorted(variety_files(0)):
+                raise ValueError("Ten complete public kits required")
+            for box in variety_kits(0):
+                if len(box) == 3:
+                    validate(json.loads(box[2].read_text()))
+        elif not kit or len(kit) != (3 if distribution == STICKERS else 2):
             raise ValueError("Provide the complete registered kit")
         if distribution == STICKERS:
             from sticker_registration import validate
@@ -123,7 +173,7 @@ def frozen(checkpoint, distribution=None, kit=None):
                 *textures,
             ]
         )
-    if distribution == STICKERS:
+    if distribution in (STICKERS, VARIETY):
         files.append(Path("sticker_registration.py"))
     files.extend(sorted(Path("brain_act").glob("*.py")))
     files.extend(
@@ -165,6 +215,8 @@ def run(args):
         or plan["factory"] != (REFERENCE if registered else WEIGHTS)
     ):
         raise ValueError("Frozen weights, textures or schedule differ")
+    if plan["distribution"] == VARIETY:
+        kit_at(plan, i)
     meta = folder / f"{i:02}.json"
     trace = meta.with_suffix(".npz")
     if meta.exists():
@@ -179,7 +231,7 @@ def run(args):
     if registered:
         from reference_rollout import episode as registered
 
-        return registered(i, folder, protocol(plan, checkpoint), verbose=False)
+        return registered(i, folder, protocol(plan, checkpoint, i), verbose=False)
     from library_trial import episode
 
     result = episode(
@@ -195,11 +247,11 @@ def run(args):
     return result
 
 
-def protocol(plan, checkpoint):
+def protocol(plan, checkpoint, index=None):
     from reference_protocol import Protocol
     from reference_scene import commands
 
-    kit = tuple(map(Path, plan["kit"]))
+    kit = kit_at(plan, index)
     labels = commands(*kit)
     return Protocol(
         int(plan["seed"]),
@@ -218,10 +270,18 @@ def evaluate_kits(
     expected = REFERENCE if distribution in REGISTERED else WEIGHTS
     if factory != expected or not checkpoint.is_file():
         raise ValueError(f"{expected} and one state dictionary required")
-    if distribution in REGISTERED and not kit:
-        raise ValueError("Pass --kit ZIP JSON")
-    files = frozen(checkpoint, distribution, kit)
+    if distribution == VARIETY:
+        if kit is not None:
+            raise ValueError("Mixed-box benchmark takes no manual artwork selection")
+        # Check the canonical files before drawing the order and cases.
+        files = frozen(checkpoint, distribution, variety_files(0))
+    else:
+        if distribution in REGISTERED and not kit:
+            raise ValueError("Pass --kit ZIP JSON")
+        files = frozen(checkpoint, distribution, kit)
     seed = 754386 if development else (1 << 127) | secrets.randbits(127)
+    if distribution == VARIETY:
+        kit = variety_files(seed)
     jobs = cases(seed, distribution)
     mode = "dev" if development else "acceptance"
     folder = out / f"{mode}-{distribution}-{secrets.token_hex(8)}"

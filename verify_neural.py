@@ -122,7 +122,7 @@ def repredict(folder, plan, weights, ticks, episode=0):
         from library_trial import arrange
         from reference_policy import load
 
-        spec = protocol(plan, weights)
+        spec = protocol(plan, weights, episode)
         require(checksum(weights) == spec.digest, "checkpoint mismatch")
         net = load(weights)
         sim = spec.environment()

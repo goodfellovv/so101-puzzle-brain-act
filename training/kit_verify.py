@@ -47,7 +47,6 @@ def verify(folder, weights):
     )
     hits, number, full, corrected, total = 0, 0, 0, 0, 0
     delta = np.zeros(6)
-    ref = protocol(plan, weights) if registered else None
     if registered:
         import torch
 
@@ -86,6 +85,7 @@ def verify(folder, weights):
             require(row.get("collections", 2) == (3 if trio else 2), "collection count")
             task = KitTask(label, (mix if trio else inventory)(rng, label // 6, count))
             if registered:
+                ref = protocol(plan, weights, i)
                 task.command = ref.labels[label]
                 if len(ref.kit) == 3:
                     from reference_scene import layout_of

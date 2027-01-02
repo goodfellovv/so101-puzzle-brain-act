@@ -1,0 +1,16 @@
+observation 15 7 4403 0 1
+series 15 [38  1  0  0  0]
+observation 22 2 4374 1 1
+series 22 [45  0  0  1  0]
+observation 24 1 3261 1 1
+observation 24 1 4244 0 1
+observation 24 5 3251 1 1
+series 24 [40  1  0  2  0]
+observation 45 2 3530 0 1
+observation 45 3 4402 1 1
+observation 45 3 4559 1 1
+observation 45 3 4716 1 1
+observation 45 3 4873 1 1
+series 45 [44  1  0  4  0]
+observation 61 8 3543 1 1
+series 61 [40  0  0  1  0]

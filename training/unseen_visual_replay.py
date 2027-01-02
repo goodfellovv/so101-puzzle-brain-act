@@ -1,5 +1,6 @@
 """U255. Offline wrist readout audit, without fitting to evaluation episodes."""
 
+import gc
 import json
 from pathlib import Path
 
@@ -106,6 +107,7 @@ def main():
     total = np.zeros(5, dtype=int)
     for k in (*KEYS, 196):
         records = audit(k, package, visual)
+        gc.collect()
         counts = np.zeros_like(total)
         for i, attempts in enumerate(records):
             for t, expected, predicted in attempts:

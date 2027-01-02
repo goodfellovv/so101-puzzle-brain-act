@@ -1,0 +1,8 @@
+journal 3499 errors_mm [0.99045, 8.13129, 3.3317, 0.55312]
+journal 3840 errors_mm [1.18952, 2.34954, 3.3317, 1.18262]
+journal 4179 errors_mm [1.18952, 2.34954, 0.14219, 1.18262]
+journal 4520 errors_mm [1.4098, 0.92345, 0.14219, 1.21045]
+verified views 576 frames 452 fbb1de457309ead3ef42fd0ce745cd59889265814330c599d724ab9f7a993113
+real 49.36
+user 46.16
+sys 12.64

@@ -1,5 +1,11 @@
 # SO-101 · Сборка картинок из четырёх кубиков в MuJoCo
 
+## Общая проверка на десяти разных коробках
+
+В [испытании одной модели на десяти разных коробках](experiments/unseen/u352/results.json) U343 собрала **9/10** картинок. В допуске 36/40 деталей. Верно определён состав в 10/10. Самостоятельная остановка в 9/10. Порог 8/10 достигнут. [Скачать видео всех попыток](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-variety-u352/variety/SO101-u352.mp4?download=true) · [Кадры и команды](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-variety-u352/variety/SO101-u352.html?download=true)
+
+[Как запустить и проверить](experiments/unseen/VARIETY.md) · [Код с весами и примерами](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-variety-u352/variety/SO101-unseen-variety-u352.zip?download=true) · [Подключение своих кубиков по снимкам](experiments/unseen/SCAN.md)
+
 ## Знакомство с коробкой по шести снимкам
 
 [Как подключить свои кубики](experiments/unseen/SCAN.md). По шести снимкам каждого набора и исходным рисункам восстановлены 18/18 схем печати в MuJoCo. Верны все 432 наклейки, отклонены все 36 контрольных подмен. Веса U334 и U343 воспроизведены с точным совпадением. [Скачать отчёт с фотографиями](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-scans-u349/scans/SO101-registration.html?download=true).

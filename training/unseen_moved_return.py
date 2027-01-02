@@ -6,7 +6,7 @@ import numpy as np
 import torch
 
 from brain_act.closed import Opportunity, PairedRest
-from corrective_policy import ReturnView
+from brain_act.corrective_policy import ReturnView
 from evaluate import checksum
 from training.kit_data import prepare
 from training.unseen_moved_audit import TEMP, data

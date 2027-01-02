@@ -10,7 +10,7 @@ import numpy as np
 import torch
 from torch.nn import functional as F
 
-from corrective_policy import CorrectiveReadout, MotionQuery
+from brain_act.corrective_policy import CorrectiveReadout, MotionQuery
 from evaluate import checksum
 from training.kit_data import prepare
 from training.unseen_carry_contacts import Replay

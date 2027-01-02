@@ -6,14 +6,12 @@ import hashlib
 import numpy as np
 import torch
 
+from brain_act.corrective_policy import CorrectiveACT, attach
 from brain_act.neural import text_input
-from corrective_policy import CorrectiveACT, attach
 from evaluate import checksum
 from reference_policy import build
 from training.kit_data import prepare
-from training.unseen_corrective_act import WEIGHTS
 from training.unseen_disengagement import net_state
-from training.unseen_fruit_guard import VISION
 from training.unseen_grip_data import MODELS
 from training.unseen_moved_audit import FIRST, TEMP, data
 from training.unseen_texture import read
@@ -24,6 +22,9 @@ SOURCES = {"picture": "u247", "presence": "u264", "readout": "u253"}
 
 
 def save():
+    from training.unseen_corrective_act import WEIGHTS
+    from training.unseen_fruit_guard import VISION
+
     assert not OUT.exists()
     for name, digest in {**WEIGHTS, "u264": VISION}.items():
         assert checksum(MODELS / f"{name}.pt") == digest

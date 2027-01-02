@@ -8,7 +8,7 @@ import mujoco
 import numpy as np
 import torch
 
-from corrective_policy import SquareEvidence
+from brain_act.corrective_policy import SquareEvidence
 from evaluate import checksum
 from reference_policy import build
 from reference_scene import ReferenceSim

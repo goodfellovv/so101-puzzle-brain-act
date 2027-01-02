@@ -5,7 +5,7 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from corrective_policy import InvariantPresence, ObservedSquare
+from brain_act.corrective_policy import InvariantPresence, ObservedSquare
 from evaluate import checksum
 from reference_policy import load
 from training.kit_data import prepare

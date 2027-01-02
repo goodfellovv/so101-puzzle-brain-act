@@ -6,8 +6,8 @@ import random
 import torch
 from torch.nn import functional as F
 
+from brain_act.phrase_policy import ByteAttention, LocalPhrases
 from evaluate import checksum
-from phrase_policy import ByteAttention, LocalPhrases
 from reference_setup import names
 from training.kit_data import prepare
 from training.unseen_grip_data import MODELS

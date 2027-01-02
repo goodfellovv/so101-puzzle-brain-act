@@ -11,8 +11,8 @@ import mujoco
 import numpy as np
 import torch
 
+from brain_act.corrective_policy import CorrectiveACT
 from brain_act.neural import EVENTS, text_input
-from corrective_policy import CorrectiveACT
 from evaluate import SETTLE_TICKS, checksum
 from neural_trial import control_tick
 from pixel_layout import layout

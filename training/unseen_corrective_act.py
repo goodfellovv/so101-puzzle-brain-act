@@ -11,7 +11,7 @@ import mujoco
 import numpy as np
 import torch
 
-from corrective_policy import CorrectiveACT
+from brain_act.corrective_policy import CorrectiveACT
 from evaluate import checksum
 from pixel_layout import set_cubes
 from reference_policy import build

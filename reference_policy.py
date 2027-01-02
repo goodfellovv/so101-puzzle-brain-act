@@ -248,7 +248,14 @@ def build(state):
     kits = state["grip"].size(0)
     if kits < 3 or len(state["names"]) != 24 * kits:
         raise ValueError("Incomplete command memory")
-    b.instruction = CommandMemory(state["names"])
+    if "language" in state:
+        from brain_act.phrase_policy import ByteAttention, LocalPhrases
+
+        encoder = ByteAttention()
+        encoder.load_state_dict(state["language"], assign=True)
+        b.instruction = LocalPhrases(encoder, state["names"])
+    else:
+        b.instruction = CommandMemory(state["names"])
     b.goal[0] = nn.Linear(6 * kits + 4, 80)
     b.goal[0].load_state_dict(state["goal"], assign=True)
     b.view.appearance.keys = nn.Parameter(state["top"])
@@ -336,7 +343,11 @@ def build(state):
     if "detail" in state:
         from brain_act.detail import upgrade
 
-        return upgrade(net, state)
+        net = upgrade(net, state)
+    if "correction" in state:
+        from brain_act.corrective_policy import attach
+
+        net = attach(net, state["correction"])
     return net.eval()
 
 

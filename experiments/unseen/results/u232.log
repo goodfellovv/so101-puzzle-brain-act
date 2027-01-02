@@ -1,0 +1,9 @@
+1 0 initial [197.2 -45.1] first [(141, 'cube_1'), (143, 'cube_1')] movement 141 held xyz [207.9 -88.6  58.2] contacts ['cube_1']
+2 3 initial [284.9 -41.9] first [(97, 'moving_jaw_so101_v1'), (98, 'moving_jaw_so101_v1')] movement 98 held xyz [310.2  -0.8  19.8] contacts ['moving_jaw_so101_v1']
+3 3 initial [219.8  39.3] first [] movement 136 held xyz [225.4  86.2  50.8] contacts []
+4 2 initial [225.   12.1] first [(136, 'cube_3'), (138, 'cube_3')] movement 136 held xyz [242.1  58.7  51.7] contacts ['cube_3']
+10 0 initial [299.3  42.5] first [(102, 'cube_1'), (103, 'cube_1')] movement 112 held xyz [305.6  87.9  18.2] contacts ['cube_1']
+contact in transit 2 of 5 passed False
+real 46.69
+user 17.40
+sys 0.85

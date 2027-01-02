@@ -12,7 +12,7 @@ import numpy as np
 from floating_scene import remove_tape
 from pixel_layout import sample, set_cubes
 from pixel_render import compact
-from sim import CUBES, JOINTS, SCENE_PATH, Sim
+from sim import CUBES, FRAME_DURATION, JOINTS, SCENE_PATH, Sim
 
 
 class Replay(Sim):
@@ -49,7 +49,31 @@ def initialize(env, seed, i):
     mujoco.mj_forward(env.model, env.data)
 
 
-def measure(env, original, k):
+def substep_contacts(env, action):
+    m, d = env.model, env.data
+    d.ctrl[env._actuators] = action
+    dt = m.opt.timestep
+    end = d.time + FRAME_DURATION
+    try:
+        for i in range(int(FRAME_DURATION / dt) + 1):
+            if i == int(FRAME_DURATION / dt):
+                if d.time >= end:
+                    break
+                m.opt.timestep = end - d.time
+            mujoco.mj_step(m, d)
+            pairs = m.geom_bodyid[d.contact.geom]
+            yield from pairs[pairs.all(1)]
+    finally:
+        m.opt.timestep = dt
+    mujoco.mj_forward(m, d)
+
+
+def frame_contacts(env, action):
+    env.step(action, render=False, telemetry=False)
+    yield from env.model.geom_bodyid[env.data.contact.geom]
+
+
+def measure(env, original, k, contact_trace):
     folder = Path("outputs/unseen/u220")
     path = folder / f"{k:02}-u205.npz"
     with path.open("rb") as f:
@@ -64,10 +88,7 @@ def measure(env, original, k):
     events = {i: [] for i in foreign}
     for t, row in enumerate(obs, 1):
         np.testing.assert_array_equal(d.qpos[:6].astype(np.float32), row[:6])
-        env.step(row[12:18], render=False, telemetry=False)
-        xyz.append(d.xpos[addresses].copy())
-        for collision in d.contact:
-            bodies = m.geom_bodyid[collision.geom]
+        for bodies in contact_trace(env, row[12:18]):
             if not all(bodies):
                 continue
             for i in foreign:
@@ -76,6 +97,7 @@ def measure(env, original, k):
                     item = t, m.body(other).name
                     if not events[i] or events[i][-1] != item:
                         events[i].append(item)
+        xyz.append(d.xpos[addresses].copy())
     positions = np.array(xyz) * 1000
     diff = np.linalg.norm(positions - positions[0], axis=2)
     np.testing.assert_allclose(
@@ -112,14 +134,28 @@ def measure(env, original, k):
 
 
 if __name__ == "__main__":
+    import sys
+
+    detailed = "--substeps" in sys.argv
+    trace = substep_contacts if detailed else frame_contacts
     env = Replay()
     hits = []
     try:
         log = json.loads(Path("experiments/unseen/u220/summary.json").read_text())
         for k, r in enumerate(log["trials"]):
             initialize(env, log["seed"], k)
-            hits.extend(measure(env, r["results"][0], k))
+            matched = list(measure(env, r["results"][0], k, trace))
+            if k == 3:
+                third = any(matched)
+            hits.extend(matched)
     finally:
         env.close()
     assert len(hits) == 5
-    print("contact in transit", sum(hits), "of", len(hits), "passed", sum(hits) >= 3)
+    print(
+        "contact in transit",
+        sum(hits),
+        "of",
+        len(hits),
+        "passed",
+        sum(hits) >= 3 and (not detailed or third),
+    )

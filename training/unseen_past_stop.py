@@ -92,7 +92,7 @@ def audit(s, k, i, path, row):
 
 
 def run(early):
-    sim = Sim(render=False)
+    sim = Sim(render=False, light_render=True)
     totals = np.zeros(5, int)
     try:
         for k in (223, 225) if early else (*KEYS, 196, 223, 225):

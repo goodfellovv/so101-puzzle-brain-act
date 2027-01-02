@@ -1,0 +1,8 @@
+First attempt to load the full contact geometry exceeded the 173 MiB diagnostic job cap. Re-run in isolation with 352 MiB.
+The 352 MiB job cap was also exceeded when loading noncontact meshes. Use the same contacts with the rollout visual meshes.
+223 6 4058 Собери гитару. geometry True [1.314, 0.889, 1.36, 0.547] [0.04, 0.195, 0.877, 0.314] [0, 0, 0, 0] True requested 2 predicted [0.9997, 0.9981, 0.3407, 0.9993] eventual False
+225 4 4396 Собери яблоко. geometry True [1.45, 1.431, 0.532, 0.576] [0.932, 0.534, 0.153, 0.432] [3, 3, 3, 3] True requested 1 predicted [0.8026, 0.3129, 0.9991, 0.9942] eventual False
+trials, failed, ready, lost, lost with weak visual response [2, 2, 2, 2, 2]
+real 4.77
+user 1.58
+sys 0.67

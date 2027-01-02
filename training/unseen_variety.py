@@ -112,6 +112,9 @@ def digest(x):
 
 
 def render():
+    import mujoco
+    from PIL import Image
+
     from floating_scene import remove_tape
     from pixel_layout import layout
     from pixel_render import PixelSim
@@ -119,28 +122,47 @@ def render():
     from training.closed_mount import RandomMount
 
     hashes = []
-    for i, r in enumerate(json.loads((DEST / "rows.json").read_text())):
-        env = PixelSim(path=DEST / f"{i:02}/scene.xml")
-        try:
-            remove_tape(env)
-            plates = np.array(
-                [
-                    [env.model.geom(f"{cube}_face_{j}").id for j in range(6)]
-                    for cube in CUBES
-                ]
-            )
-            mats = np.array(
-                [env.model.material(f"custom_{j}").id for j in range(24)]
-            ).reshape(4, 6)
-            env.model.geom_matid[plates] = mats[r["parts"]]
+    env = PixelSim(path=DEST / "00/scene.xml")
+    try:
+        remove_tape(env)
+        rig = RandomMount(env)
+        m = env.model
+        plates = np.array(
+            [[m.geom(f"{cube}_face_{j}").id for j in range(6)] for cube in CUBES]
+        )
+        mats = np.array([m.material(f"custom_{j}").id for j in range(24)]).reshape(4, 6)
+        for i, r in enumerate(json.loads((DEST / "rows.json").read_text())):
+            env._renderer.close()
+            for j, mat in enumerate(mats.flat):
+                k = m.mat_texid[mat, mujoco.mjtTextureRole.mjTEXROLE_RGB]
+                assert k >= 0 and m.tex_width[k] == m.tex_height[k] == 256
+                start = m.tex_adr[k]
+                channels = m.tex_nchannel[k]
+                sheet = m.tex_data[start : start + 256 * 256 * channels].reshape(
+                    256, 256, channels
+                )
+                with Image.open(DEST / f"{i:02}/textures/custom_{j}.png") as im:
+                    rgb = np.asarray(im.convert("RGB"))[::-1]
+                if i == 0:
+                    assert np.array_equal(rgb, sheet[:, :, :3])
+                sheet[:, :, :3] = rgb
+            env._renderer = mujoco.Renderer(m, height=240, width=320)
+            m.geom_matid[plates] = mats[r["parts"]]
             layout(env, DEV, i, None)
-            RandomMount(env).vary(DEV, i, shifted=True)
+            rig.vary(DEV, i, shifted=True)
             shots = env.frames(["top", "wrist"])
             q = env.data.qpos[env._joint_qpos]
             hashes.append([digest(x) for x in [shots["top"], shots["wrist"], q]])
+            if i == 0 and (DEST / "first_original.npz").exists():
+                with np.load(DEST / "first_original.npz") as original:
+                    assert all(
+                        np.array_equal(original[k], v)
+                        for k, v in {**shots, "q": q}.items()
+                    )
+                    print("matched original first observation", flush=True)
             np.savez(DEST / f"{i:02}.npz", **shots, q=q)
-        finally:
-            env.close()
+    finally:
+        env.close()
     assert len({v[0] for v in hashes}) == 10
     write(DEST / "hashes.json", hashes)
     print("recorded 10 paired observations in MuJoCo", flush=True)

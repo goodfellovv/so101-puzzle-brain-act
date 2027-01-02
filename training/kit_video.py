@@ -60,6 +60,7 @@ def variety_frames(plan, rows, traces, stride, cache):
                 cache.write(sim.frames(["top"])["top"].tobytes())
         finally:
             sim.close()
+            del rig, sim
     return offsets
 
 

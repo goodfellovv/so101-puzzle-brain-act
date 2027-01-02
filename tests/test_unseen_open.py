@@ -86,3 +86,49 @@ def test_reject_conflicts_and_incompatible_sources():
     x["goal"]["weight"][0, 18] = -1
     with pytest.raises(ValueError, match="goal"):
         extend(x, example(3))
+
+
+def test_shared_names_need_different_cards_and_a_trained_binding():
+    from brain_act.name_evidence import NameEvidence, PictureBinding
+
+    a, b = map(example, (1, 2))
+    b["names"][48:52] = a["names"][52:56]
+    with pytest.raises(ValueError, match="Conflicting"):
+        extend(a, b)
+    weights = NameEvidence().state_dict()
+    with pytest.raises(ValueError, match="same artwork"):
+        extend(a, a, binding=weights)
+    merged = extend(a, b, binding=weights)
+    layer = PictureBinding(merged["names"], merged["binding"])
+    assert torch.equal(layer.aliases[13], layer.aliases[18])
+    assert layer.aliases[13].nonzero().flatten().tolist() == [13, 18]
+    assert layer.aliases[12].nonzero().flatten().tolist() == [12]
+    assert "binding" not in a and "binding" not in b
+    c = example(3)
+    c["names"][60] = a["names"][52]
+    with pytest.raises(ValueError, match="overlapping"):
+        extend(merged, c)
+
+
+def test_visual_binding_is_equivariant_and_differentiable():
+    from brain_act.name_evidence import NameEvidence, PictureBinding
+
+    with torch.random.fork_rng():
+        torch.manual_seed(31948)
+        labels = [example(k)["names"][48:] for k in range(3)]
+        labels[1][:4] = labels[0][12:16]
+        texts = torch.stack(labels)
+        weights = NameEvidence().state_dict()
+        a = PictureBinding(texts.flatten(0, 1), weights)
+        order = [2, 0, 1]
+        b = PictureBinding(texts[order].flatten(0, 1), weights)
+        keys = torch.eye(18)[[3, 6, 9, 16]]
+        visual = torch.rand(4, 3, 4, requires_grad=True)
+        out = a(keys, visual)
+        changed = b(keys.unflatten(-1, (3, 6))[:, order].flatten(1), visual[:, order])
+        cols = torch.arange(18).view(3, 6)[order].flatten().tolist()
+        torch.testing.assert_close(changed, out[:, [*cols, 18]])
+        torch.testing.assert_close(out[0], a(keys[1:2], visual[0:1])[0])
+        out.square().sum().backward()
+        assert visual.grad.norm() > 0
+        assert all(p.grad is not None and p.grad.norm() > 0 for p in a.parameters())

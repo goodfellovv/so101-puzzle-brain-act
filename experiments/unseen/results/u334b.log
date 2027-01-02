@@ -1,0 +1,10 @@
+strides (768, 1, 48, 3) (768, 256, 16, 1) (768, 1, 48, 3)
+top max before 1.4901161193847656e-08 after 0.0
+hand max before 2.2351741790771484e-08 after 0.0
+grip max before 0.0 after 0.0
+same standard outputs 336
+verified tensors 513
+stored 63d8f0c17119714c2466ce6f9ba14bc365e22312afa83cc65152decb74b3729d passed True
+real 140.96
+user 59.35
+sys 21.85

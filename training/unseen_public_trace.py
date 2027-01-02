@@ -44,7 +44,7 @@ def verify(archive, weights, series):
     require(len(results["trials"]) == 10 and results["complete"], "incomplete results")
     signature = checksum(weights)
     require(plan["frozen"][str(weights)] == signature, "unexpected model")
-    art, card = plan["kit"]
+    art, card, *stickers = plan["kit"]
     require(checksum(Path(card)) == plan["frozen"][card], "command list")
     labels = COMMANDS + tuple(x[1] for x in read(Path(card)))
     refs = {"archive": plan["frozen"][art], "card": plan["frozen"][card]}
@@ -77,6 +77,14 @@ def verify(archive, weights, series):
                 rng = np.random.default_rng([seed, i, 6513])
                 task = KitTask(label, mix(rng, label // 6, count))
                 task.command = labels[label]
+                if stickers:
+                    from reference_scene import layout_of
+
+                    require(
+                        checksum(Path(stickers[0])) == plan["frozen"][stickers[0]],
+                        "sticker table",
+                    )
+                    task.stickers = layout_of(Path(stickers[0]))
                 expected = bind_catalogue(task, state, refs, labels)
                 require(
                     all(row[k] == v for k, v in expected.items()), "catalogue mismatch"

@@ -1,0 +1,24 @@
+pairs 16 [13. 13.]
+pairs 32 [29. 29.]
+pairs 48 [44. 44.]
+pairs 64 [58. 59.]
+pairs 80 [72. 73.]
+pairs 96 [87. 88.]
+pairs 112 [100. 101.]
+pairs 128 [112. 113.]
+by corner, reach, correct, other damage, early contact, return
+0 [32 32  0  0 32]
+1 [32 26  2  0 32]
+2 [31 31  0  0 31]
+3 [32 23  2  0 32]
+total 128 [127 112   4   0 127]
+by corner, reach, correct, other damage, early contact, return
+0 [32 32  0  0 32]
+1 [32 26  2  0 32]
+2 [32 32  0  0 32]
+3 [32 23  2  0 32]
+total 128 [128 113   4   0 128]
+passed False
+real 398.74
+user 157.66
+sys 0.89

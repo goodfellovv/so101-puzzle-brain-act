@@ -83,32 +83,49 @@ class KitBrain(VisualBrain):
 
     def initial(self):
         old, fast, slow, quality, optics, _, ref = super().initial()
-        return old, fast, slow, quality, optics, torch.zeros(1, 15), ref
+        state = (old, fast, slow, quality, optics, torch.zeros(1, 15), ref)
+        if hasattr(self, "binding"):
+            return state + (old.new_zeros(1, self.board.prototype.size(1) // 6, 4),)
+        return state
 
-    def scan(self, rgb, collection):
+    def evidence(self, rgb):
         _, ix, h, identity, belief = self.view(rgb[:, None].expand(-1, 2, -1, -1, -1))
         logits, number = self.inventory(h, identity)
+        return ix, belief, logits, number
+
+    def scan(self, rgb, collection):
+        return self.choose_site(collection, *self.evidence(rgb))
+
+    def choose_site(self, collection, ix, belief, logits, number):
         available = collection[:, None] @ logits.sigmoid()
         if isinstance(self.site, Destination):
             site = self.site(belief, ix, collection, available)
         else:
-            site = self.site(self.slots[None].expand(len(rgb), -1, -1), ix)
+            site = self.site(self.slots[None].expand(len(collection), -1, -1), ix)
         counts = collection[:, None] @ number
         selection = site[:, None, 2:] @ belief
         preference = collection[:, None] @ selection.reshape(
-            len(rgb), collection.shape[-1], 4
+            len(collection), collection.shape[-1], 4
         )
         return torch.cat(
             [site[:, :2], preference[:, 0], available[:, 0], counts[:, 0]], 1
         )
 
-    def observe(self, top, optics, where, active, face, ref):
+    def observe(self, top, optics, where, active, face, ref, evidence=None):
         grid, white, optics = self.adapt.grid(top, optics)
         first = (1 - active).nonzero()[:, 0]
-        collection = face.unflatten(1, (face.shape[1] // 6, 6)).sum(-1)
         if first.numel():
             rgb = self.adapt.sample(top[first], grid[first], white[first])
-            where = where.index_copy(0, first, self.scan(rgb, collection[first]))
+            scene = self.evidence(rgb)
+            if evidence is not None:
+                evidence = evidence.index_copy(0, first, scene[2].sigmoid())
+        if evidence is not None:
+            face = hard(self.binding(face, evidence))[:, :-1]
+        collection = face.unflatten(1, (face.shape[1] // 6, 6)).sum(-1)
+        if first.numel():
+            where = where.index_copy(
+                0, first, self.choose_site(collection[first], *scene)
+            )
         window = self.board.window(where[:, :2]).unflatten(1, (96, 24, 2))
         points = F.grid_sample(grid.permute(0, 3, 1, 2), window, align_corners=False)
         samples = self.adapt.sample(top, points.permute(0, 2, 3, 1), white)
@@ -119,16 +136,16 @@ class KitBrain(VisualBrain):
         pairs = torch.stack([cells, reference], 2).flatten(0, 1)
         quality = self.board.compare(pairs).sigmoid().reshape(-1, 4)
         idle, ref = self.rest(top, first, ref, grid, white)
-        return quality, idle, optics, where, ref, collection
+        return quality, idle, optics, where, ref, collection, face, evidence
 
     def forward(self, command, top, memory):
-        old, fast, slow, _, optics, where, ref = memory
+        old, fast, slow, _, optics, where, ref = memory[:7]
         # A learned extra category can leave all registered picture slots empty.
         face = hard(self.instruction(command / 128))[:, : self.board.prototype.size(1)]
         prev = old[:, :4]
         active = prev.sum(1, True)
-        matches, idle, optics, where, ref, collection = self.observe(
-            top, optics, where, active, face, ref
+        matches, idle, optics, where, ref, collection, face, evidence = self.observe(
+            top, optics, where, active, face, ref, *memory[7:]
         )
         logits, fast = self.opportunity(torch.cat([idle, active], 1)[:, None], fast)
         write = hard(logits[:, 0])
@@ -145,6 +162,8 @@ class KitBrain(VisualBrain):
         target = keep * old + (1 - keep) * target
         slow = keep[:, :, None] * slow + (1 - keep[:, :, None]) * proposal
         context = (target, fast * keep, slow, matches, optics, where, ref)
+        if evidence is not None:
+            context = context + (evidence,)
         goal = torch.cat([target, where[:, :2], collection], 1)
         return self.audit(action, old), goal, context, keep
 

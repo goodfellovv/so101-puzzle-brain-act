@@ -263,6 +263,10 @@ def build(state):
             b.instruction = LocalPhrases(encoder, state["names"])
     else:
         b.instruction = CommandMemory(state["names"])
+    if "binding" in state:
+        from brain_act.name_evidence import PictureBinding
+
+        b.binding = PictureBinding(state["names"], state["binding"])
     b.goal[0] = nn.Linear(6 * kits + 4, 80)
     b.goal[0].load_state_dict(state["goal"], assign=True)
     b.view.appearance.keys = nn.Parameter(state["top"])

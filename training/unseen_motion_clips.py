@@ -36,6 +36,10 @@ def make(images):
         tree.write(local / "scene.xml", encoding="utf-8")
         env = PixelSim(path=local / "scene.xml")
     remove_tape(env)
+    return paint(env, images)
+
+
+def paint(env, images):
     env._renderer.close()
     model = env.model
     for part, cube in enumerate(CUBES):

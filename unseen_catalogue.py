@@ -23,6 +23,7 @@ def _fixed(state):
     n = 2 + len(_sources(state))
     result = state.copy()
     result.pop("sources")
+    result.pop("binding", None)
     keys = result.pop("names")
     if keys.shape != (24 * n, 96) or not torch.equal(keys[:48], names(COMMANDS)):
         raise ValueError("Invalid text memory")
@@ -46,17 +47,39 @@ def _fixed(state):
 
 
 @torch.inference_mode()
-def extend(existing, additions):
+def extend(existing, additions, *, binding=None):
     """Append registered cards without needing the original artwork or mutating inputs."""
     try:
         torch.testing.assert_close(_fixed(existing), _fixed(additions), rtol=0, atol=0)
     except AssertionError as e:
         raise ValueError("Different source weights") from e
     names_a, names_b = existing["names"], additions["names"][48:]
-    occupied = {row.numpy().tobytes() for row in names_a}
-    if any(row.numpy().tobytes() in occupied for row in names_b):
-        raise ValueError("Conflicting command names")
+    if "binding" in existing:
+        if binding is not None:
+            torch.testing.assert_close(existing["binding"], binding, rtol=0, atol=0)
+        binding = existing["binding"]
+    if "binding" in additions:
+        raise ValueError("Provide the original registration as the addition")
     state = existing.copy()
+    if binding is None:
+        occupied = {row.numpy().tobytes() for row in names_a}
+        if any(row.numpy().tobytes() in occupied for row in names_b):
+            raise ValueError("Conflicting command names")
+    else:
+        from brain_act.name_evidence import NameEvidence
+
+        NameEvidence().load_state_dict(binding)
+        state["binding"] = binding
+        enrolled = _sources(existing) + _sources(additions)
+        if len({s["archive"] for s in enrolled}) != len(enrolled):
+            raise ValueError("The same artwork cannot be enrolled twice")
+        # Only exactly identical groups can share an alias in this version.
+        owners = {}
+        for group in torch.cat([names_a, names_b]).unflatten(0, (-1, 4)):
+            key = group.numpy().tobytes()
+            for item in group:
+                if owners.setdefault(item.numpy().tobytes(), key) != key:
+                    raise ValueError("Partially overlapping command variants")
     state["names"] = torch.cat([names_a, names_b])
     state["sources"] = [*_sources(existing), *_sources(additions)]
     for key, offset in (("top", 48), ("hand", 48), ("grip", 2)):
@@ -109,12 +132,23 @@ if __name__ == "__main__":
         type=Path,
         help="Extend previously registered weights from the same package",
     )
+    parser.add_argument(
+        "--binding",
+        type=Path,
+        help="Trained shared-name layer for extending an existing catalogue",
+    )
     parser.add_argument("--output", required=True, type=Path)
     args = parser.parse_args()
     package = torch.load(args.package, weights_only=True, mmap=True)
-    state = compile_cards(package, args.kit)
     if args.existing is not None:
-        state = extend(torch.load(args.existing, weights_only=True, mmap=True), state)
+        state = torch.load(args.existing, weights_only=True, mmap=True)
+        binding = torch.load(args.binding, weights_only=True) if args.binding else None
+        for kit in args.kit:
+            state = extend(state, compile_cards(package, [kit]), binding=binding)
+    elif args.binding:
+        parser.error("--binding requires --existing")
+    else:
+        state = compile_cards(package, args.kit)
     args.output.parent.mkdir(exist_ok=True, parents=True)
     if args.output.exists():
         raise FileExistsError(args.output)

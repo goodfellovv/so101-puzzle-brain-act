@@ -120,7 +120,7 @@ def expanded(words, forms=FRESH):
 
 
 @torch.inference_mode()
-def evaluate(path=PATH289, head=RequestEvidence):
+def evaluate(path=PATH289, head=RequestEvidence, memory=OptionalRequest):
     from training.unseen_six import prompts
 
     known, unknown = prompts(), missing()
@@ -128,7 +128,7 @@ def evaluate(path=PATH289, head=RequestEvidence):
     registered = names(known)
     gate = head()
     gate.load_state_dict(read(path))
-    net = OptionalRequest(encoder(), registered, gate).eval()
+    net = memory(encoder(), registered, gate).eval()
     original = predict(net, registered)
     correct = int((original == torch.arange(36).repeat_interleave(4)).sum())
     scores = []

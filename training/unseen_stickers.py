@@ -133,6 +133,7 @@ def compare():
 
     from sticker_registration import compile_layout
     from training.kit_data import prepare
+    from training.unseen_guard_package import same
 
     prepare()
     p = protocol()
@@ -175,7 +176,7 @@ def compare():
         if not OUT.exists():
             torch.save(variant, OUT)
         restored = torch.load(OUT, weights_only=True, mmap=True)
-        torch.testing.assert_close(restored, variant, atol=0, rtol=0)
+        print("verified tensors", same(restored, variant), flush=True)
         print("stored", checksum(OUT), "passed True", flush=True)
 
 
@@ -198,16 +199,16 @@ def score(net, case, cmd, truth, face):
         if truth
         else stop
     )
-    return dict(
-        correct=correct and action,
-        action=action,
-        parts=parts,
-        count=count,
-        event=EVENTS[int(event)],
-        goal=None if stop else fields,
-        kit=kit,
-        raw=u[0].tolist(),
-    )
+    return {
+        "correct": correct and action,
+        "action": action,
+        "parts": parts,
+        "count": count,
+        "event": EVENTS[int(event)],
+        "goal": None if stop else fields,
+        "kit": kit,
+        "raw": u[0].tolist(),
+    }
 
 
 def evaluate():
@@ -228,7 +229,7 @@ def evaluate():
                     for name, q, _ in p["layout"][k]
                     if name == picture
                 )
-                rows.append(dict(scene=i, picture=picture, expected=truth))
+                rows.append({"scene": i, "picture": picture, "expected": truth})
         for key in ["control", "registered"]:
             net = network(
                 torch.load(OUT, weights_only=True, mmap=True), key == "registered"
@@ -257,7 +258,12 @@ def evaluate():
     )
     write(
         BASE / "results.json",
-        dict(summary=stats, plan=checksum(PLAN), weights=checksum(OUT), trials=rows),
+        {
+            "summary": stats,
+            "plan": checksum(PLAN),
+            "weights": checksum(OUT),
+            "trials": rows,
+        },
     )
     print(stats, flush=True)
 

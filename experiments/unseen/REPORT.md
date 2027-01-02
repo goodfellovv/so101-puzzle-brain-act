@@ -9,7 +9,7 @@
 | Опыт | Пакет | Набор | Доступно | Успех | Детали | Состав | Проверка |
 |---|---|---|---:|---:|---:|---:|---|
 | [U15](u15/results.json) | U14 | Транспорт | 4 | **[6/10](u15/verified.json)** | 33/40 | 8/10 | [Такт](u15/tick-54.md) · [Видео](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-kits-u194/unseen/SO101-u15.mp4?download=true) · [Кадры](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-kits-u194/unseen/SO101-u15.html?download=true) |
-| [U16](u16/results.json) | U14 | Транспорт | 0–3 | **[9/10](u16/verified.json)** | 17/17 | 10/10 | [Такт](u16/tick-54.md) · [Видео](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-kits-u194/unseen/SO101-u16.mp4?download=true) · [Кадры](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-kits-u194/unseen/SO101-u16.html?download=true) |
+| [U16](u16/results.json) | U14 | Транспорт | 0–3 | **[9/10](u16/verified.json)** | 17/17 | 10/10 | [Журнал](u16/control.json) · [Видео](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-kits-u194/unseen/SO101-u16.mp4?download=true) · [Кадры](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-kits-u194/unseen/SO101-u16.html?download=true) |
 | [U22](u22/results.json) | U22 | Зоопарк | 4 | **[5/10](u22/verified.json)** | 25/40 | 9/10 | [Такт](u22/tick-54.md) · [Видео](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-kits-u194/unseen/SO101-u22.mp4?download=true) · [Кадры](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-kits-u194/unseen/SO101-u22.html?download=true) |
 | [U23](u23/results.json) | U22 | Зоопарк | 0–3 | **[7/10](u23/verified.json)** | 13/17 | 9/10 | [Такт](u23/tick-54.md) · [Видео](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-kits-u194/unseen/SO101-u23.mp4?download=true) · [Кадры](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-kits-u194/unseen/SO101-u23.html?download=true) |
 | [U24](u24/results.json) | U22 | Фрукты | 4 | **[7/10](u24/verified.json)** | 32/40 | 10/10 | [Такт](u24/tick-54.md) · [Видео](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-kits-u194/unseen/SO101-u24.mp4?download=true) · [Кадры](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-kits-u194/unseen/SO101-u24.html?download=true) |
@@ -31,6 +31,9 @@
 | [U223](u223/results.json) | U205 | Инструменты | 4 | **[7/10](u223/verified.json)** | 34/40 | 10/10 | [Такт](u223/tick-54.md) · [Видео](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-kits-u223/unseen/SO101-u223.mp4?download=true) · [Кадры](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-kits-u223/unseen/SO101-u223.html?download=true) |
 | [U224](u224/results.json) | U205 | Инструменты | 0–3 | **[8/10](u224/verified.json)** | 14/17 | 10/10 | [Такт](u224/tick-54.md) · [Видео](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-kits-u223/unseen/SO101-u224.mp4?download=true) · [Кадры](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-kits-u223/unseen/SO101-u224.html?download=true) |
 | [U225](u225/results.json) | U205 | Фрукты | 4 | **[9/10](u225/verified.json)** | 37/40 | 10/10 | [Такт](u225/tick-54.md) · [Видео](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-kits-u223/unseen/SO101-u225.mp4?download=true) · [Кадры](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-kits-u223/unseen/SO101-u225.html?download=true) |
+| [U285](u285/results.json) | U277 | Посуда | 4 | **[8/10](u285/verified.json)** | 32/40 | 10/10 | [Такт](u285/tick-54.md) · [Видео](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-kits-u285/unseen/SO101-u285.mp4?download=true) · [Кадры](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-kits-u285/unseen/SO101-u285.html?download=true) |
+| [U286](u286/results.json) | U277 | Посуда | 0–3 | **[8/10](u286/verified.json)** | 17/17 | 10/10 | [Такт](u286/tick-54.md) · [Видео](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-kits-u285/unseen/SO101-u286.mp4?download=true) · [Кадры](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-kits-u285/unseen/SO101-u286.html?download=true) |
+| [U287](u287/results.json) | U277 | Фрукты | 4 | **[10/10](u287/verified.json)** | 40/40 | 10/10 | [Такт](u287/tick-54.md) · [Видео](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-kits-u285/unseen/SO101-u287.mp4?download=true) · [Кадры](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-kits-u285/unseen/SO101-u287.html?download=true) |
 
 [Как запустить и подключить свой набор](USAGE.md) · [Обучающие данные](DATA.md) · [Журнал гипотез, ограничений и расходов](LOG.md)
 
@@ -133,3 +136,44 @@
 | [U223](u223/plan.json) | `307624147196281603053664986482307638477` | 42958 | 7 |
 | [U224](u224/plan.json) | `174865644289697447767000396970450964021` | 23092 | 8 |
 | [U225](u225/plan.json) | `239769906592263911132998346284370239058` | 40312 | 9 |
+| [U285](u285/plan.json) | `214870354497304575922921206524881385567` | 41381 | 8 |
+| [U286](u286/plan.json) | `296103888759000240103755845790913203940` | 15233 | 10 |
+| [U287](u287/plan.json) | `234279428232426690610687236027500217332` | 40417 | 10 |
+
+## Обученная коррекция и 36 команд
+
+[U285](u285/plan.json), [U286](u286/plan.json) и [U287](u287/plan.json) используют общие веса U277 и один файл u285.pt после регистрации посуды. Взаимное расположение новых деталей неизвестно. Для всех команд заданы образцы печати 24 граней и стандартная связь сторон кубиков. При сборке доступны текст и верхний RGB для мозга, текущий RGB кисти, углы и цель для ACT, память обеих сетей. Рендеринг, регистрация и подсчёт результата разделены с контроллером.
+
+При запросе детали возле цели у ACT есть альтернативный обученный выход. В [12 коротких опытах](u256/summary.json) стенд принудительно создавал неполную точность размещения после первого такта. 11/12 закончились сборкой и STOP. [Проверены](results/u268.log) все 4209 тактов на обновлённом распознавании присутствия. В [контрольной замене](results/u277.log) свежего кадра кисти на первый при прежнем состоянии менялись все 12 решений о коррекции. После выбора моторного выхода дальнейшие команды могут зависеть преимущественно от памяти и обратной связи суставов.
+
+В [диагностическом повторе](u284/comparison.json) с новой ACT на задаче с гитарой U223/06 сеть выполнила задачу. В начале совпали 4113 пар изображений, первый другой выход на такте 4112. [Сравнение с двух камер](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-kits-u285/unseen/SO101-u284.mp4?download=true) и [журнал](u284/06.json) сохранены отдельно. У U223 остаётся первоначальный результат 7/10.
+
+[Проверка языка](results/u278.log) охватывает положительные просьбы с зарегистрированным названием. На 36 названиях 144/144 исходных команд и 432/432 перефразировок. На 12 парах с одинаковыми камерами совпали событие, цель и углы.
+
+В [U281](u281/results.json) на одной отдельно установленной модели U280 проверены все шесть старых комплектов. Начальный состав, число и первое действие правильны в 180/180 сценах. Во всех 36 сценах без запрошенных деталей сеть выдала STOP до первой команды. Тридцать сцен на набор включают пять уровней комплектности и шесть команд. В каждой сцене до четырёх комплектов, сдвинуты основание и начальные углы. Сеть не продолжала движение в этой проверке. [U207](u207/results.json) был отдельной проверкой полного движения в пяти смещённых сценах на более ранней версии с результатом 0/5. Работа на реальном столе пока не проверена.
+
+## Одна самостоятельная коррекция U285/03
+
+[Скачать исправление с двух камер](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-kits-u285/unseen/SO101-u285-correction.mp4?download=true). В опыте 03 с кастрюлей сеть сама повторно выбрала правую верхнюю часть. Ошибка уменьшилась с 5,07 до 0,27 мм, у соседней части с 2,50 до 1,25 мм. На видео видны шесть выходов ACT и шесть команд приводам. [Проверка всех 4421 тактов](u326/u326.json).
+
+На такте 4073 после переноса четырёх кубиков мозг по верхним кадрам вернулся к части 1. В [отдельном прогоне сетей](results/u326.log) с записью камер и углов с нулевого такта все события, цели и выходы ACT совпали до остановки включительно. Участок короткой коррекции начался на такте 4127 и занял 294 вызова ACT, включая STOP без отправки команды. На такте 4127 получены такие данные.
+
+```text
+SHA-256 top    65fd1376a0049cfc966f2bd49b37f26eabc31fc2308cd7259388af814a04c134
+SHA-256 wrist  81f9d29ee94050ba689913a0393467f677f8313bc675371868b513a369cafd09
+Текущие углы   [+0.19987722, -0.97454357, -0.25921398, +1.62983537, -0.69795161, +0.31999826]
+Цель мозга     [1, 1, 0, 1]
+Площадка, м    [0.18800006806850433, 0.08599954843521118]
+ACT, рад       [+0.19893935, -0.97324598, -0.25902265, +1.62963057, -0.69956815, +0.32155752]
+В MuJoCo, рад  [+0.19893935, -0.97324598, -0.25902265, +1.62963057, -0.69956815, +0.32155752]
+```
+
+Контрольный вызов ACT с первым кадром кисти вместо текущего, сохранив память, цель, углы и кадр сверху, изменил команду захвата с 0,321558 до 0,490010 рад. Значение с подменённого кадра в приводы не отправлялось. Для оценки положения использованы измерения после эксперимента. Мозг и ACT этих измерений не получают. [Порядок вызовов на такте 54](u285/tick-54.md) приведён для эпизода 00.
+
+## Что проверено на всех тридцати раскладках U285–U287
+
+Веса U285 одинаковы в трёх сериях. В [U285](u285/verified.json), [U286](u286/verified.json) и [U287](u287/verified.json) повторно исполнена 97 031 команда. Контроллеры вызваны 97 059 раз каждый, включая 28 решений об остановке. В журнале 41 836 ограничений команды захвата на границе диапазона. Наибольшее изменение не превышает 0,000275 рад. Для остальных пяти суставов команды совпали с сырыми выходами сети. На такте STOP выход ACT не отправляется.
+
+На этапе проверки по исходному RGB и углам повторно вычислен 281 такт из одного эпизода каждой серии. Для U285/03 воспроизведены обе сети на всей последовательности. Для остальных эпизодов сверены все команды, хеши трасс и состояние физики после каждого шага. Физическая сверка не означает повторного запуска сетей на всех кадрах.
+
+В U285/04 с кружкой и U285/09 с дуршлагом исчерпан лимит в 5000 команд. В U286/07 и U286/09 все доступные части поставлены, но сдвиг постороннего кубика составил 16,10 и 6,53 мм при лимите 2 мм. На видео номер на единицу больше индекса JSON. В [U287](u287/results.json) на десяти столах с шестью фруктами не было неудач. Случайные выборки по десять задач не определяют гарантированный процент успеха на следующих столах.

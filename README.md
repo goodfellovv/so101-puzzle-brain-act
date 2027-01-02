@@ -14,9 +14,29 @@
 
 В [десяти новых раскладках](experiments/unseen/u339/results.json) с изменённой оклейкой модель U334 собрала **9/10** картинок. В допуске 39/40 деталей. Верно определён состав в 10/10. Робот сам остановился в 10/10. Порог 8/10 достигнут. [Скачать видео всех попыток](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-layouts-u339/layouts/SO101-u339.mp4?download=true) · [Кадры и команды](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-layouts-u339/layouts/SO101-u339.html?download=true)
 
+## Собаки на контроллере с 14 наборами
+
+В [десяти новых раскладках с собаками](https://github.com/goodfellovv/so101-puzzle-brain-act/blob/unseen-open-u329/experiments/unseen/u329/results.json) модель U318 выполнила **9/10 полных сборок**, поставила 39/40 деталей и правильно определила состав в 10/10. Сеть выдала STOP в 9/10. Приёмочный порог — восемь полных сборок. [Скачать видео всех десяти сцен](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-open-u329/open/SO101-u329.mp4?download=true) · [Кадры и команды](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-open-u329/open/SO101-u329.html?download=true) · [Как проверить расчёты и запустить](experiments/unseen/DOGS.md)
+
 [U318. Один контроллер для 84 картинок](experiments/unseen/BINDING.md) выбирает между одинаковыми названиями по изображению стола. На 96 первых наблюдениях 64/64 верных первых целей и 32/32 остановок, точный состав в 62/64 однозначных случаях. Это отдельная проверка распознавания до движения.
 
 [Добавление новых комплектов и отказ от незнакомого названия, модель на 42 картинки](experiments/unseen/OPEN.md)
+
+## Посуда и новые способы исправления ошибок
+
+[Модель и команды](https://github.com/goodfellovv/so101-puzzle-brain-act/tree/a5d6081) зафиксированы до генерации [шести новых рисунков](experiments/unseen/cards/kitchen.png). Сеть получает по одному образцу каждой грани до запуска. Мозг использует текст, верхнюю камеру и память. ACT получает цель, изображение кисти, шесть углов и свою память. При повторном запросе сеть может выбрать короткую коррекцию по изображению. Условия успешной сборки включают STOP и точность до 2 мм и 5°. Стол без разметки, место сборки выбирает сеть.
+
+| Проверка в MuJoCo | Успех | Установлено | Правильный состав | Все попытки |
+|---|---:|---:|---:|---|
+| [Посуда](experiments/unseen/u285/verified.json) | **8/10** | 32/40 | 10/10 | [Скачать видео](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-kits-u285/unseen/SO101-u285.mp4?download=true) |
+| [От нуля до трёх подходящих кубиков](experiments/unseen/u286/verified.json) | **8/10** | 17/17 | 10/10 | [Скачать видео](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-kits-u285/unseen/SO101-u286.mp4?download=true) |
+| [Фрукты](experiments/unseen/u287/verified.json) | **10/10** | 40/40 | 10/10 | [Скачать видео](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-kits-u285/unseen/SO101-u287.mp4?download=true) |
+
+[Скачать исправление с двух камер](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-kits-u285/unseen/SO101-u285-correction.mp4?download=true). В опыте 03 с кастрюлей сеть сама повторно выбрала правую верхнюю часть. Ошибка уменьшилась с 5,07 до 0,27 мм, у соседней части с 2,50 до 1,25 мм. На видео видны шесть выходов ACT и шесть команд приводам. [Проверка всех 4421 тактов](experiments/unseen/u326/u326.json).
+
+[Установочная модель и код](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-kits-u285/unseen/SO101-unseen-kits-u285.zip?download=true) · [Запуск и свои кубики](experiments/unseen/USAGE.md) · [Управление на одном такте](experiments/unseen/u285/tick-54.md) · [Данные](experiments/unseen/DATA.md) · [Все серии и seed](experiments/unseen/REPORT.md)
+
+[Отдельная версия для 36 команд](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-kits-u285/unseen/u280.pt?download=true) на фруктах, сказках, овощах, собаках, игрушках и музыкальных инструментах выбрала правильный состав и первое действие в [180/180 сценах](experiments/unseen/u281/results.json). Это проверка первого такта. Оценка полного движения выше относится к модели с одним дополнительным комплектом посуды. Предполагаются кубики 40 мм с известной схемой сторон, зарегистрированное название и фиксированная ориентация картинки. Перенос в реальную сцену пока не подтверждён.
 
 ## Музыкальные инструменты и контроль на фруктах
 

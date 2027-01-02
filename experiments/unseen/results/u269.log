@@ -1,0 +1,16 @@
+0 356 347 True
+1 345 None None
+2 351 347 True
+3 357 347 True
+4 342 None None
+5 340 None None
+6 352 348 True
+7 356 348 True
+8 353 346 True
+9 357 347 True
+10 346 None None
+11 342 None None
+verified 4209 returns 7 early 0 passed False
+real 40.69
+user 13.33
+sys 4.51

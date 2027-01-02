@@ -1,0 +1,28 @@
+verified networks 0 357
+verified networks 1 346
+verified networks 2 352
+group 0 passed True
+real 231.40
+user 79.69
+sys 30.83
+verified networks 3 358
+verified networks 4 343
+verified networks 5 341
+group 1 passed True
+real 234.89
+user 81.66
+sys 30.67
+verified networks 6 353
+verified networks 7 357
+verified networks 8 354
+group 2 passed True
+real 231.57
+user 80.18
+sys 30.71
+verified networks 9 358
+verified networks 10 347
+verified networks 11 343
+group 3 passed True
+real 216.30
+user 74.95
+sys 28.00

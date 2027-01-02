@@ -13,6 +13,62 @@ from training.kit_data import prepare
 from unseen_setup import install
 
 
+def _sources(state):
+    refs = state["sources"]
+    return refs if isinstance(refs, list) else [refs]
+
+
+def _fixed(state):
+    """Reduce any registered catalogue to the common two-kit source weights."""
+    n = 2 + len(_sources(state))
+    result = state.copy()
+    result.pop("sources")
+    keys = result.pop("names")
+    if keys.shape != (24 * n, 96) or not torch.equal(keys[:48], names(COMMANDS)):
+        raise ValueError("Invalid text memory")
+    for key, width, dim in (
+        ("top", 24, 0),
+        ("hand", 24, 0),
+        ("grip", 1, 0),
+        ("prototypes", 6, 1),
+    ):
+        x = result[key]
+        if x.size(dim) != width * n:
+            raise ValueError(f"Incorrect number of entries for {key}")
+        result[key] = x.narrow(dim, 0, width * 2)
+    w = result["goal"]["weight"]
+    if w.size(1) != n * 6 + 4 or not torch.equal(
+        w[:, 12:-4], w[:, 12:18].repeat(1, n - 2)
+    ):
+        raise ValueError("Invalid shared goal embeddings")
+    result["goal"] = dict(result["goal"], weight=torch.cat([w[:, :18], w[:, -4:]], 1))
+    return result
+
+
+@torch.inference_mode()
+def extend(existing, additions):
+    """Append registered cards without needing the original artwork or mutating inputs."""
+    try:
+        torch.testing.assert_close(_fixed(existing), _fixed(additions), rtol=0, atol=0)
+    except AssertionError as e:
+        raise ValueError("Different source weights") from e
+    names_a, names_b = existing["names"], additions["names"][48:]
+    occupied = {row.numpy().tobytes() for row in names_a}
+    if any(row.numpy().tobytes() in occupied for row in names_b):
+        raise ValueError("Conflicting command names")
+    state = existing.copy()
+    state["names"] = torch.cat([names_a, names_b])
+    state["sources"] = [*_sources(existing), *_sources(additions)]
+    for key, offset in (("top", 48), ("hand", 48), ("grip", 2)):
+        state[key] = torch.cat([existing[key], additions[key][offset:]])
+    state["prototypes"] = torch.cat(
+        [existing["prototypes"], additions["prototypes"][:, 12:]], 1
+    )
+    a, b = existing["goal"]["weight"], additions["goal"]["weight"]
+    state["goal"] = dict(existing["goal"], weight=torch.cat([a[:, :-4], b[:, 12:]], 1))
+    return state
+
+
 @torch.inference_mode()
 def compile_cards(package, cards):
     if not cards:
@@ -48,10 +104,17 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--kit", required=True, action="append", nargs=2, type=Path)
     parser.add_argument("--package", required=True, type=Path)
+    parser.add_argument(
+        "--existing",
+        type=Path,
+        help="Extend previously registered weights from the same package",
+    )
     parser.add_argument("--output", required=True, type=Path)
     args = parser.parse_args()
     package = torch.load(args.package, weights_only=True, mmap=True)
     state = compile_cards(package, args.kit)
+    if args.existing is not None:
+        state = extend(torch.load(args.existing, weights_only=True, mmap=True), state)
     args.output.parent.mkdir(exist_ok=True, parents=True)
     if args.output.exists():
         raise FileExistsError(args.output)

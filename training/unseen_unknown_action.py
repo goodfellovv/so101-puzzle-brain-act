@@ -70,7 +70,7 @@ def run(known):
             index = 6 * i + j
             request = paraphrase(name if known else missing()[index], index)
             result = infer(net, request, obs)
-            event, goal, raw, inventory = result
+            event, goal, _raw, inventory = result
             if known:
                 ok = all(
                     torch.equal(a, b)

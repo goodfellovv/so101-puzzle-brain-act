@@ -5,7 +5,7 @@ import argparse
 import torch
 from torch.nn import functional as F
 
-from corrective_policy import InvariantPresence
+from brain_act.corrective_policy import InvariantPresence
 from evaluate import checksum
 from training.kit_data import prepare
 from training.unseen_grip_data import MODELS

@@ -5,9 +5,9 @@ from pathlib import Path
 
 import torch
 
-from corrective_policy import CorrectiveACT
+from brain_act.corrective_policy import CorrectiveACT
+from brain_act.phrase_policy import LocalPhrases
 from evaluate import checksum
-from phrase_policy import LocalPhrases
 from reference_policy import load
 from training.kit_data import prepare
 from training.unseen_byte_attention import predict

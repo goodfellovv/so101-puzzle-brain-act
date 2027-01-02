@@ -6,8 +6,8 @@ import hashlib
 import numpy as np
 import torch
 
+from brain_act.corrective_policy import CorrectiveACT, attach
 from brain_act.neural import text_input
-from corrective_policy import CorrectiveACT, attach
 from evaluate import checksum
 from reference_policy import build
 from training.kit_data import prepare

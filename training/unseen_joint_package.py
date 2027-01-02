@@ -9,10 +9,10 @@ from tempfile import TemporaryDirectory
 import numpy as np
 import torch
 
+from brain_act.corrective_policy import CorrectiveACT, InvariantPresence, ObservedSquare
 from brain_act.neural import text_input
-from corrective_policy import CorrectiveACT, InvariantPresence, ObservedSquare
+from brain_act.phrase_policy import LocalPhrases
 from evaluate import checksum
-from phrase_policy import LocalPhrases
 from reference_policy import load
 from training.kit_data import prepare
 from training.unseen_byte_attention import FRESH, PATH, predict

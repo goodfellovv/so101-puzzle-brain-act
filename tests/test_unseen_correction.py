@@ -9,7 +9,7 @@ from pathlib import Path
 import torch
 from torch import nn
 
-import corrective_policy as policy
+from brain_act import corrective_policy as policy
 
 
 def test_runtime_module_does_not_depend_on_demonstrators_or_scene():

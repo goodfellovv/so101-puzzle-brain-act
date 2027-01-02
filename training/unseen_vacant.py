@@ -2,7 +2,7 @@
 
 import torch
 
-from corrective_policy import SquareEvidence
+from brain_act.corrective_policy import SquareEvidence
 from evaluate import checksum
 from training.kit_data import prepare
 from training.unseen_corrective_act import WEIGHTS

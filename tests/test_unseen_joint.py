@@ -8,9 +8,9 @@ from unittest.mock import patch
 import pytest
 import torch
 
-import phrase_policy
+from brain_act import phrase_policy
+from brain_act.corrective_policy import CorrectiveACT, InvariantPresence, ObservedSquare
 from brain_act.neural import text_input
-from corrective_policy import CorrectiveACT, InvariantPresence, ObservedSquare
 from library_series import frozen
 from reference_policy import CommandMemory, load
 from reference_setup import names
@@ -64,7 +64,10 @@ def test_registered_controller(tmp_path, version):
     from library_series import UNSEEN
 
     files = frozen(model, UNSEEN[0], (tiles, MANIFEST))
-    assert {"phrase_policy.py", "corrective_policy.py"} <= files.keys()
+    assert {
+        "brain_act/phrase_policy.py",
+        "brain_act/corrective_policy.py",
+    } <= files.keys()
     if version == "u205":
         assert not isinstance(net.act, CorrectiveACT)
     else:

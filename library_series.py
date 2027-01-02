@@ -122,8 +122,6 @@ def frozen(checkpoint, distribution=None, kit=None):
         for name in (
             "grip_fusion.py",
             "reference_policy.py",
-            "corrective_policy.py",
-            "phrase_policy.py",
             "library_series.py",
             "library_trial.py",
             "library_scene.py",

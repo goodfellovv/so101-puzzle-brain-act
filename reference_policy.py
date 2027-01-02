@@ -249,7 +249,7 @@ def build(state):
     if kits < 3 or len(state["names"]) != 24 * kits:
         raise ValueError("Incomplete command memory")
     if "language" in state:
-        from phrase_policy import ByteAttention, LocalPhrases
+        from brain_act.phrase_policy import ByteAttention, LocalPhrases
 
         encoder = ByteAttention()
         encoder.load_state_dict(state["language"], assign=True)
@@ -345,7 +345,7 @@ def build(state):
 
         net = upgrade(net, state)
     if "correction" in state:
-        from corrective_policy import attach
+        from brain_act.corrective_policy import attach
 
         net = attach(net, state["correction"])
     return net.eval()

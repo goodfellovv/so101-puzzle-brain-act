@@ -57,8 +57,6 @@ def traced_tick(tick, sim, net, *args):
                 "neural_trial",
                 "grip_fusion",
                 "reference_policy",
-                "corrective_policy",
-                "phrase_policy",
                 "pixel_render",
             }
         ) and not key.startswith("<"):

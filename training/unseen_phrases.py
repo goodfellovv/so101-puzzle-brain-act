@@ -7,8 +7,8 @@ import torch
 from torch.nn import functional as F
 
 from brain_act.neural import text_input
+from brain_act.phrase_policy import PhraseEncoder, RegisteredPhrases
 from evaluate import checksum
-from phrase_policy import PhraseEncoder, RegisteredPhrases
 from reference_policy import CommandMemory
 from reference_setup import names
 from training.kit_data import prepare

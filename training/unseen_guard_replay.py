@@ -77,7 +77,7 @@ def frames():
 def check():
     import torch
 
-    from corrective_policy import CorrectiveACT
+    from brain_act.corrective_policy import CorrectiveACT
     from evaluate import checksum
     from reference_policy import load
     from training.kit_data import prepare

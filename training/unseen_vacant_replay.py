@@ -7,7 +7,7 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from corrective_policy import CorrectiveACT, ObservedSquare
+from brain_act.corrective_policy import CorrectiveACT, ObservedSquare
 from evaluate import checksum
 from library_series import protocol
 from library_trial import arrange

@@ -355,6 +355,10 @@ def build(state):
         from brain_act.detail import upgrade
 
         net = upgrade(net, state)
+    if "history" in state:
+        from brain_act.history_policy import attach as attach_history
+
+        attach_history(net.brain, state["history"])
     if "correction" in state:
         from brain_act.corrective_policy import attach
 

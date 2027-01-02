@@ -3,10 +3,10 @@
 import argparse
 
 import torch
-from torch import nn
 from torch.nn import functional as F
 
 from brain_act.closed import Opportunity
+from brain_act.history_policy import DualHistory
 from evaluate import checksum
 from training.kit_data import prepare
 from training.unseen_grip_data import MODELS
@@ -19,40 +19,11 @@ from training.unseen_texture import read
 OUT = MODELS / "u321.pt"
 
 
-class DualHistory(nn.Module):
-    width = 32
-
-    def __init__(self):
-        super().__init__()
-        self.short = load_gate().requires_grad_(False)
-        self.long = base(Opportunity(), "opportunity").requires_grad_(False)
-        self.score = nn.Sequential(nn.Linear(41, 32), nn.SiLU(), nn.Linear(32, 2))
-
-    def features(self, sequence, hidden):
-        h1, h2 = hidden.split(16, 1)
-        features = self.short.sense(sequence[..., :84])
-        tokens = torch.cat([features, sequence[..., :4], sequence[..., 84:]], -1)
-        a, s1 = self.short.gru(tokens, h1[None])
-        evidence = torch.cat(
-            [torch.sigmoid(7.5 * sequence[..., 1:2]), sequence[..., 84:]], -1
-        )
-        b, s2 = self.long.gru(evidence, h2[None])
-        x = torch.cat(
-            [
-                a,
-                b,
-                self.short.head(a).softmax(-1),
-                self.long.head(b).softmax(-1),
-                sequence[..., :4],
-                sequence[..., 84:],
-            ],
-            -1,
-        )
-        return x, torch.cat([s1[0], s2[0]], 1)
-
-    def forward(self, sequence, hidden):
-        features, out = self.features(sequence, hidden)
-        return self.score(features), out
+def make_history():
+    return DualHistory(
+        load_gate().requires_grad_(False),
+        base(Opportunity(), "opportunity").requires_grad_(False),
+    )
 
 
 @torch.no_grad()
@@ -94,7 +65,7 @@ def judge(net, cache):
 def train():
     assert not OUT.exists()
     torch.manual_seed(890771)
-    net = DualHistory()
+    net = make_history()
     fit, dev = dataset(TRAIN), dataset(DEV)
     short = traces(net, dev, 0)
     long = traces(net, dev, 444)
@@ -139,7 +110,7 @@ def train():
 
 
 def check():
-    net = DualHistory().eval()
+    net = make_history().eval()
     net.score.load_state_dict(read(OUT))
     interval(net)
     evaluate(net)

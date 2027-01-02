@@ -4,10 +4,9 @@ import argparse
 
 import numpy as np
 import torch
-from torch import nn
 from torch.nn import functional as F
 
-from brain_act.neural import mlp
+from brain_act.history_policy import MotionOpportunity, MotionTokens
 from evaluate import checksum
 from training.kit_data import prepare
 from training.unseen_grip_data import MODELS
@@ -18,45 +17,6 @@ from training.unseen_return_vote import model
 from training.unseen_texture import read
 
 PATH = MODELS / "u313.pt"
-
-
-class MotionTokens(nn.Module):
-    """Keep local appearance, learned spatial comparison, and both sets of logits."""
-
-    def __init__(self, local, view):
-        super().__init__()
-        self.local = local
-        self.view = view
-
-    def forward(self, current, ref):
-        change = (current - ref).abs().mean(1)
-        local = self.local.classify[:2](change.flatten(1))
-        a = self.local.classify[2](local)
-        delta = (current - ref) * 4
-        spatial = self.view.encode[:-1](
-            torch.cat([(current - 0.5) * 2, (ref - 0.5) * 2, delta, delta.abs()], 1)
-        )
-        b = self.view.encode[-1](spatial)
-        z = torch.cat([a[:, 0:1] - a[:, 1:2], b[:, 0:1] - b[:, 1:2]], 1)
-        return torch.cat(
-            [(z / 6).tanh(), z.tanh(), (local / 4).tanh(), (spatial / 4).tanh()], 1
-        )
-
-
-class MotionOpportunity(nn.Module):
-    def __init__(self):
-        super().__init__()
-        self.sense = nn.Sequential(
-            nn.Linear(84, 32), nn.SiLU(), nn.Linear(32, 8), nn.Tanh()
-        )
-        self.gru = nn.GRU(13, 16, batch_first=True)
-        self.head = mlp(16, 24, 2)
-
-    def forward(self, sequence, hidden):
-        features = self.sense(sequence[..., :84])
-        tokens = torch.cat([features, sequence[..., :4], sequence[..., 84:]], -1)
-        out, state = self.gru(tokens, hidden[None])
-        return self.head(out), state[0]
 
 
 def tokens():

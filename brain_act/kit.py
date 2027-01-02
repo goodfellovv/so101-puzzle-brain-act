@@ -20,6 +20,7 @@ from brain_act.closed import (
     SensorACT,
     VisualBrain,
 )
+from brain_act.history_policy import MotionTokens
 from brain_act.neural import hard, mlp
 
 
@@ -83,10 +84,19 @@ class KitBrain(VisualBrain):
 
     def initial(self):
         old, fast, slow, quality, optics, _, ref = super().initial()
+        if isinstance(self.idle, MotionTokens):
+            fast = old.new_zeros(1, self.opportunity.width)
         state = (old, fast, slow, quality, optics, torch.zeros(1, 15), ref)
         if hasattr(self, "binding"):
             return state + (old.new_zeros(1, self.board.prototype.size(1) // 6, 4),)
         return state
+
+    def rest(self, top, first, ref, grid, white):
+        if not isinstance(self.idle, MotionTokens):
+            return super().rest(top, first, ref, grid, white)
+        current = top[:, :, 1::4, 1:97:4]
+        ref = ref.index_copy(0, first, current[first])
+        return self.idle(current, ref), ref
 
     def evidence(self, rgb):
         _, ix, h, identity, belief = self.view(rgb[:, None].expand(-1, 2, -1, -1, -1))

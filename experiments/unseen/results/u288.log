@@ -1,0 +1,31 @@
+Cloning into '/root/so101-puzzle-brain-act/outputs/unseen/public288'...
+Updating files: 100% (2352/2352), done.
+f40411e4edbfdc5d32b16e3e6149e3b431953d98
+aea246ae70a444660126d6d9f1469cc75b0ee7815a8a667a37f0f94dac15bcb5  checkpoints/unseen/u285.pt
+5d8406b5bbe8065610f2536b8fe69d87f8a8c5b0b534b422becd422a110e5e75  downloads/SO101-u285-traces.zip
+04a8fd059087deea8f8f4de9882d1b28022d9ada2370174d3e81dc096b4fd75b  downloads/SO101-u284.mp4
+41b07387009a4622881bd74a2e175eccea4753218af5e35204ebb56eaa3624cb  downloads/SO101-u285-correction.mp4
+974e6facf21b885ab9e48ee04cc4cf71202df16cb74934dc47a99a54cfbe9555  downloads/SO101-u285.mp4
+ce50dca499923dc7b022a6bead03c4f7173963226f9c88aa4480c9c06d4e0f1f  downloads/SO101-u223-retry.mp4
+6e71860b4b0148d37990fd3ffd053d37fdab8afd9512fb0d445b2f9344497018  downloads/SO101-u287.mp4
+7310d9823509757a6066043b6a39b74ae49e455d2656a9047e87c2277682d06b  downloads/SO101-u286.mp4
+48e57477a8dd34d48d87fe0d9ecf5a4327fd781859a97fd7823e9b38036172ee  downloads/SO101-unseen-kits-u285.zip
+0bbfdde95e4ce2ced966f3a8d387efb06b69c1a45eb9216817e7b34cf2438515  checkpoints/unseen/u277-package.pt
+5e0d140a116e037428482114ca657c4ee0ef419259cdf15042eb747959abcc28  checkpoints/unseen/u280.pt
+17ed3e1e2a8dd8d6c5a56861f82cdf2fbe275445c7e84909e248b726dfa5e0b2  downloads/SO101-correction-guard-training.zip
+data/unseen/kitchen.zip f22ba90fb1feeddb567d1d49162478b817ef6d60272e0d3f70b155a7f831d56e
+model downloads/rebuilt/u285.pt aea246ae70a444660126d6d9f1469cc75b0ee7815a8a667a37f0f94dac15bcb5
+0 Собери чайник. matched
+1 Собери кувшин. matched
+2 Собери сковороду. matched
+3 Собери кастрюлю. matched
+4 Собери кружку. matched
+5 Собери кувшин. matched
+6 Собери кастрюлю. matched
+7 Собери кружку. matched
+8 Собери дуршлаг. matched
+9 Собери дуршлаг. matched
+u285 first observations 10 sent 10 seed 214870354497304575922921206524881385567
+real 284.61
+user 103.03
+sys 20.92

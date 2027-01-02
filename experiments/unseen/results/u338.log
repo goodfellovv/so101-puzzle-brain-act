@@ -1,0 +1,9 @@
+079f96421918bffaa1255aaf7f8244eb1e947350
+checkpoints/unseen/u297-package.pt: OK
+data/unseen/kitchen.zip f22ba90fb1feeddb567d1d49162478b817ef6d60272e0d3f70b155a7f831d56e
+data/unseen/music.zip 8f6ea03e9c47f007b46a772534543b644e749f8ea410f7946858bbddffe16bc7
+layout 8072cc5004f42e2e9a61731423d813ad7bce236a4f6d6cbe1d4f4c379d06a3a1 model 643e290c806e86c0b318ce89c7dcf7433458b110be316d8a159656d807f4f91e
+checkpoints/unseen/u334.pt /root/so101-puzzle-brain-act/checkpoints/unseen/u334.pt differ: byte 28799, line 22
+real 203.52
+user 85.93
+sys 15.09

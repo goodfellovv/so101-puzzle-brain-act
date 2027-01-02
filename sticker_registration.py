@@ -123,6 +123,7 @@ if __name__ == "__main__":
     import torch
 
     from evaluate import checksum
+    from reference_policy import build
     from training.kit_data import prepare
 
     prepare()
@@ -136,6 +137,9 @@ if __name__ == "__main__":
     layout = json.loads(args.layout.read_text())
     with torch.inference_mode():
         state = compile_layout(weights, *args.kit, layout)
+        # Match the validated experimental checkpoint. PyTorch sets module
+        # assignment metadata when loading its state dictionaries.
+        build(state)
     args.output.parent.mkdir(exist_ok=True, parents=True)
     if args.output.exists():
         raise FileExistsError(args.output)

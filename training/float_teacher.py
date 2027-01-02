@@ -61,6 +61,8 @@ class Demonstrations:
             - sp * dx
             + cp * dz
         )
+        if shift.shape[-1] == 3:
+            height = height + shift[:, :, 2]
         tx = radial * np.cos(az) - dy * np.sin(az) + shift[:, :, 0]
         ty = radial * np.sin(az) + dy * np.cos(az) + shift[:, :, 1]
         bearing = np.arctan2(ty, tx)

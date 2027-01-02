@@ -1,0 +1,57 @@
+active keys 27 only 5-axis approach
+00-u205.npz 220 done
+00-u216.npz 220 done
+0 prefix 75 held [True, True] drift [0.67, 0.0]
+01-u205.npz 220 done
+01-u216.npz 220 done
+1 prefix 75 held [True, True] drift [0.56, 0.0]
+02-u205.npz 220 done
+02-u216.npz 220 done
+2 prefix 75 held [True, True] drift [1.05, 0.0]
+03-u205.npz 220 done
+03-u216.npz 220 done
+3 prefix 75 held [True, True] drift [0.0, 0.0]
+active keys 27 only 5-axis approach
+04-u205.npz 220 done
+04-u216.npz 220 done
+4 prefix 75 held [True, True] drift [0.08, 0.0]
+05-u205.npz 220 done
+05-u216.npz 220 done
+5 prefix 75 held [True, True] drift [0.29, 0.0]
+06-u205.npz 220 done
+06-u216.npz 220 done
+6 prefix 75 held [True, True] drift [0.19, 0.0]
+07-u205.npz 220 done
+07-u216.npz 220 done
+7 prefix 75 held [True, True] drift [0.06, 0.0]
+active keys 27 only 5-axis approach
+08-u205.npz 220 done
+08-u216.npz 220 done
+8 prefix 75 held [True, True] drift [1.96, 0.0]
+09-u205.npz 220 done
+09-u216.npz 220 done
+9 prefix 75 held [True, True] drift [0.0, 0.0]
+10-u205.npz 220 done
+10-u216.npz 220 done
+10 prefix 75 held [True, False] drift [2.55, 0.81]
+11-u205.npz 220 done
+11-u216.npz 220 done
+11 prefix 75 held [True, True] drift [0.2, 0.0]
+active keys 27 only 5-axis approach
+12-u205.npz 220 done
+12-u216.npz 220 done
+12 prefix 75 held [True, True] drift [0.3, 0.0]
+13-u205.npz 220 done
+13-u216.npz 220 done
+13 prefix 75 held [False, False] drift [0.73, 1.5]
+14-u205.npz 220 done
+14-u216.npz 220 done
+14 prefix 75 held [True, True] drift [0.0, 0.0]
+15-u205.npz 220 done
+15-u216.npz 220 done
+15 prefix 75 held [True, True] drift [0.0, 0.0]
+{'seed': 97307562, 'weights': ['f125e4ca35bd17007757a361e813d9de6e32b2678d8e1dc30ca0f357222aee6c', '0c3b1dece9bbacb48c132ddaf34ef2274e363307d53241bf996635bf456b8df1'], 'lifts': [15, 14], 'untouched': [11, 11], 'common': 14, 'early_mm': [5.353708455330536, 4.3302695508055635e-07], 'passed': False}
+passed False
+real 1301.12
+user 676.86
+sys 151.86

@@ -1,0 +1,12 @@
+verified scenes 96
+real 104.94
+user 44.41
+sys 5.17
+decisions 24
+decisions 48
+decisions 72
+decisions 96
+{'correct': 63, 'first': 64, 'stop': 32, 'total': 96, 'passed': True}
+real 214.65
+user 67.64
+sys 30.72

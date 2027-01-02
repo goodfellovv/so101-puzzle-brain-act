@@ -256,3 +256,26 @@ class ObservedSquare(SquareEvidence):
         picture = self.decide(tokens, piece)
         selected = (piece[:, None] @ patches.flatten(2)).reshape_as(patches[:, 0])
         return self.joint(picture, self.presence(selected))
+
+
+class InvariantPresence(Presence):
+    """Classify a held-out quadrant using normalized convolutional features."""
+
+    def __init__(self):
+        nn.Module.__init__(self)
+        self.encoder = nn.Sequential(
+            nn.Conv2d(3, 12, 3, 1, 1, bias=False),
+            nn.BatchNorm2d(12),
+            nn.SiLU(),
+            nn.Conv2d(12, 16, 3, 2, 1, bias=False),
+            nn.BatchNorm2d(16),
+            nn.SiLU(),
+            nn.Conv2d(16, 20, 3, 2, 1, bias=False),
+            nn.BatchNorm2d(20),
+            nn.SiLU(),
+            nn.Conv2d(20, 24, 3, 2, 1, bias=False),
+            nn.BatchNorm2d(24),
+            nn.SiLU(),
+            nn.Flatten(),
+            nn.Linear(24 * 4 * 4, 2),
+        )

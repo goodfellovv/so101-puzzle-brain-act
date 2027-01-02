@@ -1,0 +1,42 @@
+Cloning into '/root/so101-puzzle-brain-act/outputs/unseen/public350'...
+Updating files: 100% (2424/2424), done.
+9e545cb7d1ad7098763825995b4f48ef8b7c1ef1
+197524f1470eca1ccdb793662d7f9837fa94cf8f616bdf29b4d6f94180fa68e3  checkpoints/unseen/u297-package.pt
+1b5a8271dd8854d06c58a317dc4cdb82c5bc89f36cfa42392a763553874d5a8e  checkpoints/unseen/u318.pt
+2c6c8a4443981e5355162e4fec101edccea0aee0908af001758cf814111ac710  downloads/SO101-unseen-scans-u349.zip
+6d050fd557f1646d16e3a0262a498f4abe62ab45d173e46a43986ddd0db3f94d  downloads/SO101-registration-data.zip
+ec4e4cd12dfe62854d95bd400610cb83e44b438d7c8006c74d32b53f39108a8e  downloads/SO101-registration.html
+0 kitchen 24 True [] [False, False]
+1 islands 24 True [] [False, False]
+{'correct': 48, 'total': 48, 'complete': 2, 'false_accept': 0, 'rejected': 4, 'boxes': 2, 'passed': True}
+0 birds 24 True [] [False, False]
+1 forest 24 True [] [False, False]
+2 garden 24 True [] [False, False]
+3 music 24 True [] [False, False]
+4 ocean 24 True [] [False, False]
+5 toys 24 True [] [False, False]
+6 transport 24 True [] [False, False]
+7 zoo 24 True [] [False, False]
+8 birds 24 True [] [False, False]
+9 forest 24 True [] [False, False]
+10 garden 24 True [] [False, False]
+11 music 24 True [] [False, False]
+12 ocean 24 True [] [False, False]
+13 toys 24 True [] [False, False]
+14 transport 24 True [] [False, False]
+15 zoo 24 True [] [False, False]
+{'correct': 384, 'total': 384, 'complete': 16, 'false_accept': 0, 'rejected': 32, 'boxes': 16, 'passed': True}
+verified photos 108 bytes 5928532
+accepted outputs/unseen/u349/kitchen.json min score 0.909165620803833 min lead 0.3664560317993164
+accepted outputs/unseen/u349/islands.json min score 0.9354154467582703 min lead 0.36887073516845703
+layout 8072cc5004f42e2e9a61731423d813ad7bce236a4f6d6cbe1d4f4c379d06a3a1 model 63d8f0c17119714c2466ce6f9ba14bc365e22312afa83cc65152decb74b3729d
+kits 14 changed [7, 13] sha 0db82cca61769b849989fe76fdc3669fc82a22c0c050500dddbb441e471357cc
+63d8f0c17119714c2466ce6f9ba14bc365e22312afa83cc65152decb74b3729d  outputs/unseen/u349/u334.pt
+0db82cca61769b849989fe76fdc3669fc82a22c0c050500dddbb441e471357cc  outputs/unseen/u349/u343.pt
+outputs/unseen/u349/u334.pt: OK
+outputs/unseen/u349/u343.pt: OK
+Two exact models from twelve simulated photographs
+verified five downloads, 432 addresses, 36 refusals, both recovered controllers
+real 337.35
+user 130.13
+sys 25.51

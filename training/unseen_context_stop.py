@@ -181,10 +181,10 @@ def run():
 
 
 @torch.no_grad()
-def independent():
+def independent(path=WEIGHT):
     brain = brain_only()
     net = SquareContext()
-    net.load_state_dict(read(WEIGHT))
+    net.load_state_dict(read(path))
     judge = brain.board.verify.judge
     total = []
     passed = True

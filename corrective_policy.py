@@ -279,3 +279,19 @@ class InvariantPresence(Presence):
             nn.Flatten(),
             nn.Linear(24 * 4 * 4, 2),
         )
+
+
+def attach(net, modules):
+    """Install the three trained heads once, independently of catalogue size."""
+    if set(modules) != {"picture", "presence", "readout"}:
+        raise ValueError("Incomplete corrective ACT weights")
+    act = CorrectiveACT(net.act, net.brain.board.prototype)
+    visual = ObservedSquare()
+    visual.presence = InvariantPresence()
+    state = dict(modules["picture"])
+    state.update({"presence." + k: v for k, v in modules["presence"].items()})
+    visual.load_state_dict(state, assign=True)
+    act.visual = visual
+    act.correction.load_state_dict(modules["readout"], assign=True)
+    net.act = act
+    return net.eval()

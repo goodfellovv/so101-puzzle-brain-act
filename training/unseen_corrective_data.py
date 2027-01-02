@@ -12,7 +12,7 @@ INPUTS = "unseen-correction.sha256"
 OUTPUTS = "unseen-correction-models.sha256"
 
 
-def paths():
+def paths(guard=False):
     data = [
         Path("data/closed/attention.npy"),
         Path("data/closed/pairs.npy"),
@@ -35,11 +35,18 @@ def paths():
         M / "u247.pt",
         M / "u253.pt",
     ]
+    if guard:
+        data.extend(
+            D / f"u260-{group}-{i:02}.pt"
+            for group, count in (("train", 12), ("dev", 4))
+            for i in range(count)
+        )
+        outputs.extend([M / "u264.pt", M / "u272-package.pt"])
     return data, [M / "u205-package.pt"], outputs
 
 
-def pack(dest):
-    data, base, targets = paths()
+def pack(dest, guard=False):
+    data, base, targets = paths(guard)
     guide = f"""# Обучение модулей коррекции
 
 Распакуйте архив в чистую копию репозитория, установите зависимости
@@ -63,6 +70,13 @@ u247-window.pt содержит параметры начальной сетки
 u251-fit и u251-dev содержат последовательности обратной связи.
 Исходные изображения кисти генерируются отдельно в training.unseen_visual_correction.
 Проверочные сборки в обучающие данные не включены.
+"""
+    if guard:
+        guide += """
+В файлах u260 находятся выходы внимания по снимкам кисти и учебная
+метка присутствия. В программе воспроизведения они используются для
+повторного обучения U264 и создания u272-package.pt. Модель U237
+проверяется отдельно и в пакет управления U272 не включена.
 """
     assert not dest.exists()
     tmp = dest.with_suffix(".tmp")
@@ -110,7 +124,8 @@ def rebuild_projection():
 
 
 def reproduce():
-    data, base, targets = paths()
+    guard = "u272-package.pt" in Path(OUTPUTS).read_text()
+    data, base, targets = paths(guard)
     assert manifest(data + base) == Path(INPUTS).read_text()
     assert not any(p.exists() for p in targets)
     stages = [
@@ -119,6 +134,13 @@ def reproduce():
         ("training.unseen_visual_correction", "train"),
         ("training.unseen_recurrent_query", "--two-scale"),
     ]
+    if guard:
+        stages.extend(
+            [
+                ("training.unseen_invariant_presence",),
+                ("training.unseen_guard_package", "--rebuild"),
+            ]
+        )
     for cmd in stages:
         subprocess.run([sys.executable, "-um", *cmd], check=True)
     assert manifest(targets) == Path(OUTPUTS).read_text()
@@ -131,6 +153,11 @@ if __name__ == "__main__":
     g.add_argument("--pack", type=Path)
     g.add_argument("--reproduce", action="store_true")
     g.add_argument("--projection", action="store_true")
+    p.add_argument(
+        "--guard",
+        action="store_true",
+        help="Include occupancy training and U272 when packing",
+    )
     options = p.parse_args()
     if options.reproduce:
         reproduce()
@@ -138,4 +165,4 @@ if __name__ == "__main__":
         assert not any(p.exists() for p in paths()[2][:2])
         rebuild_projection()
     else:
-        pack(options.pack)
+        pack(options.pack, options.guard)

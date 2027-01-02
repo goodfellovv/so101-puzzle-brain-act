@@ -191,9 +191,9 @@ def write_time(head, net, patches):
 
 
 @torch.inference_mode()
-def validate(model=FITTED, output=DATA / "u219.npz"):
+def validate(model=FITTED, output=DATA / "u219.npz", network=PairedRest):
     head = base(Opportunity(), "opportunity")
-    nets = [base(PairedRest(), "idle"), PairedRest().eval()]
+    nets = [base(PairedRest(), "idle"), network().eval()]
     nets[1].load_state_dict(read(model))
     dest = output
     assert not dest.exists()

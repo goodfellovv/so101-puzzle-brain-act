@@ -144,7 +144,9 @@ if __name__ == "__main__":
         log = json.loads(Path("experiments/unseen/u220/summary.json").read_text())
         for k, r in enumerate(log["trials"]):
             initialize(env, log["seed"], k)
-            matched = list(measure(env, r["results"][0], k, trace))
+            candidate = r["results"][0]
+            fn = trace if not candidate["untouched"] else frame_contacts
+            matched = list(measure(env, candidate, k, fn))
             if k == 3:
                 third = any(matched)
             hits.extend(matched)

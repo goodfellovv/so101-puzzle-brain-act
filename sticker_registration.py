@@ -97,6 +97,9 @@ def compile_layout(package, archive, manifest, layout):
         refs = torch.stack(
             [images[j].rot90(int(k), (-2, -1)) for j, k in group.reshape(24, 2)]
         )
+        # Keep the interleaved channel storage of reference_setup.card.
+        # Its layout affects reductions over the pixels on CPU.
+        refs = refs.contiguous(memory_format=torch.channels_last)
         x = rows(refs)
         records.append(
             (

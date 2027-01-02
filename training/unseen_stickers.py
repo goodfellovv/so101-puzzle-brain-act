@@ -141,8 +141,35 @@ def compare():
     package = torch.load(SOURCE, weights_only=True, mmap=True)
     with torch.inference_mode():
         baseline = compile_layout(package, *KIT, standard())
+        from reference_setup import card
+        from training.trio_projection import encode, rows
+        from training.unseen_side import bank
+
+        original, _ = card(KIT[0], json.loads(KIT[1].read_text()))
+        packed = torch.stack([x.rot90(0, (-2, -1)) for x in original])
+        restored = packed.contiguous(memory_format=torch.channels_last)
+        print(
+            "strides", original.stride(), packed.stride(), restored.stride(), flush=True
+        )
+        assert torch.equal(original, packed) and torch.equal(original, restored)
+        assert restored.stride() == original.stride()
+        a, b, _ = package["projections"]
+        x = rows(packed)
+        old = {
+            "top": encode(torch.nn.functional.linear(x, a)),
+            "hand": encode(torch.nn.functional.linear(x, b)),
+            "grip": bank(package["side"], packed),
+        }
         for name, val in baseline["sticker_keys"].items():
             reference = baseline[name][-24:] if name != "grip" else baseline[name][-1]
+            print(
+                name,
+                "max before",
+                float((old[name] - reference).abs().max()),
+                "after",
+                float((val - reference).abs().max()),
+                flush=True,
+            )
             assert torch.equal(val, reference.expand_as(val))
 
         def trace(net):

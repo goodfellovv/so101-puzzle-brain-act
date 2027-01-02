@@ -1,0 +1,16 @@
+rendered 26 views 52
+real 48.53
+user 22.58
+sys 2.37
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/root/so101-puzzle-brain-act/outputs/unseen/stage333/training/unseen_stickers.py", line 275, in <module>
+    jobs[p.parse_args().job]()
+  File "/root/so101-puzzle-brain-act/outputs/unseen/stage333/training/unseen_stickers.py", line 146, in compare
+    assert torch.equal(val, reference.expand_as(val))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+real 14.10
+user 5.88
+sys 1.44

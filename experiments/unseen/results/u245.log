@@ -1,0 +1,12 @@
+0 examples 512 chunk (300, 6) projection max 1.0269777
+0 reachable 128 max error p50/90/95/100 [1.01327896e-05 2.52306461e-05 3.35283577e-05 5.72204590e-05]
+1 examples 512 chunk (300, 6) projection max 2.0605996
+1 reachable 128 max error p50/90/95/100 [2.03894451e-05 5.84974885e-05 7.03305006e-05 2.10821629e-04]
+2 examples 499 chunk (300, 6) projection max 0.6975604
+2 reachable 127 max error p50/90/95/100 [1.12056732e-05 3.39627266e-05 5.90622425e-05 7.82907009e-05]
+3 examples 512 chunk (300, 6) projection max 1.5243893
+3 reachable 128 max error p50/90/95/100 [2.34926119e-05 6.55647367e-05 1.24529004e-04 3.01718712e-04]
+passed True
+real 139.28
+user 54.66
+sys 0.84

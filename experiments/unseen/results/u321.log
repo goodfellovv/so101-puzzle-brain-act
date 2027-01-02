@@ -1,0 +1,8 @@
+20 start error, early, missed (0, 91, 1) (0, 91, 1)
+40 start error, early, missed (0, 21, 1) (0, 21, 1)
+60 start error, early, missed (0, 4, 1) (0, 4, 1)
+80 start error, early, missed (0, 0, 1) (0, 0, 1)
+trained True c8c9edbb524e190d2d3fe54b4fbaab5e00f69ef9ee3218ed7246577f79073151
+real 36.76
+user 14.50
+sys 2.37

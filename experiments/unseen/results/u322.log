@@ -1,0 +1,30 @@
+0 356 341 True
+1 345 342 True
+2 351 341 True
+3 357 341 True
+4 342 342 True
+5 340 356 True
+6 352 342 True
+7 356 343 True
+8 353 341 True
+9 357 341 True
+10 346 343 True
+11 342 342 True
+verified 12 passed True
+207 0 old None new 1160 valid True
+207 1 old None new 1161 valid True
+207 2 old 1161 new 1161 valid True
+207 3 old 594 new 584 valid True
+207 4 old None new 872 valid True
+240 0 old 595 new 590 valid True
+240 1 old 1160 new 1157 valid True
+240 2 old 1169 new 1164 valid True
+240 3 old 881 new 876 valid True
+240 4 old 1440 new 1434 valid True
+240 5 old 1163 new 1157 valid True
+240 6 old 879 new 873 valid True
+240 7 old 882 new 876 valid True
+verified 13 passed True
+real 65.97
+user 20.45
+sys 10.80

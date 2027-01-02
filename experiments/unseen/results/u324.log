@@ -1,0 +1,43 @@
+model 8a074de4b41b7604ef362ddcbebd6027a7d8bebdeb2041e2a2d993943f2cee2d 548
+package e5bd04512483112b71b4df653a7f0b5b3eaba44e122e9d4669356fb659a98ed9 541
+original tensors 522
+real 21.39
+user 6.74
+sys 1.97
+short-0 identical 341
+short-1 identical 342
+short-2 identical 341
+short-3 identical 341
+short-4 identical 342
+short-5 identical 356
+short-6 identical 342
+short-7 identical 343
+short-8 identical 341
+short-9 identical 341
+short-10 identical 343
+short-11 identical 342
+207-0 identical 1160
+207-1 identical 1161
+207-2 identical 1161
+207-3 identical 584
+207-4 identical 872
+240-0 identical 590
+240-1 identical 1157
+240-2 identical 1164
+240-3 identical 876
+240-4 identical 1434
+240-5 identical 1157
+240-6 identical 873
+240-7 identical 876
+timing 25
+real 249.95
+user 107.58
+sys 11.68
+identical first 24
+identical first 48
+identical first 72
+identical first 96
+passed True
+real 183.36
+user 62.65
+sys 25.10

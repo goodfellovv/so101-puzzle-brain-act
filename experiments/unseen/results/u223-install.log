@@ -1,0 +1,4 @@
+model checkpoints/unseen/u223.pt 68d0a41ccf83efb799a88a0d419a19970b5812538579cb052e10709b1d48b77f
+real 8.45
+user 5.36
+sys 1.31

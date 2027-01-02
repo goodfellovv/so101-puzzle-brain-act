@@ -253,7 +253,14 @@ def build(state):
 
         encoder = ByteAttention()
         encoder.load_state_dict(state["language"], assign=True)
-        b.instruction = LocalPhrases(encoder, state["names"])
+        if "alignment" in state:
+            from brain_act.ranked_request import GroupRequest, RequestAlignment
+
+            match = RequestAlignment()
+            match.load_state_dict(state["alignment"], assign=True)
+            b.instruction = GroupRequest(encoder, state["names"], match)
+        else:
+            b.instruction = LocalPhrases(encoder, state["names"])
     else:
         b.instruction = CommandMemory(state["names"])
     b.goal[0] = nn.Linear(6 * kits + 4, 80)

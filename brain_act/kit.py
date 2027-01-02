@@ -123,7 +123,8 @@ class KitBrain(VisualBrain):
 
     def forward(self, command, top, memory):
         old, fast, slow, _, optics, where, ref = memory
-        face = hard(self.instruction(command / 128))
+        # A learned extra category can leave all registered picture slots empty.
+        face = hard(self.instruction(command / 128))[:, : self.board.prototype.size(1)]
         prev = old[:, :4]
         active = prev.sum(1, True)
         matches, idle, optics, where, ref, collection = self.observe(

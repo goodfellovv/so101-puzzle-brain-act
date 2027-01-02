@@ -1,0 +1,22 @@
+................................................F........                [100%]
+=================================== FAILURES ===================================
+_____________________________ test_source_contract _____________________________
+
+    def test_source_contract():
+        for node in ast.walk(ast.parse(inspect.getsource(policy))):
+            if isinstance(node, ast.Import):
+                assert all(x.name == "torch" for x in node.names)
+            if isinstance(node, ast.ImportFrom):
+>               assert node.module.startswith(("torch", "brain_act."))
+E               AssertionError: assert False
+E                +  where False = <built-in method startswith of str object at 0x7f459325d0f0>(('torch', 'brain_act.'))
+E                +    where <built-in method startswith of str object at 0x7f459325d0f0> = 'phrase_policy'.startswith
+E                +      where 'phrase_policy' = <ast.ImportFrom object at 0x7f457fca0f50>.module
+
+tests/test_reference.py:25: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_reference.py::test_source_contract - AssertionError: assert...
+1 failed, 56 passed in 99.76s (0:01:39)
+real 107.11
+user 39.05
+sys 9.83

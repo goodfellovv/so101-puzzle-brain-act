@@ -363,6 +363,10 @@ def build(state):
         from brain_act.corrective_policy import attach
 
         net = attach(net, state["correction"])
+    if "sticker_keys" in state:
+        from brain_act.stickers import attach as attach_stickers
+
+        net = attach_stickers(net, state["sticker_keys"])
     return net.eval()
 
 

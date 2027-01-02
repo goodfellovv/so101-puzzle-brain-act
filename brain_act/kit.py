@@ -98,8 +98,16 @@ class KitBrain(VisualBrain):
         ref = ref.index_copy(0, first, current[first])
         return self.idle(current, ref), ref
 
-    def evidence(self, rgb):
-        _, ix, h, identity, belief = self.view(rgb[:, None].expand(-1, 2, -1, -1, -1))
+    def evidence(self, rgb, request=None):
+        pair = rgb[:, None].expand(-1, 2, -1, -1, -1)
+        if hasattr(self, "sticker_top"):
+            face = request.unflatten(1, (-1, 6)).sum(1).argmax(1)
+            keys = self.sticker_top[face].squeeze(0)
+            _, ix, h, identity, belief = torch.func.functional_call(
+                self.view, {"appearance.keys": keys}, (pair,)
+            )
+        else:
+            _, ix, h, identity, belief = self.view(pair)
         logits, number = self.inventory(h, identity)
         return ix, belief, logits, number
 
@@ -126,7 +134,7 @@ class KitBrain(VisualBrain):
         first = (1 - active).nonzero()[:, 0]
         if first.numel():
             rgb = self.adapt.sample(top[first], grid[first], white[first])
-            scene = self.evidence(rgb)
+            scene = self.evidence(rgb, face[first])
             if evidence is not None:
                 evidence = evidence.index_copy(0, first, scene[2].sigmoid())
         if evidence is not None:

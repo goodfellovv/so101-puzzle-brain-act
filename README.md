@@ -1,4 +1,14 @@
-# SO-101 · 9/10 полных сборок фруктов в MuJoCo
+# SO-101 · Сборка картинок из четырёх кубиков в MuJoCo
+
+## Перенос на игрушки и 30 команд в одной модели
+
+После фиксации U191 создали [шесть новых рисунков](experiments/unseen/cards/toys.png) и зарегистрировали 24 грани без обучения. Три серии по десять новых раскладок выполнены с одними весами U194. [Полные сборки игрушек](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-kits-u194/unseen/SO101-u194.mp4?download=true) дали **7/10**, [неполные комплекты](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-kits-u194/unseen/SO101-u195.mp4?download=true) — **6/10**, [все шесть фруктов](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-kits-u194/unseen/SO101-u196.mp4?download=true) — **6/10**. Подтверждение включает остановку сети и физическое воспроизведение команд. Порог полной серии 8/10.
+
+В [отдельном опыте U207](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-kits-u194/unseen/SO101-u207.mp4?download=true) с подвижкой основания и новыми стартовыми углами одна модель работала с фруктами, сказками, овощами, собаками и игрушками. Получено **0/5**. По одному испытанию на комплект. Для произвольной незнакомой коробки нужны образцы граней и известная схема наклеек. Проверка проводилась в MuJoCo.
+
+[Код и веса в ZIP](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-kits-u194/unseen/SO101-unseen-kits-u194.zip?download=true) · [Как запустить](experiments/unseen/USAGE.md) · [Один такт](experiments/unseen/u194/tick-54.md) · [Обучающие данные](experiments/unseen/DATA.md) · [Все результаты с seed](experiments/unseen/REPORT.md)
+
+## Предыдущая проверка на фруктах с U106
 
 **[Приёмка U106](experiments/unseen/u106/verified.json)** охватывает все шесть фруктов. На десяти новых раскладках робот сам собрал девять квадратов 2×2 и остановился. Состав верен в 10/10. В опыте с яблоком перехват ради исправления сдвига 3,07 мм разрушил квадрат. [План](experiments/unseen/u106/plan.json) с seed `201418177187514051533584554730369625250`. Все 40 204 отправленные команды повторно исполнены в физике.
 

@@ -2,7 +2,67 @@
 
 Проверяем перенос между разными рисунками четырёх одинаковых 40-миллиметровых кубиков. Участник опыта приносит карточку набора, затем даёт одну команду. Карта стола, исходные положения кубиков, верхние грани и повороты в карточку не входят.
 
-## Релиз unseen-kits-u140
+## Релиз unseen-kits-u194
+
+[Скачать код и веса одним ZIP](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-kits-u194/unseen/SO101-unseen-kits-u194.zip?download=true) · [Базовая модель](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-kits-u194/unseen/u191-package.pt?download=true) · [С установленным набором](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-kits-u194/unseen/u194.pt?download=true) · [Результаты](REPORT.md)
+
+| Задание | Успех | Поставлено | Состав | Остановка | Повтор |
+|---|---:|---:|---:|---:|---|
+| [Игрушки](u194/results.json) | 7/10 | 31/40 | 10/10 | 7/10 | [U194](u194/verified.json) |
+| [Неполные наборы](u195/results.json) | 6/10 | 15/17 | 10/10 | 9/10 | [U195](u195/verified.json) |
+| [Фрукты](u196/results.json) | 6/10 | 30/40 | 10/10 | 6/10 | [U196](u196/verified.json) |
+
+Видеозаписи всех десяти попыток в каждой серии — [Игрушки](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-kits-u194/unseen/SO101-u194.mp4?download=true) · [Неполные наборы](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-kits-u194/unseen/SO101-u195.mp4?download=true) · [Фрукты](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-kits-u194/unseen/SO101-u196.mp4?download=true).
+
+Клонируйте [тег на GitHub](https://github.com/goodfellovv/so101-puzzle-brain-act/tree/unseen-kits-u194) либо распакуйте ZIP и перейдите в его корень. Нужны Linux, Python 3.12 и OSMesa. Для скачанного ZIP пропустите команды клонирования и оба скачивания файлов из раздела моделей.
+
+```bash
+git clone --branch unseen-kits-u194 --single-branch https://github.com/goodfellovv/so101-puzzle-brain-act.git so101-u194
+cd so101-u194
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-neural.txt
+export MUJOCO_GL=osmesa LP_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+mkdir -p data/unseen checkpoints/unseen downloads
+package=checkpoints/unseen/u191-package.pt
+weights=checkpoints/unseen/u194.pt
+curl --fail --location --retry 3 https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-kits-u194/unseen/u191-package.pt -o "$package"
+curl --fail --location --retry 3 https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-kits-u194/unseen/u194.pt -o "$weights"
+echo "9f6819ea82693544b727f066e3dcb4100d17de5a7f1c1c4433c37ac142375d18  $package" | sha256sum --check
+echo "8db97d339d195f26d077cd698e33683e4d6d0839ce0330aaf008559602ec788e  $weights" | sha256sum --check
+kit=(data/unseen/toys.zip experiments/unseen/cards/toys.json)
+test -s "${kit[0]}" || python -m training.unseen_card "${kit[1]}" "${kit[0]}"
+curl --fail --location --retry 3 https://huggingface.co/datasets/goodfellovv/so101-puzzle-brain-act-data/resolve/unseen-kits-u194/unseen/SO101-u194-traces.zip -o downloads/u194.zip
+python -m training.unseen_smoke downloads/u194.zip "$weights" u194
+```
+
+Команда проверки десять раз подаёт на вход сохранённые первые кадры. Она сопоставляет с записью состав набора, выбор цели, место сборки и шесть команд ACT. Для новых случайных раскладок выполните следующие команды в той же среде.
+
+```bash
+python evaluate.py --distribution unseen-full-v1 --factory reference_policy:load --kit "${kit[@]}" --checkpoint "$weights" --out outputs/unseen/u194 --workers 2
+python evaluate.py --distribution unseen-partial-v1 --factory reference_policy:load --kit "${kit[@]}" --checkpoint "$weights" --out outputs/unseen/u195 --workers 2
+python evaluate.py --distribution reference-fruits-v1 --factory reference_policy:load --kit "${kit[@]}" --checkpoint "$weights" --out outputs/unseen/u196 --workers 2
+
+```
+
+Для своей карточки укажите другие ZIP и JSON. Установщик извлекает зрительные признаки, добавляет текстовые ключи и записывает отдельный файл модели. Существующий файл он не перезаписывает.
+
+```bash
+kit=(data/unseen/custom.zip data/unseen/custom.json)
+weights=checkpoints/unseen/custom.pt
+python unseen_setup.py --package "$package" --kit "${kit[@]}" --output "$weights"
+python evaluate.py --distribution unseen-full-v1 --factory reference_policy:load --kit "${kit[@]}" --checkpoint "$weights" --out outputs/unseen/custom --workers 2
+```
+
+### Что изменилось в U191
+
+У верхней камеры расширена область сравнения визуальных фрагментов. При сопротивлении захвата ACT использует дообученные веса выхода. Остальные 371 тензор [проверены на совпадение](results/u191.log) с U137. [Видео сравнения отвода](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-kits-u194/unseen/SO101-u188.mp4?download=true) показывает четыре пары с намеренным сдвигом на 19 мм. Это короткий эксперимент в симуляции. Полной сборкой он не считается.
+
+[Дополнительная модель на 30 команд](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-kits-u194/unseen/u207.pt?download=true) · [Пять заданий с изменённой установкой](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-kits-u194/unseen/SO101-u207.mp4?download=true) · [Протоколы и ограничения](REPORT.md).
+
+[Контрольная сумма](u207/plan.json) u207.pt равна `08b5a5f637585874724d55ed11b6153dc8c8530a7019da95df92ba663babfed4`. Для отрисовки этих наборов в MuJoCo нужны исходные наклейки. Публичный пример с игрушками выше содержит все изображения для запуска из чистой копии.
+
+## Предыдущий релиз unseen-kits-u140
 
 [Скачать код и веса одним ZIP](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-kits-u140/unseen/SO101-unseen-kits-u140.zip?download=true) · [Базовая модель](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-kits-u140/unseen/u137-package.pt?download=true) · [С установленным набором](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-kits-u140/unseen/u140.pt?download=true) · [Результаты](REPORT.md)
 

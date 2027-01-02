@@ -14,6 +14,7 @@
 | SO101-quadrants-training.zip | Признаки 12 процедурных коллекций с целыми и смещёнными частями | Обучение U69 и калибровка проверки U73 |
 | SO101-resistance-training.zip | Цели и показания энкодеров в штатных и нарушенных захватах U94, U97 и в демонстрациях | Обучение обратной связи U96 и U98 |
 | SO101-comparison-training.zip | Сравнения фрагментов в сценах с частично собранным квадратом, метки дальности и поворота на независимых процедурных наборах | Обучение и проверка выбора детали U109 в ACT |
+| SO101-extension-training.zip | Отклики внимания на новых сценах, записи контактов при захвате и ключи демонстраций | Обучение выхода отвода ACT и воспроизведение U191 |
 | SO101-fragments-training.zip | Сигналы внимания, оценки U20 и метки присутствия четырёх частей, отдельные группы U72, U74, U91, U125 и U136 | Обучение соответствия фрагментов U132 и составление U137 |
 
 Для повтора от U22 используйте Python 3.12 и чистый клон с установленным requirements-neural.txt. Поместите u22.pt и u22-package.pt в checkpoints/unseen. Скачайте архивы visual, skill, focus, boundary, quadrants, resistance, comparison и fragments в папку downloads. Установщик сверит SHA-256 и сохранит исходный README. Архив print нужен для более ранних опытов с перехватами. При несовпадении содержимого локальных файлов установка остановится.
@@ -63,6 +64,18 @@ python -m training.unseen_combined --layers fragment --package-only
 
 [В проверке U139](results/u139.log) из U126 и двух архивов fragments и visual повторены обучение U132, проверки U91 и U136 и объединение U137. Получены в точности те же веса. При обучении используется вероятность множества деталей по всем согласованным перестановкам. Во время движения модель выдаёт оценки наличия деталей напрямую.
 
+## Воспроизведение U191 из U137
+
+Из [архива расширения](https://huggingface.co/datasets/goodfellovv/so101-puzzle-brain-act-data/resolve/unseen-kits-u194/unseen/SO101-extension-training.zip?download=true) восстанавливаются зафиксированные данные для обучения изменённых слоёв. Исходные кадры для расчёта всех активаций с нуля в нём отсутствуют. Для повтора в чистом клоне с установленными зависимостями скачайте в checkpoints/unseen файлы [u137-package.pt](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-kits-u194/unseen/u137-package.pt?download=true) и [u146.pt](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-kits-u194/unseen/u146.pt?download=true). Из корня проекта запустите следующие команды.
+
+```bash
+export MUJOCO_GL=osmesa LP_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+python -m zipfile -e downloads/SO101-extension-training.zip .
+sha256sum --check unseen-extension.sha256
+python -m training.unseen_extension_data --reproduce
+sha256sum --check unseen-extension-models.sha256
+```
+
 ## Проверочные данные
 
 В архиве SO101-uNN-traces.zip для каждой серии evaluate.py лежат все десять записей NPZ и соответствующие JSON, план с исходным seed, контрольные суммы, журнал вызовов, повторный расчёт физики и карточка подключения комплекта. При проверке фруктов используется тот же контроллер с зарегистрированным дополнительным набором. Строки с нулём доступных деталей оцениваются по правильному отказу от движения.
@@ -78,3 +91,9 @@ python -m training.unseen_combined --layers fragment --package-only
 Один файл u140.pt общий для [островов](u140/verified.json), [частичных сборок](u141/verified.json) и [фруктов](u142/verified.json). Архивы SO101-u140-traces.zip, SO101-u141-traces.zip и SO101-u142-traces.zip содержат все 30 записей, включая попытки с превышением лимита и неверными ответами. Первый кадр из каждой записи можно подать через `python -m training.unseen_smoke` по [инструкции](USAGE.md). В каждой серии данные проверены повтором динамики. Перезапуск `evaluate.py` создаёт собственное случайное задание.
 
 В SO101-u153-traces.zip записаны 12 эпизодов с частичными наборами и двумя зарегистрированными комплектами одновременно на столе. Их [общий план](u153/plan.json) отличается от стандартной приёмки. Веса u146.pt содержат четыре комплекта. В эти 12 заданий не входят полные сборки. Обучение и приёмку следует держать раздельно.
+
+### Игрушки и подвижка основания
+
+[U194](https://huggingface.co/datasets/goodfellovv/so101-puzzle-brain-act-data/resolve/unseen-kits-u194/unseen/SO101-u194-traces.zip?download=true), [U195](https://huggingface.co/datasets/goodfellovv/so101-puzzle-brain-act-data/resolve/unseen-kits-u194/unseen/SO101-u195-traces.zip?download=true) и [U196](https://huggingface.co/datasets/goodfellovv/so101-puzzle-brain-act-data/resolve/unseen-kits-u194/unseen/SO101-u196-traces.zip?download=true) выполнены с одним файлом u194.pt. Шесть изображений и метаданные содержатся в cards/toys.png и cards/toys.json. В каждой серии по десять записей. Новая регистрация использует 24 изображения граней. Для подключения этих сторон обучение не запускалось.
+
+[U207](https://huggingface.co/datasets/goodfellovv/so101-puzzle-brain-act-data/resolve/unseen-kits-u194/unseen/SO101-u207-traces.zip?download=true) содержит пять трасс на едином u207.pt при разных положениях крепления и начальных углах. [U184](https://huggingface.co/datasets/goodfellovv/so101-puzzle-brain-act-data/resolve/unseen-kits-u194/unseen/SO101-u184-paired.zip?download=true) и [U188](https://huggingface.co/datasets/goodfellovv/so101-puzzle-brain-act-data/resolve/unseen-kits-u194/unseen/SO101-u188-paired.zip?download=true) содержат парные сравнения действий после внешнего сдвига. Все архивы с записями предназначены только для проверки.

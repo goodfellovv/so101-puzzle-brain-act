@@ -14,6 +14,7 @@
 | SO101-quadrants-training.zip | Признаки 12 процедурных коллекций с целыми и смещёнными частями | Обучение U69 и калибровка проверки U73 |
 | SO101-resistance-training.zip | Цели и показания энкодеров в штатных и нарушенных захватах U94, U97 и в демонстрациях | Обучение обратной связи U96 и U98 |
 | SO101-comparison-training.zip | Сравнения фрагментов в сценах с частично собранным квадратом, метки дальности и поворота на независимых процедурных наборах | Обучение и проверка выбора детали U109 в ACT |
+| SO101-correction-guard-training.zip | Цели декодера, признаки изображений, данные суставов и метки присутствия | Воспроизведение семи файлов до U272 |
 | SO101-pool-training.zip | Отклики двух вариантов внимания и эталонный состав сцен | Обучение U200 и сборка пакета U205 |
 | SO101-extension-training.zip | Отклики внимания на новых сценах, записи контактов при захвате и ключи демонстраций | Обучение выхода отвода ACT и воспроизведение U191 |
 | SO101-fragments-training.zip | Сигналы внимания, оценки U20 и метки присутствия четырёх частей, отдельные группы U72, U74, U91, U125 и U136 | Обучение соответствия фрагментов U132 и составление U137 |
@@ -91,6 +92,23 @@ sha256sum --check unseen-pool-models.sha256
 
 [Проверка U206](results/u206.log) подтверждает побайтовое совпадение двух файлов.
 
+## Воспроизведение U272 и U277 из U205
+
+Из чистой копии распакуйте [обновление тренировочных данных](https://huggingface.co/datasets/goodfellovv/so101-puzzle-brain-act-data/resolve/unseen-kits-u285/unseen/SO101-correction-guard-training.zip?download=true) и положите [u205-package.pt](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-kits-u285/unseen/u205-package.pt?download=true) в checkpoints/unseen. Воспроизведение ожидает отсутствие производных весов. Для повторного обучения используйте пустой каталог вывода.
+
+```bash
+export MUJOCO_GL=osmesa LP_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+python -m zipfile -e downloads/SO101-correction-guard-training.zip .
+sha256sum --check unseen-correction.sha256
+python -m training.unseen_corrective_data --reproduce
+sha256sum --check unseen-correction-models.sha256
+python -m training.unseen_byte_attention train
+python -m training.unseen_joint_package build
+echo "0bbfdde95e4ce2ced966f3a8d387efb06b69c1a45eb9216817e7b34cf2438515  checkpoints/unseen/u277-package.pt" | sha256sum --check
+```
+
+[U273](results/u273.log) проверяет все семь файлов, включая U272. [U283](results/u283.log) проверяет обучение языка на синтетических словах и воспроизводимость общего пакета. Для рабочего запуска достаточно готовых весов.
+
 ## Проверочные данные
 
 В архиве SO101-uNN-traces.zip для каждой серии evaluate.py лежат все десять записей NPZ и соответствующие JSON, план с исходным seed, контрольные суммы, журнал вызовов, повторный расчёт физики и карточка подключения комплекта. При проверке фруктов используется тот же контроллер с зарегистрированным дополнительным набором. Строки с нулём доступных деталей оцениваются по правильному отказу от движения.
@@ -116,3 +134,7 @@ sha256sum --check unseen-pool-models.sha256
 ### Музыкальные инструменты
 
 На тех же весах u223.pt выполнены [полная серия](https://huggingface.co/datasets/goodfellovv/so101-puzzle-brain-act-data/resolve/unseen-kits-u223/unseen/SO101-u223-traces.zip?download=true), [проверка неполных наборов](https://huggingface.co/datasets/goodfellovv/so101-puzzle-brain-act-data/resolve/unseen-kits-u223/unseen/SO101-u224-traces.zip?download=true) и [фруктовый контроль](https://huggingface.co/datasets/goodfellovv/so101-puzzle-brain-act-data/resolve/unseen-kits-u223/unseen/SO101-u225-traces.zip?download=true). В каждом архиве есть по десять траекторий, параметры сцен, команды и данные сверки. Новый лист хранится в [cards/music.png](cards/music.png). При разрезании поровну у границы рядов местами остаётся узкая полоса фона соседнего изображения. Для всех проверок используется первый лист без ретуши. Установка по [шести командам](cards/music.json) и 24 образцам выполняется без настройки весов на новых раскладках.
+
+### Кухонный набор
+
+Полные трассы — [посуда](https://huggingface.co/datasets/goodfellovv/so101-puzzle-brain-act-data/resolve/unseen-kits-u285/unseen/SO101-u285-traces.zip?download=true), [частичные задачи](https://huggingface.co/datasets/goodfellovv/so101-puzzle-brain-act-data/resolve/unseen-kits-u285/unseen/SO101-u286-traces.zip?download=true), [фрукты](https://huggingface.co/datasets/goodfellovv/so101-puzzle-brain-act-data/resolve/unseen-kits-u285/unseen/SO101-u287-traces.zip?download=true). Новые условия зафиксированы [до создания листа](https://github.com/goodfellovv/so101-puzzle-brain-act/tree/a5d6081). При установке использованы [24 части](cards/kitchen.png) и [названия](cards/kitchen.json). Отдельно доступны [U256](https://huggingface.co/datasets/goodfellovv/so101-puzzle-brain-act-data/resolve/unseen-kits-u285/unseen/SO101-u256-traces.zip?download=true) с искусственным перемещением и [U284](https://huggingface.co/datasets/goodfellovv/so101-puzzle-brain-act-data/resolve/unseen-kits-u285/unseen/SO101-u284-traces.zip?download=true) с повтором эпизода 06 из U223. В зачёт эти повторы не включены.

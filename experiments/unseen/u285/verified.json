@@ -1,0 +1,20 @@
+{
+  "seed": "214870354497304575922921206524881385567",
+  "distribution": "unseen-full-v1",
+  "replayed": 10,
+  "successes": 8,
+  "full": 8,
+  "inventory": 10,
+  "commands": 41381,
+  "clipped": 17778,
+  "max_clip_rad": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.00027439586639399494
+  ],
+  "stopped": 8,
+  "network_pairs": 41389
+}

@@ -1,0 +1,12 @@
+model 0bbfdde95e4ce2ced966f3a8d387efb06b69c1a45eb9216817e7b34cf2438515 original 499 additional 9
+original 144 new [72, 72, 72, 72, 72, 72] 432
+kit 1 matched so far 2
+kit 0 matched so far 4
+kit 3 matched so far 6
+kit 2 matched so far 8
+kit 4 matched so far 10
+kit 5 matched so far 12
+pairs 12 passed True
+real 58.68
+user 20.12
+sys 6.88

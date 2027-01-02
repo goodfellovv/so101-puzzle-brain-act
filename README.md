@@ -1,5 +1,21 @@
 # SO-101 · Сборка картинок из четырёх кубиков в MuJoCo
 
+## Музыкальные инструменты и контроль на фруктах
+
+Пакет U205 зафиксировали [до создания рисунков](https://github.com/goodfellovv/so101-puzzle-brain-act/tree/acbcd950408b0477326d4d20f7c100979cdf6994). Из [листа](experiments/unseen/cards/music.png) и шести команд получили образцы 24 сторон. Новые раскладки в обучении не использовались.
+
+| Проверка в MuJoCo | Успех | Установлено | Правильный состав | Все попытки |
+|---|---:|---:|---:|---|
+| [Шесть музыкальных инструментов](experiments/unseen/u223/verified.json) | **7/10** | 34/40 | 10/10 | [Скачать видео](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-kits-u223/unseen/SO101-u223.mp4?download=true) |
+| [От нуля до трёх подходящих кубиков](experiments/unseen/u224/verified.json) | **8/10** | 14/17 | 10/10 | [Скачать видео](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-kits-u223/unseen/SO101-u224.mp4?download=true) |
+| [Шесть фруктов](experiments/unseen/u225/verified.json) | **9/10** | 37/40 | 10/10 | [Скачать видео](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-kits-u223/unseen/SO101-u225.mp4?download=true) |
+
+[Скачать фрагмент с четырьмя повторами на двух камерах](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-kits-u223/unseen/SO101-u223-retry.mp4?download=true). В U223/02 сеть с пятой попытки перенесла последнюю часть скрипки. В U223/06 лишние повторы нарушили положение уже собранного квадрата.
+
+Во всех трёх сериях использованы одни веса U223. Для зачёта требуются самостоятельная остановка и точность до 2 мм и 5°. В неполных наборах дополнительно проверяется сохранность остальных кубиков. Приёмочный порог полной серии 8/10. Камеры и освещение меняются, положение основания в этих трёх сериях фиксировано. Схема сторон и ориентация целевого рисунка известны. Перенос на физический стол остаётся открытой задачей.
+
+[Код и веса в ZIP](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-kits-u223/unseen/SO101-unseen-kits-u223.zip?download=true) · [Запуск и подключение набора](experiments/unseen/USAGE.md) · [Один такт](experiments/unseen/u223/tick-54.md) · [Обучающие данные](experiments/unseen/DATA.md) · [Все результаты с seed](experiments/unseen/REPORT.md)
+
 ## Перенос на игрушки и 30 команд в одной модели
 
 После фиксации U191 создали [шесть новых рисунков](experiments/unseen/cards/toys.png) и зарегистрировали 24 грани без обучения. Три серии по десять новых раскладок выполнены с одними весами U194. [Полные сборки игрушек](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-kits-u194/unseen/SO101-u194.mp4?download=true) дали **7/10**, [неполные комплекты](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-kits-u194/unseen/SO101-u195.mp4?download=true) — **6/10**, [все шесть фруктов](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-kits-u194/unseen/SO101-u196.mp4?download=true) — **6/10**. Подтверждение включает остановку сети и физическое воспроизведение команд. Порог полной серии 8/10.

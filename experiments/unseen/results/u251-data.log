@@ -1,0 +1,9 @@
+fit 16
+fit 32
+fit 48
+data/unseen/u251-fit.npz 79c243dfa73d5fa04c3f3e8d7ea61fc32626dd571179ba23c2c575e66ebc1b6b
+dev 16
+data/unseen/u251-dev.npz bd25dce9ba00bb0e51e5acf93198a83843a448ef89d37854b837d83448cff33e
+real 98.50
+user 38.59
+sys 0.46

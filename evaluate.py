@@ -304,7 +304,24 @@ def evaluate(
     distribution="scatter",
     workers=1,
     kit=None,
+    sticker_map=None,
 ):
+    if distribution == "unseen-stickers-v1":
+        from library_series import evaluate_kits
+
+        if not kit or not sticker_map:
+            raise ValueError("Provide --kit ZIP JSON and --sticker-map LAYOUT")
+        return evaluate_kits(
+            factory,
+            checkpoint,
+            development,
+            out,
+            distribution,
+            workers,
+            kit=[*kit, sticker_map],
+        )
+    if sticker_map is not None:
+        raise ValueError("--sticker-map requires unseen-stickers-v1")
     if distribution in ("unseen-full-v1", "unseen-partial-v1", "reference-fruits-v1"):
         from library_series import evaluate_kits
 
@@ -420,6 +437,11 @@ if __name__ == "__main__":
     parser.add_argument("--out", type=Path, default=Path("runs"))
     parser.add_argument("--kit", type=Path, nargs=2, metavar=("ZIP", "JSON"))
     parser.add_argument(
+        "--sticker-map",
+        type=Path,
+        help="Physical sticker layout in the separate sticker benchmark",
+    )
+    parser.add_argument(
         "--distribution",
         choices=[
             "scatter",
@@ -428,6 +450,7 @@ if __name__ == "__main__":
             "pixel-v1",
             "unseen-full-v1",
             "unseen-partial-v1",
+            "unseen-stickers-v1",
             "reference-fruits-v1",
             "library-full-v1",
             "library-mixed-v1",

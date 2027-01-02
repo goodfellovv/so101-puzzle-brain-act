@@ -31,21 +31,35 @@ class KitTask:
         expected = getattr(self, "expected_collection", self.kit)
         return bool(sample.max() > 0.5 and int(sample.argmax()) == expected)
 
+    stickers = None
+
+    def placement(self, identity):
+        kit, block = divmod(int(identity), 4)
+        if kit == 2 and kit == self.kit and self.stickers is not None:
+            (target,) = (
+                (q, f, k)
+                for f, (picture, q, k) in enumerate(self.stickers[block])
+                if picture == self.face
+            )
+            return target
+        return block, self.face, 0
+
     def score(self, s, site, poses, samples, decisions):
-        wanted = {int(i % 4) for i in self.ids if i // 4 == self.kit}
+        wanted = {self.placement(i)[0] for i in self.ids if i // 4 == self.kit}
         cards = []
         foreign = []
         for i, identity in enumerate(self.ids):
-            kit, part = divmod(int(identity), 4)
+            kit = int(identity) // 4
+            part, side, turn = self.placement(identity)
             body = s.data.body(CUBES[i])
             addr = int(s.model.joint(CUBES[i] + "_free").qposadr[0])
             trace = poses[:, addr : addr + 3]
             d = np.linalg.norm(body.xpos[:2] - site - CELL_CENTERS[part])
-            yaw = yaw_error(face_yaw(body, self.face), 0.0)
+            yaw = yaw_error(face_yaw(body, side), -turn * np.pi / 2)
             success = (
                 d <= POSITION_TOLERANCE
                 and yaw <= YAW_TOLERANCE
-                and upright(body, self.face)
+                and upright(body, side)
                 and on_table(s, body)
             )
             card = {
@@ -60,6 +74,8 @@ class KitTask:
                 "shift_mm": float(np.linalg.norm(trace[-1] - trace[0]) * 1000),
                 "success": bool(success and kit == self.kit),
             }
+            if self.stickers is not None:
+                card.update(target_side=side, print_turn=turn)
             cards.append(card)
             if kit != self.kit:
                 foreign.append(card)
@@ -111,7 +127,9 @@ def arrange(s, seed, index, label, count):
     layout(s, seed, index, None)
     rig = RandomMount(s)
     spec, shift = rig.vary(seed, index, shifted=True)
-    return KitTask(label, ids), spec, shift.tolist()
+    task = KitTask(label, ids)
+    task.stickers = getattr(s, "stickers", None)
+    return task, spec, shift.tolist()
 
 
 @torch.inference_mode()

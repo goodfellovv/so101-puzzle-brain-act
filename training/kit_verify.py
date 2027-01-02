@@ -87,6 +87,10 @@ def verify(folder, weights):
             task = KitTask(label, (mix if trio else inventory)(rng, label // 6, count))
             if registered:
                 task.command = ref.labels[label]
+                if len(ref.kit) == 3:
+                    from reference_scene import layout_of
+
+                    task.stickers = layout_of(ref.kit[2])
                 expected = bind_catalogue(
                     task, source, ref.metadata["sources"], ref.labels
                 )

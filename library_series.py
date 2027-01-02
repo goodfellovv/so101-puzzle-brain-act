@@ -13,7 +13,8 @@ from evaluate import checksum, write
 
 UNSEEN = ("unseen-full-v1", "unseen-partial-v1")
 FRUITS = "reference-fruits-v1"
-REGISTERED = (*UNSEEN, FRUITS)
+STICKERS = "unseen-stickers-v1"
+REGISTERED = (*UNSEEN, FRUITS, STICKERS)
 REFERENCE = "reference_policy:load"
 CROSS = "library-cross-v1"
 TRIO_DISTRIBUTIONS = ("library-dogs-v1", "library-trio-mixed-v1", CROSS)
@@ -31,6 +32,8 @@ SCENE = Path("data/library/sim/scene.xml")
 
 
 def cases(seed, distribution):
+    if distribution == STICKERS:
+        return cases(seed, UNSEEN[0])
     if distribution == FRUITS:
         # Use the public full-kit schedule with the fruit collection.
         return [[face - 12, n] for face, n in cases(seed, UNSEEN[0])]
@@ -72,8 +75,12 @@ def cases(seed, distribution):
 
 def frozen(checkpoint, distribution=None, kit=None):
     if distribution in REGISTERED:
-        if not kit or len(kit) != 2:
-            raise ValueError("Pass --kit ZIP JSON")
+        if not kit or len(kit) != (3 if distribution == STICKERS else 2):
+            raise ValueError("Provide the complete registered kit")
+        if distribution == STICKERS:
+            from sticker_registration import validate
+
+            validate(json.loads(Path(kit[2]).read_text()))
         files = [
             checkpoint,
             *map(Path, kit),
@@ -116,6 +123,8 @@ def frozen(checkpoint, distribution=None, kit=None):
                 *textures,
             ]
         )
+    if distribution == STICKERS:
+        files.append(Path("sticker_registration.py"))
     files.extend(sorted(Path("brain_act").glob("*.py")))
     files.extend(
         Path(name)

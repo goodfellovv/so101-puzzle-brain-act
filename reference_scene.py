@@ -19,25 +19,37 @@ from sim import CUBES, SCENE_PATH
 from trio_scene import TrioSim
 
 
-def commands(archive, manifest):
+def commands(archive, manifest, sticker_map=None):
     _, requested = card(archive, json.loads(manifest.read_text()))
     all_requests = COMMANDS + requested
     names(all_requests)
     return all_requests
 
 
-def sources(archive, manifest):
+def sources(archive, manifest, sticker_map=None):
     return {"archive": checksum(archive), "card": checksum(manifest)}
 
 
-def stage(directory, archive, manifest, *, public=False):
+def layout_of(sticker_map):
+    if sticker_map is None:
+        return None
+    from sticker_registration import validate
+
+    layout = json.loads(sticker_map.read_text())
+    validate(layout)
+    return layout
+
+
+def stage(directory, archive, manifest, *, public=False, stickers=None):
     base = SCENE_PATH.parent if public else ROOT / "sim"
     textures = sorted((base / "textures").glob("*.png"))
     if len(textures) != (24 if public else 48):
         raise ValueError("Prepare fruit and stories using python -m library_scene")
     commands(archive, manifest)
     labels = [r[0] for r in json.loads(manifest.read_text())]
-    paths = [f"{label}{part}.jpg" for part in range(1, 5) for label in labels]
+    paths = [(f"{label}{part}.jpg", 0) for part in range(1, 5) for label in labels]
+    if stickers is not None:
+        paths = [(f"{labels[p]}{q + 1}.jpg", k) for row in stickers for p, q, k in row]
     out = directory / "textures"
     out.mkdir()
     (directory / "assets").symlink_to((base / "assets").resolve())
@@ -66,10 +78,12 @@ def stage(directory, archive, manifest, *, public=False):
                 assets, "material", name=name, texture=name, specular="0", shininess="0"
             )
     with ZipFile(archive) as data:
-        for i, key in enumerate(paths):
+        for i, (key, turn) in enumerate(paths):
             name = f"custom_{i}"
             with Image.open(io.BytesIO(data.read(key))) as source:
                 image = source.convert("RGB")
+                if turn:
+                    image = image.rotate(turn * 90)
                 # Bound simulator texture memory for large scans. Registration
                 # always reads the supplied JPEGs at their original resolution.
                 if image.width > 640:
@@ -91,9 +105,16 @@ def stage(directory, archive, manifest, *, public=False):
 
 
 class ReferenceSim(TrioSim):
-    def __init__(self, archive, manifest, *, public=False):
+    def __init__(self, archive, manifest, sticker_map=None, *, public=False):
+        self.stickers = layout_of(sticker_map)
         with TemporaryDirectory(prefix="so101-card-") as directory:
-            scene = stage(Path(directory), archive, manifest, public=public)
+            scene = stage(
+                Path(directory),
+                archive,
+                manifest,
+                public=public,
+                stickers=self.stickers,
+            )
             PixelSim.__init__(self, path=scene)
         remove_tape(self)
         self.plates = np.array(

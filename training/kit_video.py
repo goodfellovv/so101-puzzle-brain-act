@@ -205,6 +205,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("output", type=Path)
     parser.add_argument("--kit", nargs=2, type=Path, metavar=("ZIP", "JSON"))
+    parser.add_argument("--sticker-map", type=Path)
     option = parser.add_mutually_exclusive_group()
     option.add_argument("--series", type=Path)
     option.add_argument("--reference", type=Path, help="Four K57 diagnostics")
@@ -212,6 +213,10 @@ if __name__ == "__main__":
         "--recovery", type=Path, help="K24 series folder for a full kit comparison"
     )
     args = parser.parse_args()
+    if args.sticker_map:
+        if not args.kit:
+            parser.error("--sticker-map needs --kit")
+        args.kit.append(args.sticker_map)
     if args.series:
         files = [args.series / f"{i:02}.json" for i in range(10)]
     elif args.reference:

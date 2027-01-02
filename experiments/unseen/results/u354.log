@@ -1,0 +1,4 @@
+{'under_40': {'trials': 81, 'successes': 56, 'failures': 25, 'failure_rate': 0.30864197530864196, 'correct_inventory': 78, 'stopped': 63, 'placed': 266}, 'at_least_40': {'trials': 99, 'successes': 72, 'failures': 27, 'failure_rate': 0.2727272727272727, 'correct_inventory': 95, 'stopped': 77, 'placed': 328}, 'supported': False}
+real 6.85
+user 3.61
+sys 0.74

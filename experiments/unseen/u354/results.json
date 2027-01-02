@@ -1,0 +1,2007 @@
+{
+  "summary": {
+    "under_40": {
+      "trials": 81,
+      "successes": 56,
+      "failures": 25,
+      "failure_rate": 0.30864197530864196,
+      "correct_inventory": 78,
+      "stopped": 63,
+      "placed": 266
+    },
+    "at_least_40": {
+      "trials": 99,
+      "successes": 72,
+      "failures": 27,
+      "failure_rate": 0.2727272727272727,
+      "correct_inventory": 95,
+      "stopped": 77,
+      "placed": 328
+    },
+    "supported": false
+  },
+  "groups": {
+    "u15": {
+      "under_40": {
+        "trials": 5,
+        "successes": 3,
+        "failures": 2,
+        "failure_rate": 0.4,
+        "correct_inventory": 4,
+        "stopped": 5,
+        "placed": 18
+      },
+      "at_least_40": {
+        "trials": 5,
+        "successes": 3,
+        "failures": 2,
+        "failure_rate": 0.4,
+        "correct_inventory": 4,
+        "stopped": 4,
+        "placed": 15
+      }
+    },
+    "u22": {
+      "under_40": {
+        "trials": 4,
+        "successes": 1,
+        "failures": 3,
+        "failure_rate": 0.75,
+        "correct_inventory": 3,
+        "stopped": 1,
+        "placed": 7
+      },
+      "at_least_40": {
+        "trials": 6,
+        "successes": 4,
+        "failures": 2,
+        "failure_rate": 0.3333333333333333,
+        "correct_inventory": 6,
+        "stopped": 4,
+        "placed": 18
+      }
+    },
+    "u24": {
+      "under_40": {
+        "trials": 6,
+        "successes": 4,
+        "failures": 2,
+        "failure_rate": 0.3333333333333333,
+        "correct_inventory": 6,
+        "stopped": 4,
+        "placed": 19
+      },
+      "at_least_40": {
+        "trials": 4,
+        "successes": 3,
+        "failures": 1,
+        "failure_rate": 0.25,
+        "correct_inventory": 4,
+        "stopped": 3,
+        "placed": 13
+      }
+    },
+    "u45": {
+      "under_40": {
+        "trials": 4,
+        "successes": 3,
+        "failures": 1,
+        "failure_rate": 0.25,
+        "correct_inventory": 4,
+        "stopped": 3,
+        "placed": 13
+      },
+      "at_least_40": {
+        "trials": 6,
+        "successes": 4,
+        "failures": 2,
+        "failure_rate": 0.3333333333333333,
+        "correct_inventory": 6,
+        "stopped": 4,
+        "placed": 20
+      }
+    },
+    "u61": {
+      "under_40": {
+        "trials": 5,
+        "successes": 3,
+        "failures": 2,
+        "failure_rate": 0.4,
+        "correct_inventory": 5,
+        "stopped": 4,
+        "placed": 16
+      },
+      "at_least_40": {
+        "trials": 5,
+        "successes": 4,
+        "failures": 1,
+        "failure_rate": 0.2,
+        "correct_inventory": 5,
+        "stopped": 4,
+        "placed": 18
+      }
+    },
+    "u81": {
+      "under_40": {
+        "trials": 4,
+        "successes": 1,
+        "failures": 3,
+        "failure_rate": 0.75,
+        "correct_inventory": 4,
+        "stopped": 2,
+        "placed": 10
+      },
+      "at_least_40": {
+        "trials": 6,
+        "successes": 4,
+        "failures": 2,
+        "failure_rate": 0.3333333333333333,
+        "correct_inventory": 6,
+        "stopped": 4,
+        "placed": 18
+      }
+    },
+    "u104": {
+      "under_40": {
+        "trials": 3,
+        "successes": 1,
+        "failures": 2,
+        "failure_rate": 0.6666666666666666,
+        "correct_inventory": 2,
+        "stopped": 2,
+        "placed": 8
+      },
+      "at_least_40": {
+        "trials": 7,
+        "successes": 2,
+        "failures": 5,
+        "failure_rate": 0.7142857142857143,
+        "correct_inventory": 5,
+        "stopped": 4,
+        "placed": 14
+      }
+    },
+    "u106": {
+      "under_40": {
+        "trials": 6,
+        "successes": 6,
+        "failures": 0,
+        "failure_rate": 0.0,
+        "correct_inventory": 6,
+        "stopped": 6,
+        "placed": 24
+      },
+      "at_least_40": {
+        "trials": 4,
+        "successes": 3,
+        "failures": 1,
+        "failure_rate": 0.25,
+        "correct_inventory": 4,
+        "stopped": 3,
+        "placed": 12
+      }
+    },
+    "u140": {
+      "under_40": {
+        "trials": 7,
+        "successes": 4,
+        "failures": 3,
+        "failure_rate": 0.42857142857142855,
+        "correct_inventory": 7,
+        "stopped": 5,
+        "placed": 22
+      },
+      "at_least_40": {
+        "trials": 3,
+        "successes": 1,
+        "failures": 2,
+        "failure_rate": 0.6666666666666666,
+        "correct_inventory": 2,
+        "stopped": 3,
+        "placed": 10
+      }
+    },
+    "u142": {
+      "under_40": {
+        "trials": 4,
+        "successes": 4,
+        "failures": 0,
+        "failure_rate": 0.0,
+        "correct_inventory": 4,
+        "stopped": 4,
+        "placed": 16
+      },
+      "at_least_40": {
+        "trials": 6,
+        "successes": 5,
+        "failures": 1,
+        "failure_rate": 0.16666666666666666,
+        "correct_inventory": 6,
+        "stopped": 5,
+        "placed": 21
+      }
+    },
+    "u194": {
+      "under_40": {
+        "trials": 7,
+        "successes": 4,
+        "failures": 3,
+        "failure_rate": 0.42857142857142855,
+        "correct_inventory": 7,
+        "stopped": 4,
+        "placed": 19
+      },
+      "at_least_40": {
+        "trials": 3,
+        "successes": 3,
+        "failures": 0,
+        "failure_rate": 0.0,
+        "correct_inventory": 3,
+        "stopped": 3,
+        "placed": 12
+      }
+    },
+    "u196": {
+      "under_40": {
+        "trials": 2,
+        "successes": 1,
+        "failures": 1,
+        "failure_rate": 0.5,
+        "correct_inventory": 2,
+        "stopped": 1,
+        "placed": 6
+      },
+      "at_least_40": {
+        "trials": 8,
+        "successes": 5,
+        "failures": 3,
+        "failure_rate": 0.375,
+        "correct_inventory": 8,
+        "stopped": 5,
+        "placed": 24
+      }
+    },
+    "u223": {
+      "under_40": {
+        "trials": 3,
+        "successes": 3,
+        "failures": 0,
+        "failure_rate": 0.0,
+        "correct_inventory": 3,
+        "stopped": 3,
+        "placed": 12
+      },
+      "at_least_40": {
+        "trials": 7,
+        "successes": 4,
+        "failures": 3,
+        "failure_rate": 0.42857142857142855,
+        "correct_inventory": 7,
+        "stopped": 4,
+        "placed": 22
+      }
+    },
+    "u225": {
+      "under_40": {
+        "trials": 2,
+        "successes": 1,
+        "failures": 1,
+        "failure_rate": 0.5,
+        "correct_inventory": 2,
+        "stopped": 1,
+        "placed": 5
+      },
+      "at_least_40": {
+        "trials": 8,
+        "successes": 8,
+        "failures": 0,
+        "failure_rate": 0.0,
+        "correct_inventory": 8,
+        "stopped": 8,
+        "placed": 32
+      }
+    },
+    "u285": {
+      "under_40": {
+        "trials": 2,
+        "successes": 1,
+        "failures": 1,
+        "failure_rate": 0.5,
+        "correct_inventory": 2,
+        "stopped": 1,
+        "placed": 4
+      },
+      "at_least_40": {
+        "trials": 8,
+        "successes": 7,
+        "failures": 1,
+        "failure_rate": 0.125,
+        "correct_inventory": 8,
+        "stopped": 7,
+        "placed": 28
+      }
+    },
+    "u287": {
+      "under_40": {
+        "trials": 7,
+        "successes": 7,
+        "failures": 0,
+        "failure_rate": 0.0,
+        "correct_inventory": 7,
+        "stopped": 7,
+        "placed": 28
+      },
+      "at_least_40": {
+        "trials": 3,
+        "successes": 3,
+        "failures": 0,
+        "failure_rate": 0.0,
+        "correct_inventory": 3,
+        "stopped": 3,
+        "placed": 12
+      }
+    },
+    "u329": {
+      "under_40": {
+        "trials": 6,
+        "successes": 6,
+        "failures": 0,
+        "failure_rate": 0.0,
+        "correct_inventory": 6,
+        "stopped": 6,
+        "placed": 24
+      },
+      "at_least_40": {
+        "trials": 4,
+        "successes": 3,
+        "failures": 1,
+        "failure_rate": 0.25,
+        "correct_inventory": 4,
+        "stopped": 3,
+        "placed": 15
+      }
+    },
+    "u339": {
+      "under_40": {
+        "trials": 4,
+        "successes": 3,
+        "failures": 1,
+        "failure_rate": 0.25,
+        "correct_inventory": 4,
+        "stopped": 4,
+        "placed": 15
+      },
+      "at_least_40": {
+        "trials": 6,
+        "successes": 6,
+        "failures": 0,
+        "failure_rate": 0.0,
+        "correct_inventory": 6,
+        "stopped": 6,
+        "placed": 24
+      }
+    }
+  },
+  "trials": [
+    {
+      "study": "u15",
+      "index": 0,
+      "min_mm": 66.00477271250276,
+      "complete": true,
+      "inventory": true,
+      "stopped": true,
+      "placed": 4
+    },
+    {
+      "study": "u15",
+      "index": 1,
+      "min_mm": 35.554861359171234,
+      "complete": true,
+      "inventory": true,
+      "stopped": true,
+      "placed": 4
+    },
+    {
+      "study": "u15",
+      "index": 2,
+      "min_mm": 82.80144787480903,
+      "complete": false,
+      "inventory": false,
+      "stopped": true,
+      "placed": 3
+    },
+    {
+      "study": "u15",
+      "index": 3,
+      "min_mm": 61.40939574513788,
+      "complete": true,
+      "inventory": true,
+      "stopped": true,
+      "placed": 4
+    },
+    {
+      "study": "u15",
+      "index": 4,
+      "min_mm": 76.58306199636063,
+      "complete": true,
+      "inventory": true,
+      "stopped": true,
+      "placed": 4
+    },
+    {
+      "study": "u15",
+      "index": 5,
+      "min_mm": 7.684818145792453,
+      "complete": true,
+      "inventory": true,
+      "stopped": true,
+      "placed": 4
+    },
+    {
+      "study": "u15",
+      "index": 6,
+      "min_mm": 10.252264078151505,
+      "complete": false,
+      "inventory": true,
+      "stopped": true,
+      "placed": 3
+    },
+    {
+      "study": "u15",
+      "index": 7,
+      "min_mm": 66.07812725491945,
+      "complete": false,
+      "inventory": true,
+      "stopped": false,
+      "placed": 0
+    },
+    {
+      "study": "u15",
+      "index": 8,
+      "min_mm": 12.204024223834644,
+      "complete": false,
+      "inventory": false,
+      "stopped": true,
+      "placed": 3
+    },
+    {
+      "study": "u15",
+      "index": 9,
+      "min_mm": 26.464077846969506,
+      "complete": true,
+      "inventory": true,
+      "stopped": true,
+      "placed": 4
+    },
+    {
+      "study": "u22",
+      "index": 0,
+      "min_mm": 17.47470173859014,
+      "complete": true,
+      "inventory": true,
+      "stopped": true,
+      "placed": 4
+    },
+    {
+      "study": "u22",
+      "index": 1,
+      "min_mm": 80.8019936770598,
+      "complete": true,
+      "inventory": true,
+      "stopped": true,
+      "placed": 4
+    },
+    {
+      "study": "u22",
+      "index": 2,
+      "min_mm": 33.713190771104635,
+      "complete": false,
+      "inventory": true,
+      "stopped": false,
+      "placed": 0
+    },
+    {
+      "study": "u22",
+      "index": 3,
+      "min_mm": 60.90978796607058,
+      "complete": true,
+      "inventory": true,
+      "stopped": true,
+      "placed": 4
+    },
+    {
+      "study": "u22",
+      "index": 4,
+      "min_mm": 16.83721036272973,
+      "complete": false,
+      "inventory": false,
+      "stopped": false,
+      "placed": 1
+    },
+    {
+      "study": "u22",
+      "index": 5,
+      "min_mm": 122.36007529887866,
+      "complete": true,
+      "inventory": true,
+      "stopped": true,
+      "placed": 4
+    },
+    {
+      "study": "u22",
+      "index": 6,
+      "min_mm": 75.12207280875104,
+      "complete": true,
+      "inventory": true,
+      "stopped": true,
+      "placed": 4
+    },
+    {
+      "study": "u22",
+      "index": 7,
+      "min_mm": 111.22677456355137,
+      "complete": false,
+      "inventory": true,
+      "stopped": false,
+      "placed": 2
+    },
+    {
+      "study": "u22",
+      "index": 8,
+      "min_mm": 18.369525830336546,
+      "complete": false,
+      "inventory": true,
+      "stopped": false,
+      "placed": 2
+    },
+    {
+      "study": "u22",
+      "index": 9,
+      "min_mm": 81.4304449676407,
+      "complete": false,
+      "inventory": true,
+      "stopped": false,
+      "placed": 0
+    },
+    {
+      "study": "u24",
+      "index": 0,
+      "min_mm": 62.355378800702525,
+      "complete": true,
+      "inventory": true,
+      "stopped": true,
+      "placed": 4
+    },
+    {
+      "study": "u24",
+      "index": 1,
+      "min_mm": 41.059761372765905,
+      "complete": false,
+      "inventory": true,
+      "stopped": false,
+      "placed": 1
+    },
+    {
+      "study": "u24",
+      "index": 2,
+      "min_mm": 28.280726829626552,
+      "complete": true,
+      "inventory": true,
+      "stopped": true,
+      "placed": 4
+    },
+    {
+      "study": "u24",
+      "index": 3,
+      "min_mm": 46.025226985037946,
+      "complete": true,
+      "inventory": true,
+      "stopped": true,
+      "placed": 4
+    },
+    {
+      "study": "u24",
+      "index": 4,
+      "min_mm": 80.97262321790683,
+      "complete": true,
+      "inventory": true,
+      "stopped": true,
+      "placed": 4
+    },
+    {
+      "study": "u24",
+      "index": 5,
+      "min_mm": 5.465478331717951,
+      "complete": false,
+      "inventory": true,
+      "stopped": false,
+      "placed": 1
+    },
+    {
+      "study": "u24",
+      "index": 6,
+      "min_mm": 18.314338144373448,
+      "complete": false,
+      "inventory": true,
+      "stopped": false,
+      "placed": 2
+    },
+    {
+      "study": "u24",
+      "index": 7,
+      "min_mm": 23.64365290927599,
+      "complete": true,
+      "inventory": true,
+      "stopped": true,
+      "placed": 4
+    },
+    {
+      "study": "u24",
+      "index": 8,
+      "min_mm": 29.689436037639766,
+      "complete": true,
+      "inventory": true,
+      "stopped": true,
+      "placed": 4
+    },
+    {
+      "study": "u24",
+      "index": 9,
+      "min_mm": 35.215766179139486,
+      "complete": true,
+      "inventory": true,
+      "stopped": true,
+      "placed": 4
+    },
+    {
+      "study": "u45",
+      "index": 0,
+      "min_mm": 6.860256946471466,
+      "complete": true,
+      "inventory": true,
+      "stopped": true,
+      "placed": 4
+    },
+    {
+      "study": "u45",
+      "index": 1,
+      "min_mm": 89.48893593455664,
+      "complete": false,
+      "inventory": true,
+      "stopped": false,
+      "placed": 1
+    },
+    {
+      "study": "u45",
+      "index": 2,
+      "min_mm": 11.738005004399275,
+      "complete": false,
+      "inventory": true,
+      "stopped": false,
+      "placed": 1
+    },
+    {
+      "study": "u45",
+      "index": 3,
+      "min_mm": 43.81288938606386,
+      "complete": false,
+      "inventory": true,
+      "stopped": false,
+      "placed": 3
+    },
+    {
+      "study": "u45",
+      "index": 4,
+      "min_mm": 56.00356463078559,
+      "complete": true,
+      "inventory": true,
+      "stopped": true,
+      "placed": 4
+    },
+    {
+      "study": "u45",
+      "index": 5,
+      "min_mm": 53.03384249474231,
+      "complete": true,
+      "inventory": true,
+      "stopped": true,
+      "placed": 4
+    },
+    {
+      "study": "u45",
+      "index": 6,
+      "min_mm": 34.92800949360536,
+      "complete": true,
+      "inventory": true,
+      "stopped": true,
+      "placed": 4
+    },
+    {
+      "study": "u45",
+      "index": 7,
+      "min_mm": 59.40992688521889,
+      "complete": true,
+      "inventory": true,
+      "stopped": true,
+      "placed": 4
+    },
+    {
+      "study": "u45",
+      "index": 8,
+      "min_mm": 21.321786595572362,
+      "complete": true,
+      "inventory": true,
+      "stopped": true,
+      "placed": 4
+    },
+    {
+      "study": "u45",
+      "index": 9,
+      "min_mm": 106.05480951755447,
+      "complete": true,
+      "inventory": true,
+      "stopped": true,
+      "placed": 4
+    },
+    {
+      "study": "u61",
+      "index": 0,
+      "min_mm": 18.276843741530133,
+      "complete": true,
+      "inventory": true,
+      "stopped": true,
+      "placed": 4
+    },
+    {
+      "study": "u61",
+      "index": 1,
+      "min_mm": 15.04814814691543,
+      "complete": false,
+      "inventory": true,
+      "stopped": true,
+      "placed": 3
+    },
+    {
+      "study": "u61",
+      "index": 2,
+      "min_mm": 20.01769885822024,
+      "complete": false,
+      "inventory": true,
+      "stopped": false,
+      "placed": 1
+    },
+    {
+      "study": "u61",
+      "index": 3,
+      "min_mm": 27.242210125976875,
+      "complete": true,
+      "inventory": true,
+      "stopped": true,
+      "placed": 4
+    },
+    {
+      "study": "u61",
+      "index": 4,
+      "min_mm": 18.861993485195207,
+      "complete": true,
+      "inventory": true,
+      "stopped": true,
+      "placed": 4
+    },
+    {
+      "study": "u61",
+      "index": 5,
+      "min_mm": 50.537290925409835,
+      "complete": true,
+      "inventory": true,
+      "stopped": true,
+      "placed": 4
+    },
+    {
+      "study": "u61",
+      "index": 6,
+      "min_mm": 103.93680173236508,
+      "complete": true,
+      "inventory": true,
+      "stopped": true,
+      "placed": 4
+    },
+    {
+      "study": "u61",
+      "index": 7,
+      "min_mm": 50.42177475118442,
+      "complete": true,
+      "inventory": true,
+      "stopped": true,
+      "placed": 4
+    },
+    {
+      "study": "u61",
+      "index": 8,
+      "min_mm": 48.52396792693068,
+      "complete": false,
+      "inventory": true,
+      "stopped": false,
+      "placed": 2
+    },
+    {
+      "study": "u61",
+      "index": 9,
+      "min_mm": 65.38653212839688,
+      "complete": true,
+      "inventory": true,
+      "stopped": true,
+      "placed": 4
+    },
+    {
+      "study": "u81",
+      "index": 0,
+      "min_mm": 17.02186620134728,
+      "complete": true,
+      "inventory": true,
+      "stopped": true,
+      "placed": 4
+    },
+    {
+      "study": "u81",
+      "index": 1,
+      "min_mm": 4.543401432866082,
+      "complete": false,
+      "inventory": true,
+      "stopped": false,
+      "placed": 0
+    },
+    {
+      "study": "u81",
+      "index": 2,
+      "min_mm": 77.09883776018286,
+      "complete": true,
+      "inventory": true,
+      "stopped": true,
+      "placed": 4
+    },
+    {
+      "study": "u81",
+      "index": 3,
+      "min_mm": 50.938972100167305,
+      "complete": true,
+      "inventory": true,
+      "stopped": true,
+      "placed": 4
+    },
+    {
+      "study": "u81",
+      "index": 4,
+      "min_mm": 46.017381341235854,
+      "complete": false,
+      "inventory": true,
+      "stopped": false,
+      "placed": 0
+    },
+    {
+      "study": "u81",
+      "index": 5,
+      "min_mm": 12.906557430057951,
+      "complete": false,
+      "inventory": true,
+      "stopped": true,
+      "placed": 3
+    },
+    {
+      "study": "u81",
+      "index": 6,
+      "min_mm": 75.20512762740985,
+      "complete": true,
+      "inventory": true,
+      "stopped": true,
+      "placed": 4
+    },
+    {
+      "study": "u81",
+      "index": 7,
+      "min_mm": 40.59004720296811,
+      "complete": true,
+      "inventory": true,
+      "stopped": true,
+      "placed": 4
+    },
+    {
+      "study": "u81",
+      "index": 8,
+      "min_mm": 68.13494670342135,
+      "complete": false,
+      "inventory": true,
+      "stopped": false,
+      "placed": 2
+    },
+    {
+      "study": "u81",
+      "index": 9,
+      "min_mm": 22.68107052254416,
+      "complete": false,
+      "inventory": true,
+      "stopped": false,
+      "placed": 3
+    },
+    {
+      "study": "u104",
+      "index": 0,
+      "min_mm": 81.70838861696544,
+      "complete": false,
+      "inventory": false,
+      "stopped": true,
+      "placed": 3
+    },
+    {
+      "study": "u104",
+      "index": 1,
+      "min_mm": 15.049717433910589,
+      "complete": false,
+      "inventory": true,
+      "stopped": false,
+      "placed": 1
+    },
+    {
+      "study": "u104",
+      "index": 2,
+      "min_mm": 53.65169116594818,
+      "complete": false,
+      "inventory": true,
+      "stopped": false,
+      "placed": 1
+    },
+    {
+      "study": "u104",
+      "index": 3,
+      "min_mm": 70.97892147080583,
+      "complete": false,
+      "inventory": true,
+      "stopped": false,
+      "placed": 0
+    },
+    {
+      "study": "u104",
+      "index": 4,
+      "min_mm": 11.335933266588336,
+      "complete": false,
+      "inventory": false,
+      "stopped": true,
+      "placed": 3
+    },
+    {
+      "study": "u104",
+      "index": 5,
+      "min_mm": 2.750745751877435,
+      "complete": true,
+      "inventory": true,
+      "stopped": true,
+      "placed": 4
+    },
+    {
+      "study": "u104",
+      "index": 6,
+      "min_mm": 62.7838224068063,
+      "complete": true,
+      "inventory": true,
+      "stopped": true,
+      "placed": 4
+    },
+    {
+      "study": "u104",
+      "index": 7,
+      "min_mm": 81.16222612027941,
+      "complete": false,
+      "inventory": true,
+      "stopped": false,
+      "placed": 0
+    },
+    {
+      "study": "u104",
+      "index": 8,
+      "min_mm": 71.7595471435844,
+      "complete": false,
+      "inventory": false,
+      "stopped": true,
+      "placed": 2
+    },
+    {
+      "study": "u104",
+      "index": 9,
+      "min_mm": 49.106858287815214,
+      "complete": true,
+      "inventory": true,
+      "stopped": true,
+      "placed": 4
+    },
+    {
+      "study": "u106",
+      "index": 0,
+      "min_mm": 18.35216087266738,
+      "complete": true,
+      "inventory": true,
+      "stopped": true,
+      "placed": 4
+    },
+    {
+      "study": "u106",
+      "index": 1,
+      "min_mm": 16.557670823519928,
+      "complete": true,
+      "inventory": true,
+      "stopped": true,
+      "placed": 4
+    },
+    {
+      "study": "u106",
+      "index": 2,
+      "min_mm": 63.32105306945284,
+      "complete": true,
+      "inventory": true,
+      "stopped": true,
+      "placed": 4
+    },
+    {
+      "study": "u106",
+      "index": 3,
+      "min_mm": 12.574322473757707,
+      "complete": true,
+      "inventory": true,
+      "stopped": true,
+      "placed": 4
+    },
+    {
+      "study": "u106",
+      "index": 4,
+      "min_mm": 35.41267088207551,
+      "complete": true,
+      "inventory": true,
+      "stopped": true,
+      "placed": 4
+    },
+    {
+      "study": "u106",
+      "index": 5,
+      "min_mm": 59.959645181262786,
+      "complete": false,
+      "inventory": true,
+      "stopped": false,
+      "placed": 0
+    },
+    {
+      "study": "u106",
+      "index": 6,
+      "min_mm": 35.269776656462945,
+      "complete": true,
+      "inventory": true,
+      "stopped": true,
+      "placed": 4
+    },
+    {
+      "study": "u106",
+      "index": 7,
+      "min_mm": 60.30753045921307,
+      "complete": true,
+      "inventory": true,
+      "stopped": true,
+      "placed": 4
+    },
+    {
+      "study": "u106",
+      "index": 8,
+      "min_mm": 84.83413064072472,
+      "complete": true,
+      "inventory": true,
+      "stopped": true,
+      "placed": 4
+    },
+    {
+      "study": "u106",
+      "index": 9,
+      "min_mm": 18.749702995431623,
+      "complete": true,
+      "inventory": true,
+      "stopped": true,
+      "placed": 4
+    },
+    {
+      "study": "u140",
+      "index": 0,
+      "min_mm": 13.846931147919856,
+      "complete": false,
+      "inventory": true,
+      "stopped": true,
+      "placed": 3
+    },
+    {
+      "study": "u140",
+      "index": 1,
+      "min_mm": 7.995357132151121,
+      "complete": false,
+      "inventory": true,
+      "stopped": false,
+      "placed": 1
+    },
+    {
+      "study": "u140",
+      "index": 2,
+      "min_mm": 31.20266055753058,
+      "complete": true,
+      "inventory": true,
+      "stopped": true,
+      "placed": 4
+    },
+    {
+      "study": "u140",
+      "index": 3,
+      "min_mm": 8.398675787973287,
+      "complete": true,
+      "inventory": true,
+      "stopped": true,
+      "placed": 4
+    },
+    {
+      "study": "u140",
+      "index": 4,
+      "min_mm": 50.77247577389978,
+      "complete": true,
+      "inventory": true,
+      "stopped": true,
+      "placed": 4
+    },
+    {
+      "study": "u140",
+      "index": 5,
+      "min_mm": 34.13566695569944,
+      "complete": true,
+      "inventory": true,
+      "stopped": true,
+      "placed": 4
+    },
+    {
+      "study": "u140",
+      "index": 6,
+      "min_mm": 87.1230926465802,
+      "complete": false,
+      "inventory": false,
+      "stopped": true,
+      "placed": 3
+    },
+    {
+      "study": "u140",
+      "index": 7,
+      "min_mm": 78.05200262560028,
+      "complete": false,
+      "inventory": true,
+      "stopped": true,
+      "placed": 3
+    },
+    {
+      "study": "u140",
+      "index": 8,
+      "min_mm": 10.8832558891367,
+      "complete": true,
+      "inventory": true,
+      "stopped": true,
+      "placed": 4
+    },
+    {
+      "study": "u140",
+      "index": 9,
+      "min_mm": 21.848564392689347,
+      "complete": false,
+      "inventory": true,
+      "stopped": false,
+      "placed": 2
+    },
+    {
+      "study": "u142",
+      "index": 0,
+      "min_mm": 83.50697832907859,
+      "complete": true,
+      "inventory": true,
+      "stopped": true,
+      "placed": 4
+    },
+    {
+      "study": "u142",
+      "index": 1,
+      "min_mm": 26.40091922506404,
+      "complete": true,
+      "inventory": true,
+      "stopped": true,
+      "placed": 4
+    },
+    {
+      "study": "u142",
+      "index": 2,
+      "min_mm": 58.220100146090886,
+      "complete": false,
+      "inventory": true,
+      "stopped": false,
+      "placed": 1
+    },
+    {
+      "study": "u142",
+      "index": 3,
+      "min_mm": 35.79142654099712,
+      "complete": true,
+      "inventory": true,
+      "stopped": true,
+      "placed": 4
+    },
+    {
+      "study": "u142",
+      "index": 4,
+      "min_mm": 23.93308839319988,
+      "complete": true,
+      "inventory": true,
+      "stopped": true,
+      "placed": 4
+    },
+    {
+      "study": "u142",
+      "index": 5,
+      "min_mm": 61.52297334156033,
+      "complete": true,
+      "inventory": true,
+      "stopped": true,
+      "placed": 4
+    },
+    {
+      "study": "u142",
+      "index": 6,
+      "min_mm": 57.609015233023804,
+      "complete": true,
+      "inventory": true,
+      "stopped": true,
+      "placed": 4
+    },
+    {
+      "study": "u142",
+      "index": 7,
+      "min_mm": 19.989868528665447,
+      "complete": true,
+      "inventory": true,
+      "stopped": true,
+      "placed": 4
+    },
+    {
+      "study": "u142",
+      "index": 8,
+      "min_mm": 70.21499131100977,
+      "complete": true,
+      "inventory": true,
+      "stopped": true,
+      "placed": 4
+    },
+    {
+      "study": "u142",
+      "index": 9,
+      "min_mm": 43.673744945193754,
+      "complete": true,
+      "inventory": true,
+      "stopped": true,
+      "placed": 4
+    },
+    {
+      "study": "u194",
+      "index": 0,
+      "min_mm": 15.399781475630775,
+      "complete": false,
+      "inventory": true,
+      "stopped": false,
+      "placed": 3
+    },
+    {
+      "study": "u194",
+      "index": 1,
+      "min_mm": 29.663661073020656,
+      "complete": true,
+      "inventory": true,
+      "stopped": true,
+      "placed": 4
+    },
+    {
+      "study": "u194",
+      "index": 2,
+      "min_mm": 12.704411402900764,
+      "complete": false,
+      "inventory": true,
+      "stopped": false,
+      "placed": 0
+    },
+    {
+      "study": "u194",
+      "index": 3,
+      "min_mm": 58.43869214838938,
+      "complete": true,
+      "inventory": true,
+      "stopped": true,
+      "placed": 4
+    },
+    {
+      "study": "u194",
+      "index": 4,
+      "min_mm": 57.83386254322482,
+      "complete": true,
+      "inventory": true,
+      "stopped": true,
+      "placed": 4
+    },
+    {
+      "study": "u194",
+      "index": 5,
+      "min_mm": 12.392384188848599,
+      "complete": true,
+      "inventory": true,
+      "stopped": true,
+      "placed": 4
+    },
+    {
+      "study": "u194",
+      "index": 6,
+      "min_mm": 17.827991315815005,
+      "complete": true,
+      "inventory": true,
+      "stopped": true,
+      "placed": 4
+    },
+    {
+      "study": "u194",
+      "index": 7,
+      "min_mm": 91.86945713661862,
+      "complete": true,
+      "inventory": true,
+      "stopped": true,
+      "placed": 4
+    },
+    {
+      "study": "u194",
+      "index": 8,
+      "min_mm": 21.608335787590683,
+      "complete": false,
+      "inventory": true,
+      "stopped": false,
+      "placed": 0
+    },
+    {
+      "study": "u194",
+      "index": 9,
+      "min_mm": 38.41116776765637,
+      "complete": true,
+      "inventory": true,
+      "stopped": true,
+      "placed": 4
+    },
+    {
+      "study": "u196",
+      "index": 0,
+      "min_mm": 89.55063536831214,
+      "complete": true,
+      "inventory": true,
+      "stopped": true,
+      "placed": 4
+    },
+    {
+      "study": "u196",
+      "index": 1,
+      "min_mm": 70.86119309143213,
+      "complete": false,
+      "inventory": true,
+      "stopped": false,
+      "placed": 1
+    },
+    {
+      "study": "u196",
+      "index": 2,
+      "min_mm": 64.48318779725817,
+      "complete": true,
+      "inventory": true,
+      "stopped": true,
+      "placed": 4
+    },
+    {
+      "study": "u196",
+      "index": 3,
+      "min_mm": 30.07672577039649,
+      "complete": true,
+      "inventory": true,
+      "stopped": true,
+      "placed": 4
+    },
+    {
+      "study": "u196",
+      "index": 4,
+      "min_mm": 63.89794094813729,
+      "complete": true,
+      "inventory": true,
+      "stopped": true,
+      "placed": 4
+    },
+    {
+      "study": "u196",
+      "index": 5,
+      "min_mm": 57.16380838634238,
+      "complete": false,
+      "inventory": true,
+      "stopped": false,
+      "placed": 0
+    },
+    {
+      "study": "u196",
+      "index": 6,
+      "min_mm": 27.24021433236831,
+      "complete": false,
+      "inventory": true,
+      "stopped": false,
+      "placed": 2
+    },
+    {
+      "study": "u196",
+      "index": 7,
+      "min_mm": 68.78260353052353,
+      "complete": false,
+      "inventory": true,
+      "stopped": false,
+      "placed": 3
+    },
+    {
+      "study": "u196",
+      "index": 8,
+      "min_mm": 41.16712693567785,
+      "complete": true,
+      "inventory": true,
+      "stopped": true,
+      "placed": 4
+    },
+    {
+      "study": "u196",
+      "index": 9,
+      "min_mm": 69.89953493468896,
+      "complete": true,
+      "inventory": true,
+      "stopped": true,
+      "placed": 4
+    },
+    {
+      "study": "u223",
+      "index": 0,
+      "min_mm": 63.87208567780109,
+      "complete": true,
+      "inventory": true,
+      "stopped": true,
+      "placed": 4
+    },
+    {
+      "study": "u223",
+      "index": 1,
+      "min_mm": 93.07387334842205,
+      "complete": true,
+      "inventory": true,
+      "stopped": true,
+      "placed": 4
+    },
+    {
+      "study": "u223",
+      "index": 2,
+      "min_mm": 17.018319685945915,
+      "complete": true,
+      "inventory": true,
+      "stopped": true,
+      "placed": 4
+    },
+    {
+      "study": "u223",
+      "index": 3,
+      "min_mm": 93.89241673487865,
+      "complete": false,
+      "inventory": true,
+      "stopped": false,
+      "placed": 3
+    },
+    {
+      "study": "u223",
+      "index": 4,
+      "min_mm": 16.131533389817648,
+      "complete": true,
+      "inventory": true,
+      "stopped": true,
+      "placed": 4
+    },
+    {
+      "study": "u223",
+      "index": 5,
+      "min_mm": 7.464332352255335,
+      "complete": true,
+      "inventory": true,
+      "stopped": true,
+      "placed": 4
+    },
+    {
+      "study": "u223",
+      "index": 6,
+      "min_mm": 46.0688491918423,
+      "complete": false,
+      "inventory": true,
+      "stopped": false,
+      "placed": 0
+    },
+    {
+      "study": "u223",
+      "index": 7,
+      "min_mm": 94.1446738627927,
+      "complete": true,
+      "inventory": true,
+      "stopped": true,
+      "placed": 4
+    },
+    {
+      "study": "u223",
+      "index": 8,
+      "min_mm": 117.85996224457067,
+      "complete": true,
+      "inventory": true,
+      "stopped": true,
+      "placed": 4
+    },
+    {
+      "study": "u223",
+      "index": 9,
+      "min_mm": 86.25011151372446,
+      "complete": false,
+      "inventory": true,
+      "stopped": false,
+      "placed": 3
+    },
+    {
+      "study": "u225",
+      "index": 0,
+      "min_mm": 56.73477652201088,
+      "complete": true,
+      "inventory": true,
+      "stopped": true,
+      "placed": 4
+    },
+    {
+      "study": "u225",
+      "index": 1,
+      "min_mm": 68.81159642332051,
+      "complete": true,
+      "inventory": true,
+      "stopped": true,
+      "placed": 4
+    },
+    {
+      "study": "u225",
+      "index": 2,
+      "min_mm": 36.457704012722374,
+      "complete": true,
+      "inventory": true,
+      "stopped": true,
+      "placed": 4
+    },
+    {
+      "study": "u225",
+      "index": 3,
+      "min_mm": 61.41700797906713,
+      "complete": true,
+      "inventory": true,
+      "stopped": true,
+      "placed": 4
+    },
+    {
+      "study": "u225",
+      "index": 4,
+      "min_mm": 13.252476963204419,
+      "complete": false,
+      "inventory": true,
+      "stopped": false,
+      "placed": 1
+    },
+    {
+      "study": "u225",
+      "index": 5,
+      "min_mm": 67.09730012004214,
+      "complete": true,
+      "inventory": true,
+      "stopped": true,
+      "placed": 4
+    },
+    {
+      "study": "u225",
+      "index": 6,
+      "min_mm": 77.49156528626037,
+      "complete": true,
+      "inventory": true,
+      "stopped": true,
+      "placed": 4
+    },
+    {
+      "study": "u225",
+      "index": 7,
+      "min_mm": 59.2213221322151,
+      "complete": true,
+      "inventory": true,
+      "stopped": true,
+      "placed": 4
+    },
+    {
+      "study": "u225",
+      "index": 8,
+      "min_mm": 59.133085844438405,
+      "complete": true,
+      "inventory": true,
+      "stopped": true,
+      "placed": 4
+    },
+    {
+      "study": "u225",
+      "index": 9,
+      "min_mm": 84.73311763108806,
+      "complete": true,
+      "inventory": true,
+      "stopped": true,
+      "placed": 4
+    },
+    {
+      "study": "u285",
+      "index": 0,
+      "min_mm": 63.08423999618098,
+      "complete": true,
+      "inventory": true,
+      "stopped": true,
+      "placed": 4
+    },
+    {
+      "study": "u285",
+      "index": 1,
+      "min_mm": 39.17771539049742,
+      "complete": true,
+      "inventory": true,
+      "stopped": true,
+      "placed": 4
+    },
+    {
+      "study": "u285",
+      "index": 2,
+      "min_mm": 66.44171244283244,
+      "complete": true,
+      "inventory": true,
+      "stopped": true,
+      "placed": 4
+    },
+    {
+      "study": "u285",
+      "index": 3,
+      "min_mm": 62.81927230965059,
+      "complete": true,
+      "inventory": true,
+      "stopped": true,
+      "placed": 4
+    },
+    {
+      "study": "u285",
+      "index": 4,
+      "min_mm": 40.14976873629834,
+      "complete": false,
+      "inventory": true,
+      "stopped": false,
+      "placed": 0
+    },
+    {
+      "study": "u285",
+      "index": 5,
+      "min_mm": 50.76346365182839,
+      "complete": true,
+      "inventory": true,
+      "stopped": true,
+      "placed": 4
+    },
+    {
+      "study": "u285",
+      "index": 6,
+      "min_mm": 82.33031303663161,
+      "complete": true,
+      "inventory": true,
+      "stopped": true,
+      "placed": 4
+    },
+    {
+      "study": "u285",
+      "index": 7,
+      "min_mm": 51.64160242095947,
+      "complete": true,
+      "inventory": true,
+      "stopped": true,
+      "placed": 4
+    },
+    {
+      "study": "u285",
+      "index": 8,
+      "min_mm": 53.627017600807044,
+      "complete": true,
+      "inventory": true,
+      "stopped": true,
+      "placed": 4
+    },
+    {
+      "study": "u285",
+      "index": 9,
+      "min_mm": 19.34256451078486,
+      "complete": false,
+      "inventory": true,
+      "stopped": false,
+      "placed": 0
+    },
+    {
+      "study": "u287",
+      "index": 0,
+      "min_mm": 76.92284896280201,
+      "complete": true,
+      "inventory": true,
+      "stopped": true,
+      "placed": 4
+    },
+    {
+      "study": "u287",
+      "index": 1,
+      "min_mm": 35.65140126909226,
+      "complete": true,
+      "inventory": true,
+      "stopped": true,
+      "placed": 4
+    },
+    {
+      "study": "u287",
+      "index": 2,
+      "min_mm": 19.381801096198203,
+      "complete": true,
+      "inventory": true,
+      "stopped": true,
+      "placed": 4
+    },
+    {
+      "study": "u287",
+      "index": 3,
+      "min_mm": 13.34183639698217,
+      "complete": true,
+      "inventory": true,
+      "stopped": true,
+      "placed": 4
+    },
+    {
+      "study": "u287",
+      "index": 4,
+      "min_mm": 19.16819952934721,
+      "complete": true,
+      "inventory": true,
+      "stopped": true,
+      "placed": 4
+    },
+    {
+      "study": "u287",
+      "index": 5,
+      "min_mm": 16.69069081439604,
+      "complete": true,
+      "inventory": true,
+      "stopped": true,
+      "placed": 4
+    },
+    {
+      "study": "u287",
+      "index": 6,
+      "min_mm": 13.035079886112944,
+      "complete": true,
+      "inventory": true,
+      "stopped": true,
+      "placed": 4
+    },
+    {
+      "study": "u287",
+      "index": 7,
+      "min_mm": 18.87474467411507,
+      "complete": true,
+      "inventory": true,
+      "stopped": true,
+      "placed": 4
+    },
+    {
+      "study": "u287",
+      "index": 8,
+      "min_mm": 60.57227390813666,
+      "complete": true,
+      "inventory": true,
+      "stopped": true,
+      "placed": 4
+    },
+    {
+      "study": "u287",
+      "index": 9,
+      "min_mm": 58.61502529583483,
+      "complete": true,
+      "inventory": true,
+      "stopped": true,
+      "placed": 4
+    },
+    {
+      "study": "u329",
+      "index": 0,
+      "min_mm": 66.76468697780489,
+      "complete": false,
+      "inventory": true,
+      "stopped": false,
+      "placed": 3
+    },
+    {
+      "study": "u329",
+      "index": 1,
+      "min_mm": 30.560961490990604,
+      "complete": true,
+      "inventory": true,
+      "stopped": true,
+      "placed": 4
+    },
+    {
+      "study": "u329",
+      "index": 2,
+      "min_mm": 24.876415895122985,
+      "complete": true,
+      "inventory": true,
+      "stopped": true,
+      "placed": 4
+    },
+    {
+      "study": "u329",
+      "index": 3,
+      "min_mm": 17.77309525580788,
+      "complete": true,
+      "inventory": true,
+      "stopped": true,
+      "placed": 4
+    },
+    {
+      "study": "u329",
+      "index": 4,
+      "min_mm": 60.14526519118416,
+      "complete": true,
+      "inventory": true,
+      "stopped": true,
+      "placed": 4
+    },
+    {
+      "study": "u329",
+      "index": 5,
+      "min_mm": 17.177706430731718,
+      "complete": true,
+      "inventory": true,
+      "stopped": true,
+      "placed": 4
+    },
+    {
+      "study": "u329",
+      "index": 6,
+      "min_mm": 51.691728795894846,
+      "complete": true,
+      "inventory": true,
+      "stopped": true,
+      "placed": 4
+    },
+    {
+      "study": "u329",
+      "index": 7,
+      "min_mm": 37.87889759061688,
+      "complete": true,
+      "inventory": true,
+      "stopped": true,
+      "placed": 4
+    },
+    {
+      "study": "u329",
+      "index": 8,
+      "min_mm": 17.684655586818405,
+      "complete": true,
+      "inventory": true,
+      "stopped": true,
+      "placed": 4
+    },
+    {
+      "study": "u329",
+      "index": 9,
+      "min_mm": 45.26575396081269,
+      "complete": true,
+      "inventory": true,
+      "stopped": true,
+      "placed": 4
+    },
+    {
+      "study": "u339",
+      "index": 0,
+      "min_mm": 15.80864170381428,
+      "complete": true,
+      "inventory": true,
+      "stopped": true,
+      "placed": 4
+    },
+    {
+      "study": "u339",
+      "index": 1,
+      "min_mm": 16.369662618108837,
+      "complete": false,
+      "inventory": true,
+      "stopped": true,
+      "placed": 3
+    },
+    {
+      "study": "u339",
+      "index": 2,
+      "min_mm": 60.7681521370657,
+      "complete": true,
+      "inventory": true,
+      "stopped": true,
+      "placed": 4
+    },
+    {
+      "study": "u339",
+      "index": 3,
+      "min_mm": 49.22276175395286,
+      "complete": true,
+      "inventory": true,
+      "stopped": true,
+      "placed": 4
+    },
+    {
+      "study": "u339",
+      "index": 4,
+      "min_mm": 57.18183537840555,
+      "complete": true,
+      "inventory": true,
+      "stopped": true,
+      "placed": 4
+    },
+    {
+      "study": "u339",
+      "index": 5,
+      "min_mm": 11.251501049678176,
+      "complete": true,
+      "inventory": true,
+      "stopped": true,
+      "placed": 4
+    },
+    {
+      "study": "u339",
+      "index": 6,
+      "min_mm": 63.23193867841863,
+      "complete": true,
+      "inventory": true,
+      "stopped": true,
+      "placed": 4
+    },
+    {
+      "study": "u339",
+      "index": 7,
+      "min_mm": 57.18714170442475,
+      "complete": true,
+      "inventory": true,
+      "stopped": true,
+      "placed": 4
+    },
+    {
+      "study": "u339",
+      "index": 8,
+      "min_mm": 84.24003625863263,
+      "complete": true,
+      "inventory": true,
+      "stopped": true,
+      "placed": 4
+    },
+    {
+      "study": "u339",
+      "index": 9,
+      "min_mm": 37.49573416138236,
+      "complete": true,
+      "inventory": true,
+      "stopped": true,
+      "placed": 4
+    }
+  ]
+}

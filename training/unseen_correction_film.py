@@ -38,6 +38,7 @@ def draw(
     series="U195",
     caption=None,
     target=None,
+    correction_at=None,
 ):
     image = Image.new("RGB", (1344, 890), NAVY)
     d = ImageDraw.Draw(image)
@@ -78,6 +79,9 @@ def draw(
     }
     color = AMBER if state == "retry" else MINT
     status = titles[state]
+    if correction_at is not None and state == "advance" and tick >= correction_at:
+        status = "Цель выбрана повторно"
+        color = AMBER
     if series != "U195" and state == "retry":
         retries = sum(t <= tick and e == "retry" for t, e, _ in row["decisions"])
         status = f"Мозг запросил повтор {retries}"

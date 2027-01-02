@@ -12,6 +12,7 @@ import numpy as np
 from PIL import Image
 
 from evaluate import checksum
+from library_series import VARIETY, kit_at
 from reference_scene import ReferenceSim, sources
 from training.closed_mount import RandomMount
 
@@ -32,9 +33,11 @@ def photograph(rgb, digest, label):
     return f'<figure><img alt="{label}" src="data:image/png;base64,{image}"><figcaption>{label}</figcaption></figure>'
 
 
-def pictures(folder, rows, kit, ep, tick):
+def pictures(folder, rows, plan, ep, tick):
     row = rows[ep]
-    if any(sources(*kit) != r["sources"] for r in rows):
+    kits = [kit_at(plan, i) for i in range(len(rows))]
+    kit = kits[ep]
+    if any(sources(*k) != r["sources"] for k, r in zip(kits, rows, strict=True)):
         raise ValueError("Artwork mismatch")
     env = ReferenceSim(*kit, public=row["public_scene"])
     try:
@@ -48,7 +51,10 @@ def pictures(folder, rows, kit, ep, tick):
             photograph(rgb[k], tick[k + "_sha256"], text)
             for k, text in [("top", "Вход мозга сверху"), ("wrist", "Вход ACT с кисти")]
         )
-        return shots, "".join(summary(folder, r, env, rig) for r in rows)
+        return shots, "".join(
+            summary(folder, r, env, rig, None if k == kit else k)
+            for k, r in zip(kits, rows, strict=True)
+        )
     finally:
         env.close()
 
@@ -64,7 +70,7 @@ def table(row):
     return f"<div class=scroll><table><thead><tr>{columns}</tr></thead><tbody>{''.join(lines)}</tbody></table></div>"
 
 
-def summary(folder, row, env, rig):
+def summary(folder, row, env, rig, alternate=None):
     index = row["index"]
     path = folder / f"{index:02}.npz"
     if checksum(path) != row["trace_sha256"]:
@@ -77,10 +83,17 @@ def summary(folder, row, env, rig):
         if f"top{last}" in trace:
             final = trace[f"top{last}"]
         else:
-            env.bind([x["identity"] for x in row["cards"]])
-            env.data.qpos[:] = trace["qpos"][last]
-            rig.vary(row["seed"], index, shifted=True)
-            final = env.frames(["top"])["top"]
+            if alternate is not None:
+                env = ReferenceSim(*alternate, public=row["public_scene"])
+                rig = RandomMount(env)
+            try:
+                env.bind([x["identity"] for x in row["cards"]])
+                env.data.qpos[:] = trace["qpos"][last]
+                rig.vary(row["seed"], index, shifted=True)
+                final = env.frames(["top"])["top"]
+            finally:
+                if alternate is not None:
+                    env.close()
         images = photograph(trace["top0"], hashes[0, 0], "Начало") + photograph(
             final, hashes[last, 0], f"Последний вход сети · такт {last}"
         )
@@ -133,9 +146,11 @@ def report(folder, name):
     a, b, c, d = tick["goal"]
     high = max(difference for _, difference in audit["wrist_54_follow_up"])
     calls = "\n".join(f"{i:03d}  {escape(x)}" for i, x in enumerate(tick["calls"], 1))
-    shots, gallery = pictures(folder, rows, list(map(Path, plan["kit"])), ep, tick)
+    shots, gallery = pictures(folder, rows, plan, ep, tick)
     first, last = sum(len(r["placed"]) for r in rows), sum(r["count"] for r in rows)
     title = "Задания с неполным набором" if last < 40 else "Полные сборки"
+    if plan["distribution"] == VARIETY:
+        title = "Десять коробок с одними весами"
     return f"""<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SO-101 · {escape(name)} · {title}</title><style>{STYLE}</style>
 <header><b>SO-101 &nbsp; / &nbsp; {escape(name)} &nbsp; / &nbsp; MuJoCo</b>

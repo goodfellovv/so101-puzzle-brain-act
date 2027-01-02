@@ -1,0 +1,27 @@
+20 (256, 0) (189, 3) errors 18
+40 (256, 0) (189, 1) errors 10
+60 (256, 0) (189, 1) errors 10
+80 (256, 0) (189, 1) errors 10
+100 (256, 0) (189, 1) errors 10
+120 (256, 0) (189, 1) errors 10
+140 (256, 0) (190, 1) errors 8
+trained True 46473adc1bb2f5e9019741b0637f7b7077381d1a6be752f220237431e90dafa7
+real 29.11
+user 10.06
+sys 2.97
+0 356 348 True
+1 345 347 True
+2 351 347 True
+3 357 347 True
+4 342 347 True
+5 340 None None
+6 352 348 True
+7 356 349 True
+8 353 347 True
+9 357 348 True
+10 346 347 True
+11 342 346 True
+verified 11 passed False
+real 24.13
+user 8.04
+sys 2.66

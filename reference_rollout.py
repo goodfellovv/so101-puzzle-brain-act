@@ -9,7 +9,7 @@ from evaluate import checksum, write
 from library_trial import arrange
 from neural_trial import run_trial
 from reference_policy import load
-from reference_protocol import options, schedule
+from reference_protocol import bind_catalogue, options, schedule
 from training.kit_data import prepare
 
 
@@ -23,16 +23,22 @@ def episode(index, folder, protocol, *, verbose=True):
         raise ValueError("Unexpected checkpoint")
     if path.exists() or path.with_suffix(".json").exists():
         raise FileExistsError(path)
-    if protocol.public:
-        state = torch.load(weights, weights_only=True, mmap=True)
-        if state.get("sources") != protocol.metadata["sources"]:
-            raise ValueError("This checkpoint is enrolled for different pictures")
     net = load(weights)
     env = protocol.environment()
     try:
         label, count = protocol.trials[index]
         task, spec, shift = arrange(env, protocol.seed, index, label, count)
         task.command = protocol.labels[label]
+        metadata = protocol.metadata
+        if protocol.public:
+            metadata.update(
+                bind_catalogue(
+                    task,
+                    torch.load(weights, weights_only=True, mmap=True),
+                    metadata["sources"],
+                    protocol.labels,
+                )
+            )
         print("trial", protocol.seed, index, task.command, flush=True)
         row = run_trial(env, net, None, path, kit_task=task, verbose=verbose)
         row.update(
@@ -45,7 +51,7 @@ def episode(index, folder, protocol, *, verbose=True):
             collections=3,
             trace_sha256=checksum(path),
             weights=protocol.digest,
-            **protocol.metadata,
+            **metadata,
         )
         write(path.with_suffix(".json"), row)
         print(

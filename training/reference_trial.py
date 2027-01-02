@@ -23,6 +23,7 @@ def run(
     output=OUTPUT,
     metadata=None,
     loader=None,
+    expected_collection=2,
 ):
     import torch
 
@@ -83,7 +84,8 @@ def run(
             )
             correct = (
                 valid
-                and int(goal[:, 24:].argmax()) == 2
+                and float(goal[:, 24:].max()) > 0.5
+                and int(goal[:, 24:].argmax()) == expected_collection
                 and predicted == truth
                 and count == len(truth)
             )

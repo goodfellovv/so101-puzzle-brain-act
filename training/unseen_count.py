@@ -3,9 +3,11 @@
 from argparse import ArgumentParser
 from pathlib import Path
 
+import torch
+
+from reference_protocol import catalogue_index
 from reference_scene import ReferenceSim, commands, sources
 from training.reference_trial import run
-
 
 if __name__ == "__main__":
     p = ArgumentParser()
@@ -15,11 +17,16 @@ if __name__ == "__main__":
     args = p.parse_args()
     if args.out.exists():
         raise FileExistsError(args.out)
+    labels, art = commands(*args.kit), sources(*args.kit)
+    index = catalogue_index(
+        torch.load(args.weights, weights_only=True, mmap=True), art, labels
+    )
     run(
+        expected_collection=index,
         scene=lambda: ReferenceSim(*args.kit, public=True),
-        commands=commands(*args.kit),
+        commands=labels,
         weights=args.weights,
         seed=47892513,
         output=args.out,
-        metadata=sources(*args.kit),
+        metadata=art,
     )

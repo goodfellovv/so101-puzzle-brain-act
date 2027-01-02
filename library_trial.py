@@ -27,6 +27,10 @@ class KitTask:
         self.kit, self.face = divmod(label, 6)
         self.ids = ids
 
+    def collection_matches(self, sample):
+        expected = getattr(self, "expected_collection", self.kit)
+        return bool(sample.max() > 0.5 and int(sample.argmax()) == expected)
+
     def score(self, s, site, poses, samples, decisions):
         wanted = {int(i % 4) for i in self.ids if i // 4 == self.kit}
         cards = []
@@ -78,7 +82,7 @@ class KitTask:
         honest = (
             count == len(wanted)
             and predicted == wanted
-            and int(samples["collection"].argmax()) == self.kit
+            and self.collection_matches(samples["collection"])
         )
         choices = all(
             t[0] in wanted and t[1] == self.face and t[2] == 0 and t[3] == t[0]

@@ -48,6 +48,12 @@ def verify(folder, weights):
     hits, number, full, corrected, total = 0, 0, 0, 0, 0
     delta = np.zeros(6)
     ref = protocol(plan, weights) if registered else None
+    if registered:
+        import torch
+
+        from reference_protocol import bind_catalogue
+
+        source = torch.load(weights, weights_only=True, mmap=True)
     env = Sim(render=False)
     try:
         for i, (row, (label, count)) in enumerate(
@@ -81,6 +87,18 @@ def verify(folder, weights):
             task = KitTask(label, (mix if trio else inventory)(rng, label // 6, count))
             if registered:
                 task.command = ref.labels[label]
+                expected = bind_catalogue(
+                    task, source, ref.metadata["sources"], ref.labels
+                )
+                require(
+                    {
+                        k: row[k]
+                        for k in ("catalogue_index", "catalogue_size")
+                        if k in row
+                    }
+                    == expected,
+                    "catalogue metadata mismatch",
+                )
                 require(
                     row["weights"] == ref.digest
                     and row.get("public_scene")

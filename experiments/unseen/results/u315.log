@@ -1,0 +1,10 @@
+22 4 False [{"part": 0, "time": 2038, "moves": [42.04, 0.0], "other": 0, "eventual_lift": false}]
+81 4 False [{"part": 2, "time": 2333, "moves": [22.06, 42.54, 0.0], "other": 0, "eventual_lift": false}]
+196 5 False [{"part": 0, "time": 3785, "moves": [18.04, 14.23], "other": 0, "eventual_lift": false}]
+223 2 True [{"part": 0, "time": 2912, "moves": [0.0, 0.32, 10.34, 4.24], "other": 0, "eventual_lift": true}]
+223 9 False [{"part": 1, "time": 3974, "moves": [13.33, 12.68, 11.68, 11.54], "other": 0, "eventual_lift": true}]
+trials, failed, repeated in failed, suites, other lifted, later lifted 140 48 4 4 0 1
+passed False
+real 13.04
+user 3.63
+sys 1.45

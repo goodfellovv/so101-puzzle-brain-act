@@ -1,0 +1,10 @@
+{
+  "diagnostic_only": true,
+  "original": "e5e3172f373f6f6f340196f73d8e8fe93e316d380913fb8ce20cc7e8f5fd4f62",
+  "updated": "c38170319c85e8492b56b8d03dd38da438db65a3b334dcf8afd4d4ee5e8211fd",
+  "first_difference": 4112,
+  "identical_view_pairs": 4113,
+  "max_change_rad": 0.16844549775123596,
+  "replayed": 4403,
+  "passed": true
+}

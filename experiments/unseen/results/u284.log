@@ -1,0 +1,13 @@
+data/unseen/music.zip 8f6ea03e9c47f007b46a772534543b644e749f8ea410f7946858bbddffe16bc7
+model ebd7241e453a480006bd100e2eaba73050a8fc2519cf99ed2040977c29190bdf
+trial 307624147196281603053664986482307638477 6 Собери гитару.
+Собери гитару. [0, 1, 2, 3] [0, 1, 2, 3] [0, 1, 2, 3] True
+real 590.99
+user 408.15
+sys 125.18
+model ebd7241e453a480006bd100e2eaba73050a8fc2519cf99ed2040977c29190bdf
+6 None 4403 True
+first difference 4112 delta 0.16844549775123596 replayed 4403 placed [0, 1, 2, 3] passed True
+real 21.66
+user 15.71
+sys 2.39

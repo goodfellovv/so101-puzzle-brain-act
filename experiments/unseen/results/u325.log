@@ -1,0 +1,30 @@
+real 17.07
+user 6.27
+sys 1.36
+0 matched 3807 60b8b639e0517936ebfe44a1e8e67067588eeb1d57c580743ddd2d080b4c26be
+1 matched 4397 d3232977e11f8bb9dbd68f95a620f6a5e12778a7a4fe6b3bd007fc638b2022ca
+2 matched 4245 5d0f73b7e3dd31dfdc0adddc31a1dbb0500c8119091938c30856d9e3edf5f3a2
+3 matched 5000 8990cc4b38df928788840e9257a5cf8c39cbda89a7620fb13e38f369847072d7
+4 matched 3512 9ce12b33b7540aa4a18859aa1381dca3f8d076ceaa6e9d3f37c7a43313bffba4
+5 matched 4358 c02ddabdcd09651f28f10c952e86e85867b89bca77906a7cab01fcb300c8ddab
+6 matched 5000 c692d515293cc8b8ca06a1b4ca15362097db8291f59a097c2c0dc14795e9c7c3
+7 matched 3557 a2bef44d8fa6acf1eda7153cd3e28df9ffa56537e2998103861a2c88455c59c6
+8 matched 4089 a3d9f79b911d1c5e6e5c20e114853da860ad223024f93268c0b3f7c4d3f5470f
+9 matched 5000 d4acb5c09599a314e24d6653e99a6e3691505002a606926c4ed4b31e5473d693
+real 1194.72
+user 517.97
+sys 54.33
+0 delta and physical return [[-15, True], [-14, True], [-14, True], [-14, True]]
+1 delta and physical return [[-16, True], [-15, True], [-15, True], [-15, True]]
+2 delta and physical return [[-8, True], None, None, [-2, True], [-1, True], [-1, True], [-2, True], None]
+3 delta and physical return [[-5, True], [-7, True], [-4, True], [-6, True]]
+4 delta and physical return [[-4, True], [-4, True], [-4, True], [-5, True]]
+5 delta and physical return [[-12, True], None, [0, True], [-1, True]]
+6 delta and physical return [[-12, True], [-13, True], [-3, True], [-1, True], [-4, True], [-4, True], [-4, True], [-4, True]]
+7 delta and physical return [[-14, True], [-14, True], [-14, True], [-14, True]]
+8 delta and physical return [[-6, True], [-6, True], [-7, True], [-6, True]]
+9 delta and physical return [[-13, True], [-5, True], [-7, True], [-7, True], [-5, True], [-5, True], [-6, True], [-6, True]]
+images 42965 intervals 52 early 0 missed 4 passed False
+real 110.25
+user 35.51
+sys 17.15

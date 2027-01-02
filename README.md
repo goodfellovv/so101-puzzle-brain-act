@@ -1,5 +1,9 @@
 # SO-101 · Сборка картинок из четырёх кубиков в MuJoCo
 
+## Собаки на контроллере с 14 наборами
+
+В [десяти новых раскладках с собаками](https://github.com/goodfellovv/so101-puzzle-brain-act/blob/unseen-open-u329/experiments/unseen/u329/results.json) модель U318 выполнила **9/10 полных сборок**, поставила 39/40 деталей и правильно определила состав в 10/10. Сеть выдала STOP в 9/10. Приёмочный порог — восемь полных сборок. [Скачать видео всех десяти сцен](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-open-u329/open/SO101-u329.mp4?download=true) · [Кадры и команды](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-open-u329/open/SO101-u329.html?download=true) · [Как проверить расчёты и запустить](experiments/unseen/DOGS.md)
+
 [U318. Один контроллер для 84 картинок](experiments/unseen/BINDING.md) выбирает между одинаковыми названиями по изображению стола. На 96 первых наблюдениях 64/64 верных первых целей и 32/32 остановок, точный состав в 62/64 однозначных случаях. Это отдельная проверка распознавания до движения.
 
 [Добавление новых комплектов и отказ от незнакомого названия, модель на 42 картинки](experiments/unseen/OPEN.md)

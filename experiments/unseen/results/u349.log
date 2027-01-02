@@ -1,0 +1,12 @@
+accepted outputs/unseen/u349/kitchen.json min score 0.909165620803833 min lead 0.3664560317993164
+accepted outputs/unseen/u349/islands.json min score 0.9354154467582703 min lead 0.36887073516845703
+layout 8072cc5004f42e2e9a61731423d813ad7bce236a4f6d6cbe1d4f4c379d06a3a1 model 63d8f0c17119714c2466ce6f9ba14bc365e22312afa83cc65152decb74b3729d
+kits 14 changed [7, 13] sha 0db82cca61769b849989fe76fdc3669fc82a22c0c050500dddbb441e471357cc
+63d8f0c17119714c2466ce6f9ba14bc365e22312afa83cc65152decb74b3729d  outputs/unseen/u349/u334.pt
+0db82cca61769b849989fe76fdc3669fc82a22c0c050500dddbb441e471357cc  outputs/unseen/u349/u343.pt
+outputs/unseen/u349/u334.pt: OK
+outputs/unseen/u349/u343.pt: OK
+Two exact models from twelve simulated photographs
+real 72.76
+user 26.22
+sys 5.72

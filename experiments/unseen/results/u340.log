@@ -1,0 +1,34 @@
+Cloning into '/root/so101-puzzle-brain-act/outputs/unseen/public340'...
+0b8b0435f597e0bdaa3e1945ad1cb361d055a6b5
+63d8f0c17119714c2466ce6f9ba14bc365e22312afa83cc65152decb74b3729d  checkpoints/unseen/u334.pt
+5890ce2e29583cacda84038a3adf2450e96d5b4fd3030c4f0b091de9a273aacd  downloads/SO101-u339-traces.zip
+da75023c99faf8b6d09a2607edb3cc88a417b492a45a93a119fd06b851f668e2  downloads/SO101-u339.mp4
+e80aaa80c135ceb644cd407d4dc0fa7996e0bfc850dd5650f81043402c1a5a0b  downloads/SO101-u339.html
+377a7ba4d26ad62ffa89576e918ec102066deb71071198468d8bd15414ce5635  downloads/SO101-unseen-layouts-u339.zip
+5e549aa942ce4b5b7fd0ac23a99e1c5d86160772ce5e91b08d9ee54c197a7443  downloads/SO101-u335.html
+197524f1470eca1ccdb793662d7f9837fa94cf8f616bdf29b4d6f94180fa68e3  checkpoints/unseen/u297-package.pt
+0 Собери кувшин. matched
+1 Собери сковороду. matched
+2 Собери дуршлаг. matched
+3 Собери кружку. matched
+4 Собери кувшин. matched
+5 Собери кастрюлю. matched
+6 Собери сковороду. matched
+7 Собери чайник. matched
+8 Собери кружку. matched
+9 Собери дуршлаг. matched
+u339 first observations 10 sent 10 seed 293975326663219631262219834460719321199
+0 None 4728 True
+1 None 3255 False
+2 None 3280 True
+3 None 4854 True
+4 None 4228 True
+5 None 4403 True
+6 None 3782 True
+7 None 4349 True
+8 None 4355 True
+9 None 4093 True
+u339 physics 10 commands 41327 successes 9 seed 293975326663219631262219834460719321199
+real 209.95
+user 167.95
+sys 21.54

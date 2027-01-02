@@ -1,0 +1,10 @@
+matched 1172 RGB frames d30568efcf655df05fd47f1b26a6b5574eed596901c5e7f26737cd42c6018206
+real 26.37
+user 20.07
+sys 3.37
+checked 1172 verified camera frames 586 ticks {884: 2.210068976688257, 2339: 0.6083622640357608}
+20e83116866206e36dd0b45a2dd2037a066b19048bea81521765d56ef0ccee6b passed True
+real 77.83
+user 57.67
+sys 16.50
+stream|codec_name=h264|codec_type=video|width=1344|height=890|duration=34.200000|nb_frames=684

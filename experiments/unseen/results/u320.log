@@ -1,0 +1,44 @@
+...........                                                              [100%]
+11 passed in 25.89s
+real 32.48
+user 11.84
+sys 2.80
+0 Собери гитару. matched
+1 Собери аккордеон. matched
+2 Собери скрипку. matched
+3 Собери скрипку. matched
+4 Собери рояль. matched
+5 Собери рояль. matched
+6 Собери гитару. matched
+7 Собери трубу. matched
+8 Собери аккордеон. matched
+9 Собери саксофон. matched
+u223 first observations 10 sent 10 seed 307624147196281603053664986482307638477
+real 34.55
+user 11.99
+sys 3.50
+package 197524f1470eca1ccdb793662d7f9837fa94cf8f616bdf29b4d6f94180fa68e3 updated 80857236d24193aed96929c1e6221297ebb0b4599950244d71ba56a988a5b080
+Собери краба. stop count 0 available [] goal None
+Собери кита. stop count 0 available [] goal None
+Собери осьминога. stop count 0 available [] goal None
+Собери морского конька. stop count 0 available [] goal None
+Собери дельфина. stop count 0 available [] goal None
+Собери осьминога. stop count 0 available [] goal None
+Собери краба. stop count 0 available [] goal None
+Собери черепаху. stop count 0 available [] goal None
+Собери кита. stop count 0 available [] goal None
+Собери черепаху. stop count 0 available [] goal None
+Собери краба. start count 4 available [0, 1, 2, 3] goal [3, 5, 0, 3]
+Собери кита. start count 4 available [0, 1, 2, 3] goal [0, 3, 0, 0]
+Собери осьминога. start count 4 available [0, 1, 2, 3] goal [2, 2, 0, 2]
+Собери морского конька. start count 4 available [0, 1, 2, 3] goal [3, 4, 0, 3]
+Собери дельфина. start count 4 available [0, 1, 2, 3] goal [3, 0, 0, 3]
+Собери осьминога. start count 4 available [0, 1, 2, 3] goal [3, 2, 0, 3]
+Собери краба. start count 4 available [0, 1, 2, 3] goal [1, 5, 0, 1]
+Собери черепаху. start count 4 available [0, 1, 2, 3] goal [2, 1, 0, 2]
+Собери кита. start count 4 available [0, 1, 2, 3] goal [3, 3, 0, 3]
+Собери черепаху. start count 4 available [0, 1, 2, 3] goal [1, 1, 0, 1]
+stopped 10 recognized 10 passed True
+real 56.61
+user 19.65
+sys 6.86

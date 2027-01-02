@@ -72,15 +72,17 @@ def run(archive):
     extended = extend(read(EXISTING), compile_cards(read(PACKAGE), [KIT]))
     if not ENLARGED.exists():
         torch.save(extended, ENLARGED)
-    torch.testing.assert_close(read(ENLARGED), extended, atol=0, rtol=0)
-    del extended
+    cached = read(ENLARGED)
+    assert cached.pop("sources") == extended.pop("sources")
+    torch.testing.assert_close(cached, extended, atol=0, rtol=0)
+    del cached, extended
     print("package", checksum(PACKAGE), "updated", checksum(ENLARGED), flush=True)
     totals = []
     with ZipFile(archive) as source:
         original = json.loads(Path("experiments/unseen/u61/results.json").read_text())
         assert original == json.loads(source.read("u61/results.json"))
         trials = original["trials"]
-        assert len(trials) == 10 and len(set(t["command"] for t in trials)) == 6
+        assert len(trials) == 10 and len({t["command"] for t in trials}) == 6
         for n, path in enumerate([EXISTING, ENLARGED]):
             net = load(path)
             count = 0

@@ -1,0 +1,14 @@
+Cloning into '/root/so101-puzzle-brain-act/outputs/unseen/public346'...
+Updating files: 100% (2407/2407), done.
+c88a5babc8bc576810e6dbd765c63ccd047a0931
+197524f1470eca1ccdb793662d7f9837fa94cf8f616bdf29b4d6f94180fa68e3  checkpoints/unseen/u297-package.pt
+1b5a8271dd8854d06c58a317dc4cdb82c5bc89f36cfa42392a763553874d5a8e  checkpoints/unseen/u318.pt
+0db82cca61769b849989fe76fdc3669fc82a22c0c050500dddbb441e471357cc  checkpoints/unseen/u343.pt
+b6b454922613da260effeaa90f2d8bfb32f5d3835225c771ce705e6a9aa83a4c  downloads/SO101-unseen-multi-u343.zip
+data/unseen/kitchen.zip f22ba90fb1feeddb567d1d49162478b817ef6d60272e0d3f70b155a7f831d56e
+data/unseen/islands.zip 604b5271b9ed5401bffcc453db3e0499d470c432f4e9eae4ffbe54f440f0ff8b
+kits 14 changed [7, 13] sha 0db82cca61769b849989fe76fdc3669fc82a22c0c050500dddbb441e471357cc
+verified Git, four public downloads and byte-identical combined model
+real 240.52
+user 88.73
+sys 17.54

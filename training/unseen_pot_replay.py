@@ -112,7 +112,7 @@ def distances(row, z):
     return xy, peak
 
 
-def replay(extended=False):
+def replay(extended=False, *, measure=False):
     import torch
 
     from brain_act.neural import text_input
@@ -130,6 +130,9 @@ def replay(extended=False):
     evidence = {}
     issued = []
     difference = None
+    worst = np.zeros(6)
+    first_change = None
+    assert not measure or extended
     with RGB.open("rb") as stream, torch.inference_mode():
         data = np.empty(SHAPE, dtype=np.uint8)
         for t in range(STOP + 1):
@@ -142,9 +145,14 @@ def replay(extended=False):
             old = state
             event, goal, u, state = net(text, top, hand, q, old)
             fields = [int(g.argmax()) for g in goal[:, :22].split([4, 6, 4, 8], 1)]
+            error = np.abs(u[0].numpy() - z["raw"][t])
+            worst = np.maximum(worst, error)
+            if measure and first_change is None and np.any(error):
+                first_change = {"tick": t, "errors_rad": error.tolist()}
+                print("first", first_change, flush=True)
             ok = {
                 "event": int(event) == int(z["event"][t]),
-                "action": np.array_equal(u[0].numpy(), z["raw"][t]),
+                "action": bool(error.max() <= (0.001 if measure else 0.0)),
                 "fields": t == STOP or fields == z["goal"][t].tolist(),
                 "site": np.array_equal(goal[0, 22:24].numpy(), z["site"][t]),
                 "collection": torch.where(goal[0, 24:] > 0.5)[0].tolist()
@@ -175,7 +183,21 @@ def replay(extended=False):
                 }
                 print("choice", evidence, flush=True)
             if (t + 1) % 500 == 0:
-                print("identical", t + 1, flush=True)
+                print("within tolerance" if measure else "identical", t + 1, flush=True)
+    if measure:
+        diagnostic = {
+            "weights": weights,
+            "trace": row["trace_sha256"],
+            "tolerance_rad": 0.001,
+            "first": first_change,
+            "difference": difference,
+            "max_rad": worst.tolist(),
+            "compared": t + 1,
+            "passed": difference is None,
+        }
+        write(ROOT / "u332.json", diagnostic)
+        print(diagnostic, flush=True)
+        return
     xy, peak = distances(row, z)
     correct = bool(
         difference is None
@@ -260,7 +282,9 @@ def movie(output):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
-    p.add_argument("job", choices=("stage", "render", "replay", "extended", "movie"))
+    p.add_argument(
+        "job", choices=("stage", "render", "replay", "extended", "measure", "movie")
+    )
     p.add_argument("--video", type=Path)
     opt = p.parse_args()
     {
@@ -268,5 +292,6 @@ if __name__ == "__main__":
         "render": render,
         "replay": replay,
         "extended": lambda: replay(True),
+        "measure": lambda: replay(True, measure=True),
         "movie": lambda: movie(opt.video),
     }[opt.job]()

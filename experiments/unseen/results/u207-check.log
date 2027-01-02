@@ -1,0 +1,9 @@
+0 None 5000 False
+1 None 5000 False
+2 None 4337 False
+3 None 5000 False
+4 None 5000 False
+{'seed': '290849965850097093398873865292818681098', 'replayed': 5, 'successes': 0, 'passed': False, 'stopped': 1, 'commands': 24337, 'placed': 3, 'inventory': 5}
+real 63.00
+user 53.95
+sys 3.34

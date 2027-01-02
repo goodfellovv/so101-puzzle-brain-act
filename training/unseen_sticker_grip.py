@@ -113,7 +113,7 @@ def render():
     print("verified scenes", len(rows), flush=True)
 
 
-def check():
+def check(*, checkpoint=OUT, slot=2, destination=BASE / "results.json", compare=True):
     import torch
 
     from training.kit_data import prepare
@@ -132,9 +132,10 @@ def check():
         return torch.from_numpy(x).permute(2, 0, 1)[None].float() / 255
 
     with torch.inference_mode():
-        for key in ["control", "registered"]:
+        for key in ["control", "registered"] if compare else ["registered"]:
             net = network(
-                torch.load(OUT, weights_only=True, mmap=True), key == "registered"
+                torch.load(checkpoint, weights_only=True, mmap=True),
+                key == "registered",
             )
             core = net.act.act.core if key == "registered" else net.act.core
             handle = core.contact.intent.register_forward_pre_hook(capture)
@@ -155,8 +156,8 @@ def check():
                     state = memory[:-2] + (optics, memory[-1])
                     sample.clear()
                     for quad, pic, expected in r["targets"]:
-                        goal = torch.zeros((1, 27))
-                        goal[0, [quad, 4 + pic, 10, 14 + quad, 26]] = 1
+                        goal = torch.zeros((1, 24 + len(core.memory)))
+                        goal[0, [quad, 4 + pic, 10, 14 + quad, 24 + slot]] = 1
                         goal[0, 22:24] = torch.tensor([0.188, 0.086])
                         u, _ = net.act(
                             camera(raw), torch.from_numpy(q).float()[None], goal, state
@@ -171,15 +172,14 @@ def check():
                 handle.remove()
                 del core, net
     totals["total"] = len(records) * 6
-    totals["passed"] = (
-        totals["registered"] >= 576 * 0.95
-        and totals["registered"] - totals["control"] >= 288
+    totals["passed"] = totals["registered"] >= 576 * 0.95 and (
+        not compare or totals["registered"] - totals["control"] >= 288
     )
     write(
-        BASE / "results.json",
+        destination,
         {
             "summary": totals,
-            "weights": checksum(OUT),
+            "weights": checksum(checkpoint),
             "poses": checksum(POSES),
             "trials": records,
         },

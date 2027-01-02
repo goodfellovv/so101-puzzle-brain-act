@@ -207,7 +207,7 @@ def compare():
         print("stored", checksum(OUT), "passed True", flush=True)
 
 
-def score(net, case, cmd, truth, face):
+def score(net, case, cmd, truth, face, *, slot=2):
     import torch
 
     from brain_act.neural import EVENTS
@@ -220,7 +220,7 @@ def score(net, case, cmd, truth, face):
     count = int(prob[4:].argmax())
     parts = torch.where(prob[:4] > 0.5)[0].tolist()
     stop = EVENTS[int(event)] == "stop"
-    correct = parts == truth and count == len(truth) and kit == [2]
+    correct = parts == truth and count == len(truth) and kit == [slot]
     action = (
         (not stop and fields[0] in truth and fields[1:] == [face, 0, fields[0]])
         if truth

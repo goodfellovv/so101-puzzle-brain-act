@@ -1,0 +1,23 @@
+plan 37eaa55224cfabf92180d74a50dc1a43d4a5fec9667ede3bca4f76d37e6178ce seed 74975178640760931677227946315480379939
+real 18.99
+user 7.21
+sys 1.71
+views 30
+views 60
+views 90
+views 120
+views 150
+views 180
+real 48.96
+user 21.76
+sys 1.66
+kit 0 passed 30
+kit 1 passed 30
+kit 2 passed 30
+kit 3 passed 30
+kit 4 passed 30
+kit 5 passed 30
+kits [30, 30, 30, 30, 30, 30] counts [36, 36, 36, 36, 36] total 180 false move 0 passed True
+real 266.81
+user 87.56
+sys 39.50

@@ -1,0 +1,41 @@
+Cloning into '/root/so101-puzzle-brain-act/outputs/unseen/public353'...
+Updating files: 100% (2497/2497), done.
+2d8acb3efd59a39ad731691c77b1a3ee93b9baf1
+0db82cca61769b849989fe76fdc3669fc82a22c0c050500dddbb441e471357cc  checkpoints/unseen/u343.pt
+0229559aaee894948aa80741818904f607688cbb6938b7ed6c6991e24f5620ca  downloads/SO101-u352-traces.zip
+3073dd9ed2424d71e454d00b2352b82fe9edd34f25ff1d44a3c8cac365baeb10  downloads/SO101-u352.mp4
+fbb1de457309ead3ef42fd0ce745cd59889265814330c599d724ab9f7a993113  downloads/SO101-u352-penguin.mp4
+a7d34e201c6a046e72fa15662d8adb855d1232e6aff36aa555574340b6bd8463  downloads/SO101-u352.html
+50332c7fe8e75a89c7524ecb75f9f81a1e472bf0e65f17eefb88eddf8da220e1  downloads/SO101-unseen-variety-u352.zip
+ec4e4cd12dfe62854d95bd400610cb83e44b438d7c8006c74d32b53f39108a8e  downloads/SO101-registration.html
+197524f1470eca1ccdb793662d7f9837fa94cf8f616bdf29b4d6f94180fa68e3  checkpoints/unseen/u297-package.pt
+1b5a8271dd8854d06c58a317dc4cdb82c5bc89f36cfa42392a763553874d5a8e  checkpoints/unseen/u318.pt
+6d050fd557f1646d16e3a0262a498f4abe62ab45d173e46a43986ddd0db3f94d  downloads/SO101-registration-data.zip
+verified archives, names and maps 22
+.............                                                            [100%]
+13 passed in 2.57s
+0 Собери сковороду. matched
+1 Собери жирафа. matched
+2 Собери пингвина. matched
+3 Собери рояль. matched
+4 Собери ракету. matched
+5 Собери робота. matched
+6 Собери краба. matched
+7 Собери зайца. matched
+8 Собери парусник. matched
+9 Собери ромашку. matched
+u352 first observations 10 sent 10 seed 175124998785236699825143154749383254596
+0 None 5000 False
+1 None 2983 True
+2 None 4520 True
+3 None 4059 True
+4 None 3532 True
+5 None 4118 True
+6 None 4365 True
+7 None 4133 True
+8 None 4060 True
+9 None 4060 True
+u352 physics 10 commands 40830 successes 9 seed 175124998785236699825143154749383254596
+real 229.55
+user 175.18
+sys 23.64

@@ -1,0 +1,29 @@
+0 Собери Рябу. [[0, 'start', [2, 0, 0, 2]], [595, 'advance', [3, 0, 0, 3]], [1186, 'advance', [1, 0, 0, 1]]]
+1 Собери помидор. [[0, 'start', [2, 1, 0, 2]], [1160, 'advance', [0, 1, 0, 0]]]
+2 Собери терьера. [[0, 'start', [1, 2, 0, 1]], [1169, 'advance', [0, 2, 0, 0]]]
+3 Собери воздушного змея. [[0, 'start', [1, 3, 0, 1]], [881, 'advance', [0, 3, 0, 0]]]
+4 Собери грушу. [[0, 'start', [2, 4, 0, 2]], [1440, 'advance', [3, 4, 0, 3]]]
+5 Собери репу. [[0, 'start', [2, 5, 0, 2]], [1163, 'advance', [0, 5, 0, 0]]]
+6 Собери морковь. [[0, 'start', [2, 0, 0, 2]], [879, 'advance', [0, 0, 0, 0]]]
+7 Собери пуделя. [[0, 'start', [0, 1, 0, 0]], [882, 'advance', [2, 1, 0, 2]]]
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/root/so101-puzzle-brain-act/training/unseen_mounted_return.py", line 138, in <module>
+    run()
+  File "/root/so101-puzzle-brain-act/.venv/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/root/so101-puzzle-brain-act/training/unseen_mounted_return.py", line 118, in run
+    checks = [audit(i, home, r) for i, r in enumerate(rows)]
+              ^^^^^^^^^^^^^^^^^
+  File "/root/so101-puzzle-brain-act/training/unseen_mounted_return.py", line 88, in audit
+    replay(env, task.layout, SEED, None, i, row, log, kit_task=task)
+  File "/root/so101-puzzle-brain-act/verify_neural.py", line 281, in replay
+    require(n == ACCEPTANCE_TICKS or row["stopped"], "early termination")
+  File "/root/so101-puzzle-brain-act/verify_neural.py", line 28, in require
+    raise ValueError(detail)
+ValueError: early termination
+real 1757.58
+user 1078.49
+sys 341.19

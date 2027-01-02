@@ -6,7 +6,8 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from evaluate import checksum, write
+from brain_act.neural import EVENTS
+from evaluate import SETTLE_TICKS, checksum, write
 from neural_trial import run_trial
 from reference_policy import load
 from sim import Sim
@@ -21,7 +22,6 @@ from training.unseen_return_replay import SHA, valid
 from training.unseen_start import configure
 from training.unseen_texture import read
 from training.unseen_visual_return import PATH, ReturnView
-from verify_neural import replay
 
 SEED = 71849035
 FOLDER = Path("outputs/unseen/u240")
@@ -80,12 +80,54 @@ def episode(i, policy, images):
         env.close()
 
 
+def check_prefix(env, task, row, log):
+    """These 1450-step skill rollouts are deliberately shorter than acceptance."""
+    n = 1450
+    q, u = log["qpos"], log["action"]
+    assert row["key"] == task.layout(env, SEED, task.index, None)
+    assert (
+        row["index"] == task.index
+        and row["command"] == str(log["command"]) == task.command
+    )
+    assert row["steps"] == len(u) == n and not row["stopped"]
+    assert row["audit"] == {"brain": n, "act": n, "cameras": n, "written": n}
+    assert int(log["settle"]) == SETTLE_TICKS and len(q) == 1 + n + SETTLE_TICKS
+    assert log["sha256"].shape == (n, 2) and log["raw"].shape == u.shape == (n, 6)
+    assert np.isfinite(u).all()
+    np.testing.assert_array_equal(
+        np.clip(
+            log["raw"].astype(float), *env.model.actuator_ctrlrange[env._actuators].T
+        ),
+        u,
+    )
+    event = log["event"]
+    assert len(event) == n and [
+        (int(k), EVENTS[event[k]]) for k in np.flatnonzero(event)
+    ] == [(k, key) for k, key, _ in row["decisions"]]
+    goals = log["goal"]
+    assert len(goals) == n
+    for j, (start, _, target) in enumerate(row["decisions"]):
+        end = row["decisions"][j + 1][0] if j + 1 < len(row["decisions"]) else n
+        assert target is not None and (goals[start:end] == target).all()
+    np.testing.assert_array_equal(env.data.qpos, q[0])
+    for k in range(n + SETTLE_TICKS):
+        if k < n:
+            env.step(u[k], render=False, telemetry=False)
+        else:
+            env.advance(telemetry=False)
+        assert np.array_equal(q[k + 1], env.data.qpos), k
+    assert (log["site"] == row["site"]).all()
+    final = task.score(env, np.asarray(row["site"]), q, log, row["decisions"])
+    assert all(row[k] == v for k, v in final.items() if k != "success")
+    assert not row["success"]
+
+
 def audit(i, home, row):
     task = Probe(i)
     env = Sim(render=False, light_render=True)
     try:
         with np.load(FOLDER / f"{i:02}.npz") as log:
-            replay(env, task.layout, SEED, None, i, row, log, kit_task=task)
+            check_prefix(env, task, row, log)
             decisions = row["decisions"]
             t = decisions[1][0] if len(decisions) > 1 else None
             first = decisions[0][2]

@@ -1,5 +1,21 @@
 # SO-101 · Сборка картинок из четырёх кубиков в MuJoCo
 
+## Посуда и новые способы исправления ошибок
+
+[Модель и команды](https://github.com/goodfellovv/so101-puzzle-brain-act/tree/a5d6081) зафиксированы до генерации [шести новых рисунков](experiments/unseen/cards/kitchen.png). Сеть получает по одному образцу каждой грани до запуска. Мозг использует текст, верхнюю камеру и память. ACT получает цель, изображение кисти, шесть углов и свою память. При повторном запросе сеть может выбрать короткую коррекцию по изображению. Условия успешной сборки включают STOP и точность до 2 мм и 5°. Стол без разметки, место сборки выбирает сеть.
+
+| Проверка в MuJoCo | Успех | Установлено | Правильный состав | Все попытки |
+|---|---:|---:|---:|---|
+| [Посуда](experiments/unseen/u285/verified.json) | **8/10** | 32/40 | 10/10 | [Скачать видео](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-kits-u285/unseen/SO101-u285.mp4?download=true) |
+| [От нуля до трёх подходящих кубиков](experiments/unseen/u286/verified.json) | **8/10** | 17/17 | 10/10 | [Скачать видео](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-kits-u285/unseen/SO101-u286.mp4?download=true) |
+| [Фрукты](experiments/unseen/u287/verified.json) | **10/10** | 40/40 | 10/10 | [Скачать видео](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-kits-u285/unseen/SO101-u287.mp4?download=true) |
+
+[Скачать исправление с двух камер](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-kits-u285/unseen/SO101-u285-correction.mp4?download=true). В опыте 03 с кастрюлей сеть сама повторно выбрала правую верхнюю часть. Ошибка уменьшилась с 5,07 до 0,27 мм, у соседней части с 2,50 до 1,25 мм. На видео видны шесть выходов ACT и шесть команд приводам. [Проверка всех 4421 тактов](experiments/unseen/u326/u326.json).
+
+[Установочная модель и код](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-kits-u285/unseen/SO101-unseen-kits-u285.zip?download=true) · [Запуск и свои кубики](experiments/unseen/USAGE.md) · [Управление на одном такте](experiments/unseen/u285/tick-54.md) · [Данные](experiments/unseen/DATA.md) · [Все серии и seed](experiments/unseen/REPORT.md)
+
+[Отдельная версия для 36 команд](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-kits-u285/unseen/u280.pt?download=true) на фруктах, сказках, овощах, собаках, игрушках и музыкальных инструментах выбрала правильный состав и первое действие в [180/180 сценах](experiments/unseen/u281/results.json). Это проверка первого такта. Оценка полного движения выше относится к модели с одним дополнительным комплектом посуды. Предполагаются кубики 40 мм с известной схемой сторон, зарегистрированное название и фиксированная ориентация картинки. Перенос в реальную сцену пока не подтверждён.
+
 ## Музыкальные инструменты и контроль на фруктах
 
 Пакет U205 зафиксировали [до создания рисунков](https://github.com/goodfellovv/so101-puzzle-brain-act/tree/acbcd950408b0477326d4d20f7c100979cdf6994). Из [листа](experiments/unseen/cards/music.png) и шести команд получили образцы 24 сторон. Новые раскладки в обучении не использовались.

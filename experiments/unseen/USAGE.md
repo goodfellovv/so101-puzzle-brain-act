@@ -2,7 +2,69 @@
 
 Проверяем перенос между разными рисунками четырёх одинаковых 40-миллиметровых кубиков. Участник опыта приносит карточку набора, затем даёт одну команду. Карта стола, исходные положения кубиков, верхние грани и повороты в карточку не входят.
 
-## Релиз unseen-kits-u223
+## Релиз unseen-kits-u285
+
+[Скачать исправление с двух камер](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-kits-u285/unseen/SO101-u285-correction.mp4?download=true). В опыте 03 с кастрюлей сеть сама повторно выбрала правую верхнюю часть. Ошибка уменьшилась с 5,07 до 0,27 мм, у соседней части с 2,50 до 1,25 мм. На видео видны шесть выходов ACT и шесть команд приводам. [Проверка всех 4421 тактов](u326/u326.json).
+
+[Скачать код и веса одним ZIP](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-kits-u285/unseen/SO101-unseen-kits-u285.zip?download=true) · [Базовая модель](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-kits-u285/unseen/u277-package.pt?download=true) · [С установленным набором](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-kits-u285/unseen/u285.pt?download=true) · [Результаты](REPORT.md)
+
+| Задание | Успех | Поставлено | Состав | Остановка | Повтор |
+|---|---:|---:|---:|---:|---|
+| [Посуда](u285/results.json) | 8/10 | 32/40 | 10/10 | 8/10 | [U285](u285/verified.json) |
+| [Неполные наборы](u286/results.json) | 8/10 | 17/17 | 10/10 | 10/10 | [U286](u286/verified.json) |
+| [Фрукты](u287/results.json) | 10/10 | 40/40 | 10/10 | 10/10 | [U287](u287/verified.json) |
+
+Видеозаписи всех десяти попыток в каждой серии — [Посуда](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-kits-u285/unseen/SO101-u285.mp4?download=true) · [Неполные наборы](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-kits-u285/unseen/SO101-u286.mp4?download=true) · [Фрукты](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-kits-u285/unseen/SO101-u287.mp4?download=true).
+
+Клонируйте [тег на GitHub](https://github.com/goodfellovv/so101-puzzle-brain-act/tree/unseen-kits-u285) либо распакуйте ZIP и перейдите в его корень. Нужны Linux, Python 3.12 и OSMesa. Для скачанного ZIP пропустите команды клонирования и оба скачивания файлов из раздела моделей.
+
+```bash
+git clone --branch unseen-kits-u285 --single-branch https://github.com/goodfellovv/so101-puzzle-brain-act.git so101-u285
+cd so101-u285
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-neural.txt
+export MUJOCO_GL=osmesa LP_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+mkdir -p data/unseen checkpoints/unseen downloads
+package=checkpoints/unseen/u277-package.pt
+weights=checkpoints/unseen/u285.pt
+curl --fail --location --retry 3 https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-kits-u285/unseen/u277-package.pt -o "$package"
+curl --fail --location --retry 3 https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-kits-u285/unseen/u285.pt -o "$weights"
+echo "0bbfdde95e4ce2ced966f3a8d387efb06b69c1a45eb9216817e7b34cf2438515  $package" | sha256sum --check
+echo "aea246ae70a444660126d6d9f1469cc75b0ee7815a8a667a37f0f94dac15bcb5  $weights" | sha256sum --check
+kit=(data/unseen/kitchen.zip experiments/unseen/cards/kitchen.json)
+test -s "${kit[0]}" || python -m training.unseen_card "${kit[1]}" "${kit[0]}"
+curl --fail --location --retry 3 https://huggingface.co/datasets/goodfellovv/so101-puzzle-brain-act-data/resolve/unseen-kits-u285/unseen/SO101-u285-traces.zip -o downloads/u285.zip
+python -m training.unseen_smoke downloads/u285.zip "$weights" u285
+```
+
+Команда проверки десять раз подаёт на вход сохранённые первые кадры. Она сопоставляет с записью состав набора, выбор цели, место сборки и шесть команд ACT. Для новых случайных раскладок выполните следующие команды в той же среде.
+
+```bash
+python evaluate.py --distribution unseen-full-v1 --factory reference_policy:load --kit "${kit[@]}" --checkpoint "$weights" --out outputs/unseen/u285 --workers 2
+python evaluate.py --distribution unseen-partial-v1 --factory reference_policy:load --kit "${kit[@]}" --checkpoint "$weights" --out outputs/unseen/u286 --workers 2
+python evaluate.py --distribution reference-fruits-v1 --factory reference_policy:load --kit "${kit[@]}" --checkpoint "$weights" --out outputs/unseen/u287 --workers 2
+
+```
+
+Для своей карточки укажите другие ZIP и JSON. Установщик извлекает зрительные признаки, добавляет текстовые ключи и записывает отдельный файл модели. Существующий файл он не перезаписывает.
+
+```bash
+kit=(data/unseen/custom.zip data/unseen/custom.json)
+weights=checkpoints/unseen/custom.pt
+python unseen_setup.py --package "$package" --kit "${kit[@]}" --output "$weights"
+python evaluate.py --distribution unseen-full-v1 --factory reference_policy:load --kit "${kit[@]}" --checkpoint "$weights" --out outputs/unseen/custom --workers 2
+```
+
+### Что изменилось в U277
+
+Модель читает команду через обученные локальные признаки байтов. Краткие положительные просьбы должны содержать зарегистрированное название в той же падежной форме. Длина входа до 96 байт UTF-8. Отрицания, синонимы и неизвестные имена не проверены. Модель может выбрать другую инструкцию из памяти.
+
+У ACT появился дополнительный обученный выход для небольшого смещения уже ориентированной детали около цели. Выбор зависит от двух снимков кисти и зрительного соответствия картинки. Сеть учитывает изменения измеренных углов при выборе следующей команды. Эта версия сохраняет специальное устройство внимания, памяти и декодирования движений для кубиков. Способ сборки произвольного объекта из одной фразы она не выводит.
+
+[Модель для 36 названий](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-kits-u285/unseen/u280.pt?download=true) содержит фрукты, сказки, овощи, собак, игрушки и музыкальные инструменты. Это отдельная конфигурация без кухонного комплекта. В [проверке U281](u281/results.json) измеряется первое решение без продолжения движения. Карточка каждого нового набора нужна до запуска. Поддерживаются четыре кубика 40 мм с принятой схемой наклейки, фиксированной нумерацией четвертей и одинаковой ориентацией готовых картинок. На реальном SO-101 результаты не подтверждены.
+
+## Предыдущий релиз unseen-kits-u223
 
 [Скачать код и веса одним ZIP](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-kits-u223/unseen/SO101-unseen-kits-u223.zip?download=true) · [Базовая модель](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-kits-u223/unseen/u205-package.pt?download=true) · [С установленным набором](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-kits-u223/unseen/u223.pt?download=true) · [Результаты](REPORT.md)
 

@@ -15,20 +15,19 @@ from brain_act.neural import EVENTS, text_input
 from corrective_policy import CorrectiveACT
 from evaluate import SETTLE_TICKS, checksum
 from neural_trial import control_tick
-from pixel_layout import layout, set_cubes
+from pixel_layout import layout
 from reference_policy import build
-from sim import CELL_CENTERS, CUBES
 from training.closed_mount import RandomMount
 from training.kit_data import prepare
 from training.trio_sources import TrainingSim
 from training.unseen_corrective_act import WEIGHTS
 from training.unseen_disengagement import COMMAND, net_state
 from training.unseen_grip_data import MODELS
+from training.unseen_moved_scene import FIRST, SEED, change_scene
 from training.unseen_press import measure
 from training.unseen_texture import read
 from verify_neural import digest
 
-SEED, FIRST = 32679815, 386742
 OUT = Path("outputs/unseen/u256")
 
 
@@ -39,24 +38,6 @@ def policy(art):
     act.correction.load_state_dict(read(MODELS / "u253.pt"))
     net.act = act
     return net.eval()
-
-
-def change_scene(env, i, selected, site, face):
-    rng = np.random.default_rng([SEED, i, 61927])
-    delta = rng.uniform(-0.00045, 0.00045, (4, 2))
-    theta = rng.uniform(0, np.pi / 2)
-    delta[selected] = (
-        np.sign(CELL_CENTERS[selected])
-        * rng.uniform(0.0021, 0.006)
-        * np.array([np.cos(theta), np.sin(theta)])
-    )
-    yaw = np.deg2rad(rng.uniform(-0.6, 0.6, 4))
-    yaw[selected] = np.deg2rad(rng.uniform(-1.3, 1.3))
-    set_cubes(env, site + CELL_CENTERS + delta, [face] * 4, yaw)
-    for name in CUBES:
-        env.data.joint(name + "_free").qpos[2] = 0.01994
-    mujoco.mj_forward(env.model, env.data)
-    return delta
 
 
 def episode(env, rig, net, i, path):

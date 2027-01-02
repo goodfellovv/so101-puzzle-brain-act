@@ -1,0 +1,19 @@
+16 4 0 cause window raised 139 60.61 True shift 12.82 lift 0.42
+23 7 3 cause window after_lift 330 148.23 False shift 7.33 lift 1.23
+82 3 2 cause window before_lift 107 53.86 True shift 52.85 lift 11.87
+82 7 3 cause window before_lift 117 125.11 False shift 76.22 lift 11.21
+82 9 0 cause window before_lift 96 54.18 True shift 3.01 lift 0.28
+105 2 1 cause window raised 142 73.39 True shift 42.23 lift 9.23
+105 7 2 cause window before_lift 106 65.25 True shift 106.56 lift 12.54
+141 7 2 cause window before_lift 106 425.88 False shift 210.65 lift 95.86
+141 8 3 cause window before_lift 168 81.0 False shift 10.63 lift 4.09
+195 1 0 cause window raised 143 106.84 False shift 4.67 lift 1.17
+195 6 2 cause window raised 140 55.44 True shift 10.69 lift 4.02
+195 7 0 cause window after_lift 328 242.24 False shift 5.69 lift 2.11
+224 8 0 cause window raised 136 52.73 True shift 143.08 lift 103.62
+286 7 0 cause window after_lift 324 199.51 False shift 16.1 lift 0.56
+286 9 1 cause window after_lift 331 263.21 False shift 6.53 lift 0.51
+{'episodes': 100, 'failures': 20, 'episodes_with_contact': 15, 'otherwise_correct': 9, 'raised': 5, 'disturbed': 15, 'early_near': 7, 'after_lift': 4, 'before_lift': 6} passed False
+real 6.25
+user 1.78
+sys 0.62

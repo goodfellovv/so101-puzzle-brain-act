@@ -1,0 +1,49 @@
+data/unseen/ocean.zip 493c538c2bf9ed0cddeda5848138e41ac0cb5fa59a6eef5e1788d6af1eed662f
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/root/so101-puzzle-brain-act/outputs/unseen/repro298/training/unseen_widen.py", line 112, in <module>
+    run(parser.parse_args().archive)
+  File "/root/so101-puzzle-brain-act/.venv/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/root/so101-puzzle-brain-act/outputs/unseen/repro298/training/unseen_widen.py", line 75, in run
+    torch.testing.assert_close(read(ENLARGED), extended, atol=0, rtol=0)
+  File "/root/so101-puzzle-brain-act/.venv/lib/python3.12/site-packages/torch/testing/_comparison.py", line 1565, in assert_close
+    error_metas = not_close_error_metas(
+                  ^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/so101-puzzle-brain-act/.venv/lib/python3.12/site-packages/torch/testing/_comparison.py", line 1284, in not_close_error_metas
+    raise error_meta.to_error() from None  # noqa: RSE102
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: No comparison pair was able to handle inputs of type <class 'str'> and <class 'str'>.
+
+The failure occurred for item ['sources'][0]['archive']
+real 16.82
+user 5.68
+sys 1.44
+Compare nonnumeric source hashes as strings. Repeat with the existing file.
+package 197524f1470eca1ccdb793662d7f9837fa94cf8f616bdf29b4d6f94180fa68e3 updated 80857236d24193aed96929c1e6221297ebb0b4599950244d71ba56a988a5b080
+Собери краба. stop count 0 available [] goal None
+Собери кита. stop count 0 available [] goal None
+Собери осьминога. stop count 0 available [] goal None
+Собери морского конька. stop count 0 available [] goal None
+Собери дельфина. stop count 0 available [] goal None
+Собери осьминога. stop count 0 available [] goal None
+Собери краба. stop count 0 available [] goal None
+Собери черепаху. stop count 0 available [] goal None
+Собери кита. stop count 0 available [] goal None
+Собери черепаху. stop count 0 available [] goal None
+Собери краба. start count 4 available [0, 1, 2, 3] goal [3, 5, 0, 3]
+Собери кита. start count 4 available [0, 1, 2, 3] goal [0, 3, 0, 0]
+Собери осьминога. start count 4 available [0, 1, 2, 3] goal [2, 2, 0, 2]
+Собери морского конька. start count 4 available [0, 1, 2, 3] goal [3, 4, 0, 3]
+Собери дельфина. start count 4 available [0, 1, 2, 3] goal [3, 0, 0, 3]
+Собери осьминога. start count 4 available [0, 1, 2, 3] goal [3, 2, 0, 3]
+Собери краба. start count 4 available [0, 1, 2, 3] goal [1, 5, 0, 1]
+Собери черепаху. start count 4 available [0, 1, 2, 3] goal [2, 1, 0, 2]
+Собери кита. start count 4 available [0, 1, 2, 3] goal [3, 3, 0, 3]
+Собери черепаху. start count 4 available [0, 1, 2, 3] goal [1, 1, 0, 1]
+stopped 10 recognized 10 passed True
+real 54.36
+user 19.06
+sys 6.46

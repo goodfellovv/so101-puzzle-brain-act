@@ -1,0 +1,61 @@
+Cloning into '/root/so101-puzzle-brain-act/outputs/unseen/public299'...
+Updating files: 100% (2265/2265), done.
+a37f23a967e966e541b031ec3fc8792a354f0847
+999679948ee3660f840a0b322c3006cc02e6f667d466360414ca72ea473bc843  checkpoints/unseen/u296.pt
+197524f1470eca1ccdb793662d7f9837fa94cf8f616bdf29b4d6f94180fa68e3  checkpoints/unseen/u297-package.pt
+2c4737d08b273e4be5ff068721692f677e72efa2238901e2e2f2d18d44a83edf  downloads/u61.zip
+2171e753765face313bf27f1c71d91023e300397039328265f20de8e0a01fe2e  downloads/SO101-unseen-open-u298.zip
+80857236d24193aed96929c1e6221297ebb0b4599950244d71ba56a988a5b080  downloads/u298.pt
+data/unseen/ocean.zip 493c538c2bf9ed0cddeda5848138e41ac0cb5fa59a6eef5e1788d6af1eed662f
+package 197524f1470eca1ccdb793662d7f9837fa94cf8f616bdf29b4d6f94180fa68e3 updated 80857236d24193aed96929c1e6221297ebb0b4599950244d71ba56a988a5b080
+Собери краба. stop count 0 available [] goal None
+Собери кита. stop count 0 available [] goal None
+Собери осьминога. stop count 0 available [] goal None
+Собери морского конька. stop count 0 available [] goal None
+Собери дельфина. stop count 0 available [] goal None
+Собери осьминога. stop count 0 available [] goal None
+Собери краба. stop count 0 available [] goal None
+Собери черепаху. stop count 0 available [] goal None
+Собери кита. stop count 0 available [] goal None
+Собери черепаху. stop count 0 available [] goal None
+Собери краба. start count 4 available [0, 1, 2, 3] goal [3, 5, 0, 3]
+Собери кита. start count 4 available [0, 1, 2, 3] goal [0, 3, 0, 0]
+Собери осьминога. start count 4 available [0, 1, 2, 3] goal [2, 2, 0, 2]
+Собери морского конька. start count 4 available [0, 1, 2, 3] goal [3, 4, 0, 3]
+Собери дельфина. start count 4 available [0, 1, 2, 3] goal [3, 0, 0, 3]
+Собери осьминога. start count 4 available [0, 1, 2, 3] goal [3, 2, 0, 3]
+Собери краба. start count 4 available [0, 1, 2, 3] goal [1, 5, 0, 1]
+Собери черепаху. start count 4 available [0, 1, 2, 3] goal [2, 1, 0, 2]
+Собери кита. start count 4 available [0, 1, 2, 3] goal [3, 3, 0, 3]
+Собери черепаху. start count 4 available [0, 1, 2, 3] goal [1, 1, 0, 1]
+stopped 10 recognized 10 passed True
+...                                                                      [100%]
+3 passed in 13.01s
+.s...                                                                    [100%]
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_reference_scene.py:41: prepare two source kits
+4 passed, 1 skipped in 13.66s
+...sssssssssss.s.ssss......ss........s....sss........ssss                [100%]
+=========================== short test summary info ============================
+SKIPPED [10] tests/test_unseen.py:94: install the portable package
+SKIPPED [1] tests/test_unseen.py:143: install both portable packages for the cross-version check
+SKIPPED [1] tests/test_unseen.py:176: install the contextual focus weights
+SKIPPED [1] tests/test_unseen.py:213: install both packages for the cross-version check
+SKIPPED [1] tests/test_unseen.py:224: install both packages for the cross-version check
+SKIPPED [1] tests/test_unseen.py:235: install both packages for the cross-version check
+SKIPPED [1] tests/test_unseen.py:246: install U99 and U120 to compare them
+SKIPPED [1] tests/test_unseen_catalogue.py:28: install the portable U43 package
+SKIPPED [1] tests/test_unseen_catalogue.py:42: install the portable U43 package
+SKIPPED [1] tests/test_unseen_field.py:29: install u137-package.pt
+SKIPPED [1] tests/test_unseen_joint.py:55: Install u205-package.pt
+SKIPPED [1] tests/test_unseen_joint.py:55: Install u272-package.pt
+SKIPPED [1] tests/test_unseen_joint.py:55: Install u277-package.pt
+SKIPPED [1] tests/test_reference.py:64: install the reference policy
+SKIPPED [1] tests/test_reference.py:79: install the reference policy
+SKIPPED [1] tests/test_reference.py:95: install the reference policy
+SKIPPED [1] tests/test_reference.py:114: install the reference policy
+31 passed, 26 skipped in 21.10s
+U299 fresh clone verified
+real 318.48
+user 121.78
+sys 26.03

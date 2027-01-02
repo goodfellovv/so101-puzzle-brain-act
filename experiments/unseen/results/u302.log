@@ -1,0 +1,13 @@
+0 piece 2 time 595 height mm 19.94 world, fixture mm [3.426, 0.519]
+1 piece 2 time 1160 height mm 19.94 world, fixture mm [2.121, 1.122]
+2 piece 1 time 1169 height mm 19.94 world, fixture mm [1.865, 1.279]
+3 piece 1 time 881 height mm 19.94 world, fixture mm [3.311, 1.646]
+4 piece 2 time 1440 height mm 19.94 world, fixture mm [2.176, 0.616]
+5 piece 2 time 1163 height mm 19.94 world, fixture mm [2.314, 0.908]
+6 piece 2 time 879 height mm 19.94 world, fixture mm [0.628, 0.628]
+7 piece 0 time 882 height mm 19.94 world, fixture mm [0.854, 0.854]
+perturbed median mm [2.245, 1.015]
+perturbed within 2 mm [1, 6] passed True
+real 1.73
+user 0.96
+sys 0.26

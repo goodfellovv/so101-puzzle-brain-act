@@ -1,0 +1,5 @@
+frozen 3e4707ac50526186001a2b8dec3c78a6071ba03475adb8758de74e5cc17eab48 original [24, 24, 24, 24, 24] paraphrases [29, 36, 34, 40, 33] baseline [6, 6, 6, 6, 14]
+passed False
+real 12.09
+user 4.70
+sys 1.01

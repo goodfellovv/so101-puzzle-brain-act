@@ -1,0 +1,12 @@
+full-prompt baseline 11 of 256
+20 59
+40 132
+60 173
+80 214
+100 218
+120 233
+140 243
+model 3e4707ac50526186001a2b8dec3c78a6071ba03475adb8758de74e5cc17eab48 passed True
+real 53.25
+user 19.83
+sys 5.62

@@ -1,0 +1,67 @@
+real 15.56
+user 5.98
+sys 1.36
+new frames 120 total 120
+real 15.34
+user 5.09
+sys 2.09
+request 0 0 0 repeat False heads [0, 0, 0] mm 120.805
+request 0 600 1 repeat False heads [0, 0, 0] mm 99.359
+request 0 1483 3 repeat False heads [0, 0, 0] mm 154.005
+request 0 2647 2 repeat False heads [0, 0, 0] mm 107.78
+request 1 0 1 repeat False heads [0, 0, 0] mm 110.092
+request 1 890 3 repeat False heads [0, 0, 0] mm 145.284
+request 1 2346 2 repeat False heads [0, 0, 0] mm 206.063
+request 1 3515 0 repeat False heads [0, 0, 0] mm 156.443
+request 2 0 1 repeat False heads [0, 0, 0] mm 24.277
+request 2 1171 2 repeat False heads [0, 0, 0] mm 109.394
+request 2 2327 3 repeat False heads [0, 0, 0] mm 154.8
+request 2 2912 0 repeat False heads [0, 0, 0] mm 187.423
+request 2 3061 0 repeat True heads [0, 0, 0] mm 187.423
+request 2 3254 0 repeat True heads [0, 0, 0] mm 187.611
+request 2 3462 0 repeat True heads [0, 0, 0] mm 194.812
+request 2 3658 0 repeat True heads [0, 0, 0] mm 190.618
+request 3 0 0 repeat False heads [0, 0, 0] mm 213.286
+request 3 905 1 repeat False heads [0, 0, 0] mm 145.156
+request 3 2068 3 repeat False heads [0, 0, 0] mm 155.854
+request 3 2323 2 repeat False heads [0, 0, 0] mm 134.902
+request 3 3845 3 repeat True heads [0, 0, 0] mm 143.858
+request 4 0 2 repeat False heads [0, 0, 0] mm 56.626
+request 4 880 0 repeat False heads [0, 0, 0] mm 124.29
+request 4 2041 1 repeat False heads [0, 0, 0] mm 231.44
+request 4 2636 3 repeat False heads [0, 0, 0] mm 111.189
+request 5 0 0 repeat False heads [0, 0, 0] mm 56.236
+request 5 886 1 repeat False heads [0, 0, 0] mm 127.218
+request 5 2038 3 repeat False heads [0, 0, 0] mm 142.242
+request 5 3197 2 repeat False heads [0, 0, 0] mm 92.029
+request 6 0 0 repeat False heads [0, 0, 0] mm 81.584
+request 6 1160 1 repeat False heads [0, 0, 0] mm 105.479
+request 6 2037 3 repeat False heads [0, 0, 0] mm 162.309
+request 6 3191 2 repeat False heads [0, 0, 0] mm 75.453
+request 6 4058 2 repeat True heads [1, 1, 1] mm 1.36
+request 6 4256 3 repeat True heads [1, 1, 1] mm 5.407
+request 6 4455 3 repeat True heads [1, 1, 1] mm 11.03
+request 6 4651 1 repeat True heads [1, 1, 1] mm 4.657
+request 6 4860 0 repeat True heads [1, 1, 1] mm 9.687
+request 7 0 3 repeat False heads [0, 0, 0] mm 94.145
+request 7 1171 1 repeat False heads [0, 0, 0] mm 156.924
+request 7 2057 0 repeat False heads [0, 0, 0] mm 242.049
+request 7 2660 2 repeat False heads [0, 0, 0] mm 142.414
+request 8 0 1 repeat False heads [0, 0, 0] mm 158.496
+request 8 1165 3 repeat False heads [0, 0, 0] mm 162.141
+request 8 2045 2 repeat False heads [0, 0, 0] mm 195.853
+request 8 2924 0 repeat False heads [0, 0, 0] mm 179.164
+request 9 0 3 repeat False heads [0, 0, 0] mm 93.677
+request 9 1163 1 repeat False heads [0, 0, 0] mm 160.151
+request 9 1370 0 repeat False heads [0, 0, 0] mm 154.403
+request 9 2533 2 repeat False heads [0, 0, 0] mm 128.395
+request 9 3974 1 repeat True heads [0, 0, 0] mm 148.027
+request 9 4176 1 repeat True heads [0, 0, 0] mm 135.896
+request 9 4378 1 repeat True heads [0, 0, 0] mm 125.422
+request 9 4580 1 repeat True heads [0, 0, 0] mm 116.477
+request 9 4782 1 repeat True heads [0, 0, 0] mm 109.654
+first 40 enabled 0 first repeated {2: 0, 3: 0, 6: 1, 9: 0} original criterion False
+absent 49 enabled 0 zero errors True
+real 58.33
+user 18.88
+sys 7.51

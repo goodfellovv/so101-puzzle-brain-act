@@ -26,7 +26,19 @@ def label(row, tick):
     return changes[-1][1]
 
 
-def draw(views, tick, row, raw, sent, delta, fonts):
+def draw(
+    views,
+    tick,
+    row,
+    raw,
+    sent,
+    delta,
+    fonts,
+    *,
+    series="U195",
+    caption=None,
+    target=None,
+):
     image = Image.new("RGB", (1344, 890), NAVY)
     d = ImageDraw.Draw(image)
     big, medium, small, number = fonts
@@ -34,16 +46,17 @@ def draw(views, tick, row, raw, sent, delta, fonts):
     def text(x, y, value, style=medium, color=WHITE):
         d.text((x, y), value, font=style, fill=color)
 
-    text(24, 16, "SO-101    /    «Собери мяч»", big)
+    text(24, 16, f"SO-101    /    «{row['command'].removesuffix('.')}»", big)
     text(
         26,
         65,
-        "Доступна одна часть из четырёх. Остальные кубики относятся к другому набору.",
+        caption
+        or "Доступна одна часть из четырёх. Остальные кубики относятся к другому набору.",
         small,
         FAINT,
     )
     text(1056, 22, f"Такт  {tick:04d} / {row['steps']}", medium)
-    text(1056, 61, "MuJoCo    ·    U195 / 05", small, FAINT)
+    text(1056, 61, f"MuJoCo    ·    {series} / {row['index']:02}", small, FAINT)
     for i, (frame, name) in enumerate(
         zip(views, ("Вид сверху   /   мозг", "Камера кисти   /   ACT"), strict=True)
     ):
@@ -59,22 +72,28 @@ def draw(views, tick, row, raw, sent, delta, fonts):
     state = label(row, tick)
     titles = {
         "start": "Первая попытка",
+        "advance": "Переход к последней детали",
         "retry": "Мозг запросил повтор",
         "stop": "Мозг остановил руку",
     }
     color = AMBER if state == "retry" else MINT
-    text(24, 656, titles[state], medium, color)
+    status = titles[state]
+    if series != "U195" and state == "retry":
+        retries = sum(t <= tick and e == "retry" for t, e, _ in row["decisions"])
+        status = f"Мозг запросил повтор {retries}"
+    text(24, 656, status, medium, color)
     if tick in delta:
+        metric = "Ошибка центра" if series == "U195" else "До центра ячейки"
         text(
             466,
             660,
-            f"Ошибка центра по журналу   {delta[tick]:.2f} мм     /     допуск 2 мм".replace(
+            f"{metric} по журналу   {delta[tick]:.2f} мм     /     допуск 2 мм".replace(
                 ".", ","
             ),
             medium,
         )
     else:
-        text(466, 660, "Цель   ·   верхняя правая часть мяча", medium)
+        text(466, 660, target or "Цель   ·   верхняя правая часть мяча", medium)
     d.rounded_rectangle((24, 709, 1319, 852), 12, PANEL)
     text(42, 723, "Углы в радианах", small, FAINT)
     text(42, 761, "Выход ACT", medium)

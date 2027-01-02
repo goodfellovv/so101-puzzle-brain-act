@@ -1,0 +1,8 @@
+model 5e0d140a116e037428482114ca657c4ee0ef419259cdf15042eb747959abcc28 tensors 503 correct 144 passed True
+real 27.95
+user 10.28
+sys 2.31
+model 5e0d140a116e037428482114ca657c4ee0ef419259cdf15042eb747959abcc28 tensors 503 correct 144 passed True
+real 31.44
+user 11.34
+sys 2.54

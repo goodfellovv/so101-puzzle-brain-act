@@ -1,0 +1,39 @@
+rendered 0 birds
+rendered 1 forest
+rendered 2 garden
+rendered 3 music
+rendered 4 ocean
+rendered 5 toys
+rendered 6 transport
+rendered 7 zoo
+rendered 8 birds
+rendered 9 forest
+rendered 10 garden
+rendered 11 music
+rendered 12 ocean
+rendered 13 toys
+rendered 14 transport
+rendered 15 zoo
+real 23.36
+user 8.32
+sys 2.15
+0 birds 24 True [] [False, False]
+1 forest 24 True [] [False, False]
+2 garden 24 True [] [False, False]
+3 music 24 True [] [False, False]
+4 ocean 24 True [] [False, False]
+5 toys 24 True [] [False, False]
+6 transport 24 True [] [False, False]
+7 zoo 24 True [] [False, False]
+8 birds 24 True [] [False, False]
+9 forest 24 True [] [False, False]
+10 garden 24 True [] [False, False]
+11 music 24 True [] [False, False]
+12 ocean 24 True [] [False, False]
+13 toys 24 True [] [False, False]
+14 transport 24 True [] [False, False]
+15 zoo 24 True [] [False, False]
+{'correct': 384, 'total': 384, 'complete': 16, 'false_accept': 0, 'rejected': 32, 'boxes': 16, 'passed': True}
+real 25.58
+user 9.11
+sys 2.17

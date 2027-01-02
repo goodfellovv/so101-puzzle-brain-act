@@ -5,9 +5,9 @@ import argparse
 import mujoco
 import numpy as np
 import torch
-from torch import nn
 from torch.nn import functional as F
 
+from corrective_policy import SquareEvidence
 from evaluate import checksum
 from pixel_layout import set_cubes
 from reference_policy import build
@@ -32,54 +32,6 @@ GROUPS = {
     "test": (59487136, 12, 148916),
 }
 SIZE = 48
-
-
-class SquareEvidence(nn.Module):
-    """Attention over local visual matches without a coordinate or angle readout."""
-
-    def __init__(self):
-        super().__init__()
-        self.window = nn.Linear(2, 4 * 28 * 28 * 2)
-        self.token = nn.Sequential(
-            nn.Linear(6, 24), nn.SiLU(), nn.Linear(24, 12), nn.SiLU()
-        )
-        self.output = nn.Sequential(nn.Linear(36, 24), nn.SiLU(), nn.Linear(24, 2))
-
-    def patches(self, view, site):
-        grid = self.window(site).view(-1, 4 * 28, 28, 2)
-        glimpse = F.grid_sample(view, grid, align_corners=False)
-        return glimpse.unflatten(2, (4, 28)).transpose(1, 2)
-
-    @staticmethod
-    def signals(views, reference):
-        a, b = views.flatten(0, 1), reference.flatten(0, 1)
-        local = F.unfold(a, 16).reshape(len(a), 3, 256, 169)
-        ref = b[:, :, 4:-4, 4:-4].reshape(len(a), 3, 256, 1)
-        left = local - local.mean(2, keepdim=True)
-        right = ref - ref.mean(2, keepdim=True)
-        colour = (local.mean(2) - ref.mean(2)).abs()
-
-        def affinity(x, y):
-            return F.cosine_similarity(
-                x.flatten(1, 2), y.flatten(1, 2), dim=1, eps=0.005
-            )
-
-        similarity = affinity(left, right)
-        contrast = affinity(local - 0.5, ref - 0.5)
-        loss = (local - ref).abs().mean((1, 2))
-        return (
-            torch.cat([colour, torch.stack([similarity, contrast, loss], 1)], 1)
-            .transpose(1, 2)
-            .unflatten(0, (-1, 4))
-        )
-
-    def decide(self, features, piece):
-        tokens = self.token(features).amax(2)
-        chosen = (piece[:, None] @ tokens).squeeze(1)
-        return self.output(torch.cat([chosen, tokens.mean(1), tokens.amin(1)], 1))
-
-    def forward(self, view, site, reference, piece):
-        return self.decide(self.signals(self.patches(view, site), reference), piece)
 
 
 def calibration():

@@ -8,10 +8,9 @@ import argparse
 
 import numpy as np
 import torch
-from torch import nn
 from torch.nn import functional as F
 
-from brain_act.neural import hard
+from corrective_policy import CorrectiveReadout, MotionQuery
 from evaluate import checksum
 from training.kit_data import prepare
 from training.unseen_carry_contacts import Replay
@@ -24,50 +23,6 @@ from training.unseen_two_sides import END, START, example
 
 PATH = MODELS / "u251.pt"
 NEW = MODELS / "u253.pt"
-
-
-class MotionQuery(nn.Module):
-    """Attention over a joint proposal, recurrently conditioned on sensor feedback."""
-
-    def __init__(self, width=48, size=300, two_scale=False):
-        super().__init__()
-        self.two_scale = two_scale
-        self.sensor = nn.Sequential(nn.Linear(12, 32), nn.SiLU(), nn.Linear(32, 2))
-        self.embedding = nn.Linear(size, width, bias=False)
-        self.project = nn.Linear(2 * (width + 1), size, bias=False)
-
-    def initial(self, n):
-        return self.project.weight.new_zeros(n, self.embedding.out_features + 12)
-
-    def scores(self, h, last, target, q):
-        move = (q - last).abs()
-        delta = torch.cat([move, move * 10 if self.two_scale else (q - target).abs()], 1)
-        signal = self.sensor(torch.log1p(1000 * delta))
-        context = F.pad(h, (0, 1), value=1.0)
-        key = signal.softmax(1).unsqueeze(2) * context.unsqueeze(1)
-        return self.project(key.flatten(1)), signal
-
-    def forward(self, chunk, q, state):
-        h, last, target = state.split([self.embedding.out_features, 6, 6], dim=1)
-        scores, _ = self.scores(h, last, target, q)
-        query = hard(scores)
-        raw = (query[:, None] @ chunk).squeeze(1)
-        return raw, torch.cat([self.embedding(query), q, raw], 1)
-
-
-class CorrectiveReadout(nn.Module):
-    def __init__(self, two_scale=False):
-        super().__init__()
-        self.propose = nn.Sequential(nn.Linear(2, 96), nn.Tanh())
-        self.decode = nn.Linear(4 * 96, 300 * 6, bias=False)
-        self.reader = MotionQuery(two_scale=two_scale)
-
-    def chunk(self, cell, site):
-        key = cell[:, :, None] * self.propose(site)[:, None, :]
-        return self.decode(key.flatten(1)).reshape(len(key), 300, 6)
-
-    def forward(self, cell, site, q, state):
-        return self.reader(self.chunk(cell, site), q, state)
 
 
 def install(net):

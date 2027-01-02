@@ -3,40 +3,16 @@
 import argparse
 
 import torch
-from torch import nn
 from torch.nn import functional as F
 
 from brain_act.closed import PairedRest
+from corrective_policy import ReturnView
 from evaluate import checksum
 from training.kit_data import prepare
 from training.unseen_grip_data import DATA, MODELS
 from training.unseen_return import base, pairs, score, split, validate
 
 PATH = MODELS / "u237.pt"
-
-
-class ReturnView(nn.Module):
-    """Fixed crop already provided by the brain. No explicit pose or coordinates."""
-
-    def __init__(self):
-        super().__init__()
-        self.encode = nn.Sequential(
-            nn.Conv2d(12, 12, 3, 2, 1),
-            nn.SiLU(),
-            nn.Conv2d(12, 16, 3, 2, 1),
-            nn.SiLU(),
-            nn.Conv2d(16, 16, 3, 1, 1),
-            nn.SiLU(),
-            nn.Flatten(),
-            nn.Linear(16 * 15 * 6, 32),
-            nn.SiLU(),
-            nn.Linear(32, 2),
-        )
-
-    def forward(self, rgb, ref):
-        delta = (rgb - ref) * 4
-        features = torch.cat(((rgb - 0.5) * 2, (ref - 0.5) * 2, delta, delta.abs()), 1)
-        return self.encode(features)
 
 
 def train():

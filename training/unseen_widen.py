@@ -97,15 +97,18 @@ def run(archive):
                     count += int(check_one(net, z, row)[n])
             totals.append(count)
             del net
+    passed = totals[0] == 10 and totals[1] >= 9
     print(
         "stopped",
         totals[0],
         "recognized",
         totals[1],
         "passed",
-        totals[0] == 10 and totals[1] >= 9,
+        passed,
         flush=True,
     )
+    if not passed:
+        raise RuntimeError("Paired first-action test failed")
 
 
 if __name__ == "__main__":

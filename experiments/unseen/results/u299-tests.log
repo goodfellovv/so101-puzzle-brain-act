@@ -1,0 +1,31 @@
+..F                                                                      [100%]
+=================================== FAILURES ===================================
+________________ test_reject_conflicts_and_incompatible_sources ________________
+
+    def test_reject_conflicts_and_incompatible_sources():
+        a, b = map(example, (1, 2))
+        with pytest.raises(ValueError, match="Conflicting"):
+            extend(extend(a, b), b)
+        b["common"][0] = 2
+        with pytest.raises(ValueError, match="Different"):
+            extend(a, b)
+        b["common"][0] = 1
+        b["top"] = b["top"][1:]
+        with pytest.raises(ValueError, match="top"):
+            extend(a, b)
+        x = extend(a, example(2))
+>       x["goal"]["weight"][0, 18] = -1
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       RuntimeError: Inplace update to inference tensor outside InferenceMode is not allowed.You can make a clone to get a normal tensor before doing inplace update.See https://github.com/pytorch/rfcs/pull/17 for more details.
+
+tests/test_unseen_open.py:85: RuntimeError
+1 failed, 2 passed in 11.03s
+real 15.84
+user 5.57
+sys 1.40
+Correct construction of invalid test input under torch.inference_mode and rerun.
+..........                                                               [100%]
+10 passed in 35.18s
+real 40.83
+user 13.91
+sys 3.42

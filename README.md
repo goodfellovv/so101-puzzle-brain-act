@@ -1,5 +1,7 @@
 # SO-101 · Сборка картинок из четырёх кубиков в MuJoCo
 
+[Добавление новых комплектов и отказ от незнакомого названия, модель на 42 картинки](experiments/unseen/OPEN.md)
+
 ## Перенос на игрушки и 30 команд в одной модели
 
 После фиксации U191 создали [шесть новых рисунков](experiments/unseen/cards/toys.png) и зарегистрировали 24 грани без обучения. Три серии по десять новых раскладок выполнены с одними весами U194. [Полные сборки игрушек](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-kits-u194/unseen/SO101-u194.mp4?download=true) дали **7/10**, [неполные комплекты](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-kits-u194/unseen/SO101-u195.mp4?download=true) — **6/10**, [все шесть фруктов](https://huggingface.co/goodfellovv/so101-puzzle-brain-act/resolve/unseen-kits-u194/unseen/SO101-u196.mp4?download=true) — **6/10**. Подтверждение включает остановку сети и физическое воспроизведение команд. Порог полной серии 8/10.

@@ -106,11 +106,15 @@ def dataset(seed):
 
 
 def first(head, x):
-    return head(F.pad(x[:, :1], (0, 1)), torch.zeros(len(x), 16))[0][:, 0]
+    return head(
+        F.pad(x[:, :1], (0, 1)), torch.zeros(len(x), getattr(head, "width", 16))
+    )[0][:, 0]
 
 
 def sequence(head, x):
-    return head(F.pad(x, (0, 1), value=1), torch.zeros(len(x), 16))[0]
+    return head(
+        F.pad(x, (0, 1), value=1), torch.zeros(len(x), getattr(head, "width", 16))
+    )[0]
 
 
 def batch(net, inputs, n=24):
@@ -195,8 +199,10 @@ def written(encoder, net, patches):
 
 
 @torch.inference_mode()
-def interval():
-    enc, gate = tokens(), load_gate()
+def interval(gate=None):
+    enc = tokens()
+    if gate is None:
+        gate = load_gate()
     ok = 0
     for i in range(12):
         row, q, _, _, final = data(i)

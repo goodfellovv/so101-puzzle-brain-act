@@ -23,13 +23,15 @@ from training.unseen_texture import read
 from training.unseen_two_sides import END, START, example
 
 PATH = MODELS / "u251.pt"
+NEW = MODELS / "u253.pt"
 
 
 class MotionQuery(nn.Module):
     """Attention over a joint proposal, recurrently conditioned on sensor feedback."""
 
-    def __init__(self, width=48, size=300):
+    def __init__(self, width=48, size=300, two_scale=False):
         super().__init__()
+        self.two_scale = two_scale
         self.sensor = nn.Sequential(nn.Linear(12, 32), nn.SiLU(), nn.Linear(32, 2))
         self.embedding = nn.Linear(size, width, bias=False)
         self.project = nn.Linear(2 * (width + 1), size, bias=False)
@@ -38,7 +40,8 @@ class MotionQuery(nn.Module):
         return self.project.weight.new_zeros(n, self.embedding.out_features + 12)
 
     def scores(self, h, last, target, q):
-        delta = torch.cat([(q - last).abs(), (q - target).abs()], 1)
+        move = (q - last).abs()
+        delta = torch.cat([move, move * 10 if self.two_scale else (q - target).abs()], 1)
         signal = self.sensor(torch.log1p(1000 * delta))
         context = F.pad(h, (0, 1), value=1.0)
         key = signal.softmax(1).unsqueeze(2) * context.unsqueeze(1)
@@ -53,11 +56,11 @@ class MotionQuery(nn.Module):
 
 
 class CorrectiveReadout(nn.Module):
-    def __init__(self):
+    def __init__(self, two_scale=False):
         super().__init__()
         self.propose = nn.Sequential(nn.Linear(2, 96), nn.Tanh())
         self.decode = nn.Linear(4 * 96, 300 * 6, bias=False)
-        self.reader = MotionQuery()
+        self.reader = MotionQuery(two_scale=two_scale)
 
     def chunk(self, cell, site):
         key = cell[:, :, None] * self.propose(site)[:, None, :]
@@ -128,11 +131,12 @@ def replay_sequences(net):
     return int(ok.sum())
 
 
-def train():
+def train(two_scale=False):
+    path = NEW if two_scale else PATH
     prepare()
-    assert not PATH.exists()
+    assert not path.exists()
     torch.manual_seed(816442)
-    model = MotionQuery()
+    model = MotionQuery(two_scale=two_scale)
     fit = examples("fit")
     dev = examples("dev")
     print(
@@ -166,10 +170,10 @@ def train():
             continuous = replay_sequences(model) if enough else -1
             print(step, "mistakes", miss, "continuous", continuous, flush=True)
             if continuous == 16 and enough:
-                module = install(CorrectiveReadout())
+                module = install(CorrectiveReadout(two_scale))
                 module.reader.load_state_dict(model.state_dict())
-                torch.save(module.state_dict(), PATH)
-                print("selected", step, checksum(PATH), "passed True", flush=True)
+                torch.save(module.state_dict(), path)
+                print("selected", step, checksum(path), "passed True", flush=True)
                 return
             cost = sum(miss)
             if cost < best:
@@ -219,10 +223,10 @@ def trial(env, net, i):
 
 
 @torch.inference_mode()
-def validate():
+def validate(two_scale=False):
     prepare()
-    net = CorrectiveReadout().eval()
-    net.load_state_dict(read(PATH))
+    net = CorrectiveReadout(two_scale).eval()
+    net.load_state_dict(read(NEW if two_scale else PATH))
     env = Replay()
     results = []
     try:
@@ -246,4 +250,6 @@ def validate():
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--test", action="store_true")
-    (validate if p.parse_args().test else train)()
+    p.add_argument("--two-scale", action="store_true")
+    args = p.parse_args()
+    (validate if args.test else train)(args.two_scale)

@@ -1,0 +1,8 @@
+examples [[14448, 12423], [4816, 4126]]
+25 mistakes [913, 246] continuous -1
+50 mistakes [16, 10] continuous -1
+75 mistakes [0, 3] continuous 16
+selected 75 2f0673f99c2abe44d7f0ec14441da46f821e4165cb7b124d0de023676eed6bb9 passed True
+real 12.99
+user 9.45
+sys 1.81

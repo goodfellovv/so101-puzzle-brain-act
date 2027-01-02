@@ -1,0 +1,3566 @@
+{
+  "summary": {
+    "selected": 64,
+    "selected_inventory": 62,
+    "abstained": 32,
+    "abstained_inventory": 32,
+    "passed": true
+  },
+  "seed": 90148921,
+  "model": "1b5a8271dd8854d06c58a317dc4cdb82c5bc89f36cfa42392a763553874d5a8e",
+  "rows": [
+    {
+      "index": 0,
+      "command": "Собери краба.",
+      "expected": [
+        6,
+        5,
+        [
+          1
+        ]
+      ],
+      "hashes": [
+        "2c6bbf0ad4f1dd03c7bc95d959ac0045e4c09d2ee8904f6feb8ba81e83f7fb24",
+        "efcfe3f334db33c81866c1f00dab1394972057ea8566d691bacfa0ba95ff1b7c",
+        "b812fdb02b5a76e99c3cd9c9ffd8fec472e72263119166d51addd96418476576"
+      ],
+      "event": "start",
+      "collection": [
+        6
+      ],
+      "goal": [
+        1,
+        5,
+        0,
+        1
+      ],
+      "count": 1,
+      "parts": [
+        1
+      ],
+      "output_rad": [
+        1.388517141342163,
+        -1.0376912355422974,
+        1.0373640060424805,
+        0.4487819969654083,
+        -0.011496414430439472,
+        0.8500000238418579
+      ],
+      "correct": true,
+      "exact": true
+    },
+    {
+      "index": 1,
+      "command": "Собери краба.",
+      "expected": [
+        13,
+        2,
+        [
+          3
+        ]
+      ],
+      "hashes": [
+        "a5e75af550e6b825abed9a04152be8af7bc9a4d1222b77c697d636fa863fa1ff",
+        "5626662e48ad696101688f2980226114cd0f7895658b84640beded8b42d44f8c",
+        "1ced3443f0a4f13e3fab3d620bb62af8bc0f3a19d1ae8c53551a42a49d51632c"
+      ],
+      "event": "start",
+      "collection": [
+        13
+      ],
+      "goal": [
+        3,
+        2,
+        0,
+        3
+      ],
+      "count": 1,
+      "parts": [
+        3
+      ],
+      "output_rad": [
+        1.4038856029510498,
+        -1.067743182182312,
+        1.0554288625717163,
+        0.4436573088169098,
+        -0.010483757592737675,
+        0.8500000238418579
+      ],
+      "correct": true,
+      "exact": true
+    },
+    {
+      "index": 2,
+      "command": "Собери краба.",
+      "expected": [
+        6,
+        5,
+        [
+          1,
+          2
+        ]
+      ],
+      "hashes": [
+        "74aa07689a83f7369de20f12956b69b85a8abb544e8734344bb1a05b84088df1",
+        "9555ee58b1d51cd620e62b3faeecc520c245e20e62347940fa41f3ef6bf7cce5",
+        "7fa45c8c550a4b9bcbc3c1d703bd4b4de4aee30b9ad3898a37ad10b78c2a1561"
+      ],
+      "event": "start",
+      "collection": [
+        6
+      ],
+      "goal": [
+        1,
+        5,
+        0,
+        1
+      ],
+      "count": 2,
+      "parts": [
+        1,
+        2
+      ],
+      "output_rad": [
+        1.3869132995605469,
+        -1.0384511947631836,
+        1.04094660282135,
+        0.44327592849731445,
+        -0.002767922356724739,
+        0.8500000238418579
+      ],
+      "correct": true,
+      "exact": true
+    },
+    {
+      "index": 3,
+      "command": "Собери краба.",
+      "expected": [
+        13,
+        2,
+        [
+          2,
+          3
+        ]
+      ],
+      "hashes": [
+        "29843e9d1774a99cac550e117b8448b860fcb96b8a50865d776739e7edfc3055",
+        "368d4c843cad1d5c8397ffa84d12605569c7da503c626a73f0ed35c74e280784",
+        "ce42140074ee92b92704cad07f3d6b2db73916b9545f360d341e7f979fecfd48"
+      ],
+      "event": "start",
+      "collection": [
+        13
+      ],
+      "goal": [
+        3,
+        2,
+        0,
+        3
+      ],
+      "count": 2,
+      "parts": [
+        2,
+        3
+      ],
+      "output_rad": [
+        1.410936713218689,
+        -1.050793170928955,
+        1.0457406044006348,
+        0.4253019690513611,
+        0.0023820889182388783,
+        0.8500000238418579
+      ],
+      "correct": true,
+      "exact": true
+    },
+    {
+      "index": 4,
+      "command": "Собери краба.",
+      "expected": [
+        6,
+        5,
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "hashes": [
+        "5630ae9ebd4d913efbccc2def5d463758193c4943fb173d812605a1da3204a3f",
+        "cc577cdf1b8f2b12d6a9cf54c1942e0bcbef7eb691e396e10846223e975f9cca",
+        "30728d6a71e2ca7433146aba885b172e0e856d09294150d0e373688f06dd41bf"
+      ],
+      "event": "start",
+      "collection": [
+        6
+      ],
+      "goal": [
+        2,
+        5,
+        0,
+        2
+      ],
+      "count": 3,
+      "parts": [
+        1,
+        2,
+        3
+      ],
+      "output_rad": [
+        1.3950169086456299,
+        -1.0449341535568237,
+        1.0585031509399414,
+        0.4533599019050598,
+        0.00799082312732935,
+        0.8500000238418579
+      ],
+      "correct": true,
+      "exact": true
+    },
+    {
+      "index": 5,
+      "command": "Собери краба.",
+      "expected": [
+        13,
+        2,
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "hashes": [
+        "2173b3b0008129315c286cab59c54597a03f7893f341994cb0d7be47287db56d",
+        "77db489c0726ddb2e9af9b43e13083d5c1f90f50d9b5b4e08cc41a7efe941bdb",
+        "3f72b6afa675b429b6c275f16995626e91cf05876bb15a76dba56371476a9310"
+      ],
+      "event": "start",
+      "collection": [
+        13
+      ],
+      "goal": [
+        3,
+        2,
+        0,
+        3
+      ],
+      "count": 3,
+      "parts": [
+        1,
+        2,
+        3
+      ],
+      "output_rad": [
+        1.3896186351776123,
+        -1.0652527809143066,
+        1.03763747215271,
+        0.4506898522377014,
+        0.015504073351621628,
+        0.8500000238418579
+      ],
+      "correct": true,
+      "exact": true
+    },
+    {
+      "index": 6,
+      "command": "Собери краба.",
+      "expected": [
+        6,
+        5,
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ],
+      "hashes": [
+        "5ab0f09fbff7a06e0bc7c37bf156065ae4ca01d8480233291198be57acf43cc3",
+        "cf9e3609fb44e3cbf359bb91c4096d2b52f02ce8ae7c3ac7f09de33ab39f7717",
+        "5880b237c222ab60044764b17bc5585f6fcd2920c61105c875500a813b041dac"
+      ],
+      "event": "start",
+      "collection": [
+        6
+      ],
+      "goal": [
+        3,
+        5,
+        0,
+        3
+      ],
+      "count": 4,
+      "parts": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "output_rad": [
+        1.4022164344787598,
+        -1.0316822528839111,
+        1.0659375190734863,
+        0.4250096380710602,
+        -0.016037791967391968,
+        0.8500000238418579
+      ],
+      "correct": true,
+      "exact": true
+    },
+    {
+      "index": 7,
+      "command": "Собери краба.",
+      "expected": [
+        13,
+        2,
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ],
+      "hashes": [
+        "ced65143388659ca5d3cba845575ed7fbbe03bb36489a7dabe244a51854bb4d6",
+        "cbf92c7c4d881974bd8e0a2068eb1e4243e887792447fb137fa7d1bd1fa10126",
+        "f2f740e7c06dff869030e7d4c62ad9ae613dee73e8825cfe5cfc28108682b3c3"
+      ],
+      "event": "start",
+      "collection": [
+        13
+      ],
+      "goal": [
+        1,
+        2,
+        0,
+        1
+      ],
+      "count": 4,
+      "parts": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "output_rad": [
+        1.4118822813034058,
+        -1.0373302698135376,
+        1.0467593669891357,
+        0.45044270157814026,
+        -0.009105494245886803,
+        0.8500000238418579
+      ],
+      "correct": true,
+      "exact": true
+    },
+    {
+      "index": 8,
+      "command": "Собери краба.",
+      "expected": [
+        6,
+        5,
+        [
+          3
+        ]
+      ],
+      "hashes": [
+        "08a1f7236a7cfce9646887493ca302dd70ff74eea13e3c0cb6a095d9ff098020",
+        "90d8898f8975db9b322ab16589cbbb4cecc773a36f0d20f79b0a5b93b42ac010",
+        "5f207f69b0eefaaa31032d05e86b6fe912eb9c8958fa3131ccb880d2754aa6a0"
+      ],
+      "event": "start",
+      "collection": [
+        6
+      ],
+      "goal": [
+        3,
+        5,
+        0,
+        3
+      ],
+      "count": 1,
+      "parts": [
+        3
+      ],
+      "output_rad": [
+        1.403014898300171,
+        -1.0314427614212036,
+        1.040986180305481,
+        0.44193235039711,
+        -0.018261626362800598,
+        0.8500000238418579
+      ],
+      "correct": true,
+      "exact": true
+    },
+    {
+      "index": 9,
+      "command": "Собери краба.",
+      "expected": [
+        13,
+        2,
+        [
+          0
+        ]
+      ],
+      "hashes": [
+        "1e7f5346c1960f5e135b0c028fffdbfe3f587f7f31f641ec517bb2b5c4dabf01",
+        "30d296245a2a130ac628ab8786b3ae17d50fd97048d6f9b810e1aad4d9e5bfd8",
+        "c34f2e63736be60a343ecadd779e1c9bbc53b88a486ebec5bbcde9f93674ebd1"
+      ],
+      "event": "start",
+      "collection": [
+        13
+      ],
+      "goal": [
+        0,
+        2,
+        0,
+        0
+      ],
+      "count": 1,
+      "parts": [
+        0
+      ],
+      "output_rad": [
+        1.395838975906372,
+        -1.0602197647094727,
+        1.0299417972564697,
+        0.4493675231933594,
+        0.007908678613603115,
+        0.8500000238418579
+      ],
+      "correct": true,
+      "exact": true
+    },
+    {
+      "index": 10,
+      "command": "Собери краба.",
+      "expected": [
+        6,
+        5,
+        [
+          1,
+          2
+        ]
+      ],
+      "hashes": [
+        "6584e2520fc08ec23cf2ab0f116054707fc4236355db3a71e8b3749f246e93f4",
+        "9a372b4520ed7c394bff5f30b0403b078afb542590de1e13ca53c4fe037be89b",
+        "7ee820ff66b09e52829671af6681c68a43d1195d9de29706a8804c49f78b549a"
+      ],
+      "event": "start",
+      "collection": [
+        6
+      ],
+      "goal": [
+        2,
+        5,
+        0,
+        2
+      ],
+      "count": 2,
+      "parts": [
+        1,
+        2
+      ],
+      "output_rad": [
+        1.4093350172042847,
+        -1.065440058708191,
+        1.035927176475525,
+        0.4419761896133423,
+        0.00017071304318960756,
+        0.8500000238418579
+      ],
+      "correct": true,
+      "exact": true
+    },
+    {
+      "index": 11,
+      "command": "Собери краба.",
+      "expected": [
+        13,
+        2,
+        [
+          0,
+          1
+        ]
+      ],
+      "hashes": [
+        "ffdc060149efc7d268c25f193b485ec2230714b5c12c0a464bffe743cecf712c",
+        "b08d13920e31ccf71ac7f52ea49fb4c550244906706751981762335a51045e32",
+        "6631b66cf8a238d904c29faf685baf6738442cc715899afaebcf89eb87d8fb0e"
+      ],
+      "event": "start",
+      "collection": [
+        13
+      ],
+      "goal": [
+        0,
+        2,
+        0,
+        0
+      ],
+      "count": 2,
+      "parts": [
+        0,
+        1
+      ],
+      "output_rad": [
+        1.3998011350631714,
+        -1.0664399862289429,
+        1.048707127571106,
+        0.4439517855644226,
+        0.008631306700408459,
+        0.8500000238418579
+      ],
+      "correct": true,
+      "exact": true
+    },
+    {
+      "index": 12,
+      "command": "Собери краба.",
+      "expected": [
+        6,
+        5,
+        [
+          0,
+          1,
+          3
+        ]
+      ],
+      "hashes": [
+        "f3fddf910a9d013ac0f5369e386d2b998d1b96c9c518d806ea14e9f5b9a6ccf0",
+        "cf2d8af3a4426d20614173441c4498a422a1be7283dd8c722b929c2919cc4f66",
+        "3063d15578334dae8ffdc50c54ded7f5da63eca7a18515ef6d41521601257a37"
+      ],
+      "event": "start",
+      "collection": [
+        6
+      ],
+      "goal": [
+        1,
+        5,
+        0,
+        1
+      ],
+      "count": 3,
+      "parts": [
+        0,
+        1,
+        3
+      ],
+      "output_rad": [
+        1.385230302810669,
+        -1.0443570613861084,
+        1.051589846611023,
+        0.4375094473361969,
+        -0.013528959825634956,
+        0.8500000238418579
+      ],
+      "correct": true,
+      "exact": true
+    },
+    {
+      "index": 13,
+      "command": "Собери краба.",
+      "expected": [
+        13,
+        2,
+        [
+          0,
+          2,
+          3
+        ]
+      ],
+      "hashes": [
+        "91b2abaa4fa42da7fa2143166675527c1d0d9804668cf14b12ec0bfe27d54ce0",
+        "d5e333d869f6046a2209b11a4b7cbfd48863623bd063fb9e4a0453537c72dc0e",
+        "c28b9c903323abc044fdb53715b7ad7f22ee4efebe30e339c8e9836865c2b911"
+      ],
+      "event": "start",
+      "collection": [
+        13
+      ],
+      "goal": [
+        2,
+        2,
+        0,
+        2
+      ],
+      "count": 3,
+      "parts": [
+        0,
+        2,
+        3
+      ],
+      "output_rad": [
+        1.408617377281189,
+        -1.0635851621627808,
+        1.0430370569229126,
+        0.41864216327667236,
+        0.0009630414424464107,
+        0.8500000238418579
+      ],
+      "correct": true,
+      "exact": true
+    },
+    {
+      "index": 14,
+      "command": "Собери краба.",
+      "expected": [
+        6,
+        5,
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ],
+      "hashes": [
+        "aef96ec7f8fb4debec08be215a926d2ccc6cdb4eed3a9a13c7b99a60e646f954",
+        "09fd1fac89510155cb5208aa92a3c243e0e27bb133cd95343685eeb321ce17e8",
+        "433e6c82c9eb7f520a3b7764bd4e77597cb23d8d3b8b5bee6d2f99a4f1d2b050"
+      ],
+      "event": "start",
+      "collection": [
+        6
+      ],
+      "goal": [
+        3,
+        5,
+        0,
+        3
+      ],
+      "count": 4,
+      "parts": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "output_rad": [
+        1.392674207687378,
+        -1.0551812648773193,
+        1.0474011898040771,
+        0.41801536083221436,
+        0.015226135961711407,
+        0.8500000238418579
+      ],
+      "correct": true,
+      "exact": true
+    },
+    {
+      "index": 15,
+      "command": "Собери краба.",
+      "expected": [
+        13,
+        2,
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ],
+      "hashes": [
+        "6d93bb00742a35c1fc2cf0e326efc574d346cc196a29ad113f6b812b88344a49",
+        "3b572bfeddc8f85e1c1307a76f30096957d86e3f4f7dee2eef83eaa6ed298f67",
+        "e4fa6603fe2e05b6ef4883768220347f2e0d2e6aa57e3a92eb959e1ea7193374"
+      ],
+      "event": "start",
+      "collection": [
+        13
+      ],
+      "goal": [
+        3,
+        2,
+        0,
+        3
+      ],
+      "count": 4,
+      "parts": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "output_rad": [
+        1.413109540939331,
+        -1.0402305126190186,
+        1.062518835067749,
+        0.45293259620666504,
+        -0.002251405967399478,
+        0.8500000238418579
+      ],
+      "correct": true,
+      "exact": true
+    },
+    {
+      "index": 16,
+      "command": "Собери краба.",
+      "expected": [
+        6,
+        5,
+        [
+          3
+        ]
+      ],
+      "hashes": [
+        "d085e2af8b4aa9fd7ff79b3ed151b6e8e99ff00a6efdb18bfb291f72aec70713",
+        "5bd805622de6fb1a82b14fb07fb5fb8c25169145400708e2fc22bc5201848582",
+        "e1e4c60d93434364330c197adab92593fe01ac422a680eee9b29d01495d0af77"
+      ],
+      "event": "start",
+      "collection": [
+        6
+      ],
+      "goal": [
+        3,
+        5,
+        0,
+        3
+      ],
+      "count": 1,
+      "parts": [
+        3
+      ],
+      "output_rad": [
+        1.3850749731063843,
+        -1.0622910261154175,
+        1.0520718097686768,
+        0.44210103154182434,
+        0.009979616850614548,
+        0.8500000238418579
+      ],
+      "correct": true,
+      "exact": true
+    },
+    {
+      "index": 17,
+      "command": "Собери краба.",
+      "expected": [
+        13,
+        2,
+        [
+          1
+        ]
+      ],
+      "hashes": [
+        "a4612500800561f454e725d237666a1e5bd297530673c30bd467d92bcf4beec8",
+        "fce0dde4ad895cbfbc06fa55b1e5c69613b4f7702825d436e364ad8bf98ebb2d",
+        "f9270dfcdb6d29db651e0a30fc91f15f5f54b4599a5be34754f1361d1865c637"
+      ],
+      "event": "start",
+      "collection": [
+        13
+      ],
+      "goal": [
+        1,
+        2,
+        0,
+        1
+      ],
+      "count": 1,
+      "parts": [
+        1
+      ],
+      "output_rad": [
+        1.406844139099121,
+        -1.0270105600357056,
+        1.054474949836731,
+        0.44806599617004395,
+        0.01673383079469204,
+        0.8500000238418579
+      ],
+      "correct": true,
+      "exact": true
+    },
+    {
+      "index": 18,
+      "command": "Собери краба.",
+      "expected": [
+        6,
+        5,
+        [
+          0,
+          2
+        ]
+      ],
+      "hashes": [
+        "c316d2f173285bd8395eee32667b92280adb9991def131424439a9d913d4d5c0",
+        "ce1d19a8cf4dc63f86495cc74f91dfb2acec6a9a38fc02e9505ff5d8079fd31c",
+        "2a3d8a751d3ebb1ee96caff0ccfa21ec434849e83113cd90f77073e8cefe4342"
+      ],
+      "event": "start",
+      "collection": [
+        6
+      ],
+      "goal": [
+        2,
+        5,
+        0,
+        2
+      ],
+      "count": 2,
+      "parts": [
+        0,
+        2
+      ],
+      "output_rad": [
+        1.3984026908874512,
+        -1.0300698280334473,
+        1.0548019409179688,
+        0.42400676012039185,
+        -0.0018871575593948364,
+        0.8500000238418579
+      ],
+      "correct": true,
+      "exact": true
+    },
+    {
+      "index": 19,
+      "command": "Собери краба.",
+      "expected": [
+        13,
+        2,
+        [
+          0,
+          1
+        ]
+      ],
+      "hashes": [
+        "36984c42f91267d5459d87ff9087c2cd9da56a463af1b69b4e4fb508cb31eca8",
+        "a176f40e7f0f2ce01ea52ee4ce4c41ee567d343b462efea74661f8d3dc6dceea",
+        "7ef5af3033772057b086ee813421a2d3c41e73ea6c8d00e73c5513cbbf2c9a07"
+      ],
+      "event": "start",
+      "collection": [
+        13
+      ],
+      "goal": [
+        0,
+        2,
+        0,
+        0
+      ],
+      "count": 2,
+      "parts": [
+        0,
+        1
+      ],
+      "output_rad": [
+        1.3877387046813965,
+        -1.050412893295288,
+        1.035056233406067,
+        0.4391455054283142,
+        -0.013644023798406124,
+        0.8500000238418579
+      ],
+      "correct": true,
+      "exact": true
+    },
+    {
+      "index": 20,
+      "command": "Собери краба.",
+      "expected": [
+        6,
+        5,
+        [
+          0,
+          2,
+          3
+        ]
+      ],
+      "hashes": [
+        "d3123606b5c8b81295071d39972999bd30c1dbbf42b735e8ba6b8c1c16dc8631",
+        "09b56bce3bad20d658d76bef3ecfee4ac8a1dd994a6d1e9a17e26f46f227dbf3",
+        "6c73bfdd67d5b66aa06b09a3d3bb4b1c150b23609a3a694607a1e47e8d51a9dd"
+      ],
+      "event": "start",
+      "collection": [
+        6
+      ],
+      "goal": [
+        2,
+        5,
+        0,
+        2
+      ],
+      "count": 3,
+      "parts": [
+        0,
+        2,
+        3
+      ],
+      "output_rad": [
+        1.376795768737793,
+        -1.065575361251831,
+        1.0329382419586182,
+        0.42954862117767334,
+        0.006541628856211901,
+        0.8500000238418579
+      ],
+      "correct": true,
+      "exact": true
+    },
+    {
+      "index": 21,
+      "command": "Собери краба.",
+      "expected": [
+        13,
+        2,
+        [
+          0,
+          1,
+          2
+        ]
+      ],
+      "hashes": [
+        "eac9c1e7e3e9379032caf37f2d6f95667e821d6035f72179110f393fcd5b1c39",
+        "3146961ffd5ffe75cb12c8dc2a3b12aefd2b1f23fbc60fd4accb6e3212a37aa6",
+        "443ae04547400a0e13b25be38bf303b40c3735af2915816a4aafa5cbd81d4954"
+      ],
+      "event": "start",
+      "collection": [
+        13
+      ],
+      "goal": [
+        0,
+        2,
+        0,
+        0
+      ],
+      "count": 3,
+      "parts": [
+        0,
+        1,
+        2
+      ],
+      "output_rad": [
+        1.3909777402877808,
+        -1.0571092367172241,
+        1.0313912630081177,
+        0.43171045184135437,
+        0.008423206396400928,
+        0.8500000238418579
+      ],
+      "correct": true,
+      "exact": true
+    },
+    {
+      "index": 22,
+      "command": "Собери краба.",
+      "expected": [
+        6,
+        5,
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ],
+      "hashes": [
+        "35ae1bd574bd103d2fda28b56e64fdcb3e7c014ff8de53becd489631da5eb1e7",
+        "53e52ec45596ccab80bbcbaf29d912cec73452146a22637c94451432c7c61e7b",
+        "daa0e0d7350fd0db18c445937b589f4c0e3b9934671f839ae9d7036b4ba495c8"
+      ],
+      "event": "start",
+      "collection": [
+        6
+      ],
+      "goal": [
+        2,
+        5,
+        0,
+        2
+      ],
+      "count": 4,
+      "parts": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "output_rad": [
+        1.4030048847198486,
+        -1.0537395477294922,
+        1.033311128616333,
+        0.4377599060535431,
+        0.008822479285299778,
+        0.8500000238418579
+      ],
+      "correct": true,
+      "exact": true
+    },
+    {
+      "index": 23,
+      "command": "Собери краба.",
+      "expected": [
+        13,
+        2,
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ],
+      "hashes": [
+        "6e51e5167f3fae1353c1833a1c501497eb6a094672a13b65a50d4bce7ddb4ed5",
+        "f4634672b9cf972ba96828e4fd388035bdfd9a955424d0cf435fedb1795e14be",
+        "3347260c558fff67ddf75c865cd7e683a69e9192e0b48510433fb80ea4cc1d4c"
+      ],
+      "event": "start",
+      "collection": [
+        13
+      ],
+      "goal": [
+        1,
+        2,
+        0,
+        1
+      ],
+      "count": 4,
+      "parts": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "output_rad": [
+        1.376863956451416,
+        -1.0290595293045044,
+        1.0579650402069092,
+        0.44210144877433777,
+        0.020906716585159302,
+        0.8500000238418579
+      ],
+      "correct": true,
+      "exact": true
+    },
+    {
+      "index": 24,
+      "command": "Собери краба.",
+      "expected": [
+        6,
+        5,
+        [
+          3
+        ]
+      ],
+      "hashes": [
+        "8f7455eeacf95576911c1553952e0e9189e5fc43fb7c6e11a2bdf7e474964877",
+        "f83ce2eaf57c0c962a7f43d21037ee881c117adbea5fdc07aa85f52dbbe29e09",
+        "cac8e13903cd80b3073be29b3ba2672d4f4ab4baf75d81bf705b033a1190e0bf"
+      ],
+      "event": "start",
+      "collection": [
+        6
+      ],
+      "goal": [
+        3,
+        5,
+        0,
+        3
+      ],
+      "count": 1,
+      "parts": [
+        3
+      ],
+      "output_rad": [
+        1.3792425394058228,
+        -1.0589927434921265,
+        1.0458897352218628,
+        0.44306695461273193,
+        -0.003417869796976447,
+        0.8500000238418579
+      ],
+      "correct": true,
+      "exact": true
+    },
+    {
+      "index": 25,
+      "command": "Собери краба.",
+      "expected": [
+        13,
+        2,
+        [
+          3
+        ]
+      ],
+      "hashes": [
+        "011017e7ef447a3a3d386d8a59b9118ad27b7948d3b13b502e8063f37d0cd7f5",
+        "f2a79a82606b3a5c1ec0a8e2f9db2c0082fc48650a8f394f72b53ef184200e6e",
+        "43135be12e61678336680bffb94e04020ca67b952dc409656dffa359a06ff9ba"
+      ],
+      "event": "start",
+      "collection": [
+        13
+      ],
+      "goal": [
+        3,
+        2,
+        0,
+        3
+      ],
+      "count": 1,
+      "parts": [
+        3
+      ],
+      "output_rad": [
+        1.3903042078018188,
+        -1.0545014142990112,
+        1.0620429515838623,
+        0.45254796743392944,
+        -0.013441739603877068,
+        0.8500000238418579
+      ],
+      "correct": true,
+      "exact": true
+    },
+    {
+      "index": 26,
+      "command": "Собери краба.",
+      "expected": [
+        6,
+        5,
+        [
+          0,
+          2
+        ]
+      ],
+      "hashes": [
+        "94bf353f17faa16bc0048b86332914281347aaa5f61aac6bd027e73bd09770b5",
+        "e4a90fc2b0b20a091f23075a86b0ee38d849a9321137cda32a4de0424b58e467",
+        "abc0c69cb0e4aebd61d64027479638ec63dccfd15e96a94d5f8d7c6746edb77d"
+      ],
+      "event": "start",
+      "collection": [
+        6
+      ],
+      "goal": [
+        2,
+        5,
+        0,
+        2
+      ],
+      "count": 2,
+      "parts": [
+        0,
+        2
+      ],
+      "output_rad": [
+        1.4104092121124268,
+        -1.0628430843353271,
+        1.029281735420227,
+        0.43253597617149353,
+        -0.017751650884747505,
+        0.8500000238418579
+      ],
+      "correct": true,
+      "exact": true
+    },
+    {
+      "index": 27,
+      "command": "Собери краба.",
+      "expected": [
+        13,
+        2,
+        [
+          0,
+          3
+        ]
+      ],
+      "hashes": [
+        "a230779617797e8ab63cc31f25090d97fbed2789ea97dfa932ea97ec2a725879",
+        "de44da1f213eba0e5ed8295393b8429d9309bd2c292adf870f89bc3841b73b9c",
+        "28553be95e0516c99e0c4884063ad6528aa7b695fc65e791b06be1689b37b95e"
+      ],
+      "event": "start",
+      "collection": [
+        13
+      ],
+      "goal": [
+        0,
+        2,
+        0,
+        0
+      ],
+      "count": 2,
+      "parts": [
+        0,
+        3
+      ],
+      "output_rad": [
+        1.389205813407898,
+        -1.045257806777954,
+        1.0302523374557495,
+        0.442167192697525,
+        0.01277749054133892,
+        0.8500000238418579
+      ],
+      "correct": true,
+      "exact": true
+    },
+    {
+      "index": 28,
+      "command": "Собери краба.",
+      "expected": [
+        6,
+        5,
+        [
+          0,
+          1,
+          3
+        ]
+      ],
+      "hashes": [
+        "f9d744a3fb0457a167173738f9a64e1449f0d94d0db9410079dd426a2baf857d",
+        "82ff160e9c78320a4464b603bf734638a385496b245e5556c14a7ee893222b2b",
+        "d7c34eb3829957a6b2fce96d8a2281a14c3b747c7cbe42a0bb5318d9dad80989"
+      ],
+      "event": "start",
+      "collection": [
+        6
+      ],
+      "goal": [
+        0,
+        5,
+        0,
+        0
+      ],
+      "count": 3,
+      "parts": [
+        0,
+        1,
+        3
+      ],
+      "output_rad": [
+        1.3986520767211914,
+        -1.0272823572158813,
+        1.0618411302566528,
+        0.4289683997631073,
+        -0.012882329523563385,
+        0.8500000238418579
+      ],
+      "correct": true,
+      "exact": true
+    },
+    {
+      "index": 29,
+      "command": "Собери краба.",
+      "expected": [
+        13,
+        2,
+        [
+          0,
+          1,
+          3
+        ]
+      ],
+      "hashes": [
+        "e73e2a138c86a038ab4c49827c7aa91f45c1873e255861eb979a3a1795defb73",
+        "2ece2aebaeb26aa61f6057119896c9fc039b76fadb0113aefcf409e38702c701",
+        "abd81b01edfd25ff755a92dbc40946a0d4233e7034e43219d82852a3f4e7eb0c"
+      ],
+      "event": "start",
+      "collection": [
+        13
+      ],
+      "goal": [
+        3,
+        2,
+        0,
+        3
+      ],
+      "count": 3,
+      "parts": [
+        0,
+        1,
+        3
+      ],
+      "output_rad": [
+        1.4014267921447754,
+        -1.0422314405441284,
+        1.0510542392730713,
+        0.4379132390022278,
+        0.011324502527713776,
+        0.8500000238418579
+      ],
+      "correct": true,
+      "exact": true
+    },
+    {
+      "index": 30,
+      "command": "Собери краба.",
+      "expected": [
+        6,
+        5,
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ],
+      "hashes": [
+        "ec06fc68d597bfff0fb425e2777add8f94f0fca6c741cce99cef0c66b7cfe1ec",
+        "9ae760e2b7aaf18e7aada0a5a2d4f40feebe20efc127dbb591aad987aae77b02",
+        "f2b704b8a03e9daa317ecf26fa4241b9525891c0e9b9e9a8b14963d37ddd00f3"
+      ],
+      "event": "start",
+      "collection": [
+        6
+      ],
+      "goal": [
+        0,
+        5,
+        0,
+        0
+      ],
+      "count": 4,
+      "parts": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "output_rad": [
+        1.4060554504394531,
+        -1.0558866262435913,
+        1.0576701164245605,
+        0.44501006603240967,
+        -0.018556850031018257,
+        0.8500000238418579
+      ],
+      "correct": true,
+      "exact": true
+    },
+    {
+      "index": 31,
+      "command": "Собери краба.",
+      "expected": [
+        13,
+        2,
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ],
+      "hashes": [
+        "876b8a96401a0fe3b187311917b347fc5113fdbadb5532f6ce7f739ca4b3afa9",
+        "d3d7124e2d8e5b46842690a81718c85943c75236ecff71578bdf2344fa6dbcc9",
+        "f8d1f19c169828751cd848d3ae1cf022e679b0d46d9b3aba0a9eaafb4a605905"
+      ],
+      "event": "start",
+      "collection": [
+        13
+      ],
+      "goal": [
+        1,
+        2,
+        0,
+        1
+      ],
+      "count": 4,
+      "parts": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "output_rad": [
+        1.4131773710250854,
+        -1.027872085571289,
+        1.0553264617919922,
+        0.4464776813983917,
+        -0.018843190744519234,
+        0.8500000238418579
+      ],
+      "correct": true,
+      "exact": true
+    },
+    {
+      "index": 32,
+      "command": "Собери краба.",
+      "expected": null,
+      "hashes": [
+        "ce7c3a3f428704da0fc6de91eb8ab543fef0e4c00341ed1012d1c7309229cac2",
+        "49befe648949b52b9a957c5cfd5c0401df152a5c0e070f6f4336f831f5539e9a",
+        "56ff6e07149c0622003636a667c572381081355e8e3fe4e18ff1f33e270819fc"
+      ],
+      "event": "stop",
+      "collection": [],
+      "goal": null,
+      "count": 0,
+      "parts": [],
+      "output_rad": [
+        1.4136853218078613,
+        -1.039329171180725,
+        1.0602405071258545,
+        0.4493727385997772,
+        0.009588713757693768,
+        0.8500000238418579
+      ],
+      "correct": true,
+      "exact": true
+    },
+    {
+      "index": 33,
+      "command": "Собери краба.",
+      "expected": null,
+      "hashes": [
+        "1bc127106ca7378ca3eeb8e4c7b0a1d08cc5e00fa35aa81a414ffbc52fd0f8b8",
+        "2c2f7bb9e20a346b3e95cf8ec731daf07d3d4a2a679288e7c6dcc51b520efa4b",
+        "a098ed1cb869f2869631755df2abca66caa0bd2b2fdc7219055e159ef30bee2c"
+      ],
+      "event": "stop",
+      "collection": [],
+      "goal": null,
+      "count": 0,
+      "parts": [],
+      "output_rad": [
+        1.3909084796905518,
+        -1.0617685317993164,
+        1.0366077423095703,
+        0.4358554482460022,
+        0.010933681391179562,
+        0.8500000238418579
+      ],
+      "correct": true,
+      "exact": true
+    },
+    {
+      "index": 34,
+      "command": "Собери краба.",
+      "expected": null,
+      "hashes": [
+        "1c530f18ca85a5fd13fe0b0ad9e67f2a334c7b11ff1716210fe1bbc28798e361",
+        "425ba300773f436a4aa57385c75f7d95152dfd6265ba41fab0ce2dcb36f92a07",
+        "d1bb40d6613f7bd19c5575b489e64b715905b14ba4c5ec53787f4c02b8b66301"
+      ],
+      "event": "stop",
+      "collection": [],
+      "goal": null,
+      "count": 0,
+      "parts": [],
+      "output_rad": [
+        1.3814338445663452,
+        -1.0547608137130737,
+        1.0605502128601074,
+        0.4315818250179291,
+        0.008634567260742188,
+        0.8500000238418579
+      ],
+      "correct": true,
+      "exact": true
+    },
+    {
+      "index": 35,
+      "command": "Собери краба.",
+      "expected": null,
+      "hashes": [
+        "cd69f7014680612770c8996ca07b56e857bad839599e4d6630d9fe02da7e7d2b",
+        "fc4186b831dae0d7ed9d34511fcb6be09266f79ad29c6a227619409b01e1459f",
+        "14466697d7caab762e2d7fac99c63cbeee16ad79ce74557d511a8c91f9d6b8b6"
+      ],
+      "event": "stop",
+      "collection": [],
+      "goal": null,
+      "count": 0,
+      "parts": [],
+      "output_rad": [
+        1.3999978303909302,
+        -1.0372645854949951,
+        1.044327974319458,
+        0.43575921654701233,
+        -0.010872927494347095,
+        0.8500000238418579
+      ],
+      "correct": true,
+      "exact": true
+    },
+    {
+      "index": 36,
+      "command": "Собери краба.",
+      "expected": null,
+      "hashes": [
+        "2ca1d196b01fa07429f5dc724a481bf3c81f343adbf65696f16277e7fc6461fc",
+        "00b8d165af53d1c16945638bd43692564a22e666b32347facc3e147dca83ad51",
+        "0faa78d9249e73f727ec62f00378f4a7a834d4d24143814d861bc1be24da51c9"
+      ],
+      "event": "stop",
+      "collection": [],
+      "goal": null,
+      "count": 0,
+      "parts": [],
+      "output_rad": [
+        1.4058151245117188,
+        -1.0561481714248657,
+        1.039489507675171,
+        0.44688257575035095,
+        -0.016300629824399948,
+        0.8500000238418579
+      ],
+      "correct": true,
+      "exact": true
+    },
+    {
+      "index": 37,
+      "command": "Собери краба.",
+      "expected": null,
+      "hashes": [
+        "3914fd5b0efec3d714f238a7e3265ca9683b4f12f44449acaa7d3b3eb2860517",
+        "2167442854fbdb2eb2844037926c43d964b2d05048c795e787630f5d36b6c16d",
+        "1c8b6ce7d432aaec1029fd38c0e1e54a936178bd997fc6cc99b83f5ecbe375ac"
+      ],
+      "event": "stop",
+      "collection": [],
+      "goal": null,
+      "count": 0,
+      "parts": [],
+      "output_rad": [
+        1.3877356052398682,
+        -1.0552090406417847,
+        1.041332721710205,
+        0.43320897221565247,
+        0.009159127250313759,
+        0.8500000238418579
+      ],
+      "correct": true,
+      "exact": true
+    },
+    {
+      "index": 38,
+      "command": "Собери краба.",
+      "expected": null,
+      "hashes": [
+        "37e5b1f94fe04f80c60a87fa6c28876b6ed6fb3b54956c84cb383f7e337843f5",
+        "426ed49c940e93e02d51dc2f09926fe721df270b0c5d004b24c9bdd31aaf593a",
+        "0cf5bd80d50a6f576cfc83c127390480825eba9224e38bef78230b6e9055db00"
+      ],
+      "event": "stop",
+      "collection": [],
+      "goal": null,
+      "count": 0,
+      "parts": [],
+      "output_rad": [
+        1.3787684440612793,
+        -1.0628767013549805,
+        1.0308328866958618,
+        0.44109654426574707,
+        -0.017434818670153618,
+        0.8500000238418579
+      ],
+      "correct": true,
+      "exact": true
+    },
+    {
+      "index": 39,
+      "command": "Собери краба.",
+      "expected": null,
+      "hashes": [
+        "b5479334048ca1e49a35a5e3e63451aaefd47cee625177f01d8729340f0d0e75",
+        "a69679a83b742990687ca4e2e412bbed922102b1de807b66e2e2b10a80129799",
+        "6e3b8d659018ef4ab2e4dd2be549604e2767d6d343d2c89f6e0828664f9a61a1"
+      ],
+      "event": "stop",
+      "collection": [],
+      "goal": null,
+      "count": 0,
+      "parts": [],
+      "output_rad": [
+        1.3882280588150024,
+        -1.0326831340789795,
+        1.0325313806533813,
+        0.4341633915901184,
+        0.0007920526550151408,
+        0.8500000238418579
+      ],
+      "correct": true,
+      "exact": true
+    },
+    {
+      "index": 40,
+      "command": "Собери краба.",
+      "expected": null,
+      "hashes": [
+        "3ff6a8fbd9dc40b8fce53ae46fbfb79919d8a45102d7e5f84bd50d50732c2988",
+        "3e0151fa58e2075251a8496edeb18cc599d0a0c1c295e6fc3093d4e24e6844b2",
+        "3f96166053bddb00b2e706877397bc85d6ed2ea3f6115cfaac998fd876a2892a"
+      ],
+      "event": "stop",
+      "collection": [],
+      "goal": null,
+      "count": 0,
+      "parts": [],
+      "output_rad": [
+        1.3967745304107666,
+        -1.0381956100463867,
+        1.0507512092590332,
+        0.4548889398574829,
+        0.015535996295511723,
+        0.8500000238418579
+      ],
+      "correct": true,
+      "exact": true
+    },
+    {
+      "index": 41,
+      "command": "Собери краба.",
+      "expected": null,
+      "hashes": [
+        "ba3b973522fa748c74dfd325baa9f65949ce308b82608a617b4d91d632fdfd23",
+        "b467673e764f27fa8127369d58553ae62cd490ec464dd318fdf355a78b1abdb6",
+        "46d1fc5586aee2b38ee745fffa03a79b8ebc23879de2f6fccb8ee93a22501bb0"
+      ],
+      "event": "stop",
+      "collection": [],
+      "goal": null,
+      "count": 0,
+      "parts": [],
+      "output_rad": [
+        1.3825033903121948,
+        -1.0600757598876953,
+        1.0620397329330444,
+        0.4342215061187744,
+        0.020202629268169403,
+        0.8500000238418579
+      ],
+      "correct": true,
+      "exact": true
+    },
+    {
+      "index": 42,
+      "command": "Собери краба.",
+      "expected": null,
+      "hashes": [
+        "c3c62e0cb1ae01564546aaff607a2a225da50295fdb958c122651efbb237db1d",
+        "c5fd0e819d38de0fd3f460eb775dbd29e432ad71c8612aeeba4c9953523b52a6",
+        "594cd2eb98ec2fe55ca9bb32093f1a7de42a4de408bd1683df2fec8360a89e79"
+      ],
+      "event": "stop",
+      "collection": [],
+      "goal": null,
+      "count": 0,
+      "parts": [],
+      "output_rad": [
+        1.40195631980896,
+        -1.062343716621399,
+        1.033501386642456,
+        0.43076759576797485,
+        -0.020312990993261337,
+        0.8500000238418579
+      ],
+      "correct": true,
+      "exact": true
+    },
+    {
+      "index": 43,
+      "command": "Собери краба.",
+      "expected": null,
+      "hashes": [
+        "938e79dd280d7aedc8c8bdf1210875d59fb3bf5f9d08dd9dcc94c515ac49c663",
+        "8adc4d0dec2b35d1af551095f03545dbb337ab89717a403ef3719f1f701e636e",
+        "9564ed3090a49663cbe4e2ac4813223e2f0b439b5714007d8054bf3d4bdfdcfb"
+      ],
+      "event": "stop",
+      "collection": [],
+      "goal": null,
+      "count": 0,
+      "parts": [],
+      "output_rad": [
+        1.4164267778396606,
+        -1.0397257804870605,
+        1.0409215688705444,
+        0.42086371779441833,
+        -0.0009419411071576178,
+        0.8500000238418579
+      ],
+      "correct": true,
+      "exact": true
+    },
+    {
+      "index": 44,
+      "command": "Собери краба.",
+      "expected": null,
+      "hashes": [
+        "8164a5750e711361f8b4923dc08981b95006b63992963c37af8baff10de9a508",
+        "c31b114cc81874187e04954096402bf4ec43a4846cd0c7847807956624d0a7c3",
+        "e4409b8e98cb8fcace735e4d9852e000554f1f16ebd9df60f0ff48f86efd9f08"
+      ],
+      "event": "stop",
+      "collection": [],
+      "goal": null,
+      "count": 0,
+      "parts": [],
+      "output_rad": [
+        1.3907395601272583,
+        -1.0399397611618042,
+        1.0547387599945068,
+        0.41862452030181885,
+        0.004126620013266802,
+        0.8500000238418579
+      ],
+      "correct": true,
+      "exact": true
+    },
+    {
+      "index": 45,
+      "command": "Собери краба.",
+      "expected": null,
+      "hashes": [
+        "395e02947c8557d69317e52feb79dad6244dac4347c540c0d52dcb75ecf2ad3e",
+        "02dd083a084296381147159b8652b2292e2b170a641c685fc31044402ff832d0",
+        "7a75018b58fa527bbf207cc0a48d950737737877881e89b44e7322615cc66da7"
+      ],
+      "event": "stop",
+      "collection": [],
+      "goal": null,
+      "count": 0,
+      "parts": [],
+      "output_rad": [
+        1.4045895338058472,
+        -1.0513100624084473,
+        1.067123532295227,
+        0.4568687677383423,
+        -0.01830778829753399,
+        0.8500000238418579
+      ],
+      "correct": true,
+      "exact": true
+    },
+    {
+      "index": 46,
+      "command": "Собери краба.",
+      "expected": null,
+      "hashes": [
+        "0e9c8118593db0cdb167192305ab779a0cdb26e4e0ba57b256e0e57e93e22f6c",
+        "4e6fb83032110b7f969f43af22e67ff85819f8696188cbc1b8c386b3af7642e2",
+        "c5eb2bca0e0df020996c1c6303df3a521999c5db0957e508004c18d8c04592f2"
+      ],
+      "event": "stop",
+      "collection": [],
+      "goal": null,
+      "count": 0,
+      "parts": [],
+      "output_rad": [
+        1.4066044092178345,
+        -1.0462647676467896,
+        1.0453524589538574,
+        0.43839988112449646,
+        -0.020203430205583572,
+        0.8500000238418579
+      ],
+      "correct": true,
+      "exact": true
+    },
+    {
+      "index": 47,
+      "command": "Собери краба.",
+      "expected": null,
+      "hashes": [
+        "09ec6f7f0e470a55b102f787b093395764d7684ddf225379e5149da468b6cd31",
+        "0987395fd1dec10bb02ac02441abded1d9469319964665c94f916c6c82fa6b28",
+        "b683bf1154e3f5fbb889096bac9b11ffaa434b080cea55c5479f45ebc29b8a2b"
+      ],
+      "event": "stop",
+      "collection": [],
+      "goal": null,
+      "count": 0,
+      "parts": [],
+      "output_rad": [
+        1.3885507583618164,
+        -1.0476398468017578,
+        1.028632640838623,
+        0.42482706904411316,
+        0.02043141797184944,
+        0.8500000238418579
+      ],
+      "correct": true,
+      "exact": true
+    },
+    {
+      "index": 48,
+      "command": "Собери парусник.",
+      "expected": [
+        13,
+        1,
+        [
+          1
+        ]
+      ],
+      "hashes": [
+        "81a1096c53074a0c4e7d50d9965147f976d934d9c18b92c4d841642724c5831e",
+        "8bae9261201fdcdb87ada50e83bb9960385b40067c705ebf0b6f17a4eb249fb2",
+        "0edca850b02c0fa7482c8781d473ac177bb06b961b357edbf9c490bd47bff382"
+      ],
+      "event": "start",
+      "collection": [
+        13
+      ],
+      "goal": [
+        1,
+        1,
+        0,
+        1
+      ],
+      "count": 1,
+      "parts": [
+        1
+      ],
+      "output_rad": [
+        1.3847379684448242,
+        -1.0385302305221558,
+        1.0614399909973145,
+        0.4400345981121063,
+        -0.016491608694195747,
+        0.8500000238418579
+      ],
+      "correct": true,
+      "exact": true
+    },
+    {
+      "index": 49,
+      "command": "Собери парусник.",
+      "expected": [
+        12,
+        4,
+        [
+          2
+        ]
+      ],
+      "hashes": [
+        "49372e5ede9f646c381533b6925593dd07cfd1d264dda6d3ecf3ee2ae17c95d8",
+        "9f7c56fdff12fd9767701c82e9158cd03775d7e6d80bfe68ab7d4664ddcb367c",
+        "04020724ec902a441108d1e767852da4142bd539ed3002a7603222c4ef42ca02"
+      ],
+      "event": "start",
+      "collection": [
+        12
+      ],
+      "goal": [
+        2,
+        4,
+        0,
+        2
+      ],
+      "count": 1,
+      "parts": [
+        2
+      ],
+      "output_rad": [
+        1.3821204900741577,
+        -1.058797001838684,
+        1.0562905073165894,
+        0.43894127011299133,
+        0.012474958784878254,
+        0.8500000238418579
+      ],
+      "correct": true,
+      "exact": true
+    },
+    {
+      "index": 50,
+      "command": "Собери парусник.",
+      "expected": [
+        13,
+        1,
+        [
+          1,
+          2
+        ]
+      ],
+      "hashes": [
+        "d91b307cd96daf295da570949e56047ef70168bcc9f0686baae758a77db59db7",
+        "d19356e27e773e3ec190cb730f5efac557bc65a82252ce1aa6595dbf627cd4e9",
+        "0391955eaea74bbcc1dcbd24209322bbeeb0d37b645266936f5ad61ae4f8cbdd"
+      ],
+      "event": "start",
+      "collection": [
+        13
+      ],
+      "goal": [
+        2,
+        1,
+        0,
+        2
+      ],
+      "count": 2,
+      "parts": [
+        1,
+        2
+      ],
+      "output_rad": [
+        1.4026706218719482,
+        -1.0291458368301392,
+        1.032749056816101,
+        0.4398576319217682,
+        -0.0065942686051130295,
+        0.8500000238418579
+      ],
+      "correct": true,
+      "exact": true
+    },
+    {
+      "index": 51,
+      "command": "Собери парусник.",
+      "expected": [
+        12,
+        4,
+        [
+          2,
+          3
+        ]
+      ],
+      "hashes": [
+        "f136fba7d1b236b194db262c0c84383e2dcbde504599c2dbb4bba949d478bcb5",
+        "3fd0f36300bb7fcc0fe65f431d6df76ab903ef63f213f83c501797ac65fe98b7",
+        "bde5d367e42eb6cee07cdfe1ca64dce5c96a3ff323ebf846bbb1d6c8790393e9"
+      ],
+      "event": "start",
+      "collection": [
+        12
+      ],
+      "goal": [
+        3,
+        4,
+        0,
+        3
+      ],
+      "count": 2,
+      "parts": [
+        2,
+        3
+      ],
+      "output_rad": [
+        1.396985411643982,
+        -1.0504424571990967,
+        1.0619693994522095,
+        0.450249046087265,
+        -0.012717422097921371,
+        0.8500000238418579
+      ],
+      "correct": true,
+      "exact": true
+    },
+    {
+      "index": 52,
+      "command": "Собери парусник.",
+      "expected": [
+        13,
+        1,
+        [
+          0,
+          2,
+          3
+        ]
+      ],
+      "hashes": [
+        "893903f794bc68041f71ebd3db4e3b88cbd14bd0ca7ceff8b8f4f9db60cc6b68",
+        "712d96727e9e04d690b1478abf6d524985def7256bb71684488f433696e51837",
+        "fdb8f0ec3f71440b9fd6915619fa90362b1acfcc9390dbcde877e78d87cabc49"
+      ],
+      "event": "start",
+      "collection": [
+        13
+      ],
+      "goal": [
+        2,
+        1,
+        0,
+        2
+      ],
+      "count": 3,
+      "parts": [
+        0,
+        2,
+        3
+      ],
+      "output_rad": [
+        1.3833295106887817,
+        -1.0657873153686523,
+        1.0343714952468872,
+        0.43266141414642334,
+        -0.012776212766766548,
+        0.8500000238418579
+      ],
+      "correct": true,
+      "exact": true
+    },
+    {
+      "index": 53,
+      "command": "Собери парусник.",
+      "expected": [
+        12,
+        4,
+        [
+          0,
+          1,
+          3
+        ]
+      ],
+      "hashes": [
+        "33235000cd1252e21e86412367b9c42b7990de3a5788205f35b8432671e68a4e",
+        "6f07c65382f8ee7146d4998bafa45636b4532094da7df9580be7090d5fef3da3",
+        "99dd73eeb24910d8753fc2ef70f0c89ae413b03a7a287f61c6a379aa21067686"
+      ],
+      "event": "start",
+      "collection": [
+        12
+      ],
+      "goal": [
+        1,
+        4,
+        0,
+        1
+      ],
+      "count": 3,
+      "parts": [
+        0,
+        1,
+        3
+      ],
+      "output_rad": [
+        1.4061284065246582,
+        -1.040549397468567,
+        1.0601041316986084,
+        0.4495795965194702,
+        0.009312313981354237,
+        0.8500000238418579
+      ],
+      "correct": true,
+      "exact": true
+    },
+    {
+      "index": 54,
+      "command": "Собери парусник.",
+      "expected": [
+        13,
+        1,
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ],
+      "hashes": [
+        "998bf2aab98e7ed0c325478c561ff94151cddff8b6f3ab5b0652902ba28e1f9c",
+        "10b03bc2afce3a19aa27f375b1197740cef3905cf7c3a70eecd4984d07c87c71",
+        "292cf10d885ccbc3cd2768b2f8937337d7937d1da31fa5ec42919fdc81fcba42"
+      ],
+      "event": "start",
+      "collection": [
+        13
+      ],
+      "goal": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "count": 4,
+      "parts": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "output_rad": [
+        1.4085240364074707,
+        -1.0369608402252197,
+        1.0294326543807983,
+        0.4477401077747345,
+        -0.015397191978991032,
+        0.8500000238418579
+      ],
+      "correct": true,
+      "exact": true
+    },
+    {
+      "index": 55,
+      "command": "Собери парусник.",
+      "expected": [
+        12,
+        4,
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ],
+      "hashes": [
+        "5c888e570f9d5f8b8cd4d23f61d054ed2c6afcbbe1eae3343e8f126e8ad4f86f",
+        "7d5b651bbef54f22428c9722e8f7ceaca3077265108d644cbf084e083f558fea",
+        "1881603d8ca7106f3530514cde9024620fe3bfe3228603eac574cc22c6f9e7c5"
+      ],
+      "event": "start",
+      "collection": [
+        12
+      ],
+      "goal": [
+        2,
+        4,
+        0,
+        2
+      ],
+      "count": 4,
+      "parts": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "output_rad": [
+        1.4072715044021606,
+        -1.0565944910049438,
+        1.0654834508895874,
+        0.417858362197876,
+        0.018307797610759735,
+        0.8500000238418579
+      ],
+      "correct": true,
+      "exact": true
+    },
+    {
+      "index": 56,
+      "command": "Собери парусник.",
+      "expected": [
+        13,
+        1,
+        [
+          0
+        ]
+      ],
+      "hashes": [
+        "6bf6830693bf34663e16b53936bc6e94f9f4b90a81ea3b8be30abe5b16bb7bc7",
+        "f6613639ae284173a1784b13b6b081b9c71cacb75190e4a98182788123fa700d",
+        "376136f7921c06c18a4b6973b959a41b66a4cede0973893cb8ab5741157cb975"
+      ],
+      "event": "start",
+      "collection": [
+        13
+      ],
+      "goal": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "count": 1,
+      "parts": [
+        0
+      ],
+      "output_rad": [
+        1.398016333580017,
+        -1.0599420070648193,
+        1.0415157079696655,
+        0.43068042397499084,
+        -0.02008785493671894,
+        0.8500000238418579
+      ],
+      "correct": true,
+      "exact": true
+    },
+    {
+      "index": 57,
+      "command": "Собери парусник.",
+      "expected": [
+        12,
+        4,
+        [
+          1
+        ]
+      ],
+      "hashes": [
+        "fc832607290ac8363802f398a9c7c5f9f3991e5a59d587e28b27e780c9046b81",
+        "3ee4e7aa04fa58c9c52ef201ec5fcca703d3f62ab0c31498864193cf4cfe8a04",
+        "af3305d2fefac241c75607aea0f16f3bf01854f3baed6a066f2c1df8e84dfdf3"
+      ],
+      "event": "start",
+      "collection": [
+        12
+      ],
+      "goal": [
+        1,
+        4,
+        0,
+        1
+      ],
+      "count": 1,
+      "parts": [
+        1
+      ],
+      "output_rad": [
+        1.3979252576828003,
+        -1.0334779024124146,
+        1.0529438257217407,
+        0.4351273477077484,
+        -0.00010179128003073856,
+        0.8500000238418579
+      ],
+      "correct": true,
+      "exact": true
+    },
+    {
+      "index": 58,
+      "command": "Собери парусник.",
+      "expected": [
+        13,
+        1,
+        [
+          0,
+          1
+        ]
+      ],
+      "hashes": [
+        "7a5938f687da06e38b9a4f6d50f6ec423db659f2a049d86efc3828e0335ca679",
+        "73171f0a1c7f8269895bb27eb18365fb7456b69f9761288db2833b98f11e77f5",
+        "4c791a221074cbde989d0457f1ab76eadeea6afeaed1c39af1912c10f5cab3a8"
+      ],
+      "event": "start",
+      "collection": [
+        13
+      ],
+      "goal": [
+        1,
+        1,
+        0,
+        1
+      ],
+      "count": 2,
+      "parts": [
+        0,
+        1
+      ],
+      "output_rad": [
+        1.3763976097106934,
+        -1.040235161781311,
+        1.0375005006790161,
+        0.44020986557006836,
+        0.012651771306991577,
+        0.8500000238418579
+      ],
+      "correct": true,
+      "exact": true
+    },
+    {
+      "index": 59,
+      "command": "Собери парусник.",
+      "expected": [
+        12,
+        4,
+        [
+          1,
+          3
+        ]
+      ],
+      "hashes": [
+        "e19a0bb5eefbe4d0437c28633b7428efe43e3f4aecd65633cd31282e35c4f8e2",
+        "bef079241f344c40128e49543001fe3891425ee1aa65e534d030749b07ceb005",
+        "00277071ea2ca4da3e15e47a63edac94e217e9f49b634b169437aecd8fcd9326"
+      ],
+      "event": "start",
+      "collection": [
+        12
+      ],
+      "goal": [
+        3,
+        4,
+        0,
+        3
+      ],
+      "count": 2,
+      "parts": [
+        1,
+        3
+      ],
+      "output_rad": [
+        1.389085054397583,
+        -1.0285205841064453,
+        1.0476882457733154,
+        0.4293553829193115,
+        0.013877250254154205,
+        0.8500000238418579
+      ],
+      "correct": true,
+      "exact": true
+    },
+    {
+      "index": 60,
+      "command": "Собери парусник.",
+      "expected": [
+        13,
+        1,
+        [
+          0,
+          1,
+          3
+        ]
+      ],
+      "hashes": [
+        "055c2a929c53bd162b4b00d038ffb81bedd82265beee4d77e59ee891555ec09e",
+        "5001ead51a81b4749d419a086943352048d1006edd00964bab1eaa9bc93bcc18",
+        "8da1fa02e3643891ce399dde09378d7f91069e16dc694c6fc556a0e9d9ea2f19"
+      ],
+      "event": "start",
+      "collection": [
+        13
+      ],
+      "goal": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "count": 3,
+      "parts": [
+        0,
+        1,
+        3
+      ],
+      "output_rad": [
+        1.4110156297683716,
+        -1.0436804294586182,
+        1.030932068824768,
+        0.4169671833515167,
+        0.010483527556061745,
+        0.8500000238418579
+      ],
+      "correct": true,
+      "exact": true
+    },
+    {
+      "index": 61,
+      "command": "Собери парусник.",
+      "expected": [
+        12,
+        4,
+        [
+          0,
+          1,
+          3
+        ]
+      ],
+      "hashes": [
+        "10bd5e0b56a6b1d780c1720d89ec3d8ae8c4113e078c625d11d70e9347e1f035",
+        "a415df53850fc6d3dae34cc19cad70c3e745400883fb29750db2ac236c4388a1",
+        "95d5885f3134dc091998e0d45cb81cb1ce96452a879f276859b55f0e69fd8db6"
+      ],
+      "event": "start",
+      "collection": [
+        12
+      ],
+      "goal": [
+        3,
+        4,
+        0,
+        3
+      ],
+      "count": 3,
+      "parts": [
+        0,
+        1,
+        3
+      ],
+      "output_rad": [
+        1.4071242809295654,
+        -1.0651392936706543,
+        1.03841233253479,
+        0.4342501759529114,
+        0.008680811151862144,
+        0.8500000238418579
+      ],
+      "correct": true,
+      "exact": true
+    },
+    {
+      "index": 62,
+      "command": "Собери парусник.",
+      "expected": [
+        13,
+        1,
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ],
+      "hashes": [
+        "3dd7f8270fd8b9cc6da2f34a32d026998d97c3c3facfa82afa68d333a17256c4",
+        "231b1c305ab3e7bd0d2c690d062b5c4d1201497b5b84d7599e09f19d10774dcb",
+        "d5590f37a8b646761d72ebb5348ba9af6fdff0d18a825470ca120493e8146a70"
+      ],
+      "event": "start",
+      "collection": [
+        13
+      ],
+      "goal": [
+        2,
+        1,
+        0,
+        2
+      ],
+      "count": 4,
+      "parts": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "output_rad": [
+        1.4164016246795654,
+        -1.0659099817276,
+        1.0505305528640747,
+        0.45584896206855774,
+        0.0045003583654761314,
+        0.8500000238418579
+      ],
+      "correct": true,
+      "exact": true
+    },
+    {
+      "index": 63,
+      "command": "Собери парусник.",
+      "expected": [
+        12,
+        4,
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ],
+      "hashes": [
+        "2ab3242ad69f7c9471b149a0817e6c973f3ec29ef067822f0b8018c322e3ffad",
+        "fcf60b8289e633b271c03a47413fed23c7a7650c23ba1b8dae15547cbe576802",
+        "0a6dfd8efdf33b9989bf7b831c2eeded5079979fa0443a38dd198b2e2b105ca3"
+      ],
+      "event": "start",
+      "collection": [
+        12
+      ],
+      "goal": [
+        3,
+        4,
+        0,
+        3
+      ],
+      "count": 4,
+      "parts": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "output_rad": [
+        1.3892886638641357,
+        -1.0431954860687256,
+        1.0547245740890503,
+        0.4249705970287323,
+        0.002590744523331523,
+        0.8500000238418579
+      ],
+      "correct": true,
+      "exact": true
+    },
+    {
+      "index": 64,
+      "command": "Собери парусник.",
+      "expected": [
+        13,
+        1,
+        [
+          1
+        ]
+      ],
+      "hashes": [
+        "d8a484e9ee25395a92549b162bacf85c9b94cd2d28ebbf5835040f47f85ea210",
+        "5a157aefd145a54abaa6be56f1774db5646af6dffcd7bfa2c4bfa28cac82eaa2",
+        "2d0930ed24451c180e34f49b2fb5eefa6b57524e325b694fc320c1a529722959"
+      ],
+      "event": "start",
+      "collection": [
+        13
+      ],
+      "goal": [
+        1,
+        1,
+        0,
+        1
+      ],
+      "count": 1,
+      "parts": [
+        1
+      ],
+      "output_rad": [
+        1.4144690036773682,
+        -1.0634524822235107,
+        1.0435583591461182,
+        0.45120668411254883,
+        0.02019047923386097,
+        0.8500000238418579
+      ],
+      "correct": true,
+      "exact": true
+    },
+    {
+      "index": 65,
+      "command": "Собери парусник.",
+      "expected": [
+        12,
+        4,
+        [
+          0
+        ]
+      ],
+      "hashes": [
+        "0a950c5409fa2e5932dd302b07ae7c7cc163e48df2db027892984b697bdd6a8f",
+        "ec790c424e1f700e5d2705c8dafc4b750d2c55ba61c5c7c6ad1236553c32d847",
+        "30f0bfddc8ca47ec72492dba479b13fad15d920c7654bed87e7b724036f704fc"
+      ],
+      "event": "start",
+      "collection": [
+        12
+      ],
+      "goal": [
+        0,
+        4,
+        0,
+        0
+      ],
+      "count": 1,
+      "parts": [
+        0
+      ],
+      "output_rad": [
+        1.4146078824996948,
+        -1.0414127111434937,
+        1.042249321937561,
+        0.42520540952682495,
+        -0.015589403919875622,
+        0.8500000238418579
+      ],
+      "correct": true,
+      "exact": true
+    },
+    {
+      "index": 66,
+      "command": "Собери парусник.",
+      "expected": [
+        13,
+        1,
+        [
+          1,
+          2
+        ]
+      ],
+      "hashes": [
+        "13c27d9d46897abaaccfdd380912aba995e2840aefe9abb157aab85f8e33e68a",
+        "d5a0ab304296dd44a4fa442e4a9ef6dbdf864dfc9a9b15abf881a5afc1b31aa8",
+        "ce308a546b14d372883a619ee6f3cccfd1108f3b2aa23c0e0384e20582a5ebd0"
+      ],
+      "event": "start",
+      "collection": [
+        13
+      ],
+      "goal": [
+        2,
+        1,
+        0,
+        2
+      ],
+      "count": 2,
+      "parts": [
+        1,
+        2
+      ],
+      "output_rad": [
+        1.4006915092468262,
+        -1.02672278881073,
+        1.0674254894256592,
+        0.41989666223526,
+        -0.016278134658932686,
+        0.8500000238418579
+      ],
+      "correct": true,
+      "exact": true
+    },
+    {
+      "index": 67,
+      "command": "Собери парусник.",
+      "expected": [
+        12,
+        4,
+        [
+          0,
+          3
+        ]
+      ],
+      "hashes": [
+        "81d6dc2b2c5a7b280aa0d181f02a2d5c197fbf0bb2af93f0281c895cfedb4655",
+        "255c4b35fdbea6493cf2b97552c49885361c63aef7f0aec5efac686e2e30614e",
+        "bf84f146e2a3270b85f589003e4d8b8f3560fe689d0e142dc53671b2bcccb0cf"
+      ],
+      "event": "start",
+      "collection": [
+        12
+      ],
+      "goal": [
+        0,
+        4,
+        0,
+        0
+      ],
+      "count": 2,
+      "parts": [
+        0,
+        3
+      ],
+      "output_rad": [
+        1.3930368423461914,
+        -1.0604612827301025,
+        1.0311213731765747,
+        0.4274241030216217,
+        -0.016037218272686005,
+        0.8500000238418579
+      ],
+      "correct": true,
+      "exact": true
+    },
+    {
+      "index": 68,
+      "command": "Собери парусник.",
+      "expected": [
+        13,
+        1,
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "hashes": [
+        "7da89b7be29d0392354b32aae0ccef6b854742ee1f0e7bce3bbe0fbe4a8d390b",
+        "1132f170f05d99fc77dc88178d2c5ca799ea69898412b7781df2e267bfa2081c",
+        "978bb2a38b492f599746bd907808f3956275b449541c21b571546baae695a4e3"
+      ],
+      "event": "start",
+      "collection": [
+        13
+      ],
+      "goal": [
+        3,
+        1,
+        0,
+        3
+      ],
+      "count": 3,
+      "parts": [
+        1,
+        2,
+        3
+      ],
+      "output_rad": [
+        1.3853394985198975,
+        -1.0410447120666504,
+        1.0501495599746704,
+        0.42380547523498535,
+        0.002042202278971672,
+        0.8500000238418579
+      ],
+      "correct": true,
+      "exact": true
+    },
+    {
+      "index": 69,
+      "command": "Собери парусник.",
+      "expected": [
+        12,
+        4,
+        [
+          0,
+          1,
+          2
+        ]
+      ],
+      "hashes": [
+        "148b2a503e5e76b7b4e08499b29eb8ff08baa45d46bec691c6d6e51b824fe71b",
+        "d19f038613ff1b7580a6af021dcc2a1bfbbd35202ac7bccfa96e01c234fd4ce1",
+        "c735e3026370760d7b2aa19f4308431944b18af91cd9bd8c36bfafeada857bc8"
+      ],
+      "event": "start",
+      "collection": [
+        12
+      ],
+      "goal": [
+        1,
+        4,
+        0,
+        1
+      ],
+      "count": 3,
+      "parts": [
+        0,
+        1,
+        2
+      ],
+      "output_rad": [
+        1.3950579166412354,
+        -1.038185715675354,
+        1.0614866018295288,
+        0.4202157258987427,
+        -0.012809647247195244,
+        0.8500000238418579
+      ],
+      "correct": true,
+      "exact": true
+    },
+    {
+      "index": 70,
+      "command": "Собери парусник.",
+      "expected": [
+        13,
+        1,
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ],
+      "hashes": [
+        "2f17a284a7047cf3177071984e02087c5911411162a38457eec113b3923e7ece",
+        "8101931e2d9d5671419700cf74db414554caef5aace3c0649bf1c6acabecaa97",
+        "eafe13840d4cc0b18250089a173876294f310f10ab9b88c76ce1685d6aafeb8f"
+      ],
+      "event": "start",
+      "collection": [
+        13
+      ],
+      "goal": [
+        1,
+        1,
+        0,
+        1
+      ],
+      "count": 4,
+      "parts": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "output_rad": [
+        1.4114149808883667,
+        -1.028595209121704,
+        1.0604753494262695,
+        0.43030041456222534,
+        0.0070325518026947975,
+        0.8500000238418579
+      ],
+      "correct": true,
+      "exact": true
+    },
+    {
+      "index": 71,
+      "command": "Собери парусник.",
+      "expected": [
+        12,
+        4,
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ],
+      "hashes": [
+        "2b33ae803a126f25e72b27fba87a907170325f2f87659e3a16a218723d87a30c",
+        "a6929d87a05c523a41619dd8a99f58e5ebcced5f5f19f18822f3e773ebae165a",
+        "903cbfcf1922c78fb710be25bcf7385a3d4159051097b8232808a952a8bd1ea7"
+      ],
+      "event": "start",
+      "collection": [
+        12
+      ],
+      "goal": [
+        2,
+        4,
+        0,
+        2
+      ],
+      "count": 4,
+      "parts": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "output_rad": [
+        1.3987743854522705,
+        -1.0573002099990845,
+        1.0662115812301636,
+        0.4513581693172455,
+        0.015255484730005264,
+        0.8500000238418579
+      ],
+      "correct": true,
+      "exact": true
+    },
+    {
+      "index": 72,
+      "command": "Собери парусник.",
+      "expected": [
+        13,
+        1,
+        [
+          3
+        ]
+      ],
+      "hashes": [
+        "3ddcc3fb16cd2a1593c8c8661d81110ab206185b1eb1854d3fcfe76fc36eedba",
+        "e564ecfc7061796bf2df0cf02038ad3180602b3883c038806bfa413e50be97e1",
+        "48bbfe97d2ed9831b020843b0b8bec4a18ab9264adddd3a1d7130e266f5a7ce3"
+      ],
+      "event": "start",
+      "collection": [
+        13
+      ],
+      "goal": [
+        3,
+        1,
+        0,
+        3
+      ],
+      "count": 1,
+      "parts": [
+        3
+      ],
+      "output_rad": [
+        1.3996466398239136,
+        -1.058319091796875,
+        1.0377227067947388,
+        0.45190900564193726,
+        -0.0069134230725467205,
+        0.8500000238418579
+      ],
+      "correct": true,
+      "exact": true
+    },
+    {
+      "index": 73,
+      "command": "Собери парусник.",
+      "expected": [
+        12,
+        4,
+        [
+          0
+        ]
+      ],
+      "hashes": [
+        "193d8f7dd583671a6530b1bb2be4c156d13453c07fbdfa42c502c2200a0d55d5",
+        "664bc565c6d603a8d8fa7d832f8f707e6e8aa0b7a32155f3516b8f4d249c4421",
+        "ce8bd3d5c98b6d3db704ced2c44663699e0130ce4ebce62685707e2a2ddef6db"
+      ],
+      "event": "start",
+      "collection": [
+        12
+      ],
+      "goal": [
+        0,
+        4,
+        0,
+        0
+      ],
+      "count": 2,
+      "parts": [
+        0
+      ],
+      "output_rad": [
+        1.3774505853652954,
+        -1.0289175510406494,
+        1.039347767829895,
+        0.43917542695999146,
+        -0.010449781082570553,
+        0.8500000238418579
+      ],
+      "correct": true,
+      "exact": false
+    },
+    {
+      "index": 74,
+      "command": "Собери парусник.",
+      "expected": [
+        13,
+        1,
+        [
+          1,
+          3
+        ]
+      ],
+      "hashes": [
+        "24c7e49092e36d7fc90b6de831c4976fa07884c6b0ef5ecd202a45e0b4a26525",
+        "2ef193cc220c099c680efe347caa6dd7525ecc79abb051313fd4e32b35fd1990",
+        "60e81c01c5f776dcc82bdc73fd3ef9f5cca6ce53b65a4cd4b330aa217bdd5740"
+      ],
+      "event": "start",
+      "collection": [
+        13
+      ],
+      "goal": [
+        3,
+        1,
+        0,
+        3
+      ],
+      "count": 2,
+      "parts": [
+        1,
+        3
+      ],
+      "output_rad": [
+        1.3976155519485474,
+        -1.0403324365615845,
+        1.0536099672317505,
+        0.4490504264831543,
+        -0.00540414871647954,
+        0.8500000238418579
+      ],
+      "correct": true,
+      "exact": true
+    },
+    {
+      "index": 75,
+      "command": "Собери парусник.",
+      "expected": [
+        12,
+        4,
+        [
+          1,
+          2
+        ]
+      ],
+      "hashes": [
+        "ad8382dd4b1931107300244a1c5f10b0dad6ec852c6f4b6230298acf94c0bfee",
+        "0e35af248872c795e3c3c31c5faac09a762d4eb55cd23720ea8ce62f0f3eaa97",
+        "83c30862bc85dabfd79251fa99a9e3c202df8ce11be0c5c40061d77bd6ce3da9"
+      ],
+      "event": "start",
+      "collection": [
+        12
+      ],
+      "goal": [
+        1,
+        4,
+        0,
+        1
+      ],
+      "count": 3,
+      "parts": [
+        0,
+        1,
+        2
+      ],
+      "output_rad": [
+        1.4117599725723267,
+        -1.0498017072677612,
+        1.0372505187988281,
+        0.42700597643852234,
+        -0.0014704561326652765,
+        0.8500000238418579
+      ],
+      "correct": true,
+      "exact": false
+    },
+    {
+      "index": 76,
+      "command": "Собери парусник.",
+      "expected": [
+        13,
+        1,
+        [
+          0,
+          2,
+          3
+        ]
+      ],
+      "hashes": [
+        "a377790640854d907c2fbda8b19a703e36fdeb42500ed267aa6206f19ca766da",
+        "8f8953e67c832af4298b168e12347812f5e2791c2c1b9b35d8642e0fe4851329",
+        "27ff4577b6387a4b7f63086741e37e9f8bc818c6740e45476c59df5c605908f7"
+      ],
+      "event": "start",
+      "collection": [
+        13
+      ],
+      "goal": [
+        3,
+        1,
+        0,
+        3
+      ],
+      "count": 3,
+      "parts": [
+        0,
+        2,
+        3
+      ],
+      "output_rad": [
+        1.383326530456543,
+        -1.052289366722107,
+        1.0455408096313477,
+        0.41901957988739014,
+        0.015096266753971577,
+        0.8500000238418579
+      ],
+      "correct": true,
+      "exact": true
+    },
+    {
+      "index": 77,
+      "command": "Собери парусник.",
+      "expected": [
+        12,
+        4,
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "hashes": [
+        "b74dfe41a945d5a4373753bc25ac3bc764eda2c189bddfe414f770ea67da48e6",
+        "7e61948754f8baf882557d00e88398ba936fd382daad8272a85c154de8ca9ed2",
+        "834bed20fe38bfbcff8ad432b671eeb9c9ea9decaf1652fc124b5d0590b4c5ff"
+      ],
+      "event": "start",
+      "collection": [
+        12
+      ],
+      "goal": [
+        2,
+        4,
+        0,
+        2
+      ],
+      "count": 3,
+      "parts": [
+        1,
+        2,
+        3
+      ],
+      "output_rad": [
+        1.3952347040176392,
+        -1.0393413305282593,
+        1.044826865196228,
+        0.440396249294281,
+        -0.01900419592857361,
+        0.8500000238418579
+      ],
+      "correct": true,
+      "exact": true
+    },
+    {
+      "index": 78,
+      "command": "Собери парусник.",
+      "expected": [
+        13,
+        1,
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ],
+      "hashes": [
+        "d78b7092bf5b4f17f551fcbcafe4c6d2455fe5b35c0dd6cfa743e9df0f85f970",
+        "834d701b20b29e2b16dabeb81420a1ee507ea3031e43af64270a6be53bbafffb",
+        "7e20957396be66b955576d99d0c45f6268dc9a322a40242523fb6961908b2c5c"
+      ],
+      "event": "start",
+      "collection": [
+        13
+      ],
+      "goal": [
+        3,
+        1,
+        0,
+        3
+      ],
+      "count": 4,
+      "parts": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "output_rad": [
+        1.3974136114120483,
+        -1.0546226501464844,
+        1.029844045639038,
+        0.4262216091156006,
+        -0.00669321371242404,
+        0.8500000238418579
+      ],
+      "correct": true,
+      "exact": true
+    },
+    {
+      "index": 79,
+      "command": "Собери парусник.",
+      "expected": [
+        12,
+        4,
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ],
+      "hashes": [
+        "ca0b8266cc17f9879236fd84d656560db1be0568c063ace778ad8195f29cb817",
+        "509f8073c35e328701f6add84770eac38f0eb4490d0d8a9289063b9a1de3c414",
+        "b9859cbf191d1649d66c6da78756fa8f7e4b62c45809c276232e1e6d40b0d0bc"
+      ],
+      "event": "start",
+      "collection": [
+        12
+      ],
+      "goal": [
+        3,
+        4,
+        0,
+        3
+      ],
+      "count": 4,
+      "parts": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "output_rad": [
+        1.4118027687072754,
+        -1.055376648902893,
+        1.0467603206634521,
+        0.4462786614894867,
+        -0.0005732525605708361,
+        0.8500000238418579
+      ],
+      "correct": true,
+      "exact": true
+    },
+    {
+      "index": 80,
+      "command": "Собери парусник.",
+      "expected": null,
+      "hashes": [
+        "9a5305b856c80f3aac0f146c8d91f526ea69fe9aae83e768daae991482ffc4a4",
+        "14bbb8bb754d2f057e386b0761d4b5e4055307115e8262f4868acb8ed651b995",
+        "aed06a56e2261fe7ddae3d035e91abe87d7c0fe37cf4737d4d1f074d6085ab36"
+      ],
+      "event": "stop",
+      "collection": [],
+      "goal": null,
+      "count": 0,
+      "parts": [],
+      "output_rad": [
+        1.3962525129318237,
+        -1.048858404159546,
+        1.0417588949203491,
+        0.4339072108268738,
+        -0.015006070025265217,
+        0.8500000238418579
+      ],
+      "correct": true,
+      "exact": true
+    },
+    {
+      "index": 81,
+      "command": "Собери парусник.",
+      "expected": null,
+      "hashes": [
+        "25f2bf1857a3d6c808328f207135935c5eadb0dd17f887e497bf0817383b42eb",
+        "8c4222d23a9d02cfae40b08299d5026dac15a6852c5f7672d36411b93732d77d",
+        "e6a4652f46bd87e58aa9e29c94e9ffa464c944727620096dcf246abf772a0d8e"
+      ],
+      "event": "stop",
+      "collection": [],
+      "goal": null,
+      "count": 0,
+      "parts": [],
+      "output_rad": [
+        1.3919211626052856,
+        -1.03484046459198,
+        1.0441370010375977,
+        0.4354254901409149,
+        0.0045652189292013645,
+        0.8500000238418579
+      ],
+      "correct": true,
+      "exact": true
+    },
+    {
+      "index": 82,
+      "command": "Собери парусник.",
+      "expected": null,
+      "hashes": [
+        "2fde5e9f0cfa14ed36c175411b31ed0160c11e829af0066852989102719e06fb",
+        "66f1b28dc77f79fd21abcb5c82ec58968c82d0da78895b084fb6f72bf91f444e",
+        "708462949b5439746d1643e7832b932d964f490698e5d7134de96568f23c103e"
+      ],
+      "event": "stop",
+      "collection": [],
+      "goal": null,
+      "count": 0,
+      "parts": [],
+      "output_rad": [
+        1.409950613975525,
+        -1.049091100692749,
+        1.0303200483322144,
+        0.43392735719680786,
+        0.002798277186229825,
+        0.8500000238418579
+      ],
+      "correct": true,
+      "exact": true
+    },
+    {
+      "index": 83,
+      "command": "Собери парусник.",
+      "expected": null,
+      "hashes": [
+        "58b9dbe53990d1c7cfb4ef23f8c1e52d5dc46c5d159f08dfb292922cdb8b7438",
+        "133c7225dd8fe9d9aacbda58619e5e179c718f7ec85fdc7bd877fa7d74296d18",
+        "6649fe88347e27b461588cd4d1966f177f1d504e2de2afa8f7440a58f35c8b24"
+      ],
+      "event": "stop",
+      "collection": [],
+      "goal": null,
+      "count": 0,
+      "parts": [],
+      "output_rad": [
+        1.3764039278030396,
+        -1.0474027395248413,
+        1.0345789194107056,
+        0.42300501465797424,
+        -0.020754851400852203,
+        0.8500000238418579
+      ],
+      "correct": true,
+      "exact": true
+    },
+    {
+      "index": 84,
+      "command": "Собери парусник.",
+      "expected": null,
+      "hashes": [
+        "b067501ba943ab38fc697db2cbb3ec1dc5dec775c559fd7bdaa22be013bd652c",
+        "4f1838a4e114add3a79481405bdeeea86e6c09cb2bab2674f858ca1660b9c84b",
+        "baf9ea50f17222efa07b537f58c41a2190a924df0f6847ccfda59cb4f55aada2"
+      ],
+      "event": "stop",
+      "collection": [],
+      "goal": null,
+      "count": 0,
+      "parts": [],
+      "output_rad": [
+        1.3785508871078491,
+        -1.0295302867889404,
+        1.0263363122940063,
+        0.4468626379966736,
+        0.0003959768800996244,
+        0.8500000238418579
+      ],
+      "correct": true,
+      "exact": true
+    },
+    {
+      "index": 85,
+      "command": "Собери парусник.",
+      "expected": null,
+      "hashes": [
+        "30d60ea18190c28f323013b755bbb678598a58dd446784c8d1c2f479419c76f9",
+        "dc20b92497693d03037df606fae3f2daeb2a82e1f3ea0a9ca694b10f45a1a371",
+        "e9cc49972f8fb46394af7de4d35a8cb1568d223c58124cddf18a595647e1d759"
+      ],
+      "event": "stop",
+      "collection": [],
+      "goal": null,
+      "count": 0,
+      "parts": [],
+      "output_rad": [
+        1.3763359785079956,
+        -1.0655285120010376,
+        1.061560869216919,
+        0.4358523488044739,
+        -0.015258434228599072,
+        0.8500000238418579
+      ],
+      "correct": true,
+      "exact": true
+    },
+    {
+      "index": 86,
+      "command": "Собери парусник.",
+      "expected": null,
+      "hashes": [
+        "ef60526db3e4f0e0a9cfa43ea2de9286d858462af55867d82a9f5aa695b9f809",
+        "06895bd5da2583ae6ea5d30eed623685ded9fbe137b59a21b45aecd30675446c",
+        "1c36c1c5d5ef20fc0c5f0dcd712ca8cb5c85f682b26825f1642ce03151186e42"
+      ],
+      "event": "stop",
+      "collection": [],
+      "goal": null,
+      "count": 0,
+      "parts": [],
+      "output_rad": [
+        1.3899691104888916,
+        -1.0566493272781372,
+        1.0642235279083252,
+        0.457258939743042,
+        -0.014482926577329636,
+        0.8500000238418579
+      ],
+      "correct": true,
+      "exact": true
+    },
+    {
+      "index": 87,
+      "command": "Собери парусник.",
+      "expected": null,
+      "hashes": [
+        "70440c2b13ba61e4e5f52fa7f2c134db6981109573e03a7e4e5bc780e04f0b32",
+        "1116bb08c6c73adc6407dc7302cb7c865baab396c4bd073a68294571f589fbd0",
+        "d070ae4585e784cb74a782b874f5376cc18c6993d208fdab1a3957dd228fe910"
+      ],
+      "event": "stop",
+      "collection": [],
+      "goal": null,
+      "count": 0,
+      "parts": [],
+      "output_rad": [
+        1.3971613645553589,
+        -1.0379122495651245,
+        1.065317988395691,
+        0.43854472041130066,
+        -0.0017372667789459229,
+        0.8500000238418579
+      ],
+      "correct": true,
+      "exact": true
+    },
+    {
+      "index": 88,
+      "command": "Собери парусник.",
+      "expected": null,
+      "hashes": [
+        "c22d59acd7bde7c91da5ede9445c9270a2f56485371a8c548cccf40adc0fbe87",
+        "8236a614c3b168fddd8c9b913032e17e64d8337b25c96e14932c092c256ee16a",
+        "d5ebacbdffe5415c14e74ef2020e2769589da21bb6f2f3a12d3806d505c51703"
+      ],
+      "event": "stop",
+      "collection": [],
+      "goal": null,
+      "count": 0,
+      "parts": [],
+      "output_rad": [
+        1.3992643356323242,
+        -1.0411471128463745,
+        1.0504761934280396,
+        0.4183906614780426,
+        -0.008676079101860523,
+        0.8500000238418579
+      ],
+      "correct": true,
+      "exact": true
+    },
+    {
+      "index": 89,
+      "command": "Собери парусник.",
+      "expected": null,
+      "hashes": [
+        "347515992c07f91e618c753cfec5448fee6b648fa8ab9786b3dfb807cdccfe56",
+        "f49e12316607341d53b91cf4461d1f2f616580b85ad4307d7e1ed169267191c8",
+        "beb60c58473681c2a4f369aa8a92d62084de835c08ea32d0629cc91bda566abb"
+      ],
+      "event": "stop",
+      "collection": [],
+      "goal": null,
+      "count": 0,
+      "parts": [],
+      "output_rad": [
+        1.4019298553466797,
+        -1.0441234111785889,
+        1.0274635553359985,
+        0.4547275900840759,
+        0.01659599505364895,
+        0.8500000238418579
+      ],
+      "correct": true,
+      "exact": true
+    },
+    {
+      "index": 90,
+      "command": "Собери парусник.",
+      "expected": null,
+      "hashes": [
+        "a6996cf0a32891cacdd67ee2c8f25272fb30c735c67c77bc6c3f1b4a30e3a518",
+        "8f0f11576db5ff9c217b9f727858d781b98b655a2f5ab3b3d3d30a49805ae38a",
+        "da4f948e29f1d193a66cec5b6b285358010ec898d82739f47c7d83d41463a27f"
+      ],
+      "event": "stop",
+      "collection": [],
+      "goal": null,
+      "count": 0,
+      "parts": [],
+      "output_rad": [
+        1.3935437202453613,
+        -1.0665466785430908,
+        1.0404287576675415,
+        0.4511312246322632,
+        -0.01919282041490078,
+        0.8500000238418579
+      ],
+      "correct": true,
+      "exact": true
+    },
+    {
+      "index": 91,
+      "command": "Собери парусник.",
+      "expected": null,
+      "hashes": [
+        "7fd7271de9d471cc1363533422ce445bc4ad8cd8a3fc3e2ea7848d73aa36b5cc",
+        "7283d290d25c07f236423ce2b5afbb019bf6c2566f24970c7b213d17c5deba30",
+        "91de4e3b49d98b4016cf3e00e5b011729cc36f2216fa6c3b3c63d62a49f8f159"
+      ],
+      "event": "stop",
+      "collection": [],
+      "goal": null,
+      "count": 0,
+      "parts": [],
+      "output_rad": [
+        1.4025230407714844,
+        -1.0638004541397095,
+        1.0575288534164429,
+        0.4506232738494873,
+        -0.014195447787642479,
+        0.8500000238418579
+      ],
+      "correct": true,
+      "exact": true
+    },
+    {
+      "index": 92,
+      "command": "Собери парусник.",
+      "expected": null,
+      "hashes": [
+        "4db5df0ed937a54895cf3d63cccee1753c5ac78a7c92562ff0719379dede1dc8",
+        "d9c7a712eb678381a24b1ccda8ff686d44b2b8ce3d7e660901d24837eb4192e3",
+        "f060a904aa22e81acbae6a8ddc8001fb0635a042a8e568c73d7871069d499356"
+      ],
+      "event": "stop",
+      "collection": [],
+      "goal": null,
+      "count": 0,
+      "parts": [],
+      "output_rad": [
+        1.3888741731643677,
+        -1.0280036926269531,
+        1.0468671321868896,
+        0.4251961410045624,
+        0.0005707552190870047,
+        0.8500000238418579
+      ],
+      "correct": true,
+      "exact": true
+    },
+    {
+      "index": 93,
+      "command": "Собери парусник.",
+      "expected": null,
+      "hashes": [
+        "ef41a5c5d100c5677ab110a7e43195b0daa4bae48968233357bff2fe535d1924",
+        "68943b7b83bdb840b096af787608106863780e75d882123261c75d6024557786",
+        "fd367b03a28ebcb104f70e49183b8a8fa3d837ea2ddc11e8ce291bee26853fdc"
+      ],
+      "event": "stop",
+      "collection": [],
+      "goal": null,
+      "count": 0,
+      "parts": [],
+      "output_rad": [
+        1.4024474620819092,
+        -1.0555024147033691,
+        1.0599489212036133,
+        0.4483371376991272,
+        0.0029089273884892464,
+        0.8500000238418579
+      ],
+      "correct": true,
+      "exact": true
+    },
+    {
+      "index": 94,
+      "command": "Собери парусник.",
+      "expected": null,
+      "hashes": [
+        "1b1e963bff5abc614a5e64f258d886571f344ce0ce1fa091eead8714cc5b072a",
+        "920d72bcf03a43ada502441e42582821e1591ea0b00a2aa184efbabe123da804",
+        "a2a44853ef75d4b7af7ae809d4d64859d279b4de1f254f99faeff1f21d506bfc"
+      ],
+      "event": "stop",
+      "collection": [],
+      "goal": null,
+      "count": 0,
+      "parts": [],
+      "output_rad": [
+        1.3999707698822021,
+        -1.0615800619125366,
+        1.032914161682129,
+        0.4236662983894348,
+        -0.01361177023500204,
+        0.8500000238418579
+      ],
+      "correct": true,
+      "exact": true
+    },
+    {
+      "index": 95,
+      "command": "Собери парусник.",
+      "expected": null,
+      "hashes": [
+        "d1c7603f268a3771cc8f31b24778e1df6c1612b79264c39b8a2fa67ebccdfdd8",
+        "42dc34e2ae66341427ccac41f1f74808bfb25ba6dd004acdb879dbb3b48f99ae",
+        "1a4a195e734c60bfbcea71069daa07e3a20ed82bc97436ff5424aaf73d99e278"
+      ],
+      "event": "stop",
+      "collection": [],
+      "goal": null,
+      "count": 0,
+      "parts": [],
+      "output_rad": [
+        1.4102925062179565,
+        -1.0676308870315552,
+        1.0531749725341797,
+        0.42490479350090027,
+        0.009429067373275757,
+        0.8500000238418579
+      ],
+      "correct": true,
+      "exact": true
+    }
+  ]
+}

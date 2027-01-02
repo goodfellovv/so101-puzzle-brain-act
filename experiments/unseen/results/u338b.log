@@ -1,0 +1,36 @@
+684663b14d98608f86814877ea2f8094b76216cc
+No broken requirements found.
+checkpoints/unseen/u297-package.pt: OK
+layout 8072cc5004f42e2e9a61731423d813ad7bce236a4f6d6cbe1d4f4c379d06a3a1 model 63d8f0c17119714c2466ce6f9ba14bc365e22312afa83cc65152decb74b3729d
+matching tensors 513 513
+............sssssssssss.s.ssss......ss........s...sss..sss..........ssss [ 93%]
+.s...                                                                    [100%]
+=========================== short test summary info ============================
+SKIPPED [10] tests/test_unseen.py:94: install the portable package
+SKIPPED [1] tests/test_unseen.py:143: install both portable packages for the cross-version check
+SKIPPED [1] tests/test_unseen.py:176: install the contextual focus weights
+SKIPPED [1] tests/test_unseen.py:213: install both packages for the cross-version check
+SKIPPED [1] tests/test_unseen.py:224: install both packages for the cross-version check
+SKIPPED [1] tests/test_unseen.py:235: install both packages for the cross-version check
+SKIPPED [1] tests/test_unseen.py:246: install U99 and U120 to compare them
+SKIPPED [1] tests/test_unseen_catalogue.py:28: install the portable U43 package
+SKIPPED [1] tests/test_unseen_catalogue.py:42: install the portable U43 package
+SKIPPED [1] tests/test_unseen_field.py:29: install u137-package.pt
+SKIPPED [3] tests/test_unseen_index.py:48: install U298 and the public illustration sheets
+SKIPPED [1] tests/test_unseen_joint.py:55: Install u205-package.pt
+SKIPPED [1] tests/test_unseen_joint.py:55: Install u272-package.pt
+SKIPPED [1] tests/test_unseen_joint.py:55: Install u277-package.pt
+SKIPPED [1] tests/test_reference.py:64: install the reference policy
+SKIPPED [1] tests/test_reference.py:79: install the reference policy
+SKIPPED [1] tests/test_reference.py:95: install the reference policy
+SKIPPED [1] tests/test_reference.py:114: install the reference policy
+SKIPPED [1] tests/test_reference_scene.py:41: prepare two source kits
+47 passed, 30 skipped in 25.65s
+physical table 8072cc5004f42e2e9a61731423d813ad7bce236a4f6d6cbe1d4f4c379d06a3a1
+grading positives 24 negatives 72 standard 24
+physical views 24
+physical first 11 of 12 passed True
+verified 12 new scenes and identical model
+real 161.82
+user 68.33
+sys 14.74

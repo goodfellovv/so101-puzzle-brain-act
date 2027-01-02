@@ -1,0 +1,43 @@
+Cloning into '/root/so101-puzzle-brain-act/outputs/unseen/public352'...
+Updating files: 100% (2434/2434), done.
+6dc672f485b318e5af9a556a2bb2a50666d6d981
+data/unseen/birds.zip 9737429cc11c7ae23869c21e2069fe317cf06acf75c2562bc0595f18ecee14a8
+data/unseen/forest.zip c03829ba6c906fa5561d584b4da383fc03b6a307a631f772e5c92f1f6be10f6c
+data/unseen/garden.zip 89ec4d0fd46ef7271e060b58fc1e9a57a7a7975d4ab82d0d7d46a702bcc40c3e
+data/unseen/islands.zip 604b5271b9ed5401bffcc453db3e0499d470c432f4e9eae4ffbe54f440f0ff8b
+data/unseen/kitchen.zip f22ba90fb1feeddb567d1d49162478b817ef6d60272e0d3f70b155a7f831d56e
+data/unseen/music.zip 8f6ea03e9c47f007b46a772534543b644e749f8ea410f7946858bbddffe16bc7
+data/unseen/ocean.zip 493c538c2bf9ed0cddeda5848138e41ac0cb5fa59a6eef5e1788d6af1eed662f
+data/unseen/toys.zip 470c78bb38647ab234baedcaa55a28615f5bedcf2fdde55ca5e78f8de282a5ca
+data/unseen/transport.zip befc36fc09398d2bb70e97bef32c5d97f3ae8b9a41acc9781472eddc85ecc173
+data/unseen/zoo.zip 8af82f6ee19cd5ade471f4137649606a3bf8c813ba9729e841a302ad5310d2f4
+.............                                                            [100%]
+13 passed in 7.93s
+accepted outputs/unseen/u349/kitchen.json min score 0.909165620803833 min lead 0.3664560317993164
+accepted outputs/unseen/u349/islands.json min score 0.9354154467582703 min lead 0.36887073516845703
+layout 8072cc5004f42e2e9a61731423d813ad7bce236a4f6d6cbe1d4f4c379d06a3a1 model 63d8f0c17119714c2466ce6f9ba14bc365e22312afa83cc65152decb74b3729d
+kits 14 changed [7, 13] sha 0db82cca61769b849989fe76fdc3669fc82a22c0c050500dddbb441e471357cc
+63d8f0c17119714c2466ce6f9ba14bc365e22312afa83cc65152decb74b3729d  outputs/unseen/u349/u334.pt
+0db82cca61769b849989fe76fdc3669fc82a22c0c050500dddbb441e471357cc  outputs/unseen/u349/u343.pt
+outputs/unseen/u349/u334.pt: OK
+outputs/unseen/u349/u343.pt: OK
+Two exact models from twelve simulated photographs
+checkpoints/unseen/u343.pt: OK
+verified 100 distinct orders, 1000 boxes and 200 mismatched plans
+ten different registered boxes; both changed schemes
+recorded 10 paired observations in MuJoCo
+0 birds Собери лебедя. True True
+1 ocean Собери черепаху. True True
+2 islands Собери пальму. True True
+3 forest Собери белку. True True
+4 garden Собери ирис. True True
+5 toys Собери юлу. True True
+6 kitchen Собери дуршлаг. True True
+7 transport Собери грузовик. True True
+8 zoo Собери жирафа. True True
+9 music Собери саксофон. True True
+{'first': 10, 'exact': 10, 'total': 10, 'passed': True}
+verified Git, recovered U343, same 10 camera observations, goals, events and commands
+real 469.67
+user 182.50
+sys 35.80

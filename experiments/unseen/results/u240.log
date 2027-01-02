@@ -1,0 +1,12 @@
+audit 0 return True lift True
+audit 1 return True lift True
+audit 2 return True lift True
+audit 3 return True lift True
+audit 4 return True lift True
+audit 5 return True lift True
+audit 6 return True lift True
+audit 7 return True lift True
+valid [6, 2] early 0 lifted 8 passed True
+real 61.06
+user 36.84
+sys 3.54

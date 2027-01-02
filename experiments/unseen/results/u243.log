@@ -1,0 +1,14 @@
+32 29
+64 54
+96 81
+128 111
+by corner, reach, correct, other damage, early contact, return
+0 [32 32  0  0 32]
+1 [32 27  0  0 32]
+2 [31 31  0  0 31]
+3 [32 21  0  0 32]
+total 128 [127 111   0   0 127]
+passed True
+real 205.13
+user 81.34
+sys 0.52

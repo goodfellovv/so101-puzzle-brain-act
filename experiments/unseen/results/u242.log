@@ -1,0 +1,20 @@
+None reached 19 hits 18 damaged 0 mae 1.539
+(0.14, 18, 48) reached 20 hits 9 damaged 7 mae 2.635
+(0.14, 18, 50) reached 20 hits 9 damaged 10 mae 3.16
+(0.14, 18, 52) reached 20 hits 9 damaged 10 mae 3.355
+(0.14, 18, 54) reached 20 hits 10 damaged 10 mae 2.664
+(0.14, 18, 56) reached 20 hits 12 damaged 0 mae 1.348
+(0.14, 24, 48) reached 20 hits 9 damaged 10 mae 3.372
+(0.14, 24, 50) reached 20 hits 10 damaged 10 mae 3.053
+(0.14, 24, 52) reached 20 hits 10 damaged 9 mae 1.796
+(0.14, 24, 54) reached 20 hits 20 damaged 0 mae 0.794
+(0.14, 24, 56) reached 20 hits 13 damaged 0 mae 1.677
+(0.14, 30, 48) reached 20 hits 10 damaged 10 mae 2.35
+(0.14, 30, 50) reached 20 hits 19 damaged 0 mae 0.797
+(0.14, 30, 52) reached 20 hits 17 damaged 0 mae 1.336
+(0.14, 30, 54) reached 20 hits 7 damaged 0 mae 2.22
+(0.14, 30, 56) reached 20 hits 0 damaged 0 mae 3.044
+choice (0.14, 24, 54) passed True
+real 133.52
+user 52.45
+sys 0.54

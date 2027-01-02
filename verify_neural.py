@@ -153,7 +153,9 @@ def repredict(folder, plan, weights, ticks, episode=0):
     state = getattr(net, "initial", initial)()
     bounds = sim.model.actuator_ctrlrange[sim._actuators].T
     samples = []
-    closed = hasattr(getattr(net.act, "core", net.act), "servo")
+    # An offline sticker registration wraps the original visual actor.
+    actor = getattr(net.act, "act", net.act)
+    closed = hasattr(getattr(actor, "core", actor), "servo")
     alternative = None
     effects = []
     try:

@@ -1,0 +1,10 @@
+verified scenes 96
+real 16.11
+user 6.15
+sys 1.95
+control 127 of 576
+registered 576 of 576
+{'control': 127, 'registered': 576, 'total': 576, 'passed': True}
+real 153.29
+user 58.87
+sys 23.43

@@ -1,0 +1,19 @@
+examples [[14448, 12423], [4816, 4126]]
+25 mistakes [305, 136] continuous -1
+50 mistakes [16, 10] continuous -1
+75 mistakes [2, 1] continuous 15
+100 mistakes [1, 0] continuous 15
+125 mistakes [1, 0] continuous 15
+150 mistakes [1, 0] continuous 15
+175 mistakes [1, 0] continuous 15
+200 mistakes [1, 0] continuous 15
+225 mistakes [1, 0] continuous 15
+250 mistakes [1, 0] continuous 15
+275 mistakes [1, 0] continuous 15
+300 mistakes [1, 0] continuous 15
+325 mistakes [1, 0] continuous 15
+350 mistakes [1, 0] continuous 15
+passed False
+real 26.99
+user 21.75
+sys 3.32

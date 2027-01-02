@@ -1,0 +1,5 @@
+difference {'tick': 54, 'failed': ['action']}
+equal 54 correction 0 passed False
+real 29.76
+user 13.34
+sys 3.87

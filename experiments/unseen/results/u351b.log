@@ -1,0 +1,19 @@
+matched original first observation
+recorded 10 paired observations in MuJoCo
+real 23.56
+user 8.05
+sys 2.51
+0 birds Собери лебедя. True True
+1 ocean Собери черепаху. True True
+2 islands Собери пальму. True True
+3 forest Собери белку. True True
+4 garden Собери ирис. True True
+5 toys Собери юлу. True True
+6 kitchen Собери дуршлаг. True True
+7 transport Собери грузовик. True True
+8 zoo Собери жирафа. True True
+9 music Собери саксофон. True True
+{'first': 10, 'exact': 10, 'total': 10, 'passed': True}
+real 42.98
+user 15.34
+sys 5.27

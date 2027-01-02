@@ -1,0 +1,21 @@
+Cloning into '/root/so101-puzzle-brain-act/outputs/unseen/public285'...
+Updating files: 100% (2236/2236), done.
+HEAD is now at d879605 Isolate package comparison from optional training files in a clean clone
+d879605d6364532e6b7b846046b736c5c5b80790
+checkpoints/unseen/u43-package.pt: OK
+checkpoints/unseen/u44-package.pt: OK
+checkpoints/unseen/u58-package.pt: OK
+checkpoints/unseen/u78-package.pt: OK
+checkpoints/unseen/u99-package.pt: OK
+checkpoints/unseen/u120-package.pt: OK
+checkpoints/unseen/u126-package.pt: OK
+checkpoints/unseen/u137-package.pt: OK
+checkpoints/unseen/u191-package.pt: OK
+checkpoints/unseen/u205-package.pt: OK
+checkpoints/unseen/u272-package.pt: OK
+checkpoints/unseen/u277-package.pt: OK
+data/unseen/kitchen.zip f22ba90fb1feeddb567d1d49162478b817ef6d60272e0d3f70b155a7f831d56e
+real 0.92
+user 0.34
+sys 0.10
+data/unseen/kitchen.zip: OK

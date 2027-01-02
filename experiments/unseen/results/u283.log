@@ -1,0 +1,37 @@
+aa5812e55f77dae01f8ecbe4e027a1ccf775ed44
+20 255
+model b09d3b1817aa2f3f546f33480aa215b33169015bd89c40b7afb05a6f1320cd67 passed True
+real 25.52
+user 8.89
+sys 2.28
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/root/so101-puzzle-brain-act/outputs/unseen/repro283/training/unseen_joint_package.py", line 21, in <module>
+    from training.unseen_guard_package import FIRST, episode, same
+  File "/root/so101-puzzle-brain-act/outputs/unseen/repro283/training/unseen_guard_package.py", line 14, in <module>
+    from training.unseen_corrective_act import WEIGHTS
+  File "/root/so101-puzzle-brain-act/outputs/unseen/repro283/training/unseen_corrective_act.py", line 26, in <module>
+    from training.unseen_two_sides import END
+  File "/root/so101-puzzle-brain-act/outputs/unseen/repro283/training/unseen_two_sides.py", line 14, in <module>
+    ATT = np.load("data/closed/attention.npy", mmap_mode="r")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/so101-puzzle-brain-act/.venv/lib/python3.12/site-packages/numpy/lib/_npyio_impl.py", line 451, in load
+    fid = stack.enter_context(open(os.fspath(file), "rb"))
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'data/closed/attention.npy'
+real 10.75
+user 4.05
+sys 0.72
+After moving optional imports to the training entry point, repeat from a clean Git export. No changes to training data, parameters, rollout source or model code.
+d879605d6364532e6b7b846046b736c5c5b80790
+20 255
+model b09d3b1817aa2f3f546f33480aa215b33169015bd89c40b7afb05a6f1320cd67 passed True
+real 27.40
+user 9.79
+sys 2.48
+model 0bbfdde95e4ce2ced966f3a8d387efb06b69c1a45eb9216817e7b34cf2438515 original 499 additional 9
+real 14.19
+user 5.61
+sys 1.11
+both weights identical

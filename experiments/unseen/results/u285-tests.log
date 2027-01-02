@@ -1,0 +1,20 @@
+..................................................ssss
+First pytest process stopped by memory limit before summary.
+Restart from the same commit, isolate atlas reconstruction from network tests after peak memory.
+.s...                                                                    [100%]
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_reference_scene.py:41: prepare two source kits
+4 passed, 1 skipped in 15.72s
+real 19.29
+user 7.07
+sys 2.09
+..................................................ssss                   [100%]
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_reference.py:64: install the reference policy
+SKIPPED [1] tests/test_reference.py:79: install the reference policy
+SKIPPED [1] tests/test_reference.py:95: install the reference policy
+SKIPPED [1] tests/test_reference.py:114: install the reference policy
+50 passed, 4 skipped in 89.93s (0:01:29)
+real 94.72
+user 34.41
+sys 8.97

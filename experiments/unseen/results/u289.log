@@ -1,0 +1,18 @@
+known ceiling 319
+20 known 310 unknown 275
+40 known 302 unknown 282
+60 known 305 unknown 281
+80 known 286 unknown 295
+100 known 297 unknown 293
+120 known 303 unknown 288
+140 known 278 unknown 299
+160 known 274 unknown 302
+180 known 286 unknown 297
+200 known 290 unknown 294
+220 known 272 unknown 301
+240 known 286 unknown 288
+260 known 243 unknown 308
+passed False
+real 119.19
+user 42.92
+sys 13.44

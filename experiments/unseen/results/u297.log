@@ -1,0 +1,9 @@
+package 197524f1470eca1ccdb793662d7f9837fa94cf8f616bdf29b4d6f94180fa68e3 verified tensors 515
+installed 42
+full registration identical tensors 510
+rejected Conflicting command names
+rejected Different source weights
+passed True
+real 21.57
+user 7.76
+sys 2.06

@@ -1,0 +1,21 @@
+Cloning into '/root/so101-puzzle-brain-act/outputs/unseen/public209'...
+2113b9fbc53eee2d60fdc5dd4c7a9ce93ad208a6
+8db97d339d195f26d077cd698e33683e4d6d0839ce0330aaf008559602ec788e  checkpoints/unseen/u194.pt
+bcecefde840524cf27eea291e6737aed65815e7612ba105a8135708fddc4f038  downloads/SO101-u194-traces.zip
+6efb39c3daf7ed1eeba48124da4463785d637db1e3e7433d5bf6987b8171df0b  downloads/SO101-u196.mp4
+30bc4c4d6eb7814053899a236ccf2ef8c4bab87e519be14033446e85220e4c7c  downloads/SO101-u207.mp4
+f9234c8c8267a77a3ec971533492d65de5fb23c9e38282892a66f07dfbbefa0e  downloads/SO101-unseen-kits-u194.zip
+0 Собери робота. matched
+1 Собери робота. matched
+2 Собери барабан. matched
+3 Собери лошадку. matched
+4 Собери воздушного змея. matched
+5 Собери барабан. matched
+6 Собери мяч. matched
+7 Собери мяч. matched
+8 Собери юлу. matched
+9 Собери юлу. matched
+u194 first observations 10 sent 10 seed 321878573020401509291033458165219694805
+real 147.65
+user 94.04
+sys 20.24

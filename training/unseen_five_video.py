@@ -4,6 +4,7 @@ import argparse
 import json
 from pathlib import Path
 
+import mujoco
 from PIL import Image, ImageDraw
 
 from training.closed_video import PAPER, RED, TEAL, TEXT, digest, encode, font, read
@@ -45,6 +46,7 @@ def film(path):
                 frames = []
                 for tick in [*range(0, len(hashes), STRIDE), end]:
                     env.data.qpos[:] = q[tick]
+                    mujoco.mj_forward(env.model, env.data)
                     rgb = env.frames(["top"])["top"]
                     if tick < len(hashes) and digest(rgb) != hashes[tick, 0]:
                         raise ValueError(f"{i} at step {tick}")

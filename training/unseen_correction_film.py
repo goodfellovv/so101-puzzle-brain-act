@@ -4,6 +4,7 @@ import argparse
 import json
 from pathlib import Path
 
+import mujoco
 import numpy as np
 from PIL import Image, ImageDraw
 
@@ -134,6 +135,7 @@ def movie(scene, trace, output, pixels=None, cached=None):
             with pixels.open("wb") as stream:
                 for t in ticks:
                     env.data.qpos[:] = q[t]
+                    mujoco.mj_forward(env.model, env.data)
                     views = list(env.frames(["top", "wrist"]).values())
                     for j, image in enumerate(views):
                         assert digest(image) == hashes[t, j], (t, j)

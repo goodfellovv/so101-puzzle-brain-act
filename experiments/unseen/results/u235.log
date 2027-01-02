@@ -1,0 +1,15 @@
+active keys 56 only 5-axis approach
+pairs 16 held [16. 16.] disturbances [1. 1.]
+pairs 32 held [31. 30.] disturbances [1. 1.]
+pairs 48 held [45. 43.] disturbances [2. 1.]
+pairs 64 held [60. 58.] disturbances [2. 1.]
+pairs 80 held [75. 73.] disturbances [3. 2.]
+pairs 96 held [91. 89.] disturbances [3. 2.]
+pairs 112 held [105. 103.] disturbances [3. 2.]
+pairs 128 held [121. 119.] disturbances [3. 2.]
+held [121 119] common 119 disturbed [3 2] alarm [6. 6.]
+p95 abs depth [3.91106427 2.9189263 ] max foreign lift [7.99804044 0.77675291] max drift [42.50564582  4.72337974]
+passed False
+real 226.16
+user 217.39
+sys 1.95

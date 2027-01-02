@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/root/so101-puzzle-brain-act/outputs/unseen/pin207/training/unseen_five_video.py", line 176, in <module>
+    film(args.cache)
+  File "/root/so101-puzzle-brain-act/outputs/unseen/pin207/training/unseen_five_video.py", line 50, in film
+    raise ValueError(f"{i} at step {tick}")
+ValueError: 0 at step 9
+real 11.43
+user 7.90
+sys 2.34

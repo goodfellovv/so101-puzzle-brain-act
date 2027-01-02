@@ -1,0 +1,8 @@
+training 0 correct 33 damage 4 early 0 p95 3.0517046901650824
+training 0.35 correct 34 damage 0 early 0 p95 2.620691761785536
+training 0.65 correct 35 damage 0 early 0 p95 2.2031721783405467
+training 0.95 correct 39 damage 0 early 0 p95 1.9146996287449183
+choice 0.95 passed True
+real 249.69
+user 98.61
+sys 0.91

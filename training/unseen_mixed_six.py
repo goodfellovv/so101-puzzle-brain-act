@@ -46,13 +46,13 @@ def prepare_plan():
         seed = secrets.randbits(128)
         write(
             PLAN,
-            dict(
-                seed=str(seed),
-                cases=list(cases(seed)),
-                weights=DIGEST,
-                textures=checksum(ART),
-                source=checksum(Path(__file__)),
-            ),
+            {
+                "seed": str(seed),
+                "cases": list(cases(seed)),
+                "weights": DIGEST,
+                "textures": checksum(ART),
+                "source": checksum(Path(__file__)),
+            },
         )
     print("plan", checksum(PLAN), "seed", protocol()["seed"], flush=True)
 
@@ -143,9 +143,11 @@ def sensors(env, rig, seed, i):
     env.data.ctrl[env._actuators] = angles
     mujoco.mj_forward(env.model, env.data)
     rgb = env.frames(["top", "wrist"])
-    return dict(
-        top=rgb["top"], wrist=rgb["wrist"], q=env.data.qpos[env._joint_qpos].copy()
-    )
+    return {
+        "top": rgb["top"],
+        "wrist": rgb["wrist"],
+        "q": env.data.qpos[env._joint_qpos].copy(),
+    }
 
 
 def render():
@@ -223,19 +225,19 @@ def predict():
             )
             ok = kit == target and valid and seen == truth and count == n
             results.append(
-                dict(
-                    index=i,
-                    command=phrase,
-                    label=label,
-                    truth=truth,
-                    predicted=seen,
-                    count=count,
-                    kit=kit,
-                    goal=None if stop else fields,
-                    correct=ok,
-                    output=raw[0].tolist(),
-                    sensor_sha256=hashes[i],
-                )
+                {
+                    "index": i,
+                    "command": phrase,
+                    "label": label,
+                    "truth": truth,
+                    "predicted": seen,
+                    "count": count,
+                    "kit": kit,
+                    "goal": None if stop else fields,
+                    "correct": ok,
+                    "output": raw[0].tolist(),
+                    "sensor_sha256": hashes[i],
+                }
             )
             if (i + 1) % 30 == 0:
                 print(
@@ -257,15 +259,15 @@ def predict():
     assert not dest.exists()
     write(
         dest,
-        dict(
-            seed=plan["seed"],
-            plan=checksum(PLAN),
-            kits=kits,
-            counts=counts,
-            false_move=false_move,
-            passed=passed,
-            trials=results,
-        ),
+        {
+            "seed": plan["seed"],
+            "plan": checksum(PLAN),
+            "kits": kits,
+            "counts": counts,
+            "false_move": false_move,
+            "passed": passed,
+            "trials": results,
+        },
     )
     print(
         "kits",

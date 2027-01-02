@@ -1,0 +1,38 @@
+ea68b1224e324f21b4aada4e0e77c35d4c779393
+197524f1470eca1ccdb793662d7f9837fa94cf8f616bdf29b4d6f94180fa68e3  checkpoints/unseen/u297-package.pt
+80857236d24193aed96929c1e6221297ebb0b4599950244d71ba56a988a5b080  checkpoints/unseen/u298.pt
+2bc9835f7e87f02a58c0a011b3fc3aca80e3d4d0de118f389e4027acb3cf1597  checkpoints/unseen/u317.pt
+8d9fbea3f39935642a6138f8691db297fb37823c4495b08bc91302672475f607  downloads/SO101-unseen-open-u318.zip
+1b5a8271dd8854d06c58a317dc4cdb82c5bc89f36cfa42392a763553874d5a8e  downloads/u318.pt
+data/unseen/ocean.zip 493c538c2bf9ed0cddeda5848138e41ac0cb5fa59a6eef5e1788d6af1eed662f
+data/unseen/kitchen.zip f22ba90fb1feeddb567d1d49162478b817ef6d60272e0d3f70b155a7f831d56e
+data/unseen/birds.zip 9737429cc11c7ae23869c21e2069fe317cf06acf75c2562bc0595f18ecee14a8
+data/unseen/forest.zip c03829ba6c906fa5561d584b4da383fc03b6a307a631f772e5c92f1f6be10f6c
+data/unseen/garden.zip 89ec4d0fd46ef7271e060b58fc1e9a57a7a7975d4ab82d0d7d46a702bcc40c3e
+data/unseen/zoo.zip 8af82f6ee19cd5ade471f4137649606a3bf8c813ba9729e841a302ad5310d2f4
+data/unseen/transport.zip befc36fc09398d2bb70e97bef32c5d97f3ae8b9a41acc9781472eddc85ecc173
+data/unseen/islands.zip 604b5271b9ed5401bffcc453db3e0499d470c432f4e9eae4ffbe54f440f0ff8b
+kitchen pictures 48
+birds pictures 54
+forest pictures 60
+garden pictures 66
+zoo pictures 72
+transport pictures 78
+islands pictures 84
+unchanged 509
+grounded 336 of 336 abstain 16 of 16
+verified 522 1b5a8271dd8854d06c58a317dc4cdb82c5bc89f36cfa42392a763553874d5a8e passed True
+sealed f1ba0e3f27ad5b2ae0c94065a13ce8bfde0f51084825c002d07743f1f639b0d7
+rendered 16
+rendered 32
+rendered 48
+rendered 64
+rendered 80
+rendered 96
+mismatch 73 [12, 4, [0]] [12] [0, 4, 0, 0] 2 [0]
+mismatch 75 [12, 4, [1, 2]] [12] [1, 4, 0, 1] 3 [0, 1, 2]
+first only {'selected': 64, 'selected_inventory': 62, 'abstained': 32, 'abstained_inventory': 32, 'passed': True}
+verified 96 decisions
+real 549.36
+user 204.01
+sys 51.42

@@ -108,7 +108,7 @@ def render():
                 )
     finally:
         env.close()
-    assert len(rows) == 96 and len(set(t["hash"] for t in rows)) == 96
+    assert len(rows) == 96 and len({t["hash"] for t in rows}) == 96
     write(BASE / "plan.json", rows)
     print("verified scenes", len(rows), flush=True)
 

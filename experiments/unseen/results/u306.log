@@ -1,0 +1,43 @@
+real 15.58
+user 5.74
+sys 1.51
+0 verified 357 extra 30 bf41dc7540ff5713318939f6c5275198dd077c6204e7a604e6a992c0af7f305f
+1 verified 346 extra 30 b28d0ef2eeeaf9a9a3a31fb6045135730078438fc1472572988daae086391108
+2 verified 352 extra 30 b0d37632e217f9d614f053810da75d9ec6b06adf7d51c2caba819cca5995f806
+real 44.51
+user 19.07
+sys 2.16
+3 verified 358 extra 30 2b4bfe744ce7c559ebd341da9fc83c618061ca6e92813e1ea2212aed43bfac25
+4 verified 343 extra 30 4134c24e15257daf283b0b29098c3e070a0190aa1fa00bd4fe38129015909747
+5 verified 341 extra 30 9d6b82639d2c507fb41da4bbc41b2993c1c267286757cef0c0ba8980531895c4
+real 44.22
+user 19.42
+sys 1.54
+6 verified 353 extra 30 40e0cc2785fdac89d8a2920b9308ca99cdc6e4f737e004edf0fd0c73d984f3db
+7 verified 357 extra 30 55fc908b927077f2a07580ce6bd4a63a313d655439cbeed28eacacd27506fe7d
+8 verified 354 extra 30 a20883f6d46c9327662e2a3b583b03181192563b8967ec9babaaf816d7f59c56
+real 48.59
+user 19.72
+sys 3.25
+9 verified 358 extra 30 f2e330b90f216cd41b5cd7209bda5abe839847f0082faf7dbb6b7fa6e4755fdf
+10 verified 347 extra 30 50703280dab651d2b6e4654de834a5cfa99fa2b90a5b1b6072702d4ce78965d5
+11 verified 343 extra 30 663433f47f6e8ad6f9eada48da328917f5335d6e2610e080a26a990405a251cb
+real 49.60
+user 19.73
+sys 3.82
+0 previous 356 observed 356 new 347 returned True
+1 previous 345 observed 345 new 347 returned True
+2 previous 351 observed 351 new 347 returned True
+3 previous 357 observed 357 new 347 returned True
+4 previous 342 observed 342 new 347 returned True
+5 previous 340 observed 340 new None returned None
+6 previous 352 observed 352 new 348 returned True
+7 previous 356 observed 356 new 348 returned True
+8 previous 353 observed 353 new 346 returned True
+9 previous 357 observed 357 new 347 returned True
+10 previous 346 observed 346 new 347 returned True
+11 previous 342 observed 342 new 346 returned True
+original, agreement, returned 12 11 11 passed False
+real 23.13
+user 7.80
+sys 2.72

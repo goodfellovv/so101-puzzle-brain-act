@@ -1,0 +1,16 @@
+physical table 8072cc5004f42e2e9a61731423d813ad7bce236a4f6d6cbe1d4f4c379d06a3a1
+real 14.70
+user 5.85
+sys 1.19
+grading positives 24 negatives 72 standard 24
+real 15.54
+user 6.24
+sys 1.60
+physical views 24
+real 9.00
+user 3.38
+sys 1.22
+physical first 11 of 12 passed True
+real 32.87
+user 13.05
+sys 4.23

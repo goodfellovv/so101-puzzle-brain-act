@@ -137,6 +137,7 @@ if __name__ == "__main__":
     with torch.inference_mode():
         state = compile_layout(weights, *args.kit, layout)
     args.output.parent.mkdir(exist_ok=True, parents=True)
-    with args.output.open("xb") as f:
-        torch.save(state, f)
+    if args.output.exists():
+        raise FileExistsError(args.output)
+    torch.save(state, args.output)
     print("layout", checksum(args.layout), "model", checksum(args.output))

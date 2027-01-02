@@ -1,0 +1,5 @@
+counterexample 3540 active False original and current [ 0.19722994 -0.97406894 -0.2560848   1.6296468  -0.7011028   0.49001473]
+identical commands and hashes 575 passed True
+real 87.21
+user 31.49
+sys 11.79

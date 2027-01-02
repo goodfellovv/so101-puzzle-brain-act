@@ -100,9 +100,14 @@ class KitBrain(VisualBrain):
 
     def evidence(self, rgb, request=None):
         pair = rgb[:, None].expand(-1, 2, -1, -1, -1)
-        if hasattr(self, "sticker_top"):
-            face = request.unflatten(1, (-1, 6)).sum(1).argmax(1)
-            keys = self.sticker_top[face].squeeze(0)
+        if hasattr(self, "prints") or hasattr(self, "sticker_top"):
+            if hasattr(self, "prints"):
+                keys = self.prints(
+                    self.view.appearance.keys, request @ self.binding.aliases
+                )
+            else:
+                face = request.unflatten(1, (-1, 6)).sum(1).argmax(1)
+                keys = self.sticker_top[face].squeeze(0)
             _, ix, h, identity, belief = torch.func.functional_call(
                 self.view, {"appearance.keys": keys}, (pair,)
             )

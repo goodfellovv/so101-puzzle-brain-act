@@ -367,6 +367,10 @@ def build(state):
         from brain_act.stickers import attach as attach_stickers
 
         net = attach_stickers(net, state["sticker_keys"])
+    if "layout_banks" in state:
+        from brain_act.layout_memory import attach as attach_layouts
+
+        net = attach_layouts(net, state["layout_banks"])
     return net.eval()
 
 

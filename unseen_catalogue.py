@@ -24,6 +24,7 @@ def _fixed(state):
     result = state.copy()
     result.pop("sources")
     result.pop("binding", None)
+    result.pop("layout_banks", None)
     keys = result.pop("names")
     if keys.shape != (24 * n, 96) or not torch.equal(keys[:48], names(COMMANDS)):
         raise ValueError("Invalid text memory")

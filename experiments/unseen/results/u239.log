@@ -1,0 +1,9 @@
+0 frames 1701 actual None replayed None new 1165 after return True
+1 frames 1701 actual None replayed None new 1168 after return True
+2 frames 1162 actual 1161 replayed 1161 new None after return None
+3 frames 595 actual 594 replayed 594 new 589 after return True
+4 frames 1701 actual None replayed None new 878 after return True
+checked 6860 recovered 3 of 3 premature 0 passed True
+real 120.35
+user 102.13
+sys 10.90

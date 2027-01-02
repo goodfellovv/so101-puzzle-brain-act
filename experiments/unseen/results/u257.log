@@ -1,0 +1,81 @@
+4d9468e1d7df898fd939f448c4371168e5d4b8d5
+verified 35 /mnt/data/SO101-correction-training.zip 35064202 48d598bcabf04283d03e7f8881102e3eeb5d0f94b74f09fa47e36e71b96d5104
+real 7.65
+user 3.69
+sys 0.63
+data/closed/attention.npy: OK
+data/closed/pairs.npy: OK
+data/unseen/u218.npy: OK
+data/unseen/u249.npy: OK
+data/unseen/u247-window.pt: OK
+data/unseen/u251-fit.npz: OK
+data/unseen/u251-dev.npz: OK
+data/unseen/u245-train-0.npz: OK
+data/unseen/u245-train-1.npz: OK
+data/unseen/u245-train-2.npz: OK
+data/unseen/u245-train-3.npz: OK
+data/unseen/u247-train-00.pt: OK
+data/unseen/u247-train-01.pt: OK
+data/unseen/u247-train-02.pt: OK
+data/unseen/u247-train-03.pt: OK
+data/unseen/u247-train-04.pt: OK
+data/unseen/u247-train-05.pt: OK
+data/unseen/u247-train-06.pt: OK
+data/unseen/u247-train-07.pt: OK
+data/unseen/u247-train-08.pt: OK
+data/unseen/u247-train-09.pt: OK
+data/unseen/u247-train-10.pt: OK
+data/unseen/u247-train-11.pt: OK
+data/unseen/u247-train-12.pt: OK
+data/unseen/u247-train-13.pt: OK
+data/unseen/u247-train-14.pt: OK
+data/unseen/u247-train-15.pt: OK
+data/unseen/u247-dev-00.pt: OK
+data/unseen/u247-dev-01.pt: OK
+data/unseen/u247-dev-02.pt: OK
+data/unseen/u247-dev-03.pt: OK
+data/unseen/u247-dev-04.pt: OK
+data/unseen/u247-dev-05.pt: OK
+data/unseen/u247-dev-06.pt: OK
+data/unseen/u247-dev-07.pt: OK
+checkpoints/unseen/u205-package.pt: OK
+selected 0.95
+baseline (256, 0) (187, 21)
+20 (256, 0) (191, 4)
+40 (256, 0) (190, 10)
+60 (256, 0) (184, 3)
+80 (255, 0) (174, 2)
+100 (256, 0) (192, 5)
+120 (256, 0) (187, 3)
+140 (256, 0) (192, 5)
+160 (256, 0) (191, 4)
+180 (256, 0) (191, 3)
+200 (256, 0) (191, 3)
+220 (256, 0) (182, 1)
+240 (256, 0) (191, 3)
+260 (256, 0) (192, 3)
+280 (256, 0) (186, 2)
+300 (256, 0) (190, 1)
+selected 300 2f2465513255db6dc4fbc4ea84954ebaad75492bb704ec632e49bf8eacfedd44 passed True
+25 [0, 0, 0, 0, 0, 0] 0 0
+50 [64, 64, 0, 0, 0, 5] 128 5
+75 [64, 64, 0, 0, 0, 4] 128 4
+100 [64, 64, 0, 0, 0, 5] 128 5
+125 [64, 64, 0, 0, 0, 3] 128 3
+150 [64, 64, 0, 0, 0, 2] 128 2
+model 83321481c3ff0f7d37b8b06a77d2576f2a8bad7c658d0c90475a6f3b4cd7482e passed True
+examples [[14448, 12423], [4816, 4126]]
+25 mistakes [913, 246] continuous -1
+50 mistakes [16, 10] continuous -1
+75 mistakes [0, 3] continuous 16
+selected 75 2f0673f99c2abe44d7f0ec14441da46f821e4165cb7b124d0de023676eed6bb9 passed True
+identical 5 passed True
+real 120.86
+user 78.28
+sys 27.78
+data/unseen/u245-output.npz: OK
+data/unseen/u249-output.npz: OK
+checkpoints/unseen/u237.pt: OK
+checkpoints/unseen/u247.pt: OK
+checkpoints/unseen/u253.pt: OK
+all weights identical

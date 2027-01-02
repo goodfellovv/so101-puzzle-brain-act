@@ -30,6 +30,7 @@ GROUPS = {
     "train": (41829764, 16, 136485),
     "dev": (73294128, 8, 157441),
     "test": (59487136, 12, 148916),
+    "safety": (13681948, 12, 513751),
 }
 SIZE = 48
 
@@ -77,8 +78,8 @@ def situation(seed, i):
     return ids, site, p, faces, yaw, f, c, k
 
 
-def observe(env, rig, poses, seed, i):
-    ids, site, p, faces, yaw, f, c, k = situation(seed, i)
+def observe(env, rig, poses, seed, i, scenario=situation):
+    ids, site, p, faces, yaw, f, c, k = scenario(seed, i)
     env.bind(ids)
     env.reset("scatter_0")
     rig.vary(seed, i, shifted=True)
@@ -98,7 +99,7 @@ def file(split, g):
 
 
 @torch.inference_mode()
-def extract(split):
+def extract(split, *, scenario=situation, size=SIZE):
     seed, n, first = GROUPS[split]
     if split == "train" and not GRID.exists():
         torch.save(calibration(), GRID)
@@ -120,8 +121,10 @@ def extract(split):
             substitute(env, 0, art, painter)
             templates = by_command(F.linear(rows(reference(art, painter)), projection))
             signals, labels = [], []
-            for i in range(SIZE):
-                views, site, f, c, k = observe(env, rig, poses, seed, g * SIZE + i)
+            for i in range(size):
+                views, site, f, c, k = observe(
+                    env, rig, poses, seed, g * size + i, scenario
+                )
                 home, early, late = (
                     torch.from_numpy(views)
                     .float()

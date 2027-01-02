@@ -1,0 +1,37 @@
+observation 15 7 4403 0 1
+series 15 [38  1  0  0  0]
+observation 22 2 4374 1 1
+series 22 [45  0  0  1  0]
+observation 24 1 3261 1 1
+observation 24 1 4244 0 1
+observation 24 5 3251 1 1
+series 24 [40  1  0  2  0]
+observation 45 2 3530 0 1
+observation 45 3 4402 1 1
+observation 45 3 4559 1 1
+observation 45 3 4716 1 1
+observation 45 3 4873 1 1
+series 45 [44  1  0  4  0]
+observation 61 8 3543 1 1
+series 61 [40  0  0  1  0]
+series 81 [47  0  0  0  0]
+series 104 [52  0  0  0  0]
+observation 106 5 4381 1 1
+series 106 [41  0  0  1  0]
+observation 140 1 3751 1 1
+observation 140 1 4648 1 1
+observation 140 9 3794 1 1
+series 140 [48  0  0  3  0]
+observation 142 2 3823 1 1
+series 142 [42  0  0  1  0]
+series 194 [48  0  0  0  0]
+observation 196 1 4076 1 1
+observation 196 1 4274 0 1
+observation 196 3 3486 0 1
+observation 196 5 3551 1 1
+observation 196 7 4097 1 1
+series 196 [46  2  0  3  0]
+tn fp fn tp skipped [531   5   0  16   0] hashes 1224 passed True
+real 132.70
+user 86.08
+sys 30.72

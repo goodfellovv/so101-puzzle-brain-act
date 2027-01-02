@@ -214,3 +214,45 @@ class CorrectiveACT(SensorACT):
         sensors = torch.cat([out[3], route, route * query], 1)
         state = out[:3] + (sensors,) + out[4:6] + (out[6][:, :-1],) + out[7:]
         return command, state
+
+
+class Presence(nn.Module):
+    """Object evidence from one attended RGB patch, independent of printing."""
+
+    def __init__(self):
+        super().__init__()
+        self.encoder = nn.Sequential(
+            nn.Conv2d(3, 12, 3, 1, 1),
+            nn.SiLU(),
+            nn.Conv2d(12, 16, 3, 2, 1),
+            nn.SiLU(),
+            nn.Conv2d(16, 20, 3, 2, 1),
+            nn.SiLU(),
+            nn.Conv2d(20, 24, 3, 2, 1),
+            nn.SiLU(),
+            nn.Flatten(),
+            nn.Linear(24 * 4 * 4, 2),
+        )
+
+    def forward(self, rgb):
+        return self.encoder((rgb - 0.5) * 3.0)
+
+
+class ObservedSquare(SquareEvidence):
+    """Factorized joint probability of object presence and suitability."""
+
+    def __init__(self):
+        super().__init__()
+        self.presence = Presence()
+
+    @staticmethod
+    def joint(picture, occupancy):
+        p = picture.softmax(1)[:, 1:] * occupancy.softmax(1)[:, 1:]
+        return torch.cat([1 - p, p], 1)
+
+    def forward(self, view, site, reference, piece):
+        patches = self.patches(view, site)
+        tokens = self.signals(patches, reference)
+        picture = self.decide(tokens, piece)
+        selected = (piece[:, None] @ patches.flatten(2)).reshape_as(patches[:, 0])
+        return self.joint(picture, self.presence(selected))

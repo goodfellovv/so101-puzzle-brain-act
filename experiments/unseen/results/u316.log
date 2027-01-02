@@ -1,0 +1,12 @@
+real 13.71
+user 5.28
+sys 1.13
+outputs/unseen/u279/guitar-original.rgb matched 702 194fc71083f75e6641f89968747f72fb5e91ea246c92f35f0d26b04492313540
+outputs/unseen/u279/guitar-updated.rgb matched 304 fa233ade9ac90086ea06dda22710f8cc1e67ab1c8aac7986dfa32adcb1379c11
+real 41.29
+user 16.41
+sys 2.93
+verified 1006 encoded 546 04a8fd059087deea8f8f4de9882d1b28022d9ada2370174d3e81dc096b4fd75b
+real 117.82
+user 42.91
+sys 12.69

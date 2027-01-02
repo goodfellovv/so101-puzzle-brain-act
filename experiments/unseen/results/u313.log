@@ -1,0 +1,28 @@
+20 starts, early, missed 96 93 2
+40 starts, early, missed 96 94 0
+60 starts, early, missed 96 93 2
+80 starts, early, missed 96 93 1
+100 starts, early, missed 96 93 1
+120 starts, early, missed 96 73 1
+140 starts, early, missed 96 20 1
+160 starts, early, missed 96 0 1
+trained True e350f4e2ca96fef2805042f7410bbfe3e8cda8e2d97b4603d2d495f3c671fefd
+real 53.87
+user 22.87
+sys 2.58
+0 356 341 True
+1 345 345 True
+2 351 341 True
+3 357 341 True
+4 342 344 True
+5 340 353 True
+6 352 344 True
+7 356 344 True
+8 353 342 True
+9 357 341 True
+10 346 345 True
+11 342 347 True
+verified 12 passed True
+real 22.30
+user 7.43
+sys 2.71

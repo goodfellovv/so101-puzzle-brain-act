@@ -1,0 +1,15 @@
+20 absent unique resolved conflict [512, 512, 510, 138]
+40 absent unique resolved conflict [512, 485, 435, 449]
+60 absent unique resolved conflict [512, 481, 505, 505]
+80 absent unique resolved conflict [512, 512, 505, 506]
+100 absent unique resolved conflict [512, 512, 511, 500]
+120 absent unique resolved conflict [512, 512, 510, 504]
+140 absent unique resolved conflict [512, 512, 512, 479]
+160 absent unique resolved conflict [512, 512, 511, 509]
+180 absent unique resolved conflict [512, 512, 506, 512]
+200 absent unique resolved conflict [512, 512, 507, 512]
+220 absent unique resolved conflict [512, 512, 511, 512]
+trained True 2bc9835f7e87f02a58c0a011b3fc3aca80e3d4d0de118f389e4027acb3cf1597
+real 69.76
+user 24.45
+sys 8.06

@@ -1,0 +1,11 @@
+rendered 0 kitchen
+rendered 1 islands
+real 10.05
+user 2.69
+sys 1.05
+0 kitchen 24 True [] [False, False]
+1 islands 24 True [] [False, False]
+{'correct': 48, 'total': 48, 'complete': 2, 'false_accept': 0, 'rejected': 4, 'boxes': 2, 'passed': True}
+real 16.03
+user 5.72
+sys 1.19

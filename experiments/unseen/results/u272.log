@@ -1,0 +1,18 @@
+package adf5a707d7974f0e50a9cd6bfc2dc5f207ecb44571ab3ce8a9a786058cd96bf2
+verified base tensors 454 added 45
+trial 0 difference 0.16845259070396423 counterfactual gate 0
+trial 1 difference 0.16845181584358215 counterfactual gate 0
+trial 2 difference 0.1684369146823883 counterfactual gate 0
+trial 3 difference 0.16845089197158813 counterfactual gate 0
+trial 4 difference 0.16845238208770752 counterfactual gate 0
+trial 5 difference 0.16843849420547485 counterfactual gate 0
+trial 6 difference 0.16846498847007751 counterfactual gate 0
+trial 7 difference 0.16849035024642944 counterfactual gate 0
+trial 8 difference 0.16846373677253723 counterfactual gate 0
+trial 9 difference 0.16844072937965393 counterfactual gate 0
+trial 10 difference 0.16848206520080566 counterfactual gate 0
+trial 11 difference 0.16845208406448364 counterfactual gate 0
+pairs 672 changed >0.1 12 passed True
+real 168.24
+user 58.01
+sys 21.81

@@ -1,0 +1,4 @@
+model b09d3b1817aa2f3f546f33480aa215b33169015bd89c40b7afb05a6f1320cd67 original [24, 24, 24, 24, 24] new [48, 48, 48, 48, 48] total 240 passed True
+real 12.54
+user 5.00
+sys 0.98

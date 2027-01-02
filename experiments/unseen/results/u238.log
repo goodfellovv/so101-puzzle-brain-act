@@ -1,0 +1,14 @@
+8 [43, 45, 51]
+16 [43, 46, 50]
+24 [42, 53, 49]
+32 [43, 43, 52]
+40 [43, 50, 52]
+48 [44, 47, 53]
+56 [42, 44, 51]
+64 [44, 50, 52]
+varied valid [40 47] premature [1 0] missed [7 1]
+nominal valid [15 16] premature [1 0] missed [0 0]
+passed True
+real 58.42
+user 45.83
+sys 6.80
